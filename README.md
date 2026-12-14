@@ -2,6 +2,7 @@
 
 ```
 python3 -m venv .venv && .venv/bin/pip install matplotlib   # once; only the plot needs it
+.venv/bin/pip install pyright flake8 flake8-docstrings pep8-naming ruff   # checkers
 .venv/bin/python bench.py            # all schemes x all samples -> table + results/comparison.png
 .venv/bin/python bench.py ac         # only schemes whose name contains "ac"
 .venv/bin/python bench.py --fresh    # ignore the cache
@@ -10,6 +11,12 @@ python3 -m venv .venv && .venv/bin/pip install matplotlib   # once; only the plo
 - `data/samples/` holds the test files. Drop any file in and the next run picks it up.
 - `lib/` holds shared building blocks: `bitio` (bits <-> bytes, length header) and `arith` (arithmetic coder + adaptive counts).
 - `schemes/` has one file per compressor. Bench picks up every file automatically (files starting with `_` are skipped).
+
+Code style: PEP 8/257, full type hints, max 79 chars. Must pass with zero findings:
+
+```
+.venv/bin/pyright && .venv/bin/flake8 && .venv/bin/ruff check .
+```
 
 ## Adding a scheme
 

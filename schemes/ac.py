@@ -1,12 +1,20 @@
-"""Adaptive order-k arithmetic coding: one Fenwick count table per context of the k previous bytes."""
+"""Adaptive order-k arithmetic coding.
+
+One Fenwick count table per context of the k previous bytes.
+"""
+from __future__ import annotations
+
 from lib.arith import Decoder, Encoder, Fenwick
 from lib.bitio import get_varint, put_varint
 
-VARIANTS = {"o0": dict(order=0), "o1": dict(order=1), "o2": dict(order=2)}
+VARIANTS = {"o0": {"order": 0}, "o1": {"order": 1}, "o2": {"order": 2}}
 
 
-def encode(data: bytes, order=1) -> bytes:
-    e, models, h, mask = Encoder(), {}, 0, (1 << (8 * order)) - 1
+def encode(data: bytes, order: int = 1) -> bytes:
+    """Compress data with an order-`order` context model."""
+    e, h = Encoder(), 0
+    models: dict[int, Fenwick] = {}
+    mask = (1 << (8 * order)) - 1
     for x in data:
         m = models.get(h & mask)
         if m is None:
@@ -17,9 +25,12 @@ def encode(data: bytes, order=1) -> bytes:
     return put_varint(len(data)) + e.finish()
 
 
-def decode(blob: bytes, order=1) -> bytes:
+def decode(blob: bytes, order: int = 1) -> bytes:
+    """Decompress the output of encode with the same order."""
     n, pos = get_varint(blob)
-    d, models, h, mask = Decoder(blob, pos), {}, 0, (1 << (8 * order)) - 1
+    d, h = Decoder(blob, pos), 0
+    models: dict[int, Fenwick] = {}
+    mask = (1 << (8 * order)) - 1
     out = bytearray()
     for _ in range(n):
         m = models.get(h & mask)

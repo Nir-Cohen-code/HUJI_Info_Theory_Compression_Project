@@ -1,18 +1,31 @@
-"""Arithmetic coder (integer, Witten-Neal-Cleary style) + an adaptive frequency table.
+"""Integer arithmetic coder (Witten-Neal-Cleary) and adaptive counts.
 
 A compressor = MODEL + CODER.
-  * The model predicts the next symbol: it gives the coder the symbol's slice
-    [low, high) of a total count `total` (i.e. probability (high-low)/total).
-  * The coder turns that into ~ -log2((high-low)/total) bits.
-The coder never changes, so schemes only write models. Encoder and decoder must feed
-the coder the exact same (low, high, total) sequence, so the model must be updated
-identically on both sides.
 
-Encode:  e = Encoder(); e.encode(low, high, total) ...; blob = e.finish()
-Decode:  d = Decoder(blob); t = d.target(total)   # a count in [0, total)
-         find the symbol s whose slice [low, high) contains t
-         d.consume(low, high, total)
+* The model predicts the next symbol: it gives the coder the symbol's
+  slice [low, high) of a total count `total`, i.e. probability
+  (high - low) / total.
+* The coder turns that into ~ -log2((high - low) / total) bits.
+
+The coder never changes, so schemes only write models. Encoder and
+decoder must feed the coder the exact same (low, high, total) sequence,
+so the model must be updated identically on both sides.
+
+Encode::
+
+    e = Encoder()
+    e.encode(low, high, total)  # once per symbol
+    blob = e.finish()
+
+Decode::
+
+    d = Decoder(blob)
+    t = d.target(total)  # a count in [0, total)
+    # find the symbol s whose slice [low, high) contains t, then:
+    d.consume(low, high, total)
 """
+from __future__ import annotations
+
 from lib.bitio import BitReader, BitWriter
 
 P = 32
@@ -22,17 +35,21 @@ QTR = 1 << (P - 2)
 
 
 class Encoder:
-    def __init__(self):
+    """Narrow [lo, hi] per symbol and emit bits as they become fixed."""
+
+    def __init__(self) -> None:
+        """Start with the full interval and no output."""
         self.lo, self.hi, self.pend = 0, TOP, 0
         self.w = BitWriter()
 
-    def _out(self, b):
+    def _out(self, b: int) -> None:
         self.w.bit(b)
         for _ in range(self.pend):
             self.w.bit(1 - b)
         self.pend = 0
 
-    def encode(self, low, high, total):
+    def encode(self, low: int, high: int, total: int) -> None:
+        """Code a symbol owning [low, high) out of total."""
         rng = self.hi - self.lo + 1
         self.hi = self.lo + rng * high // total - 1
         self.lo = self.lo + rng * low // total
@@ -53,22 +70,28 @@ class Encoder:
             self.hi = (self.hi << 1) | 1
 
     def finish(self) -> bytes:
+        """Flush the bits that pin down the final interval."""
         self.pend += 1
         self._out(0 if self.lo < QTR else 1)
         return self.w.done()
 
 
 class Decoder:
-    def __init__(self, data: bytes, start: int = 0):
+    """Mirror of Encoder: track the same interval while reading bits."""
+
+    def __init__(self, data: bytes, start: int = 0) -> None:
+        """Decode data, beginning at byte offset start."""
         self.r = BitReader(data, start)
         self.lo, self.hi = 0, TOP
         self.v = self.r.bits(P)
 
-    def target(self, total):
+    def target(self, total: int) -> int:
+        """Return the count in [0, total) that the next symbol covers."""
         rng = self.hi - self.lo + 1
         return ((self.v - self.lo + 1) * total - 1) // rng
 
-    def consume(self, low, high, total):
+    def consume(self, low: int, high: int, total: int) -> None:
+        """Remove the decoded symbol's slice [low, high) from the input."""
         rng = self.hi - self.lo + 1
         self.hi = self.lo + rng * high // total - 1
         self.lo = self.lo + rng * low // total
@@ -92,29 +115,36 @@ class Decoder:
 
 class Fenwick:
     """Adaptive counts over 256 symbols, all starting at 1 (Laplace).
-    cum(s) = sum of counts of symbols < s, so symbol s owns [cum(s), cum(s+1)) of tot."""
+
+    cum(s) is the sum of counts of symbols < s, so symbol s owns
+    [cum(s), cum(s + 1)) out of tot.
+    """
+
     __slots__ = ("t", "tot")
 
-    def __init__(self):
+    def __init__(self) -> None:
+        """Give every symbol a count of 1."""
         self.t = [0] + [i & -i for i in range(1, 257)]
         self.tot = 256
 
-    def add(self, s, d):
+    def add(self, s: int, d: int) -> None:
+        """Add d to the count of symbol s."""
         i = s + 1
         while i <= 256:
             self.t[i] += d
             i += i & -i
         self.tot += d
 
-    def cum(self, s):
+    def cum(self, s: int) -> int:
+        """Return the sum of the counts of symbols < s."""
         i, r = s, 0
         while i:
             r += self.t[i]
             i -= i & -i
         return r
 
-    def find(self, target):
-        """Symbol s with cum(s) <= target < cum(s+1)."""
+    def find(self, target: int) -> int:
+        """Return the symbol s with cum(s) <= target < cum(s + 1)."""
         pos, bm = 0, 256
         while bm:
             n = pos + bm
