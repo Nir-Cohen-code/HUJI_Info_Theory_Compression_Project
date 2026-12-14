@@ -23,6 +23,8 @@ Decode::
     t = d.target(total)  # a count in [0, total)
     # find the symbol s whose slice [low, high) contains t, then:
     d.consume(low, high, total)
+
+Binary decisions use BitModel with e.encode_bit / d.decode_bit.
 """
 from __future__ import annotations
 
@@ -69,6 +71,16 @@ class Encoder:
             self.lo <<= 1
             self.hi = (self.hi << 1) | 1
 
+    def encode_bit(self, m: BitModel, y: int) -> None:
+        """Code bit y with the adaptive binary model m, then update m."""
+        c0 = m.c0
+        total = c0 + m.c1
+        if y:
+            self.encode(c0, total, total)
+        else:
+            self.encode(0, c0, total)
+        m.update(y)
+
     def finish(self) -> bytes:
         """Flush the bits that pin down the final interval."""
         self.pend += 1
@@ -89,6 +101,18 @@ class Decoder:
         """Return the count in [0, total) that the next symbol covers."""
         rng = self.hi - self.lo + 1
         return ((self.v - self.lo + 1) * total - 1) // rng
+
+    def decode_bit(self, m: BitModel) -> int:
+        """Decode a bit coded with encode_bit, then update m."""
+        c0 = m.c0
+        total = c0 + m.c1
+        y = 1 if self.target(total) >= c0 else 0
+        if y:
+            self.consume(c0, total, total)
+        else:
+            self.consume(0, c0, total)
+        m.update(y)
+        return y
 
     def consume(self, low: int, high: int, total: int) -> None:
         """Remove the decoded symbol's slice [low, high) from the input."""
@@ -153,3 +177,30 @@ class Fenwick:
                 target -= self.t[n]
             bm >>= 1
         return pos
+
+
+class BitModel:
+    """Adaptive probability of one binary decision.
+
+    KT estimator in integer form: counts start at 1 and grow by 2 per
+    observation (the +1/2 prior, doubled). Halving both counts past
+    LIMIT makes the model slowly forget, which suits changing data.
+    """
+
+    __slots__ = ("c0", "c1")
+    LIMIT = 1024
+
+    def __init__(self) -> None:
+        """Start at probability 1/2."""
+        self.c0 = 1
+        self.c1 = 1
+
+    def update(self, y: int) -> None:
+        """Record one observation of bit y."""
+        if y:
+            self.c1 += 2
+        else:
+            self.c0 += 2
+        if self.c0 + self.c1 > self.LIMIT:
+            self.c0 = (self.c0 + 1) >> 1
+            self.c1 = (self.c1 + 1) >> 1

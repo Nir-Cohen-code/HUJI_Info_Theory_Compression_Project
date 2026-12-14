@@ -9,7 +9,8 @@ python3 -m venv .venv && .venv/bin/pip install matplotlib   # once; only the plo
 ```
 
 - `data/samples/` holds the test files. Drop any file in and the next run picks it up.
-- `lib/` holds shared building blocks: `bitio` (bits <-> bytes, length header) and `arith` (arithmetic coder + adaptive counts).
+- `lib/` holds shared building blocks: `bitio` (bits <-> bytes, length header), `arith` (arithmetic coder + adaptive counts and bit models), `orderk` (order-k byte model) and `image` (LOCO-style grayscale image model).
+- `schemes/universal.py` is the submission candidate. It tries every method and keeps the shortest, with a 1-byte method header.
 - `schemes/` has one file per compressor. Bench picks up every file automatically (files starting with `_` are skipped).
 
 Code style: PEP 8/257, full type hints, max 79 chars. Must pass with zero findings:
