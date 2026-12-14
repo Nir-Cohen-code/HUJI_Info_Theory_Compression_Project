@@ -1,0 +1,125 @@
+"""Arithmetic coder (integer, Witten-Neal-Cleary style) + an adaptive frequency table.
+
+A compressor = MODEL + CODER.
+  * The model predicts the next symbol: it gives the coder the symbol's slice
+    [low, high) of a total count `total` (i.e. probability (high-low)/total).
+  * The coder turns that into ~ -log2((high-low)/total) bits.
+The coder never changes, so schemes only write models. Encoder and decoder must feed
+the coder the exact same (low, high, total) sequence, so the model must be updated
+identically on both sides.
+
+Encode:  e = Encoder(); e.encode(low, high, total) ...; blob = e.finish()
+Decode:  d = Decoder(blob); t = d.target(total)   # a count in [0, total)
+         find the symbol s whose slice [low, high) contains t
+         d.consume(low, high, total)
+"""
+from lib.bitio import BitReader, BitWriter
+
+P = 32
+TOP = (1 << P) - 1
+HALF = 1 << (P - 1)
+QTR = 1 << (P - 2)
+
+
+class Encoder:
+    def __init__(self):
+        self.lo, self.hi, self.pend = 0, TOP, 0
+        self.w = BitWriter()
+
+    def _out(self, b):
+        self.w.bit(b)
+        for _ in range(self.pend):
+            self.w.bit(1 - b)
+        self.pend = 0
+
+    def encode(self, low, high, total):
+        rng = self.hi - self.lo + 1
+        self.hi = self.lo + rng * high // total - 1
+        self.lo = self.lo + rng * low // total
+        while True:
+            if self.hi < HALF:
+                self._out(0)
+            elif self.lo >= HALF:
+                self._out(1)
+                self.lo -= HALF
+                self.hi -= HALF
+            elif self.lo >= QTR and self.hi < 3 * QTR:
+                self.pend += 1
+                self.lo -= QTR
+                self.hi -= QTR
+            else:
+                break
+            self.lo <<= 1
+            self.hi = (self.hi << 1) | 1
+
+    def finish(self) -> bytes:
+        self.pend += 1
+        self._out(0 if self.lo < QTR else 1)
+        return self.w.done()
+
+
+class Decoder:
+    def __init__(self, data: bytes, start: int = 0):
+        self.r = BitReader(data, start)
+        self.lo, self.hi = 0, TOP
+        self.v = self.r.bits(P)
+
+    def target(self, total):
+        rng = self.hi - self.lo + 1
+        return ((self.v - self.lo + 1) * total - 1) // rng
+
+    def consume(self, low, high, total):
+        rng = self.hi - self.lo + 1
+        self.hi = self.lo + rng * high // total - 1
+        self.lo = self.lo + rng * low // total
+        while True:
+            if self.hi < HALF:
+                pass
+            elif self.lo >= HALF:
+                self.lo -= HALF
+                self.hi -= HALF
+                self.v -= HALF
+            elif self.lo >= QTR and self.hi < 3 * QTR:
+                self.lo -= QTR
+                self.hi -= QTR
+                self.v -= QTR
+            else:
+                break
+            self.lo <<= 1
+            self.hi = (self.hi << 1) | 1
+            self.v = (self.v << 1) | self.r.bit()
+
+
+class Fenwick:
+    """Adaptive counts over 256 symbols, all starting at 1 (Laplace).
+    cum(s) = sum of counts of symbols < s, so symbol s owns [cum(s), cum(s+1)) of tot."""
+    __slots__ = ("t", "tot")
+
+    def __init__(self):
+        self.t = [0] + [i & -i for i in range(1, 257)]
+        self.tot = 256
+
+    def add(self, s, d):
+        i = s + 1
+        while i <= 256:
+            self.t[i] += d
+            i += i & -i
+        self.tot += d
+
+    def cum(self, s):
+        i, r = s, 0
+        while i:
+            r += self.t[i]
+            i -= i & -i
+        return r
+
+    def find(self, target):
+        """Symbol s with cum(s) <= target < cum(s+1)."""
+        pos, bm = 0, 256
+        while bm:
+            n = pos + bm
+            if n <= 256 and self.t[n] <= target:
+                pos = n
+                target -= self.t[n]
+            bm >>= 1
+        return pos

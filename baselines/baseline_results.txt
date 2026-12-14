@@ -1,0 +1,13 @@
+file sizes: {'Samp1.bin': 65728, 'Samp2.bin': 65728, 'Samp3.bin': 65728, 'Samp4.bin': 65728}
+Samp1.bin: H0=5.257  H1=3.601  H2=2.202 bits/byte  -> n*H0/8=43189 B
+Samp2.bin: H0=3.291  H1=2.736  H2=2.497 bits/byte  -> n*H0/8=27041 B
+Samp3.bin: H0=7.805  H1=6.645  H2=1.022 bits/byte  -> n*H0/8=64124 B
+Samp4.bin: H0=5.272  H1=4.257  H2=3.570 bits/byte  -> n*H0/8=43312 B
+Huffman (order-0, static)                43535   27443   64459   43744  total= 179181  max enc 0.19s dec 0.26s
+Arithmetic adaptive order-0              43420   27253   64262   43535  total= 178470  max enc 0.59s dec 0.73s
+Arithmetic adaptive order-1              35525   27584   62811   40765  total= 166685  max enc 0.60s dec 0.73s
+Arithmetic adaptive order-2              39163   29852   62876   52558  total= 184449  max enc 1.44s dec 1.48s
+LZ77 plain triples (Elias-delta)         29983   38816   75626   62096  total= 206521  max enc 1.56s dec 0.33s
+[ref] zlib -9 (LZ77+Huffman)             21202   28999   60847   42852  total= 153900  max enc 0.04s dec 0.00s
+[ref] bz2 -9 (BWT)                       19331   24999   62227   37950  total= 144507  max enc 0.01s dec 0.00s
+[ref] lzma -9e (LZ77+range coder)        19306   23799   60257   39672  total= 143034  max enc 0.03s dec 0.00s
