@@ -9,7 +9,8 @@ python3 -m venv .venv && .venv/bin/pip install matplotlib   # once; only the plo
 ```
 
 - `data/samples/` holds the test files. Drop any file in and the next run picks it up.
-- `lib/` holds shared building blocks: `bitio` (bits <-> bytes, length header), `arith` (arithmetic coder + adaptive counts), `binarith` (binary coder + integer squash/stretch for bitwise models), `textprep` (reversible token + capital transform) and `prior` (shipped priming text and the constant `.mat` header).
+- `lib/` holds shared building blocks: `bitio` (bits <-> bytes, length header), `arith` (arithmetic coder + adaptive counts and bit models), `orderk` (order-k byte model), `image` (LOCO-style grayscale image model), `binarith` (binary coder + integer squash/stretch for bitwise models), `textprep` (reversible token + capital transform) and `prior` (shipped priming text and the constant `.mat` header).
+- `schemes/universal.py` is the submission candidate. It tries every method and keeps the shortest, with a 1-byte method header.
 - `schemes/` has one file per compressor. Bench picks up every file automatically (files starting with `_` are skipped).
   `ppm` (PPMd-style) and `cm` (bitwise context mixing) implement the recommendations of the text survey (§13); their variants switch its features on one at a time.
 
