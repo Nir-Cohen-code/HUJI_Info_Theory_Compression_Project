@@ -1,0 +1,121 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="544.251969pt" height="408.188976pt" viewBox="0 0 544.251969 408.188976" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-15T08:41:23.623579</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 408.188976 
+L 544.251969 408.188976 
+L 544.251969 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 19.84252 242.586381 
+L 524.409449 242.586381 
+" clip-path="url(#p2faa37d1d5)" style="fill: none; stroke: #555555; stroke-width: 0.45; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #3333b2; font: 18px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="27.850416" transform="rotate(-0 19.84252 27.850416)">Handoff: conclusions, limits and evidence</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #111111; font: 9.5px 'DejaVu Sans'; text-anchor: end" x="532.913386" y="401.234264" transform="rotate(-0 532.913386 401.234264)">27/27</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #111111; font: 10.4px 'DejaVu Sans'" transform="translate(19.84252 50.42206)">63 profiles, 252 cohort totals and 63 sample-time maxima; every tested configuration remains</text>
+    <text style="fill: #111111; font: 10.4px 'DejaVu Sans'" transform="translate(19.84252 61.909738)">included.</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'" transform="translate(19.84252 88.032297)">Keep the six justified homegrown features. Stream coding helps some outputs, but the</text>
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'" transform="translate(19.84252 100.624559)">declared text objective keeps legacy. The 1% allowance is an engineering policy, not a</text>
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'" transform="translate(19.84252 113.216821)">significance test.</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'" transform="translate(19.84252 156.063794)">Limits: validation is reused; extensions are known-source regions. Duplicate sources</text>
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'" transform="translate(19.84252 168.656055)">and enwik8/text8 are grouped. Only tested interactions are supported. Arithmetic/rANS</text>
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'" transform="translate(19.84252 181.248317)">quantize models; Huffman uses original counts.</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #111111; font: 700 11px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="235.129935" transform="rotate(-0 19.84252 235.129935)">Find the detail</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #111111; font: 700 11px 'DejaVu Sans'; text-anchor: start" x="206.929134" y="235.129935" transform="rotate(-0 206.929134 235.129935)">Evidence</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="256.613954" transform="rotate(-0 19.84252 256.613954)">Inputs and coverage</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="206.929134" y="256.613954" transform="rotate(-0 206.929134 256.613954)">tested_inputs.csv; input_coverage.json</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="279.291119" transform="rotate(-0 19.84252 279.291119)">Settings and paired parents</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="206.929134" y="279.291119" transform="rotate(-0 206.929134 279.291119)">test_inventory.csv; configs / selection JSON</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="301.968284" transform="rotate(-0 19.84252 301.968284)">Per-file sizes and trial times</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="206.929134" y="301.968284" transform="rotate(-0 206.929134 301.968284)">Study matrix/trials CSVs; test_matrix.xlsx</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="324.64545" transform="rotate(-0 19.84252 324.64545)">Component costs / frozen code</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="206.929134" y="324.64545" transform="rotate(-0 206.929134 324.64545)">components / header_accounting; metadata / audits</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #111111; font: 700 11px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="354.185053" transform="rotate(-0 19.84252 354.185053)">Rebuild: python3 experiments/handoff/build_handoff.py</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #111111; font: 10.3px 'DejaVu Sans'" transform="translate(19.84252 373.495682)">Reports: homegrown/summarize.py; stream_coding/report.py --workbook. Raw trial rows remain</text>
+    <text style="fill: #111111; font: 10.3px 'DejaVu Sans'" transform="translate(19.84252 385.15937)">linked; see each README for commands and limits.</text>
+   </g>
+   <g id="text_18">
+    <a xlink:href="source_index.md">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="400.47442" transform="rotate(-0 19.84252 400.47442)">Matrix / records</text>
+    </a>
+   </g>
+   <g id="text_19">
+    <a xlink:href="test_inventory.csv">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="138.897638" y="400.47442" transform="rotate(-0 138.897638 400.47442)">IDs + parameters</text>
+    </a>
+   </g>
+   <g id="text_20">
+    <a xlink:href="source_index.md">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="274.96063" y="400.47442" transform="rotate(-0 274.96063 400.47442)">Evidence index</text>
+    </a>
+   </g>
+   <g id="text_21">
+    <a xlink:href="../stream_coding/README.md">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="405.354331" y="400.47442" transform="rotate(-0 405.354331 400.47442)">Methods</text>
+    </a>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p2faa37d1d5">
+   <rect x="0" y="0" width="544.251969" height="408.188976"/>
+  </clipPath>
+ </defs>
+</svg>

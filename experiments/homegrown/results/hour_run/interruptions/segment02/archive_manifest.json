@@ -1,0 +1,42 @@
+{
+  "archived_utc": "2026-12-14T15:14:21.987700+00:00",
+  "files": {
+    "metadata.json": {
+      "sha256": "7aa342060924f3380a5b6f751e9e12a5d92e47a1e0ec61aea30362253dff2831",
+      "bytes": 4515
+    },
+    "progress.json": {
+      "sha256": "5ac3de22b4eec69e1bbf111e256d4aaf6cdf1c3939a97aa51a79019c4a695a78",
+      "bytes": 311
+    },
+    "events.jsonl": {
+      "sha256": "14f0cc11f3396281a70bbe935d55fbd2fe8d0f5f39e86e9db7cfc278144585b0",
+      "bytes": 2642
+    },
+    "trials.csv": {
+      "sha256": "c50f6a152216706e0039150db0fe1095afaadc2d820f05f52649da2f2f7dc97e",
+      "bytes": 1852730
+    },
+    "configs.json": {
+      "sha256": "f19ffd37f6f0bee40f9e0d085f175690574be3cd4284e50f00db4c7942c46a22",
+      "bytes": 6824
+    },
+    "selection.json": {
+      "sha256": "aa167a016b2a95ed40b15c03a37c328c4b700341270c9c312a2fc347e45a0eca",
+      "bytes": 4745
+    }
+  },
+  "segment": {
+    "number": 2,
+    "prior_status": "segment_paused",
+    "active_elapsed_before": 2379.1768965240008,
+    "requested_segment_seconds": 900.0,
+    "scheduling_seed": 20261216,
+    "resume_code_sha256": "17d37abc5a4ce8daffc3c22ac5a4c6c7fb84fdb9ce0b17a7e3a1ec8b19904c6e",
+    "archive": "interruptions/segment02",
+    "preserved_trial_prefix_bytes": 1852730,
+    "preserved_trial_prefix_sha256": "c50f6a152216706e0039150db0fe1095afaadc2d820f05f52649da2f2f7dc97e",
+    "interruption_reason": "Normal between-trial segment boundary",
+    "observed_exit_code": null
+  }
+}

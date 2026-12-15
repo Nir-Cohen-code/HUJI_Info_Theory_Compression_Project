@@ -1,0 +1,24 @@
+{
+  "scope": "Improve representation and entropy coding around the unchanged homegrown selected LZ77 parser. No compression-library calls.",
+  "prior_run": "../homegrown/results/hour_run",
+  "fixed_parser": {"window": 32768, "chain_limit": 32, "lazy": true, "min_match": 3, "max_match": 258},
+  "data": "Same pinned 66 core inputs: 33 development, 29 reused validation, four untuned course inputs. Validation has been seen in earlier studies; no claim of pristine external holdout.",
+  "initial_matrix": "Legacy control; combined/split/sequence crossed with Huffman/arithmetic/rANS; one-component arithmetic/rANS substitutions; sequence low-bit coding; adaptive0/adaptive16 literal substitutions with all other fields fixed.",
+  "component_questions": {
+    "physical_streams": "Does separating payloads change complete size once per-stream boundaries, model bytes and padding count?",
+    "token_layout": "Compare combined literal/match-length symbols to kind plus conditional length, then literal-run sequences without changing matches.",
+    "coder": "Compare static canonical Huffman, 32-bit arithmetic, and byte rANS. Arithmetic/rANS share normalized total4096 frequencies.",
+    "low_bits": "Compare raw bits, static coding, and absolute-significance planes. Sequence run remainders and distance remainders are explicit components.",
+    "models": "Compare zero-run plus varint vectors with zero-run plus gamma vectors, and Huffman compression of the whole internal header.",
+    "adaptive_literals": "The development pilot showed little remaining zero-order coding slack. Test implicit adaptive literal probabilities with and without previous-symbol context, avoiding transmitted frequency tables.",
+    "per_stream_auto": "Try raw/Huffman/arithmetic/rANS for each stream and choose minimum model+framing+payload bytes. Include every attempted encode in latency. This local rule does not optimize a subsequently compressed header globally."
+  },
+  "adaptive_parameters": {"contexts": [1, 16], "local_weight": 4, "Laplace_prior": 1, "rescale_threshold": 32768, "tuning": "Fixed exploratory pair, no parameter search."},
+  "selection": "All development inputs must pass and observed 65728-byte encode+decode must be <5000ms. Minimize aggregate development non-stress text bytes. Within1% of best, prefer fewer entropy-engine families, fewer declared mechanisms/models, then lower measured encoder time. Exact policy is variants.py.",
+  "development_sequence": "One initial sweep; one exploration round at the anchor (combined_rans if legacy remains preferred); then at most six direct-removal rounds until stable. Freeze before any new validation/course measurements.",
+  "validation": "One full 66-input sweep of all registered configurations; selected and its final direct-removal family receive three total repeats. Report exact successful coverage and repeated output hashes.",
+  "size_accounting": "Every stored byte counts. Native and raw-fallback outputs both checked. Per-stream model/framing bytes describe the uncompressed internal header; after header-Huffman only global header_wire bytes are actual transmitted costs.",
+  "timing": "Sequential fresh workers. Time full parsing/native encoding/raw selection and returned decoding. Extra native verification and fresh decoder processes are outside these latency measures but recorded as worker wall time.",
+  "duration": "Finite matrix, not another fixed hour. Sessions pause between workers after approximately900 seconds; completed records survive resume. No idle padding.",
+  "limits": "This is a focused matrix, not an exhaustive search across parsers, contexts, probability precisions, and all feature interactions. Source hashes freeze runtime, models and dataset metadata. Test success is finite evidence, not exhaustive proof over every possible input."
+}

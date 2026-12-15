@@ -1,0 +1,48 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-12-14T17:45:34.836802+00:00",
+  "workbook_sha256": "16a1db8cbddb3bb45d695d4f232cbe249d60973d9ff4b3ca099c39fe512dc5f6",
+  "workbook_bytes": 1741028,
+  "sheets": [
+    "Read me",
+    "Feature removals",
+    "Core bytes",
+    "Native bytes",
+    "Cohorts",
+    "Case timings",
+    "All paired comparisons",
+    "Failures",
+    "Configurations",
+    "Runtime sessions",
+    "Source hashes",
+    "Raw trials"
+  ],
+  "csv_cells_verified": 243172,
+  "csv_rows_per_sheet": {
+    "Feature removals": 6,
+    "Core bytes": 66,
+    "Native bytes": 66,
+    "Cohorts": 293,
+    "Case timings": 2048,
+    "All paired comparisons": 505,
+    "Failures": 1,
+    "Raw trials": 4557
+  },
+  "checks": [
+    "Every exported CSV value matches its typed source, allowing float representation tolerance.",
+    "No exported CSV data cell is an Excel formula.",
+    "Ratio fractions and already-percent deltas use distinct formats.",
+    "Selected matrix column is first among methods and highlighted.",
+    "Byte color scales compare one input row at a time.",
+    "All data sheets have freeze panes and filters.",
+    "Read-me accounting agrees with final metadata.",
+    "Exported source hashes agree with current CSV/JSON files."
+  ],
+  "course_selected_bytes": {
+    "data/Sample files for publish/Samp1.bin": 21730,
+    "data/Sample files for publish/Samp2.bin": 29715,
+    "data/Sample files for publish/Samp3.bin": 65729,
+    "data/Sample files for publish/Samp4.bin": 44374
+  },
+  "visual_note": "comparison.png inspected; labels and both panels readable. Excel layout checked structurally, not rendered by an office application."
+}

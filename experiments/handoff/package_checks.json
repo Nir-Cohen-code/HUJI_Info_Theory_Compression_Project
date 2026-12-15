@@ -1,0 +1,8 @@
+{
+  "archive": "experiments/handoff/compression_team_handoff.zip",
+  "files": 335,
+  "archive_bytes": 15901930,
+  "uncompressed_bytes": 55544684,
+  "sha256": "0ebfacad0734695e182aefbe7894bd2d796ca2edb604caad3b5571fa47a52af0",
+  "every_member_roundtrip_and_checksum_verified": true
+}

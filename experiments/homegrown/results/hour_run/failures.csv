@@ -1,0 +1,2 @@
+case_id,path,sha256,split,family,source_id,size_class,input_bytes,dataset_group,phase,variant,trial,status,error
+data/benchmarks/project/silesia/dickens.part0001.bin,data/benchmarks/project/silesia/dickens.part0001.bin,383e24c3b09f6be8ff1445febf9828ae71cf41bfbfaeffddf5d38dda3a143364,holdout,text,silesia/dickens,extension_1mib,1048576,extension,extended_source_regions,lz_fixed_lazy,1,budget_interrupted,Hour deadline interrupted this uncompleted trial

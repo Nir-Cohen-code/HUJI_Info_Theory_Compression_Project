@@ -1,0 +1,55 @@
+{
+  "version": 1,
+  "scope": "A handwritten lossless byte codec for textual/general inputs up to 1 MiB; no zlib, bz2, lzma, Brotli, pretrained model, or compression-library calls inside the homegrown codec.",
+  "prior_evidence": {
+    "source": "../text_general/README.md and recorded measurements",
+    "motivates": ["Repeated substring matching and entropy coding are useful algorithm families.", "Byte delta filtering harmed the previous text cohorts and is excluded.", "History beyond the 1 MiB input bound cannot provide additional references.", "Compact complete outputs and explicit model overhead matter.", "More search/extra branches need measured incremental benefit."],
+    "does_not_establish": "The earlier complete-codec comparisons did not isolate Brotli's internals; lazy matching and boundary-context coding remain new hypotheses."
+  },
+  "duration": {
+    "target_seconds": 3600,
+    "start": "After code correctness checks, development-only pilot, dataset loading, and code snapshots.",
+    "work": "Continuous sequential compression/decompression trials; subprocess startup, integrity checks, and recorded measurements are part of the wall budget. No sleep or idle padding.",
+    "deadline": "Stop at the monotonic deadline. An interrupted final trial is recorded and excluded from statistics, not mislabeled as a codec failure.",
+    "worker_limit_seconds": 45
+  },
+  "data": {
+    "core": "The same source-separated 66-input matrix from preliminary work: 33 development, 29 validation, 4 untuned course targets.",
+    "extensions": "631 additional distinct regions from known core sources; deterministic rotation by source and split, sample-sized regions first. Not independent new sources.",
+    "validation_caveat": "The core validation set was already seen in the library comparison; this is a new frozen homegrown comparison on reused validation data, not a pristine external holdout.",
+    "hashes": "Check input SHA-256 for every worker; source/group metadata retained."
+  },
+  "measurement": {
+    "output": "All output bytes count: flags, original-length varint, transmitted code lengths, payload and padding.",
+    "fallback": "All returned-size comparisons include store fallback; native bytes and native header/body bytes are recorded separately so fallback cannot conceal bad modeling.",
+    "timing": "Actual encode plus raw selection and returned-stream decode, perf_counter_ns, input I/O excluded. New sequential worker per trial.",
+    "correctness": "Exact returned-stream round trip, native round trip even when stored output wins, fresh input-only decoder on first trial of each pair, and repeated encoded/native SHA-256 agreement.",
+    "reporting": "Per-file medians/maxima and actual repeat counts; no assumption that every optional cell receives three repeats before the deadline."
+  },
+  "selection": {
+    "objective": "Development text sample-sized/small aggregate encoded bytes divided by original bytes; exclude general controls, edge, stress, validation and course from the size objective.",
+    "gate": "All development inputs must pass; worst observed combined encode/decode on development 65728-byte cases must be below 5000 ms.",
+    "materiality": "Prefer fewer mechanisms/search cost while remaining within 1% of the best observed development-text ratio. This is an engineering policy, not statistical significance.",
+    "simplicity_order": "Number of enabled mechanisms: LZ, Huffman, lazy parsing, boundary context, compact header; then lower chain limit, lower window, lower min-match, measured encoder time, name.",
+    "pruning": "Measure direct knockouts at the selected encoder settings on development data. Remove one feature at a time and recompute knockouts, with cumulative score constrained to the global 1% band. Preserve dependency scopes when removing LZ or the entropy package.",
+    "freeze": "Write selected configuration and pruning evidence before any homegrown validation/course measurements. No retuning from validation or extension results."
+  },
+  "phase_priority": [
+    "One complete development pass across the 16 predefined configurations.",
+    "Direct development knockouts, iterative feature pruning, and frozen selection.",
+    "One validation/course pass across all 16 configurations plus final direct knockouts.",
+    "Three total core repeats for the selected configuration and its final direct knockouts.",
+    "Three total core repeats for the original 16 configurations.",
+    "Selected configuration and direct knockouts on stratified additional source regions until the hour expires."
+  ],
+  "feature_questions": {
+    "lz": "Do previous-substring copies improve literal entropy coding?",
+    "entropy": "Does static canonical Huffman improve exactly the same token parse?",
+    "boundary_context": "Do separate literal distributions after whitespace/start and elsewhere save enough to pay for a second codebook?",
+    "lazy": "Does one-byte lookahead improve parsing enough to pay for extra search?",
+    "compact_header": "Does zero-run encoding of code lengths pay for its small decoding rule?",
+    "search": "Are 8, 32, or 128 candidate probes justified by byte gains?",
+    "window": "What is the benefit of 8 KiB, 32 KiB, 128 KiB and 1 MiB history within the input cap?",
+    "min_match": "Are three-byte matches beneficial after their length/distance costs?"
+  }
+}

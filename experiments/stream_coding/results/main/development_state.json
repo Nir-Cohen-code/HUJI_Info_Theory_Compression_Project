@@ -1,0 +1,249 @@
+{
+  "anchor": "legacy_selected",
+  "current": "legacy_selected",
+  "rounds": [
+    {
+      "round": 0,
+      "current": "legacy_selected",
+      "comparisons": {
+        "stream_framing_control": "combined_huffman"
+      },
+      "chosen": "legacy_selected",
+      "scores": {
+        "legacy_selected": {
+          "ratio": 0.3100179974540187,
+          "encoded_bytes": 176563,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 209.438731,
+          "primary_encode_ms_sum": 857.945834
+        },
+        "combined_huffman": {
+          "ratio": 0.3106290329660682,
+          "encoded_bytes": 176911,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 418.422385,
+          "primary_encode_ms_sum": 1068.083911
+        },
+        "combined_arithmetic": {
+          "ratio": 0.309933716693736,
+          "encoded_bytes": 176515,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 417.38965,
+          "primary_encode_ms_sum": 1304.888918
+        },
+        "combined_rans": {
+          "ratio": 0.30987928536938675,
+          "encoded_bytes": 176484,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 337.371916,
+          "primary_encode_ms_sum": 1022.355844
+        },
+        "split_huffman": {
+          "ratio": 0.3128958342478381,
+          "encoded_bytes": 178202,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 366.349415,
+          "primary_encode_ms_sum": 1025.894861
+        },
+        "split_arithmetic": {
+          "ratio": 0.310214652561345,
+          "encoded_bytes": 176675,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 561.326364,
+          "primary_encode_ms_sum": 1222.903962
+        },
+        "split_rans": {
+          "ratio": 0.31014793029278787,
+          "encoded_bytes": 176637,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 333.950661,
+          "primary_encode_ms_sum": 1034.606983
+        },
+        "sequence_huffman": {
+          "ratio": 0.31526447478161623,
+          "encoded_bytes": 179551,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 416.286535,
+          "primary_encode_ms_sum": 1085.071114
+        },
+        "sequence_arithmetic": {
+          "ratio": 0.31057460164171896,
+          "encoded_bytes": 176880,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 551.560794,
+          "primary_encode_ms_sum": 1271.255602
+        },
+        "sequence_rans": {
+          "ratio": 0.3105026118256442,
+          "encoded_bytes": 176839,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 349.480601,
+          "primary_encode_ms_sum": 1040.630377
+        },
+        "combined_only_token_arithmetic": {
+          "ratio": 0.3101093016109916,
+          "encoded_bytes": 176615,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 391.178403,
+          "primary_encode_ms_sum": 1146.031119
+        },
+        "combined_only_literal_arithmetic": {
+          "ratio": 0.3106975110837979,
+          "encoded_bytes": 176950,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 418.867074,
+          "primary_encode_ms_sum": 1120.65895
+        },
+        "combined_only_dist_slot_arithmetic": {
+          "ratio": 0.31038496993108294,
+          "encoded_bytes": 176772,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 422.920787,
+          "primary_encode_ms_sum": 1096.471446
+        },
+        "combined_only_token_rans": {
+          "ratio": 0.3100917431192661,
+          "encoded_bytes": 176605,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 321.736244,
+          "primary_encode_ms_sum": 1020.431868
+        },
+        "combined_only_literal_rans": {
+          "ratio": 0.31067819674289976,
+          "encoded_bytes": 176939,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 348.409029,
+          "primary_encode_ms_sum": 1028.024862
+        },
+        "combined_only_dist_slot_rans": {
+          "ratio": 0.31036741143935737,
+          "encoded_bytes": 176762,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 432.44466,
+          "primary_encode_ms_sum": 1069.391534
+        },
+        "combined_rans_literal_adaptive0": {
+          "ratio": 0.3100917431192661,
+          "encoded_bytes": 176605,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 529.329974,
+          "primary_encode_ms_sum": 1142.440534
+        },
+        "combined_rans_literal_adaptive16": {
+          "ratio": 0.30856064264079713,
+          "encoded_bytes": 175733,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 553.083966,
+          "primary_encode_ms_sum": 1114.8804639999998
+        },
+        "sequence_all_arithmetic": {
+          "ratio": 0.30958079101005226,
+          "encoded_bytes": 176314,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 673.760519,
+          "primary_encode_ms_sum": 1599.27961
+        },
+        "sequence_all_rans": {
+          "ratio": 0.3094736842105263,
+          "encoded_bytes": 176253,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 349.553027,
+          "primary_encode_ms_sum": 1024.705365
+        },
+        "explore_model_gamma": {
+          "ratio": 0.3094666608138361,
+          "encoded_bytes": 176249,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 299.308826,
+          "primary_encode_ms_sum": 1027.971302
+        },
+        "explore_header_huffman": {
+          "ratio": 0.3120214213599052,
+          "encoded_bytes": 177704,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 279.677426,
+          "primary_encode_ms_sum": 1037.858965
+        },
+        "explore_model_gamma_header_huffman": {
+          "ratio": 0.3134032746587068,
+          "encoded_bytes": 178491,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 328.935585,
+          "primary_encode_ms_sum": 1025.726736
+        },
+        "explore_low_flat_arithmetic": {
+          "ratio": 0.3097950046091041,
+          "encoded_bytes": 176436,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 532.424505,
+          "primary_encode_ms_sum": 1348.661908
+        },
+        "explore_low_flat_rans": {
+          "ratio": 0.30977569026820595,
+          "encoded_bytes": 176425,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 286.21222,
+          "primary_encode_ms_sum": 1038.209279
+        },
+        "explore_low_position_raw": {
+          "ratio": 0.31194240814714014,
+          "encoded_bytes": 177659,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 501.844636,
+          "primary_encode_ms_sum": 1228.400502
+        },
+        "explore_low_position_arithmetic": {
+          "ratio": 0.3133909837144989,
+          "encoded_bytes": 178484,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 709.224825,
+          "primary_encode_ms_sum": 1665.468764
+        },
+        "explore_low_position_rans": {
+          "ratio": 0.31364207014617446,
+          "encoded_bytes": 178627,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 377.289436,
+          "primary_encode_ms_sum": 1262.492741
+        },
+        "explore_per_stream_auto": {
+          "ratio": 0.3095790351608797,
+          "encoded_bytes": 176313,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 565.88257,
+          "primary_encode_ms_sum": 2150.206115
+        }
+      },
+      "decision": "stable"
+    }
+  ]
+}

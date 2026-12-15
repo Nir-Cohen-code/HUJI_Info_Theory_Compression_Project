@@ -1,0 +1,131 @@
+{
+  "selected_variant": "lz_huff_lazy",
+  "config": {
+    "store": false,
+    "lz": true,
+    "entropy": true,
+    "context": false,
+    "lazy": true,
+    "compact": true,
+    "window": 32768,
+    "chain_limit": 32,
+    "min_match": 3,
+    "max_match": 258
+  },
+  "dev_score": {
+    "ratio": 0.3100179974540187,
+    "encoded_bytes": 176563,
+    "input_bytes": 569525,
+    "primary_cases": 12,
+    "worst_sample_combined_ms": 342.964816,
+    "primary_encode_ms_sum": 1441.085502
+  },
+  "global_best_development_ratio": 0.3100179974540187,
+  "pruning": [
+    {
+      "current": "lz_huff_lazy",
+      "score": {
+        "ratio": 0.3100179974540187,
+        "encoded_bytes": 176563,
+        "input_bytes": 569525,
+        "primary_cases": 12,
+        "worst_sample_combined_ms": 342.964816,
+        "primary_encode_ms_sum": 1441.085502
+      },
+      "global_best_ratio": 0.3100179974540187,
+      "comparisons": {
+        "without_lz": {
+          "variant": "huff_only",
+          "score": {
+            "ratio": 0.5616452306746851,
+            "encoded_bytes": 319871,
+            "input_bytes": 569525,
+            "primary_cases": 12,
+            "worst_sample_combined_ms": 154.634616,
+            "primary_encode_ms_sum": 477.246861
+          }
+        },
+        "without_lazy": {
+          "variant": "lz_huff",
+          "score": {
+            "ratio": 0.31942583732057417,
+            "encoded_bytes": 181921,
+            "input_bytes": 569525,
+            "primary_cases": 12,
+            "worst_sample_combined_ms": 305.180066,
+            "primary_encode_ms_sum": 924.662902
+          }
+        },
+        "shallower_search": {
+          "variant": "prune0_shallower_search",
+          "score": {
+            "ratio": 0.319561037706861,
+            "encoded_bytes": 181998,
+            "input_bytes": 569525,
+            "primary_cases": 12,
+            "worst_sample_combined_ms": 285.19761,
+            "primary_encode_ms_sum": 1034.854896
+          }
+        },
+        "smaller_window": {
+          "variant": "prune0_smaller_window",
+          "score": {
+            "ratio": 0.33055967692375227,
+            "encoded_bytes": 188262,
+            "input_bytes": 569525,
+            "primary_cases": 12,
+            "worst_sample_combined_ms": 316.649655,
+            "primary_encode_ms_sum": 1181.849488
+          }
+        },
+        "without_entropy_package": {
+          "variant": "lz_fixed_lazy",
+          "score": {
+            "ratio": 0.41425398358281024,
+            "encoded_bytes": 235928,
+            "input_bytes": 569525,
+            "primary_cases": 12,
+            "worst_sample_combined_ms": 343.642643,
+            "primary_encode_ms_sum": 1416.761419
+          }
+        },
+        "without_compact_header": {
+          "variant": "prune0_without_compact_header",
+          "score": {
+            "ratio": 0.3172977481234362,
+            "encoded_bytes": 180709,
+            "input_bytes": 569525,
+            "primary_cases": 12,
+            "worst_sample_combined_ms": 306.88095,
+            "primary_encode_ms_sum": 1271.42803
+          }
+        }
+      },
+      "decision": "No simpler direct knockout stays within 1% of the best observed development text score."
+    }
+  ],
+  "direct_knockouts": {
+    "without_lz": "huff_only",
+    "without_lazy": "lz_huff",
+    "shallower_search": "prune0_shallower_search",
+    "smaller_window": "prune0_smaller_window",
+    "without_entropy_package": "lz_fixed_lazy",
+    "without_compact_header": "prune0_without_compact_header"
+  },
+  "selected_at_utc": "2026-12-14T14:30:50.879100+00:00",
+  "based_only_on_split": "dev",
+  "primary": "Text, sample-sized and small; general/edge/course/stress excluded from the size objective.",
+  "simplicity_rule": "Fewest mechanisms, then lower search/window, within 1% of best observed development text ratio.",
+  "scope": "Freeze before this homegrown validation. Validation set was previously used for library comparisons.",
+  "code_sha256": {
+    "codec.py": "407fb1bfb3c15887d928981d462c1150886afbc3fda05627a4899db4a2a2094f",
+    "configs.py": "c980c42b142354ce4f04b6f5efe1061c22feb2d7a3f6e1e6151e4626fe4ada30",
+    "entropy.py": "36eff6d09deac19cc3062413c47a085c60d48db053642756d4f2b025f1f209f2",
+    "lz77.py": "6f40a3fef7eeeb2180884ef3a959642b1a3248ab30a6d5072c824688ab530e0e",
+    "datasets.py": "a658da285dff53092312000d80f357770fcc7c5d16eeff426e97487567f4e108",
+    "worker.py": "f71c37745e26f054055c47162598fa97ad38bdc6f3810d50c80cfe36eb888d3c",
+    "run_hour.py": "44b10639323a169f626c0abd5006a3348cc01457cfef8685001135f7f2ff088f",
+    "check_codec.py": "f84ab84685a5883774349dfa60bf17a1b05b07cdcda787a505e2aa37ce4f3444",
+    "protocol.json": "a2a620dd36c22803f03252721d8236f5452e74ecdb61eea88494ed04276548ee"
+  }
+}

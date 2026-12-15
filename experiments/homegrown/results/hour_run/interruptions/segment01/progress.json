@@ -1,0 +1,11 @@
+{
+  "phase": "selected_feature_repeats",
+  "elapsed_seconds": 1478.5740869400006,
+  "remaining_seconds": 2121.425912199,
+  "successful_trials": 1947,
+  "failed_trials": 0,
+  "unique_successful_pairs": 1254,
+  "fresh_decoder_checks": 1254,
+  "worker_wall_seconds": 1476.6507807520138,
+  "selected_variant": "lz_huff_lazy"
+}

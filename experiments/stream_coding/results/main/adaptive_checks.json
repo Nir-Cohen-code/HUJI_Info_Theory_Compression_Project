@@ -1,0 +1,249 @@
+{
+  "status": "passed",
+  "seed": 20261215,
+  "checks": 321062,
+  "expected_rejections": 450,
+  "elapsed_seconds": 2.798946930999591,
+  "source_sha256": {
+    "adaptive.py": "b6d73e33cbf4cbfed2ad1c8dad4f81d9bbf7e044490eb14e3ef61adb837a972d",
+    "arithmetic.py": "a47a869c48aa7f71945a850cc87556d5d84f9e5d4bb1cc15eec65282c6fe37fa",
+    "probability.py": "4852cc1dceb2aaf46a57b181798527693c4624993309e4740080df7ab6cbefc9"
+  },
+  "cases": [
+    {
+      "case": "empty",
+      "contexts": 1,
+      "alphabet": 256,
+      "symbols": 0,
+      "payload_bytes": 0,
+      "input_json_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encode_seconds": 3.357999958097935e-05,
+      "decode_seconds": 1.0742000085883774e-05,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "singleton_alphabet",
+      "contexts": 1,
+      "alphabet": 1,
+      "symbols": 40000,
+      "payload_bytes": 4,
+      "input_json_sha256": "178dbfe4276c156f4d9052e318cef59923719f4a6dc80f108ed4e7c942a457df",
+      "payload_sha256": "c31425b44a7ed682a3356bf6820141e1584a15c43b6d6793f552e5d4621586f7",
+      "encode_seconds": 0.0389636950003478,
+      "decode_seconds": 0.05173119499886525,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "one_symbol",
+      "contexts": 1,
+      "alphabet": 256,
+      "symbols": 1,
+      "payload_bytes": 5,
+      "input_json_sha256": "8534a9c8fadb77f90fdbd15fc13097c3e8d2772a47a5add8b8329c46468c4b22",
+      "payload_sha256": "8e19eecc77700e14581e0c40b863bf499a5ee089642fc4d991658c3cfe7eb518",
+      "encode_seconds": 4.589299896906596e-05,
+      "decode_seconds": 0.00013721000141231343,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "all_bytes",
+      "contexts": 1,
+      "alphabet": 256,
+      "symbols": 1024,
+      "payload_bytes": 1068,
+      "input_json_sha256": "f2a904eff156979cac7f7c3c0e3a297400f38a9e3fd5ccc7be00aeb280302228",
+      "payload_sha256": "78a773aeaa68a3afee9efbdfeb6e0601cca58a6a7c31feda65f2ae07760292fa",
+      "encode_seconds": 0.0058828430010180455,
+      "decode_seconds": 0.006734935999702429,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "all_tokens_257",
+      "contexts": 1,
+      "alphabet": 257,
+      "symbols": 1028,
+      "payload_bytes": 1073,
+      "input_json_sha256": "e5259d623093408f019cc116d7becdd23d479a7ed5323c350e666de8bf98ab5a",
+      "payload_sha256": "73d8ce62c712210e8436f2f81249998209a567cf372055551ee2c0cab1764324",
+      "encode_seconds": 0.005232605000855983,
+      "decode_seconds": 0.0070426380007120315,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "random_4096",
+      "contexts": 1,
+      "alphabet": 256,
+      "symbols": 4096,
+      "payload_bytes": 4150,
+      "input_json_sha256": "16091a1c2ab2c48f28a0135233bb941d5e2ac0848c6f16d5e05debd8c871f303",
+      "payload_sha256": "a5b1f186e5eea56d4290eff7f4904e79113731bdab6ccc54ffb3635261204de1",
+      "encode_seconds": 0.021591640001133783,
+      "decode_seconds": 0.029147399000066798,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "context_cycle",
+      "contexts": 1,
+      "alphabet": 256,
+      "symbols": 20000,
+      "payload_bytes": 6300,
+      "input_json_sha256": "41b434aa53e48862d853cc453033cb0b351fa22f3c45797e77316c5ec853770e",
+      "payload_sha256": "033c0579d5be6d64ad823ea7a1f38ca035d79c25c66482110d0916f365bc6bab",
+      "encode_seconds": 0.06076152500099852,
+      "decode_seconds": 0.08887627699914447,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "skew_rescaling",
+      "contexts": 1,
+      "alphabet": 256,
+      "symbols": 45000,
+      "payload_bytes": 516,
+      "input_json_sha256": "5ef9f7e5d90164c143daf7b9d69d8a653e52da6b079c5d90b0decf1d5be6837a",
+      "payload_sha256": "bb6bc3e941c576ca013918c3c9dcff1b928676015823ea46da7c85eeb7fab95c",
+      "encode_seconds": 0.08887592900100572,
+      "decode_seconds": 0.1467481969993969,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "empty",
+      "contexts": 16,
+      "alphabet": 256,
+      "symbols": 0,
+      "payload_bytes": 0,
+      "input_json_sha256": "4f53cda18c2baa0c0354bb5f9a3ecbe5ed12ab4d8e11ba873c2f11161202b945",
+      "payload_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "encode_seconds": 5.344700002751779e-05,
+      "decode_seconds": 0.00014961099986976478,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "singleton_alphabet",
+      "contexts": 16,
+      "alphabet": 1,
+      "symbols": 40000,
+      "payload_bytes": 4,
+      "input_json_sha256": "178dbfe4276c156f4d9052e318cef59923719f4a6dc80f108ed4e7c942a457df",
+      "payload_sha256": "c31425b44a7ed682a3356bf6820141e1584a15c43b6d6793f552e5d4621586f7",
+      "encode_seconds": 0.06722621799963235,
+      "decode_seconds": 0.08127319599952898,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "one_symbol",
+      "contexts": 16,
+      "alphabet": 256,
+      "symbols": 1,
+      "payload_bytes": 5,
+      "input_json_sha256": "8534a9c8fadb77f90fdbd15fc13097c3e8d2772a47a5add8b8329c46468c4b22",
+      "payload_sha256": "8e19eecc77700e14581e0c40b863bf499a5ee089642fc4d991658c3cfe7eb518",
+      "encode_seconds": 7.853099850763101e-05,
+      "decode_seconds": 0.00015720400006102864,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "all_bytes",
+      "contexts": 16,
+      "alphabet": 256,
+      "symbols": 1024,
+      "payload_bytes": 920,
+      "input_json_sha256": "f2a904eff156979cac7f7c3c0e3a297400f38a9e3fd5ccc7be00aeb280302228",
+      "payload_sha256": "ea1600b05e7901e99398feb769ba3893d1f0d82d782d9b5eec7b6f3fe8cd5f85",
+      "encode_seconds": 0.006395315000190749,
+      "decode_seconds": 0.007731420999334659,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "all_tokens_257",
+      "contexts": 16,
+      "alphabet": 257,
+      "symbols": 1028,
+      "payload_bytes": 924,
+      "input_json_sha256": "e5259d623093408f019cc116d7becdd23d479a7ed5323c350e666de8bf98ab5a",
+      "payload_sha256": "5bb9352a8129ff76b08c97cf6abbfb60cabfd97f9b5d7604480a466e9685a681",
+      "encode_seconds": 0.006921669999428559,
+      "decode_seconds": 0.008084064000286162,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "random_4096",
+      "contexts": 16,
+      "alphabet": 256,
+      "symbols": 4096,
+      "payload_bytes": 4180,
+      "input_json_sha256": "16091a1c2ab2c48f28a0135233bb941d5e2ac0848c6f16d5e05debd8c871f303",
+      "payload_sha256": "711d5c33c432734ba20af7b1a975be1e6058d6a7e96486ef34329387199237d3",
+      "encode_seconds": 0.028158426001027692,
+      "decode_seconds": 0.03538522300004843,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "context_cycle",
+      "contexts": 16,
+      "alphabet": 256,
+      "symbols": 20000,
+      "payload_bytes": 5382,
+      "input_json_sha256": "41b434aa53e48862d853cc453033cb0b351fa22f3c45797e77316c5ec853770e",
+      "payload_sha256": "a47cb94037e109a62198e96423700e1122f013bace19cc4c303532e911f094ef",
+      "encode_seconds": 0.09826784399956523,
+      "decode_seconds": 0.12487379000049259,
+      "roundtrip": true,
+      "deterministic": true
+    },
+    {
+      "case": "skew_rescaling",
+      "contexts": 16,
+      "alphabet": 256,
+      "symbols": 45000,
+      "payload_bytes": 356,
+      "input_json_sha256": "5ef9f7e5d90164c143daf7b9d69d8a653e52da6b079c5d90b0decf1d5be6837a",
+      "payload_sha256": "b3e7bed666f5dcf2f2969bf082a0a6a3c3bf8e3ab74c4f8f0b830bf31fe1ba74",
+      "encode_seconds": 0.17355363199931162,
+      "decode_seconds": 0.236657875999299,
+      "roundtrip": true,
+      "deterministic": true
+    }
+  ],
+  "independent_model_oracle": [
+    {
+      "contexts": 1,
+      "symbols": 40000,
+      "rescales": 1,
+      "naive_model_matches": true
+    },
+    {
+      "contexts": 16,
+      "symbols": 40000,
+      "rescales": 2,
+      "naive_model_matches": true
+    }
+  ],
+  "fresh_process_checks": [
+    {
+      "contexts": 1,
+      "symbols": 4096,
+      "isolated_decoder": true
+    },
+    {
+      "contexts": 16,
+      "symbols": 4096,
+      "isolated_decoder": true
+    }
+  ],
+  "limitations": "Finite implementation checks, not exhaustive proof or universal corruption detection. Fixture timings are not comparative experiment results."
+}

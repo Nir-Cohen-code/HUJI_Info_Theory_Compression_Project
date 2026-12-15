@@ -1,0 +1,192 @@
+{
+  "status": "passed_final",
+  "audited_utc": "2026-12-14T18:56:25.768497+00:00",
+  "run_status_observed": "completed",
+  "checks": {
+    "interruption_prefixes": 1,
+    "live_source_hashes": 17,
+    "preflight_source_hashes": 15,
+    "selection_chronology": 6,
+    "trial_identity": 4356,
+    "split_discipline": 2046,
+    "complete_size_accounting": 4356,
+    "fixed_parse": 2178,
+    "local_coder_selection": 12342,
+    "fresh_decoding": 1914,
+    "legacy_identity": 462,
+    "selection_replay": 474,
+    "paired_comparisons": 792,
+    "final_completion": 5
+  },
+  "trial_status_counts": {
+    "ok": 2178
+  },
+  "registered_variants": 29,
+  "successful_pairs": 1914,
+  "legacy_original_hour_identical_inputs": 66,
+  "core_inputs": 66,
+  "missing_core_pairs": 0,
+  "selected_family_pairs_below_three_repeats": 0,
+  "selected_observed_sample_gate": {
+    "expected_inputs": 43,
+    "observed_inputs": 43,
+    "minimum_repeats": 3,
+    "worst_combined_ms": 570.500246,
+    "non_ok_attempts": 0,
+    "passes_with_complete_coverage": true
+  },
+  "recovery": {
+    "recorded_active_elapsed_seconds": 2248.9768717240004,
+    "active_elapsed_source": "metadata.json",
+    "segment_count": 5,
+    "gracefully_ended_segment_count": 4,
+    "archived_interruption_count": 1,
+    "interruptions": [
+      {
+        "record": "interruptions/session02_exit143.json",
+        "session_id": 25495,
+        "segment_index": 2,
+        "exit_code": 143,
+        "recorded_cause": "Unexplained command-session termination; no graceful segment-end record.",
+        "journal_prefix_bytes": 4414933,
+        "journal_prefix_sha256": "aee8c3ad90adfada4231e90cc8408c9c9e0df52e167cf945db9083460609c50e",
+        "retained_complete_records": 1391,
+        "prefix_verified": true,
+        "recorded_trial_status_counts": {
+          "ok": 1391
+        },
+        "last_active_checkpoint_seconds": 1483.6571740750005,
+        "unknown_postcheckpoint_work_seconds": null
+      }
+    ],
+    "incomplete_segments": [
+      {
+        "segment_index": 2,
+        "classification": "archived_interruption_without_segment_end",
+        "started_utc": "2026-12-14T18:30:18.059292+00:00",
+        "ended_utc": null,
+        "credited_checkpoint_seconds": 578.884777919,
+        "actual_uninterrupted_duration_seconds": null
+      }
+    ],
+    "accounting_note": "Recorded active elapsed is accumulated checkpoint time, excluding recovery/setup gaps and unknown work after an ungraceful termination's last checkpoint. It is not total calendar time or a complete measurement of all CPU work. Session exits are recorded separately from committed codec trial statuses; a missing segment-end record does not by itself invalidate completed matrix coverage.",
+    "evidence_sha256": {
+      "interruptions/session02_exit143.json": "dbd0cd7a15329f6ca8bbd7e627f71cc8a4accef97ef9772f81af3bd2efcd5253",
+      "interruptions/session02_metadata.json": "b4af0da263d256af8bdf4e0b13717acfd8d0d3e547023ca452af3992c7da0c3b",
+      "interruptions/session02_progress.json": "3dc6b4b5fee51372b2b1179207b31f493ae513382c701162409a03da3d11c08d",
+      "progress.json": "bdfd9b7159e16a67c85d02baf0b4869befc536c46baf5beaede8166cab503acb"
+    },
+    "warnings": [
+      "Segment 2 has no graceful end record; only retained checkpoint time is credited. Unknown postcheckpoint work is excluded."
+    ]
+  },
+  "selection_replay": [
+    {
+      "decision": "initial_anchor",
+      "chosen": "legacy_selected",
+      "best_ratio": 0.30856064264079713,
+      "chosen_ratio": 0.3100179974540187,
+      "within_band": [
+        "legacy_selected",
+        "combined_huffman",
+        "combined_arithmetic",
+        "combined_rans",
+        "split_arithmetic",
+        "split_rans",
+        "sequence_arithmetic",
+        "sequence_rans",
+        "combined_only_token_arithmetic",
+        "combined_only_literal_arithmetic",
+        "combined_only_dist_slot_arithmetic",
+        "combined_only_token_rans",
+        "combined_only_literal_rans",
+        "combined_only_dist_slot_rans",
+        "combined_rans_literal_adaptive0",
+        "combined_rans_literal_adaptive16",
+        "sequence_all_arithmetic",
+        "sequence_all_rans"
+      ]
+    },
+    {
+      "decision": "pruning_0",
+      "chosen": "legacy_selected",
+      "best_ratio": 0.30856064264079713,
+      "chosen_ratio": 0.3100179974540187,
+      "within_band": [
+        "legacy_selected",
+        "combined_huffman",
+        "combined_arithmetic",
+        "combined_rans",
+        "split_arithmetic",
+        "split_rans",
+        "sequence_arithmetic",
+        "sequence_rans",
+        "combined_only_token_arithmetic",
+        "combined_only_literal_arithmetic",
+        "combined_only_dist_slot_arithmetic",
+        "combined_only_token_rans",
+        "combined_only_literal_rans",
+        "combined_only_dist_slot_rans",
+        "combined_rans_literal_adaptive0",
+        "combined_rans_literal_adaptive16",
+        "sequence_all_arithmetic",
+        "sequence_all_rans",
+        "explore_model_gamma",
+        "explore_low_flat_arithmetic",
+        "explore_low_flat_rans",
+        "explore_per_stream_auto"
+      ]
+    },
+    {
+      "decision": "frozen_final",
+      "chosen": "legacy_selected",
+      "best_ratio": 0.30856064264079713,
+      "chosen_ratio": 0.3100179974540187,
+      "within_band": [
+        "legacy_selected",
+        "combined_huffman",
+        "combined_arithmetic",
+        "combined_rans",
+        "split_arithmetic",
+        "split_rans",
+        "sequence_arithmetic",
+        "sequence_rans",
+        "combined_only_token_arithmetic",
+        "combined_only_literal_arithmetic",
+        "combined_only_dist_slot_arithmetic",
+        "combined_only_token_rans",
+        "combined_only_literal_rans",
+        "combined_only_dist_slot_rans",
+        "combined_rans_literal_adaptive0",
+        "combined_rans_literal_adaptive16",
+        "sequence_all_arithmetic",
+        "sequence_all_rans",
+        "explore_model_gamma",
+        "explore_low_flat_arithmetic",
+        "explore_low_flat_rans",
+        "explore_per_stream_auto"
+      ]
+    }
+  ],
+  "snapshots": {
+    "trials.csv": "5227e30e5f816117e55e7f513eb88230e9f7c84c1209047caf07b6efdda0bfdd",
+    "components.jsonl": "0ef62a9e04fdf435d38032fcf63ca60bb16b09126a02a0f6ea4d07643038bc35",
+    "core_datasets.csv": "2d7d54399507d4704a4735c84dc7bb40e6cf83adac88efa0afc9cd5195f08abb",
+    "trial_records.jsonl": "7bfbe1dd49f50cc2f38d93f17e3bfb82728ba7c5fd1f89d2125e1bab36d25474",
+    "metadata.json": "2cfe53b959321de97d05d9d4e86394ee07a2502654cc0b4ef1b024f0622681d2",
+    "selection.json": "07f83ec20e459e76421703c21061ad2ea14246d725874e8865f37cc1b199c447",
+    "configs.json": "946bbfcfbfeb7e946ceab43832011ded6ea35f113beb60dd5cf05c97589dc2f8",
+    "interruptions/session02_exit143.json": "dbd0cd7a15329f6ca8bbd7e627f71cc8a4accef97ef9772f81af3bd2efcd5253",
+    "interruptions/session02_metadata.json": "b4af0da263d256af8bdf4e0b13717acfd8d0d3e547023ca452af3992c7da0c3b",
+    "interruptions/session02_progress.json": "3dc6b4b5fee51372b2b1179207b31f493ae513382c701162409a03da3d11c08d",
+    "progress.json": "bdfd9b7159e16a67c85d02baf0b4869befc536c46baf5beaede8166cab503acb",
+    "events.jsonl": "d9aa1817094c2167763173af15211c19af126992276e23ad16e1b8fab500f746"
+  },
+  "original_hour_trials_sha256": "9941628f157221df47939e7e46b87a16bd2605902e11ecced2ae32838d849e62",
+  "auditor_sha256": "66853cbd6acef9edded21f3d04a05dcc163db4e5b7e3d71e032a5f79b22f795f",
+  "reporter_sha256": "6bec0208b898ef8ed88d3067485d11f59f8f89f5894123106c17641dcec57bc3",
+  "warnings": [
+    "Segment 2 has no graceful end record; only retained checkpoint time is credited. Unknown postcheckpoint work is excluded."
+  ],
+  "interpretation": "No codecs executed. Native/header/body and journal checks use report.py; additional checks replay source identity, byte selection, parser statistics, local minima, original-hour identity, selection policy and paired totals. A live pass does not establish final coverage."
+}

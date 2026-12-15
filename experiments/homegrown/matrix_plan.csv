@@ -1,0 +1,17 @@
+variant,reference,lz_matching,huffman,literal_contexts,lazy,header,window_bytes,chain_limit,min_match,raw_fallback,question
+store,,False,False,0,,none,,,,True,Uncompressed control and one-byte expansion bound.
+huff_only,store,False,True,1,,zero-run,,,,True,How much does a byte-frequency model achieve without matches?
+huff_boundary,huff_only,False,True,2,,zero-run,,,,True,Does a two-model word-boundary context help without LZ?
+lz_fixed,store,True,False,0,False,none,32768,32,3,True,What does repeated-substring matching achieve without entropy coding?
+lz_fixed_lazy,lz_fixed,True,False,0,True,none,32768,32,3,True,Does one-byte lookahead help under fixed token costs?
+lz_huff,lz_fixed,True,True,1,False,zero-run,32768,32,3,True,Does coding observed token frequencies improve the same greedy LZ parse?
+lz_huff_lazy,lz_huff,True,True,1,True,zero-run,32768,32,3,True,Does one-byte lookahead help when tokens have Huffman costs?
+lz_huff_boundary,lz_huff,True,True,2,False,zero-run,32768,32,3,True,Do remaining literals benefit from two boundary contexts?
+lz_huff_boundary_lazy,lz_huff_lazy / lz_huff_boundary,True,True,2,True,zero-run,32768,32,3,True,"Test the lazy/context interaction, not just isolated effects."
+lz_huff_dense,lz_huff,True,True,1,False,dense,32768,32,3,True,Is compact transmission of code lengths worth its decoder rule?
+lz_huff_chain8,lz_huff,True,True,1,False,zero-run,32768,8,3,True,Can shallow matching retain quality with less encoder work?
+lz_huff_chain128,lz_huff,True,True,1,False,zero-run,32768,128,3,True,Does deeper matching earn its extra search time?
+lz_huff_window8k,lz_huff,True,True,1,False,zero-run,8192,32,3,True,How much is lost with a smaller history?
+lz_huff_window128k,lz_huff,True,True,1,False,zero-run,131072,32,3,True,Do longer-distance references improve bounded inputs?
+lz_huff_window1m,lz_huff_window128k,True,True,1,False,zero-run,1048576,32,3,True,Does full permitted history help the 1 MiB stress cases?
+lz_huff_min4,lz_huff,True,True,1,False,zero-run,32768,32,4,True,Do three-byte matches cost more bits than they save?

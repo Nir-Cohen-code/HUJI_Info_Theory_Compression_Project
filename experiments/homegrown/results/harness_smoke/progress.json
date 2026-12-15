@@ -1,0 +1,11 @@
+{
+  "phase": "development_main",
+  "elapsed_seconds": 2.0052825310003755,
+  "remaining_seconds": 0,
+  "successful_trials": 0,
+  "failed_trials": 0,
+  "unique_successful_pairs": 0,
+  "fresh_decoder_checks": 0,
+  "worker_wall_seconds": 2.0037662830000045,
+  "selected_variant": null
+}

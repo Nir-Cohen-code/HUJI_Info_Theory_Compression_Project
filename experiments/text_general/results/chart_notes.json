@@ -1,0 +1,32 @@
+{
+  "filter": "split=holdout, family in {text,general}, size_group=sample_and_small",
+  "methods_included": [
+    "deflate6",
+    "bzip2_9",
+    "lzma2_fast",
+    "lzma2",
+    "brotli5",
+    "brotli9",
+    "text_only",
+    "recommended"
+  ],
+  "methods_excluded": [
+    "store",
+    "deflate9",
+    "lzma2_dict8m",
+    "xz_lzma2",
+    "brotli11",
+    "delta1_lzma2",
+    "delta4_lzma2"
+  ],
+  "exclusion_reason": "Parameter/filter ablations and the store-only control are omitted for readability. Bare Brotli 11 is represented by the actually measured text_only method (Brotli 11 plus raw fallback), avoiding a near-duplicate curve. Methods without complete cohort coverage are also omitted. All methods remain in the CSV tables.",
+  "selector_definitions": {
+    "text_only": "Actual measured selection between store and Brotli 11.",
+    "recommended": "Actual measured general selection between store, Brotli 11, and LZMA2; the historical method ID is retained in the CSV files."
+  },
+  "cases": 24,
+  "ratio": "Sum of complete encoded stream sizes divided by sum of input bytes; lower is better.",
+  "timing": "Median of per-case measured encode medians; no inferred portfolio timing.",
+  "bar_cohorts": "Text and general are reported separately.",
+  "scatter_cohort": "Text and general pooled over the same held-out non-stress cases for every displayed method."
+}

@@ -1,0 +1,26 @@
+{
+  "primary_chart_cohort": "core / holdout / text / sample_and_small",
+  "validation_note": "Validation data were previously used in the preliminary library-codec study.",
+  "bar_variants": [
+    "lz_huff_lazy",
+    "lz_huff_boundary_lazy",
+    "lz_huff",
+    "lz_huff_boundary",
+    "lz_fixed",
+    "huff_boundary",
+    "huff_only"
+  ],
+  "core_validation_text_cases": 16,
+  "selected_variant": "lz_huff_lazy",
+  "direct_knockout_variants": [
+    "huff_only",
+    "lz_fixed_lazy",
+    "lz_huff",
+    "prune0_shallower_search",
+    "prune0_smaller_window",
+    "prune0_without_compact_header"
+  ],
+  "comparison": "Positive (knockout-selected)/selected values mean removal worsened compression.",
+  "sizes": "Complete returned stream sizes, one observation per case/variant; timings are not inferred from sizes.",
+  "headers": "Native header/body statistics remain native-candidate statistics when raw fallback wins."
+}

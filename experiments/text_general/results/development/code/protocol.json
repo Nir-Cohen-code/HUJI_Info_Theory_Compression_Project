@@ -1,0 +1,41 @@
+{
+  "version": 1,
+  "scope": "Textual/general lossless compression, inputs from zero through 1 MiB; full raw files including any original container headers.",
+  "created_before_measurements": true,
+  "data_plan": "66 fixed files. Development and holdout are separated by known original source; enwik8 and text8 are grouped. Four course targets never determine selection.",
+  "phases": [
+    "Measure all 13 methods on development data.",
+    "Freeze selection.json using development measurements only.",
+    "Measure the same methods on untouched holdout and course data.",
+    "Measure the frozen recommended portfolio directly on all 66 inputs, including total encoder time."
+  ],
+  "measurement": {
+    "repeats": 3,
+    "execution": "Sequential, fixed shuffled order, no parallel benchmark workers, no warmup; input I/O excluded.",
+    "bytes": "Every emitted byte counts, including one method tag and any native framing/checksums.",
+    "timings": "Record every trial, median and maximum; report in-process codec times and separate fresh-process decoder startup+decode time.",
+    "correctness": "Byte-for-byte equality for every trial and a new isolated decoder process for every file/method.",
+    "time_gate": "Conservative observed gate: combined encode+decode maximum below 5000 ms on 65728-byte inputs. This machine cannot prove a guarantee on every laptop."
+  },
+  "selection": {
+    "primary_cohort": "Development text/general, excluding exact-1MiB stress inputs, edge cases, and course files.",
+    "score": "Equal weight of text and general aggregate compression ratios: 0.5*(sum_text_encoded/sum_text_input + sum_general_encoded/sum_general_input). Lower is better.",
+    "raw_fallback": "Always include store. It bounds expansion to one byte and is a correctness/robustness design choice, not a learned file-type detector.",
+    "candidates": ["deflate6", "deflate9", "bzip2_9", "lzma2_fast", "lzma2", "brotli5", "brotli9", "brotli11", "delta1_lzma2", "delta4_lzma2"],
+    "controls_not_candidates": ["lzma2_dict8m", "xz_lzma2"],
+    "baseline_rule": "Find best score for store+one compressor. Among choices within 1% relative of best score, choose lowest sum of per-input median encoder time, then name.",
+    "extra_branch_rule": "At most one additional compressor. It must reduce primary development score by at least 1% relative and satisfy the time gate with total encode costs; choose lowest score, then estimated encoder cost.",
+    "complexity_limit": "At most two compressed branches plus store; no learned classifier, file-name lookup, preprocessing beyond explicitly tested delta, or stacking of whole compressors.",
+    "estimated_time_for_freezing": "Sum measured individual encoder times for all attempted methods, plus chosen decoder time. Actual portfolio timing is measured in phase 4.",
+    "after_holdout": "Report all results without retuning the selection. Failed holdout correctness/time gates make the recommendation unvalidated."
+  },
+  "ablation_questions": {
+    "deflate9_vs_6": "Does deeper search materially improve compression?",
+    "lzma2_vs_fast": "Does slower parsing improve bytes enough?",
+    "dict8m_vs_1m": "Can a larger-than-input history help?",
+    "xz_vs_raw": "Isolate XZ framing/checksum cost with identical LZMA2 filter settings.",
+    "brotli_quality": "Measure quality5/9/11 byte gains against encoder time.",
+    "delta1_and_4": "Test numeric-neighbor prediction rather than assume it helps text. Remove from final path unless justified by the selection rule."
+  },
+  "deferred": "LLM compression is not measured: no agreed deterministic model/tokenizer/entropy-coder pipeline within the timing and understanding scope. No claim that it loses in compression ratio."
+}

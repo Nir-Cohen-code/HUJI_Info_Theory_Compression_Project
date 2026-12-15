@@ -1,0 +1,129 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="544.251969pt" height="408.188976pt" viewBox="0 0 544.251969 408.188976" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-15T08:41:18.904871</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 408.188976 
+L 544.251969 408.188976 
+L 544.251969 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 19.84252 143.373783 
+L 524.409449 143.373783 
+" clip-path="url(#pae3f2fe91b)" style="fill: none; stroke: #555555; stroke-width: 0.45; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #3333b2; font: 18px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="27.850416" transform="rotate(-0 19.84252 27.850416)">How to read the experiments</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #111111; font: 9.5px 'DejaVu Sans'; text-anchor: end" x="532.913386" y="401.234264" transform="rotate(-0 532.913386 401.234264)">1/27</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #111111; font: 10.4px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="50.42206" transform="rotate(-0 19.84252 50.42206)">63 tested profiles across library, homegrown and separate-stream studies.</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="85.197652" transform="rotate(-0 19.84252 85.197652)">D / DEV = development: choose settings. V / VAL = validation: evaluate frozen settings.</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #111111; font: 700 11px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="135.917336" transform="rotate(-0 19.84252 135.917336)">Non-stress cohort</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #111111; font: 700 11px 'DejaVu Sans'; text-anchor: start" x="243.779528" y="135.831399" transform="rotate(-0 243.779528 135.831399)">Inputs / source groups</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #111111; font: 700 11px 'DejaVu Sans'; text-anchor: start" x="425.19685" y="135.917336" transform="rotate(-0 425.19685 135.917336)">Original bytes</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="157.401355" transform="rotate(-0 19.84252 157.401355)">D text (selection in studies 2/3)</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="243.779528" y="157.401355" transform="rotate(-0 243.779528 157.401355)">12 / 11</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="425.19685" y="157.401355" transform="rotate(-0 425.19685 157.401355)">569,525</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="180.07852" transform="rotate(-0 19.84252 180.07852)">D general</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="243.779528" y="180.07852" transform="rotate(-0 243.779528 180.07852)">8 / 8</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="425.19685" y="180.07852" transform="rotate(-0 425.19685 180.07852)">498,336</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="202.755686" transform="rotate(-0 19.84252 202.755686)">V text</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="243.779528" y="202.755686" transform="rotate(-0 243.779528 202.755686)">16 / 16</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="425.19685" y="202.755686" transform="rotate(-0 425.19685 202.755686)">996,615</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="225.432851" transform="rotate(-0 19.84252 225.432851)">V general</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="243.779528" y="225.432851" transform="rotate(-0 243.779528 225.432851)">8 / 8</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #111111; font: 11px 'DejaVu Sans'; text-anchor: start" x="425.19685" y="225.432851" transform="rotate(-0 425.19685 225.432851)">481,600</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'" transform="translate(19.84252 260.945683)">All sizes include headers, models, framing, states and padding. Smaller is better; +Δ</text>
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'" transform="translate(19.84252 273.537945)">means larger output. Ratios = encoded / original bytes.</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'" transform="translate(19.84252 323.307888)">Totals count each input once. Repeats measure timing and determinism. Max ms =</text>
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'" transform="translate(19.84252 335.90015)">worst encode + decode on 65,728-byte inputs; the time gate is 5,000 ms.</text>
+   </g>
+   <g id="text_22">
+    <a xlink:href="tested_inputs.csv">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="400.47442" transform="rotate(-0 19.84252 400.47442)">Matrix / records</text>
+    </a>
+   </g>
+   <g id="text_23">
+    <a xlink:href="test_inventory.csv">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="138.897638" y="400.47442" transform="rotate(-0 138.897638 400.47442)">IDs + parameters</text>
+    </a>
+   </g>
+   <g id="text_24">
+    <a xlink:href="source_index.md">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="274.96063" y="400.47442" transform="rotate(-0 274.96063 400.47442)">Evidence index</text>
+    </a>
+   </g>
+   <g id="text_25">
+    <a xlink:href="../text_general/protocol.json">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="405.354331" y="400.47442" transform="rotate(-0 405.354331 400.47442)">Methods</text>
+    </a>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pae3f2fe91b">
+   <rect x="0" y="0" width="544.251969" height="408.188976"/>
+  </clipPath>
+ </defs>
+</svg>

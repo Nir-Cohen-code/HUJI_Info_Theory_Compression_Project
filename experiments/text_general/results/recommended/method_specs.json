@@ -1,0 +1,134 @@
+{
+  "store": {
+    "tag": 0,
+    "description": "Uncompressed bytes with the common method tag.",
+    "parameters": {},
+    "hypothesis": "A raw fallback bounds expansion to one byte.",
+    "complexity": "One branch; no compression model."
+  },
+  "deflate6": {
+    "tag": 1,
+    "description": "Raw DEFLATE: LZ77 matches and Huffman coding.",
+    "parameters": {
+      "level": 6,
+      "wbits": -15
+    },
+    "hypothesis": "An explainable, fast general-purpose baseline.",
+    "complexity": "LZ77 match parsing plus Huffman coding."
+  },
+  "deflate9": {
+    "tag": 2,
+    "description": "Raw DEFLATE with a larger match-search effort.",
+    "parameters": {
+      "level": 9,
+      "wbits": -15
+    },
+    "hypothesis": "Measure whether more search improves level 6 enough to matter.",
+    "complexity": "Same model as deflate6; more encoder search."
+  },
+  "bzip2_9": {
+    "tag": 3,
+    "description": "bzip2: BWT, move-to-front/run-length transforms, Huffman coding.",
+    "parameters": {
+      "compresslevel": 9
+    },
+    "hypothesis": "A different text model may beat LZ-based methods.",
+    "complexity": "Several reversible transforms plus entropy coding."
+  },
+  "lzma2_fast": {
+    "tag": 4,
+    "description": "Raw LZMA2 with preset 3 and a 1 MiB dictionary.",
+    "parameters": {
+      "preset": 3,
+      "dict_size": 1048576
+    },
+    "hypothesis": "Measure the size/speed cost of faster match parsing.",
+    "complexity": "LZ matching, context models, and range coding."
+  },
+  "lzma2": {
+    "tag": 5,
+    "description": "Raw LZMA2 with preset 6 and a 1 MiB dictionary.",
+    "parameters": {
+      "preset": 6,
+      "dict_size": 1048576
+    },
+    "hypothesis": "Strong general compression without a dictionary larger than any input.",
+    "complexity": "LZ matching, context models, and range coding."
+  },
+  "lzma2_dict8m": {
+    "tag": 6,
+    "description": "Raw LZMA2 preset 6 with an 8 MiB dictionary.",
+    "parameters": {
+      "preset": 6,
+      "dict_size": 8388608
+    },
+    "hypothesis": "An oversized dictionary should offer no useful extra history here.",
+    "complexity": "Same algorithm as lzma2; larger memory setting."
+  },
+  "xz_lzma2": {
+    "tag": 7,
+    "description": "The same 1 MiB LZMA2 settings inside an XZ container.",
+    "parameters": {
+      "preset": 6,
+      "dict_size": 1048576,
+      "check": "CRC64"
+    },
+    "hypothesis": "Isolate the byte cost of XZ framing, indexing, and checksum.",
+    "complexity": "Same compression as lzma2 plus container metadata."
+  },
+  "brotli5": {
+    "tag": 8,
+    "description": "Brotli at quality 5 with a 1 MiB window.",
+    "parameters": {
+      "quality": 5,
+      "lgwin": 20,
+      "mode": "GENERIC"
+    },
+    "hypothesis": "Brotli's context coding and built-in dictionary may help text quickly.",
+    "complexity": "LZ parsing, context-based Huffman coding, and a static dictionary."
+  },
+  "brotli9": {
+    "tag": 9,
+    "description": "Brotli at quality 9 with a 1 MiB window.",
+    "parameters": {
+      "quality": 9,
+      "lgwin": 20,
+      "mode": "GENERIC"
+    },
+    "hypothesis": "Measure additional search against quality 5.",
+    "complexity": "Same format/model as brotli5; more encoder search."
+  },
+  "brotli11": {
+    "tag": 10,
+    "description": "Brotli at quality 11 with a 1 MiB window.",
+    "parameters": {
+      "quality": 11,
+      "lgwin": 20,
+      "mode": "GENERIC"
+    },
+    "hypothesis": "Measure maximum search against its encoder-time cost.",
+    "complexity": "Same format family; most expensive encoder search."
+  },
+  "delta1_lzma2": {
+    "tag": 11,
+    "description": "Byte delta at distance 1, then the baseline raw LZMA2.",
+    "parameters": {
+      "preset": 6,
+      "dict_size": 1048576,
+      "delta_distance": 1
+    },
+    "hypothesis": "Test whether neighboring-byte prediction helps; text need not be smooth.",
+    "complexity": "One reversible subtraction stage before the LZMA2 model."
+  },
+  "delta4_lzma2": {
+    "tag": 12,
+    "description": "Byte delta at distance 4, then the baseline raw LZMA2.",
+    "parameters": {
+      "preset": 6,
+      "dict_size": 1048576,
+      "delta_distance": 4
+    },
+    "hypothesis": "Test four-byte-stride correlation on general binary controls.",
+    "complexity": "One reversible subtraction stage before the LZMA2 model."
+  }
+}

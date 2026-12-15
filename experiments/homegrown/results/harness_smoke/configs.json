@@ -1,0 +1,242 @@
+{
+  "store": {
+    "config": {
+      "store": true,
+      "lz": false,
+      "entropy": false,
+      "context": false,
+      "lazy": false,
+      "compact": false,
+      "window": 32768,
+      "chain_limit": 32,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "Uncompressed control and one-byte expansion bound."
+  },
+  "huff_only": {
+    "config": {
+      "store": false,
+      "lz": false,
+      "entropy": true,
+      "context": false,
+      "lazy": false,
+      "compact": true,
+      "window": 32768,
+      "chain_limit": 32,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "How much does a byte-frequency model achieve without matches?"
+  },
+  "huff_boundary": {
+    "config": {
+      "store": false,
+      "lz": false,
+      "entropy": true,
+      "context": true,
+      "lazy": false,
+      "compact": true,
+      "window": 32768,
+      "chain_limit": 32,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "Does a two-model word-boundary context help without LZ?"
+  },
+  "lz_fixed": {
+    "config": {
+      "store": false,
+      "lz": true,
+      "entropy": false,
+      "context": false,
+      "lazy": false,
+      "compact": false,
+      "window": 32768,
+      "chain_limit": 32,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "What does repeated-substring matching achieve without entropy coding?"
+  },
+  "lz_fixed_lazy": {
+    "config": {
+      "store": false,
+      "lz": true,
+      "entropy": false,
+      "context": false,
+      "lazy": true,
+      "compact": false,
+      "window": 32768,
+      "chain_limit": 32,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "Does one-byte lookahead help under fixed token costs?"
+  },
+  "lz_huff": {
+    "config": {
+      "store": false,
+      "lz": true,
+      "entropy": true,
+      "context": false,
+      "lazy": false,
+      "compact": true,
+      "window": 32768,
+      "chain_limit": 32,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "Does coding observed token frequencies improve the same greedy LZ parse?"
+  },
+  "lz_huff_lazy": {
+    "config": {
+      "store": false,
+      "lz": true,
+      "entropy": true,
+      "context": false,
+      "lazy": true,
+      "compact": true,
+      "window": 32768,
+      "chain_limit": 32,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "Does one-byte lookahead help when tokens have Huffman costs?"
+  },
+  "lz_huff_boundary": {
+    "config": {
+      "store": false,
+      "lz": true,
+      "entropy": true,
+      "context": true,
+      "lazy": false,
+      "compact": true,
+      "window": 32768,
+      "chain_limit": 32,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "Do remaining literals benefit from two boundary contexts?"
+  },
+  "lz_huff_boundary_lazy": {
+    "config": {
+      "store": false,
+      "lz": true,
+      "entropy": true,
+      "context": true,
+      "lazy": true,
+      "compact": true,
+      "window": 32768,
+      "chain_limit": 32,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "Test the lazy/context interaction, not just isolated effects."
+  },
+  "lz_huff_dense": {
+    "config": {
+      "store": false,
+      "lz": true,
+      "entropy": true,
+      "context": false,
+      "lazy": false,
+      "compact": false,
+      "window": 32768,
+      "chain_limit": 32,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "Is compact transmission of code lengths worth its decoder rule?"
+  },
+  "lz_huff_chain8": {
+    "config": {
+      "store": false,
+      "lz": true,
+      "entropy": true,
+      "context": false,
+      "lazy": false,
+      "compact": true,
+      "window": 32768,
+      "chain_limit": 8,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "Can shallow matching retain quality with less encoder work?"
+  },
+  "lz_huff_chain128": {
+    "config": {
+      "store": false,
+      "lz": true,
+      "entropy": true,
+      "context": false,
+      "lazy": false,
+      "compact": true,
+      "window": 32768,
+      "chain_limit": 128,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "Does deeper matching earn its extra search time?"
+  },
+  "lz_huff_window8k": {
+    "config": {
+      "store": false,
+      "lz": true,
+      "entropy": true,
+      "context": false,
+      "lazy": false,
+      "compact": true,
+      "window": 8192,
+      "chain_limit": 32,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "How much is lost with a smaller history?"
+  },
+  "lz_huff_window128k": {
+    "config": {
+      "store": false,
+      "lz": true,
+      "entropy": true,
+      "context": false,
+      "lazy": false,
+      "compact": true,
+      "window": 131072,
+      "chain_limit": 32,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "Do longer-distance references improve bounded inputs?"
+  },
+  "lz_huff_window1m": {
+    "config": {
+      "store": false,
+      "lz": true,
+      "entropy": true,
+      "context": false,
+      "lazy": false,
+      "compact": true,
+      "window": 1048576,
+      "chain_limit": 32,
+      "min_match": 3,
+      "max_match": 258
+    },
+    "question": "Does full permitted history help the 1 MiB stress cases?"
+  },
+  "lz_huff_min4": {
+    "config": {
+      "store": false,
+      "lz": true,
+      "entropy": true,
+      "context": false,
+      "lazy": false,
+      "compact": true,
+      "window": 32768,
+      "chain_limit": 32,
+      "min_match": 4,
+      "max_match": 258
+    },
+    "question": "Do three-byte matches cost more bits than they save?"
+  }
+}

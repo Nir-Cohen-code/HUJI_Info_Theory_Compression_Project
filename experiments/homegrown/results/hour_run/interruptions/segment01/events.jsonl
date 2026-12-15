@@ -1,0 +1,5 @@
+{"utc": "2026-12-14T14:22:15.214844+00:00", "event": "phase_started", "phase": "development_main"}
+{"utc": "2026-12-14T14:29:16.329864+00:00", "event": "phase_started", "phase": "development_feature_pruning"}
+{"utc": "2026-12-14T14:30:50.879588+00:00", "event": "selection_frozen", "selected_variant": "lz_huff_lazy", "config": {"store": false, "lz": true, "entropy": true, "context": false, "lazy": true, "compact": true, "window": 32768, "chain_limit": 32, "min_match": 3, "max_match": 258}, "dev_score": {"ratio": 0.3100179974540187, "encoded_bytes": 176563, "input_bytes": 569525, "primary_cases": 12, "worst_sample_combined_ms": 342.964816, "primary_encode_ms_sum": 1441.085502}}
+{"utc": "2026-12-14T14:30:50.880052+00:00", "event": "phase_started", "phase": "validation_main"}
+{"utc": "2026-12-14T14:42:38.525230+00:00", "event": "phase_started", "phase": "selected_feature_repeats"}

@@ -1,0 +1,13 @@
+{
+  "phase": "core_validation",
+  "active_elapsed_seconds": 1483.6571740750005,
+  "segment_elapsed_seconds": 578.884777919,
+  "successful_trials": 1391,
+  "failed_trials": 0,
+  "unique_successful_pairs": 1391,
+  "fresh_decoder_checks": 1391,
+  "worker_wall_seconds": 1453.774440309986,
+  "measured_encode_seconds": 676.747270994,
+  "measured_decode_seconds": 289.704910494,
+  "selected_variant": "legacy_selected"
+}

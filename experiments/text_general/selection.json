@@ -1,0 +1,470 @@
+{
+  "frozen_utc": "2026-12-14T13:41:14.517690+00:00",
+  "protocol_version": 1,
+  "based_only_on_split": "dev",
+  "baseline_method": "brotli11",
+  "added_method": "lzma2",
+  "members": [
+    "store",
+    "brotli11",
+    "lzma2"
+  ],
+  "best_single_score": 0.3065578712836615,
+  "single_within_one_percent": [
+    "brotli11"
+  ],
+  "baseline": {
+    "members": [
+      "store",
+      "brotli11"
+    ],
+    "score": 0.3065578712836615,
+    "text_ratio": 0.24411571046047145,
+    "general_ratio": 0.3690000321068516,
+    "text_encoded_bytes": 139030,
+    "general_encoded_bytes": 183886,
+    "primary_case_count": 20,
+    "estimated_primary_encode_ms": 1263.63873,
+    "estimated_worst_sample_combined_ms": 129.140992,
+    "time_gate_pass": true,
+    "primary_selected_counts": {
+      "store": 0,
+      "brotli11": 20
+    }
+  },
+  "selected": {
+    "members": [
+      "store",
+      "brotli11",
+      "lzma2"
+    ],
+    "score": 0.3029909995933743,
+    "text_ratio": 0.243413370791449,
+    "general_ratio": 0.3625686283952996,
+    "text_encoded_bytes": 138630,
+    "general_encoded_bytes": 180681,
+    "primary_case_count": 20,
+    "estimated_primary_encode_ms": 1445.5038660000002,
+    "estimated_worst_sample_combined_ms": 144.34594199999998,
+    "time_gate_pass": true,
+    "primary_selected_counts": {
+      "store": 0,
+      "brotli11": 15,
+      "lzma2": 5
+    },
+    "relative_score_gain_percent": 1.1635231140376676,
+    "complexity_gate_pass": true
+  },
+  "single_candidates": {
+    "deflate6": {
+      "members": [
+        "store",
+        "deflate6"
+      ],
+      "score": 0.3682536661835883,
+      "text_ratio": 0.3033738641850665,
+      "general_ratio": 0.43313346818211007,
+      "text_encoded_bytes": 172779,
+      "general_encoded_bytes": 215846,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 31.640127000000003,
+      "estimated_worst_sample_combined_ms": 6.019021,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "deflate6": 20
+      }
+    },
+    "deflate9": {
+      "members": [
+        "store",
+        "deflate9"
+      ],
+      "score": 0.3669999901721126,
+      "text_ratio": 0.30104911988060223,
+      "general_ratio": 0.4329508604636229,
+      "text_encoded_bytes": 171455,
+      "general_encoded_bytes": 215755,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 84.803346,
+      "estimated_worst_sample_combined_ms": 25.069266,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "deflate9": 20
+      }
+    },
+    "bzip2_9": {
+      "members": [
+        "store",
+        "bzip2_9"
+      ],
+      "score": 0.33700911390669275,
+      "text_ratio": 0.26004653000307276,
+      "general_ratio": 0.41397169781031273,
+      "text_encoded_bytes": 148103,
+      "general_encoded_bytes": 206297,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 60.73282400000001,
+      "estimated_worst_sample_combined_ms": 11.002097,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "bzip2_9": 20
+      }
+    },
+    "lzma2_fast": {
+      "members": [
+        "store",
+        "lzma2_fast"
+      ],
+      "score": 0.33934380296878264,
+      "text_ratio": 0.28725692463017427,
+      "general_ratio": 0.391430681307391,
+      "text_encoded_bytes": 163600,
+      "general_encoded_bytes": 195064,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 61.185222,
+      "estimated_worst_sample_combined_ms": 18.906838999999998,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "lzma2_fast": 20
+      }
+    },
+    "lzma2": {
+      "members": [
+        "store",
+        "lzma2"
+      ],
+      "score": 0.31897247744369295,
+      "text_ratio": 0.2689469294587595,
+      "general_ratio": 0.3689980254286265,
+      "text_encoded_bytes": 153172,
+      "general_encoded_bytes": 183885,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 181.948896,
+      "estimated_worst_sample_combined_ms": 21.221947999999998,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "lzma2": 20
+      }
+    },
+    "brotli5": {
+      "members": [
+        "store",
+        "brotli5"
+      ],
+      "score": 0.34492361978584046,
+      "text_ratio": 0.28552565734603397,
+      "general_ratio": 0.40432158222564696,
+      "text_encoded_bytes": 162614,
+      "general_encoded_bytes": 201488,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 23.511731,
+      "estimated_worst_sample_combined_ms": 3.035135,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "brotli5": 20
+      }
+    },
+    "brotli9": {
+      "members": [
+        "store",
+        "brotli9"
+      ],
+      "score": 0.3425678992843003,
+      "text_ratio": 0.28204029673851017,
+      "general_ratio": 0.4030955018300905,
+      "text_encoded_bytes": 160629,
+      "general_encoded_bytes": 200877,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 193.76026099999999,
+      "estimated_worst_sample_combined_ms": 20.373116999999997,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "brotli9": 20
+      }
+    },
+    "brotli11": {
+      "members": [
+        "store",
+        "brotli11"
+      ],
+      "score": 0.3065578712836615,
+      "text_ratio": 0.24411571046047145,
+      "general_ratio": 0.3690000321068516,
+      "text_encoded_bytes": 139030,
+      "general_encoded_bytes": 183886,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 1263.63873,
+      "estimated_worst_sample_combined_ms": 129.140992,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "brotli11": 20
+      }
+    },
+    "delta1_lzma2": {
+      "members": [
+        "store",
+        "delta1_lzma2"
+      ],
+      "score": 0.3904992435764726,
+      "text_ratio": 0.33051929239278344,
+      "general_ratio": 0.4504791947601618,
+      "text_encoded_bytes": 188239,
+      "general_encoded_bytes": 224490,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 163.23648299999996,
+      "estimated_worst_sample_combined_ms": 20.322481,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "delta1_lzma2": 20
+      }
+    },
+    "delta4_lzma2": {
+      "members": [
+        "store",
+        "delta4_lzma2"
+      ],
+      "score": 0.5111560488423335,
+      "text_ratio": 0.490161099161582,
+      "general_ratio": 0.5321509985230848,
+      "text_encoded_bytes": 279159,
+      "general_encoded_bytes": 265190,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 145.804789,
+      "estimated_worst_sample_combined_ms": 19.638432,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "delta4_lzma2": 20
+      }
+    }
+  },
+  "extra_branch_candidates": {
+    "deflate6": {
+      "members": [
+        "store",
+        "brotli11",
+        "deflate6"
+      ],
+      "score": 0.3065578712836615,
+      "text_ratio": 0.24411571046047145,
+      "general_ratio": 0.3690000321068516,
+      "text_encoded_bytes": 139030,
+      "general_encoded_bytes": 183886,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 1295.1950969999998,
+      "estimated_worst_sample_combined_ms": 130.667195,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "brotli11": 20,
+        "deflate6": 0
+      },
+      "relative_score_gain_percent": 0.0,
+      "complexity_gate_pass": false
+    },
+    "deflate9": {
+      "members": [
+        "store",
+        "brotli11",
+        "deflate9"
+      ],
+      "score": 0.3065578712836615,
+      "text_ratio": 0.24411571046047145,
+      "general_ratio": 0.3690000321068516,
+      "text_encoded_bytes": 139030,
+      "general_encoded_bytes": 183886,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 1348.358316,
+      "estimated_worst_sample_combined_ms": 131.079006,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "brotli11": 20,
+        "deflate9": 0
+      },
+      "relative_score_gain_percent": 0.0,
+      "complexity_gate_pass": false
+    },
+    "bzip2_9": {
+      "members": [
+        "store",
+        "brotli11",
+        "bzip2_9"
+      ],
+      "score": 0.30451845246973763,
+      "text_ratio": 0.24003687283262368,
+      "general_ratio": 0.3690000321068516,
+      "text_encoded_bytes": 136707,
+      "general_encoded_bytes": 183886,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 1324.287794,
+      "estimated_worst_sample_combined_ms": 135.485049,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "brotli11": 18,
+        "bzip2_9": 2
+      },
+      "relative_score_gain_percent": 0.6652638881474976,
+      "complexity_gate_pass": false
+    },
+    "lzma2_fast": {
+      "members": [
+        "store",
+        "brotli11",
+        "lzma2_fast"
+      ],
+      "score": 0.3065578712836615,
+      "text_ratio": 0.24411571046047145,
+      "general_ratio": 0.3690000321068516,
+      "text_encoded_bytes": 139030,
+      "general_encoded_bytes": 183886,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 1324.7401919999998,
+      "estimated_worst_sample_combined_ms": 133.561156,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "brotli11": 20,
+        "lzma2_fast": 0
+      },
+      "relative_score_gain_percent": 0.0,
+      "complexity_gate_pass": false
+    },
+    "lzma2": {
+      "members": [
+        "store",
+        "brotli11",
+        "lzma2"
+      ],
+      "score": 0.3029909995933743,
+      "text_ratio": 0.243413370791449,
+      "general_ratio": 0.3625686283952996,
+      "text_encoded_bytes": 138630,
+      "general_encoded_bytes": 180681,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 1445.5038660000002,
+      "estimated_worst_sample_combined_ms": 144.34594199999998,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "brotli11": 15,
+        "lzma2": 5
+      },
+      "relative_score_gain_percent": 1.1635231140376676,
+      "complexity_gate_pass": true
+    },
+    "brotli5": {
+      "members": [
+        "store",
+        "brotli11",
+        "brotli5"
+      ],
+      "score": 0.3065578712836615,
+      "text_ratio": 0.24411571046047145,
+      "general_ratio": 0.3690000321068516,
+      "text_encoded_bytes": 139030,
+      "general_encoded_bytes": 183886,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 1287.066701,
+      "estimated_worst_sample_combined_ms": 131.320696,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "brotli11": 20,
+        "brotli5": 0
+      },
+      "relative_score_gain_percent": 0.0,
+      "complexity_gate_pass": false
+    },
+    "brotli9": {
+      "members": [
+        "store",
+        "brotli11",
+        "brotli9"
+      ],
+      "score": 0.3065578712836615,
+      "text_ratio": 0.24411571046047145,
+      "general_ratio": 0.3690000321068516,
+      "text_encoded_bytes": 139030,
+      "general_encoded_bytes": 183886,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 1457.315231,
+      "estimated_worst_sample_combined_ms": 147.720777,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "brotli11": 20,
+        "brotli9": 0
+      },
+      "relative_score_gain_percent": 0.0,
+      "complexity_gate_pass": false
+    },
+    "delta1_lzma2": {
+      "members": [
+        "store",
+        "brotli11",
+        "delta1_lzma2"
+      ],
+      "score": 0.3065578712836615,
+      "text_ratio": 0.24411571046047145,
+      "general_ratio": 0.3690000321068516,
+      "text_encoded_bytes": 139030,
+      "general_encoded_bytes": 183886,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 1426.7914529999998,
+      "estimated_worst_sample_combined_ms": 143.633436,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "brotli11": 20,
+        "delta1_lzma2": 0
+      },
+      "relative_score_gain_percent": 0.0,
+      "complexity_gate_pass": false
+    },
+    "delta4_lzma2": {
+      "members": [
+        "store",
+        "brotli11",
+        "delta4_lzma2"
+      ],
+      "score": 0.3065578712836615,
+      "text_ratio": 0.24411571046047145,
+      "general_ratio": 0.3690000321068516,
+      "text_encoded_bytes": 139030,
+      "general_encoded_bytes": 183886,
+      "primary_case_count": 20,
+      "estimated_primary_encode_ms": 1409.359759,
+      "estimated_worst_sample_combined_ms": 141.969738,
+      "time_gate_pass": true,
+      "primary_selected_counts": {
+        "store": 0,
+        "brotli11": 20,
+        "delta4_lzma2": 0
+      },
+      "relative_score_gain_percent": 0.0,
+      "complexity_gate_pass": false
+    }
+  },
+  "decision": "Retained one extra branch after >=1% development score gain.",
+  "evidence_sha256": {
+    "results/development/measurements.csv": "c1f0e7f6f3fd9648eee623ebf8cbe9200f73e29c9d6191301887d2986618f099",
+    "results/development/metadata.json": "d8412cfd9edac68e6bb268ea3f9c8ff69ee8d99772775357b1587b2800b8edaa",
+    "datasets.csv": "2d7d54399507d4704a4735c84dc7bb40e6cf83adac88efa0afc9cd5195f08abb",
+    "methods.py": "9646051f437efd908a0f569d2c3d4929ab5e6ad8d8e00b4369a568a3322a5f12",
+    "protocol.json": "41ffe5d67c293a0784b3c03bb2bda390495da2fe8166ec302e97ec9e4d70b173",
+    "freeze_selection.py": "63d63836de5a7bf38e26a733990846fe4ecc863d270ad8cc78ce563240b830b2"
+  },
+  "timing_note": "Selection uses conservative summed component timings; recommended-run timings measure the actual complete encoder.",
+  "validation": "Frozen before holdout/course measurements. No subsequent tuning is authorized by this protocol."
+}

@@ -1,0 +1,277 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="544.251969pt" height="408.188976pt" viewBox="0 0 544.251969 408.188976" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-15T08:41:21.578223</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 408.188976 
+L 544.251969 408.188976 
+L 544.251969 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 19.84252 94.594802 
+L 524.409449 94.594802 
+" clip-path="url(#pc90d546f79)" style="fill: none; stroke: #555555; stroke-width: 0.45; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #3333b2; font: 18px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="27.850416" transform="rotate(-0 19.84252 27.850416)">Stream matrix 1/2: layouts and coders</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #111111; font: 9.5px 'DejaVu Sans'; text-anchor: end" x="532.913386" y="401.234264" transform="rotate(-0 532.913386 401.234264)">16/27</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #111111; font: 10.4px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="50.42206" transform="rotate(-0 19.84252 50.42206)">Keep the H07 matches fixed. Change the organization and coding of the resulting fields.</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #111111; font: 700 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="87.348438" transform="rotate(-0 19.84252 87.348438)">ID / tested setting</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #111111; font: 700 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="87.348438" transform="rotate(-0 240.944882 87.348438)">D text</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #111111; font: 700 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="87.266407" transform="rotate(-0 297.637795 87.266407)">D gen.</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #111111; font: 700 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="87.348438" transform="rotate(-0 354.330709 87.348438)">V text</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #111111; font: 700 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="87.266407" transform="rotate(-0 411.023622 87.266407)">V gen.</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #111111; font: 700 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="87.348438" transform="rotate(-0 467.716535 87.348438)">Max ms</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'" transform="translate(19.84252 108.242453)">S01 legacy H07 complete format</text>
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'" transform="translate(19.84252 119.840589)">(reference)</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="108.242453" transform="rotate(-0 240.944882 108.242453)">176,563</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="108.242453" transform="rotate(-0 297.637795 108.242453)">225,004</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="108.242453" transform="rotate(-0 354.330709 108.242453)">315,040</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="108.242453" transform="rotate(-0 411.023622 108.242453)">209,341</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="108.242453" transform="rotate(-0 467.716535 108.242453)">570.5</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'" transform="translate(19.84252 134.439932)">S02 combined / Huffman (separate</text>
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'" transform="translate(19.84252 146.038068)">framing)</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="134.439932" transform="rotate(-0 240.944882 134.439932)">176,911</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="134.439932" transform="rotate(-0 297.637795 134.439932)">225,250</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="134.439932" transform="rotate(-0 354.330709 134.439932)">315,509</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="134.439932" transform="rotate(-0 411.023622 134.439932)">209,590</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="134.439932" transform="rotate(-0 467.716535 134.439932)">556.0</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="160.637411" transform="rotate(-0 19.84252 160.637411)">S03 combined / arithmetic</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="160.637411" transform="rotate(-0 240.944882 160.637411)">176,515</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="160.637411" transform="rotate(-0 297.637795 160.637411)">221,322</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="160.637411" transform="rotate(-0 354.330709 160.637411)">314,585</text>
+   </g>
+   <g id="text_26">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="160.637411" transform="rotate(-0 411.023622 160.637411)">207,387</text>
+   </g>
+   <g id="text_27">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="160.637411" transform="rotate(-0 467.716535 160.637411)">417.4</text>
+   </g>
+   <g id="text_28">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="180.479931" transform="rotate(-0 19.84252 180.479931)">S04 combined / rANS</text>
+   </g>
+   <g id="text_29">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="180.479931" transform="rotate(-0 240.944882 180.479931)">176,484</text>
+   </g>
+   <g id="text_30">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="180.479931" transform="rotate(-0 297.637795 180.479931)">221,302</text>
+   </g>
+   <g id="text_31">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="180.479931" transform="rotate(-0 354.330709 180.479931)">314,544</text>
+   </g>
+   <g id="text_32">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="180.479931" transform="rotate(-0 411.023622 180.479931)">207,366</text>
+   </g>
+   <g id="text_33">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="180.479931" transform="rotate(-0 467.716535 180.479931)">337.4</text>
+   </g>
+   <g id="text_34">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="200.32245" transform="rotate(-0 19.84252 200.32245)">S05 split kind/length / Huffman</text>
+   </g>
+   <g id="text_35">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="200.32245" transform="rotate(-0 240.944882 200.32245)">178,202</text>
+   </g>
+   <g id="text_36">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="200.32245" transform="rotate(-0 297.637795 200.32245)">227,160</text>
+   </g>
+   <g id="text_37">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="200.32245" transform="rotate(-0 354.330709 200.32245)">317,534</text>
+   </g>
+   <g id="text_38">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="200.32245" transform="rotate(-0 411.023622 200.32245)">209,781</text>
+   </g>
+   <g id="text_39">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="200.32245" transform="rotate(-0 467.716535 200.32245)">366.3</text>
+   </g>
+   <g id="text_40">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="220.16497" transform="rotate(-0 19.84252 220.16497)">S06 split kind/length / arithmetic</text>
+   </g>
+   <g id="text_41">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="220.16497" transform="rotate(-0 240.944882 220.16497)">176,675</text>
+   </g>
+   <g id="text_42">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="220.16497" transform="rotate(-0 297.637795 220.16497)">221,382</text>
+   </g>
+   <g id="text_43">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="220.16497" transform="rotate(-0 354.330709 220.16497)">314,768</text>
+   </g>
+   <g id="text_44">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="220.16497" transform="rotate(-0 411.023622 220.16497)">207,473</text>
+   </g>
+   <g id="text_45">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="220.16497" transform="rotate(-0 467.716535 220.16497)">596.2</text>
+   </g>
+   <g id="text_46">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="240.00749" transform="rotate(-0 19.84252 240.00749)">S07 split kind/length / rANS</text>
+   </g>
+   <g id="text_47">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="240.00749" transform="rotate(-0 240.944882 240.00749)">176,637</text>
+   </g>
+   <g id="text_48">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="240.00749" transform="rotate(-0 297.637795 240.00749)">221,358</text>
+   </g>
+   <g id="text_49">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="240.00749" transform="rotate(-0 354.330709 240.00749)">314,714</text>
+   </g>
+   <g id="text_50">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="240.00749" transform="rotate(-0 411.023622 240.00749)">207,446</text>
+   </g>
+   <g id="text_51">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="240.00749" transform="rotate(-0 467.716535 240.00749)">334.0</text>
+   </g>
+   <g id="text_52">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="259.850009" transform="rotate(-0 19.84252 259.850009)">S08 literal-run sequence / Huffman</text>
+   </g>
+   <g id="text_53">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="259.850009" transform="rotate(-0 240.944882 259.850009)">179,551</text>
+   </g>
+   <g id="text_54">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="259.850009" transform="rotate(-0 297.637795 259.850009)">224,991</text>
+   </g>
+   <g id="text_55">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="259.850009" transform="rotate(-0 354.330709 259.850009)">319,898</text>
+   </g>
+   <g id="text_56">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="259.850009" transform="rotate(-0 411.023622 259.850009)">210,983</text>
+   </g>
+   <g id="text_57">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="259.850009" transform="rotate(-0 467.716535 259.850009)">416.3</text>
+   </g>
+   <g id="text_58">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="279.692529" transform="rotate(-0 19.84252 279.692529)">S09 literal-run sequence / arithmetic</text>
+   </g>
+   <g id="text_59">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="279.692529" transform="rotate(-0 240.944882 279.692529)">176,880</text>
+   </g>
+   <g id="text_60">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="279.692529" transform="rotate(-0 297.637795 279.692529)">220,565</text>
+   </g>
+   <g id="text_61">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="279.692529" transform="rotate(-0 354.330709 279.692529)">315,158</text>
+   </g>
+   <g id="text_62">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="279.692529" transform="rotate(-0 411.023622 279.692529)">206,992</text>
+   </g>
+   <g id="text_63">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="279.692529" transform="rotate(-0 467.716535 279.692529)">551.6</text>
+   </g>
+   <g id="text_64">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="299.535049" transform="rotate(-0 19.84252 299.535049)">S10 literal-run sequence / rANS</text>
+   </g>
+   <g id="text_65">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="299.535049" transform="rotate(-0 240.944882 299.535049)">176,839</text>
+   </g>
+   <g id="text_66">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="299.535049" transform="rotate(-0 297.637795 299.535049)">220,541</text>
+   </g>
+   <g id="text_67">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="299.535049" transform="rotate(-0 354.330709 299.535049)">315,108</text>
+   </g>
+   <g id="text_68">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="299.535049" transform="rotate(-0 411.023622 299.535049)">206,963</text>
+   </g>
+   <g id="text_69">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="299.535049" transform="rotate(-0 467.716535 299.535049)">355.7</text>
+   </g>
+   <g id="text_70">
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'" transform="translate(19.84252 343.150408)">Default: combined layout, Huffman main fields, flat raw low bits, RLE-varint model</text>
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'" transform="translate(19.84252 355.74267)">tables and plain header. S01/S02 ×3 repeats; others ×1, all 66 inputs.</text>
+   </g>
+   <g id="text_71">
+    <a xlink:href="../stream_coding/results/main/matrix_bytes.csv">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="400.47442" transform="rotate(-0 19.84252 400.47442)">Matrix / records</text>
+    </a>
+   </g>
+   <g id="text_72">
+    <a xlink:href="test_inventory.csv">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="138.897638" y="400.47442" transform="rotate(-0 138.897638 400.47442)">IDs + parameters</text>
+    </a>
+   </g>
+   <g id="text_73">
+    <a xlink:href="source_index.md">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="274.96063" y="400.47442" transform="rotate(-0 274.96063 400.47442)">Evidence index</text>
+    </a>
+   </g>
+   <g id="text_74">
+    <a xlink:href="../stream_coding/FORMAT.md">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="405.354331" y="400.47442" transform="rotate(-0 405.354331 400.47442)">Methods</text>
+    </a>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="pc90d546f79">
+   <rect x="0" y="0" width="544.251969" height="408.188976"/>
+  </clipPath>
+ </defs>
+</svg>

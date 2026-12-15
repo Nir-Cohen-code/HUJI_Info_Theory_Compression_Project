@@ -1,0 +1,96 @@
+{
+  "status": "passed",
+  "source_sha256": {
+    "stream_codec.py": "edc74685eb795ca64c412573fd33b2ca632c4c0a98e1d904ed215ad0eeb07c17",
+    "legacy.py": "7a30fd2e509733e3cfc4301068f48c8c89a9141fd0d348b5f0a55ddf36a0dab0",
+    "model_headers.py": "812961361f62f758b7bfab253d8189fdf4bb83c4d2430912f8e28349fdc4e2ba",
+    "probability.py": "4852cc1dceb2aaf46a57b181798527693c4624993309e4740080df7ab6cbefc9",
+    "arithmetic.py": "a47a869c48aa7f71945a850cc87556d5d84f9e5d4bb1cc15eec65282c6fe37fa",
+    "rans.py": "86a42e58aacc2f8cb82556fe1739e3ce66c7e99bb5e61e2581a5d79eacdc80ea",
+    "layouts.py": "efce34a1587ebbada7bfdcc0fff2374bfe9f00d89717785ca20778eabbd1d8b2",
+    "variants.py": "a875383b41e99e0b4e0b1088450f5542f1d51ef7c85dbca05c2bb9035d3b2024",
+    "adaptive.py": "b6d73e33cbf4cbfed2ad1c8dad4f81d9bbf7e044490eb14e3ef61adb837a972d",
+    "worker.py": "1d155ea439b35ea61038a9938359825b47638ebb75e558d21588d00827ea3ea8",
+    "check_codec.py": "f7ffb31009e352ea5b08d6472dcb98edb40dafb565529fc9a5a33f290e7725d4"
+  },
+  "native_roundtrips": 232,
+  "returned_roundtrips": 232,
+  "determinism_checks": 232,
+  "fresh_decoders": 61,
+  "framing_rejections": 448,
+  "model_vector_roundtrips": 8,
+  "large_cases": [
+    {
+      "config": {
+        "layout": "combined",
+        "coder": "arithmetic",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "input_bytes": 1048576,
+      "native_bytes": 1049319,
+      "encoded_bytes": 1048577,
+      "passed": true
+    },
+    {
+      "config": {
+        "layout": "sequence",
+        "coder": "rans",
+        "low_bits": "position",
+        "low_coder": "rans",
+        "model_style": "gamma",
+        "header_huffman": true,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "input_bytes": 1048576,
+      "native_bytes": 388,
+      "encoded_bytes": 388,
+      "passed": true
+    },
+    {
+      "config": {
+        "layout": "combined",
+        "coder": "rans",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [
+          [
+            "literal",
+            "adaptive16"
+          ]
+        ],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "input_bytes": 65728,
+      "native_bytes": 65998,
+      "encoded_bytes": 65729,
+      "passed": true
+    }
+  ],
+  "elapsed_seconds": 27.13379632900069
+}

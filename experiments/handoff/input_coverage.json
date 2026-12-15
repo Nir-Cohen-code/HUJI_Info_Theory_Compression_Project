@@ -1,0 +1,59 @@
+{
+  "status": "passed",
+  "input_index_rows": 317,
+  "unique_paths_all_studies": 180,
+  "core_paths": 66,
+  "studies": {
+    "library": {
+      "main_recorded_status_counts": {
+        "ok": 2970
+      },
+      "main_unique_paths": 66,
+      "main_unique_path_variant_pairs": 990,
+      "pilot_measurements": 0,
+      "pilot_unique_paths": 0
+    },
+    "homegrown": {
+      "main_recorded_status_counts": {
+        "ok": 4556,
+        "budget_interrupted": 1
+      },
+      "main_unique_paths": 180,
+      "main_unique_path_variant_pairs": 2048,
+      "pilot_measurements": 48,
+      "pilot_unique_paths": 3
+    },
+    "streams": {
+      "main_recorded_status_counts": {
+        "ok": 2178
+      },
+      "main_unique_paths": 66,
+      "main_unique_path_variant_pairs": 1914,
+      "pilot_measurements": 40,
+      "pilot_unique_paths": 2
+    }
+  },
+  "main_successful_trials": 9704,
+  "source_sha256": {
+    "experiments/text_general/datasets.csv": "2d7d54399507d4704a4735c84dc7bb40e6cf83adac88efa0afc9cd5195f08abb",
+    "data/benchmarks/manifest.csv": "8f0f5ba2c833698a751ea80ed0327bde1d4e2d3f2261918ca6e7a83aff5f5104",
+    "experiments/text_general/results/development/trials.csv": "a2abdf3dc9a68c46c5daf8ba2379548e9e829053f178b86abf24916fae8b48fc",
+    "experiments/text_general/results/validation/trials.csv": "de53c81bd8294f081a1d4cd87b6344b0e91e614f6657106f3ee30cbe6ed91329",
+    "experiments/text_general/results/recommended/trials.csv": "9796498bcf76e6502245d60924ebd7f302947a14622947b9bff7d69bbac22a0a",
+    "experiments/text_general/results/text_only/trials.csv": "79f8a09d8736de5d0d2b40552fc1a74d1e37ee15aed58a05b1860cbb58ccd571",
+    "experiments/homegrown/results/hour_run/trials.csv": "9941628f157221df47939e7e46b87a16bd2605902e11ecced2ae32838d849e62",
+    "experiments/stream_coding/results/main/trials.csv": "5227e30e5f816117e55e7f513eb88230e9f7c84c1209047caf07b6efdda0bfdd",
+    "experiments/homegrown/pilot.json": "2db7f9e409d6d61877dda7a1da32c6a8261b739cc68a5a5a50cd748cb274266d",
+    "experiments/stream_coding/pilot.json": "2d05e7753aeb1b3b135efee4e8658c101ae8007defa187d742232313a2490d05",
+    "experiments/homegrown/results/hour_run/selection.json": "aa167a016b2a95ed40b15c03a37c328c4b700341270c9c312a2fc347e45a0eca"
+  },
+  "index_sha256": "712b805f500be339b5802577c573aa397598720d1aedfda9a89364d7de74b77f",
+  "generator_sha256": "923c38380b81369dfb0a61aff38b95a43eefc80f0a89d5fe36120faf02f0b371",
+  "scope": "Main-matrix and pilot corpus inputs. Synthetic implementation-verification fixtures remain in their separate check records. No codecs executed.",
+  "interpretation": [
+    "Rows are study/input combinations; the same input is intentionally repeated across studies.",
+    "The final homegrown extension region has partial coverage and a budget-interrupted attempt.",
+    "The stream process interruption had no committed unfinished trial row; see its archived recovery evidence.",
+    "Download fields are blank for course-provided or generated inputs absent from the public corpus manifest."
+  ]
+}

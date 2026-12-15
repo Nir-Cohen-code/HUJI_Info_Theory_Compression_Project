@@ -1,0 +1,3500 @@
+{
+  "status": "passed",
+  "started_utc": "2026-12-14T13:51:49.586798+00:00",
+  "python": "3.12.3",
+  "brotli": "1.1.0",
+  "code_sha256": {
+    "candidate.py": "64c94e148a99752364380df5a314d969577751a637d5e12959c2a31fc05cf291",
+    "check_candidate.py": "e3f185f64d9f0ea7d53d451456bf0e68c5e12a98c01da98f6dfbec47c96d4cd5"
+  },
+  "evidence_sha256": {
+    "results/development/metadata.json": "d8412cfd9edac68e6bb268ea3f9c8ff69ee8d99772775357b1587b2800b8edaa",
+    "results/development/measurements.csv": "c1f0e7f6f3fd9648eee623ebf8cbe9200f73e29c9d6191301887d2986618f099",
+    "results/validation/metadata.json": "ef2af8fc4705bc6cfec42730671866a4426f6dd38387b472b2b56c8407d4d01e",
+    "results/validation/measurements.csv": "7eab04083b9ec2656c9dcda5ec80d60bce897fb7024c417c6538482c03c25a99",
+    "results/recommended/metadata.json": "cd56a44b1f436394670db7c02f22f033a7d291c77cfcc927e86f38da6c95ce4e",
+    "results/recommended/measurements.csv": "ba6291441966f915331bf9386078a7bd4e4ac8c166ebebe731699c3f40ac4f29",
+    "datasets.csv": "2d7d54399507d4704a4735c84dc7bb40e6cf83adac88efa0afc9cd5195f08abb"
+  },
+  "configuration": {
+    "max_input_bytes": 1048576,
+    "tag_bytes": 1,
+    "text_members_in_tie_order": [
+      "store",
+      "brotli11"
+    ],
+    "general_members_in_tie_order": [
+      "store",
+      "brotli11",
+      "lzma2"
+    ],
+    "tags": {
+      "store": 0,
+      "brotli11": 10,
+      "lzma2": 5
+    },
+    "brotli": {
+      "quality": 11,
+      "lgwin": 20,
+      "mode": "GENERIC"
+    },
+    "lzma2": {
+      "format": "RAW",
+      "preset": 6,
+      "dict_size": 1048576
+    },
+    "property_lengths": [
+      0,
+      1,
+      2,
+      3,
+      7,
+      8,
+      15,
+      16,
+      255,
+      256,
+      257,
+      4095,
+      4096,
+      4097,
+      65535,
+      65536,
+      65728,
+      1048575,
+      1048576
+    ],
+    "property_patterns": [
+      "constant",
+      "periodic",
+      "all_byte_pattern",
+      "sha_counter"
+    ],
+    "fresh_process": "isolated Python; empty cwd; candidate code path and encoded stdin only",
+    "scope": "These finite checks do not prove correctness for every possible input."
+  },
+  "property_cases": [
+    {
+      "case_id": "constant/0",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": {
+        "encoded_bytes": 1,
+        "tag": 0,
+        "encoded_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 1,
+        "tag": 0,
+        "encoded_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/0",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": {
+        "encoded_bytes": 1,
+        "tag": 0,
+        "encoded_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 1,
+        "tag": 0,
+        "encoded_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/0",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": {
+        "encoded_bytes": 1,
+        "tag": 0,
+        "encoded_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 1,
+        "tag": 0,
+        "encoded_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/0",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": {
+        "encoded_bytes": 1,
+        "tag": 0,
+        "encoded_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 1,
+        "tag": 0,
+        "encoded_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/1",
+      "input_bytes": 1,
+      "input_sha256": "559aead08264d5795d3909718cdd05abd49572e84fe55590eef31a88a08fdffd",
+      "text": {
+        "encoded_bytes": 2,
+        "tag": 0,
+        "encoded_sha256": "c00b4d3c929cb5cc316691ed4636f634576f2c9b2954767234c5274e9dde185d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 2,
+        "tag": 0,
+        "encoded_sha256": "c00b4d3c929cb5cc316691ed4636f634576f2c9b2954767234c5274e9dde185d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/1",
+      "input_bytes": 1,
+      "input_sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+      "text": {
+        "encoded_bytes": 2,
+        "tag": 0,
+        "encoded_sha256": "022a6979e6dab7aa5ae4c3e5e45f7e977112a7e63593820dbec1ec738a24f93c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 2,
+        "tag": 0,
+        "encoded_sha256": "022a6979e6dab7aa5ae4c3e5e45f7e977112a7e63593820dbec1ec738a24f93c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/1",
+      "input_bytes": 1,
+      "input_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "text": {
+        "encoded_bytes": 2,
+        "tag": 0,
+        "encoded_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 2,
+        "tag": 0,
+        "encoded_sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/1",
+      "input_bytes": 1,
+      "input_sha256": "043a718774c572bd8a25adbeb1bfcd5c0256ae11cecf9f9c3f925d0e52beaf89",
+      "text": {
+        "encoded_bytes": 2,
+        "tag": 0,
+        "encoded_sha256": "deec6e140d80ed38e9d322ee06654112251bd1218af56e7a8466a1e33e835023",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 2,
+        "tag": 0,
+        "encoded_sha256": "deec6e140d80ed38e9d322ee06654112251bd1218af56e7a8466a1e33e835023",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/2",
+      "input_bytes": 2,
+      "input_sha256": "58bb119c35513a451d24dc20ef0e9031ec85b35bfc919d263e7e5d9868909cb5",
+      "text": {
+        "encoded_bytes": 3,
+        "tag": 0,
+        "encoded_sha256": "25a27d25e58db964e87c725758200a07ce98b01cbd2fbfefa5396ba937d4d5d5",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 3,
+        "tag": 0,
+        "encoded_sha256": "25a27d25e58db964e87c725758200a07ce98b01cbd2fbfefa5396ba937d4d5d5",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/2",
+      "input_bytes": 2,
+      "input_sha256": "fb8e20fc2e4c3f248c60c39bd652f3c1347298bb977b8b4d5903b85055620603",
+      "text": {
+        "encoded_bytes": 3,
+        "tag": 0,
+        "encoded_sha256": "0bd1da9a5f5b14af2582b166258257e416ea3e6a25dfbf3e809e662e0ffd6542",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 3,
+        "tag": 0,
+        "encoded_sha256": "0bd1da9a5f5b14af2582b166258257e416ea3e6a25dfbf3e809e662e0ffd6542",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/2",
+      "input_bytes": 2,
+      "input_sha256": "b413f47d13ee2fe6c845b2ee141af81de858df4ec549a58b7970bb96645bc8d2",
+      "text": {
+        "encoded_bytes": 3,
+        "tag": 0,
+        "encoded_sha256": "cf7605ed1bc735f6c825554154627467e1cac9df54cee8699218ed434603c568",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 3,
+        "tag": 0,
+        "encoded_sha256": "cf7605ed1bc735f6c825554154627467e1cac9df54cee8699218ed434603c568",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/2",
+      "input_bytes": 2,
+      "input_sha256": "074ff679aa577b57c72ce561698f4c0ad07decbdfea4b6a6ab26c30ae11cfed1",
+      "text": {
+        "encoded_bytes": 3,
+        "tag": 0,
+        "encoded_sha256": "99f67c37bc54c5ff3532057e829697d43706399bccf9074617d1ac087046cf8c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 3,
+        "tag": 0,
+        "encoded_sha256": "99f67c37bc54c5ff3532057e829697d43706399bccf9074617d1ac087046cf8c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/3",
+      "input_bytes": 3,
+      "input_sha256": "cb1ad2119d8fafb69566510ee712661f9f14b83385006ef92aec47f523a38358",
+      "text": {
+        "encoded_bytes": 4,
+        "tag": 0,
+        "encoded_sha256": "d99a84ebdc9bced519445b20beee9cbab97b080b94760ce0a44aeb6b8379b122",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 4,
+        "tag": 0,
+        "encoded_sha256": "d99a84ebdc9bced519445b20beee9cbab97b080b94760ce0a44aeb6b8379b122",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/3",
+      "input_bytes": 3,
+      "input_sha256": "ba7816bf8f01cfea414140de5dae2223b00361a396177a9cb410ff61f20015ad",
+      "text": {
+        "encoded_bytes": 4,
+        "tag": 0,
+        "encoded_sha256": "609f6e36d2405585188d5cfd761f407c7cc46a7d3f314c88270469dde315fcd1",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 4,
+        "tag": 0,
+        "encoded_sha256": "609f6e36d2405585188d5cfd761f407c7cc46a7d3f314c88270469dde315fcd1",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/3",
+      "input_bytes": 3,
+      "input_sha256": "ae4b3280e56e2faf83f414a6e3dabe9d5fbe18976544c05fed121accb85b53fc",
+      "text": {
+        "encoded_bytes": 4,
+        "tag": 0,
+        "encoded_sha256": "6b0271f8cc97121c9e25e8c731f47c941b487c583f5fe15498a4c6f1994af299",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 4,
+        "tag": 0,
+        "encoded_sha256": "6b0271f8cc97121c9e25e8c731f47c941b487c583f5fe15498a4c6f1994af299",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/3",
+      "input_bytes": 3,
+      "input_sha256": "172eff9f9f5fb45119449d81e399d70615f6f3f473a2f5c817b66fd03e8d863b",
+      "text": {
+        "encoded_bytes": 4,
+        "tag": 0,
+        "encoded_sha256": "3cd08ac94182769677661473aabb04510f01d68c249ee7a1eb2bf443cd898ca3",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 4,
+        "tag": 0,
+        "encoded_sha256": "3cd08ac94182769677661473aabb04510f01d68c249ee7a1eb2bf443cd898ca3",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/7",
+      "input_bytes": 7,
+      "input_sha256": "0f0cf9286f065a2f38e3c4e4886578e35af4050c108e507998a05888c98667ea",
+      "text": {
+        "encoded_bytes": 8,
+        "tag": 0,
+        "encoded_sha256": "5ec3aae6b3d83647910cb715b5811caabca92608241daac7b9cca376943bbbed",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 8,
+        "tag": 0,
+        "encoded_sha256": "5ec3aae6b3d83647910cb715b5811caabca92608241daac7b9cca376943bbbed",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/7",
+      "input_bytes": 7,
+      "input_sha256": "cece57a3ed914dc5e413c3856e0c44418be5f2115796107a4d7881a82fa53822",
+      "text": {
+        "encoded_bytes": 8,
+        "tag": 0,
+        "encoded_sha256": "f36117a30e881a0fb92a70656b0e2224f84ba62fc9dceaa3eaef3bae4f02467c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 8,
+        "tag": 0,
+        "encoded_sha256": "f36117a30e881a0fb92a70656b0e2224f84ba62fc9dceaa3eaef3bae4f02467c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/7",
+      "input_bytes": 7,
+      "input_sha256": "57355ac3303c148f11aef7cb179456b9232cde33a818dfda2c2fcb9325749a6b",
+      "text": {
+        "encoded_bytes": 8,
+        "tag": 0,
+        "encoded_sha256": "da6facbcb5fcb5aac2d7a1cc1af6eae5f2f6b3cd86f5d0ad3470a55407914fea",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 8,
+        "tag": 0,
+        "encoded_sha256": "da6facbcb5fcb5aac2d7a1cc1af6eae5f2f6b3cd86f5d0ad3470a55407914fea",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/7",
+      "input_bytes": 7,
+      "input_sha256": "c05f35bdc183726679ce4effccc45ff42bb75bbedb794dde44c1790eaf2a2a01",
+      "text": {
+        "encoded_bytes": 8,
+        "tag": 0,
+        "encoded_sha256": "8cbe37366ab549d52336ded2be5b887bea8837afa3727d96c1b32137c967e0a5",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 8,
+        "tag": 0,
+        "encoded_sha256": "8cbe37366ab549d52336ded2be5b887bea8837afa3727d96c1b32137c967e0a5",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/8",
+      "input_bytes": 8,
+      "input_sha256": "c34ab6abb7b2bb595bc25c3b388c872fd1d575819a8f55cc689510285e212385",
+      "text": {
+        "encoded_bytes": 9,
+        "tag": 0,
+        "encoded_sha256": "2864caf24739825b22dcfabc6834942a9cfa7e2a64fc5d47fd50605c0f72739c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 9,
+        "tag": 0,
+        "encoded_sha256": "2864caf24739825b22dcfabc6834942a9cfa7e2a64fc5d47fd50605c0f72739c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/8",
+      "input_bytes": 8,
+      "input_sha256": "4d45d48873b3a84dbd432bfb5e249ca1a37d6dd9ea9bd1669b8353e80564fbcf",
+      "text": {
+        "encoded_bytes": 9,
+        "tag": 0,
+        "encoded_sha256": "08a7fae4a15f1322dac2e3c5a08a3d344484cb292bc368bc09a4edf0c40d6c4f",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 9,
+        "tag": 0,
+        "encoded_sha256": "08a7fae4a15f1322dac2e3c5a08a3d344484cb292bc368bc09a4edf0c40d6c4f",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/8",
+      "input_bytes": 8,
+      "input_sha256": "8a851ff82ee7048ad09ec3847f1ddf44944104d2cbd17ef4e3db22c6785a0d45",
+      "text": {
+        "encoded_bytes": 9,
+        "tag": 0,
+        "encoded_sha256": "26d7dcdb54e4b5b32f7ea3bbe360927b0776ca475389591a8d5a47f4a4abdeda",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 9,
+        "tag": 0,
+        "encoded_sha256": "26d7dcdb54e4b5b32f7ea3bbe360927b0776ca475389591a8d5a47f4a4abdeda",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/8",
+      "input_bytes": 8,
+      "input_sha256": "b004e30b690017e815ff14ac7e93a9240ae10d5236a82d4d8a86353b20f6f93f",
+      "text": {
+        "encoded_bytes": 9,
+        "tag": 0,
+        "encoded_sha256": "df2f96e61740fa27ebdf9cfe23a7f3ffee914259f35b7fa47c1b17c0945016c6",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 9,
+        "tag": 0,
+        "encoded_sha256": "df2f96e61740fa27ebdf9cfe23a7f3ffee914259f35b7fa47c1b17c0945016c6",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/15",
+      "input_bytes": 15,
+      "input_sha256": "6f9f84c09a5950e1ea7888f17922a69e5292dcbcb1e682ddfc977a9b4ea1a8c0",
+      "text": {
+        "encoded_bytes": 11,
+        "tag": 10,
+        "encoded_sha256": "37464c7bc17b5cac3581465a4812061016f745f8e54b5307c823a61341d2ac14",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 11,
+        "tag": 10,
+        "encoded_sha256": "37464c7bc17b5cac3581465a4812061016f745f8e54b5307c823a61341d2ac14",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/15",
+      "input_bytes": 15,
+      "input_sha256": "9c5a7f33d7ab68c087907b594cf6f35badf905839a93a1eb0b3ff2f7d0a1e2f1",
+      "text": {
+        "encoded_bytes": 16,
+        "tag": 0,
+        "encoded_sha256": "040377d7a92add4dc4924b9758031f40fe91186405580a8f538959aad4192dfa",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 16,
+        "tag": 0,
+        "encoded_sha256": "040377d7a92add4dc4924b9758031f40fe91186405580a8f538959aad4192dfa",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/15",
+      "input_bytes": 15,
+      "input_sha256": "7071fc3188fde7e7e500d4768f1784bede1a22e991648dcab9dc3219acff1d4c",
+      "text": {
+        "encoded_bytes": 14,
+        "tag": 10,
+        "encoded_sha256": "dfde3290111b9b31d793a1c92d6007e32710961400642d6e97e56dd3a0cbc0ab",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 14,
+        "tag": 10,
+        "encoded_sha256": "dfde3290111b9b31d793a1c92d6007e32710961400642d6e97e56dd3a0cbc0ab",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/15",
+      "input_bytes": 15,
+      "input_sha256": "089096cdfb5975207fe5787a50def249dd393432ee2e755581e77632797a2739",
+      "text": {
+        "encoded_bytes": 16,
+        "tag": 0,
+        "encoded_sha256": "e900f489a7570e0c5df90c6ed8c4e2ebe57cb3a36e8355ae9c4b991a8c2b4c04",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 16,
+        "tag": 0,
+        "encoded_sha256": "e900f489a7570e0c5df90c6ed8c4e2ebe57cb3a36e8355ae9c4b991a8c2b4c04",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/16",
+      "input_bytes": 16,
+      "input_sha256": "991204fba2b6216d476282d375ab88d20e6108d109aecded97ef424ddd114706",
+      "text": {
+        "encoded_bytes": 11,
+        "tag": 10,
+        "encoded_sha256": "2405ba635eeed76564a20016d51bc42b5d949b64f053a250ec8182fc02ab36ab",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 11,
+        "tag": 10,
+        "encoded_sha256": "2405ba635eeed76564a20016d51bc42b5d949b64f053a250ec8182fc02ab36ab",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/16",
+      "input_bytes": 16,
+      "input_sha256": "513a575ae37aa082102f16adc591db8d2b9650af69702b025195d83e350de2cf",
+      "text": {
+        "encoded_bytes": 17,
+        "tag": 0,
+        "encoded_sha256": "91262966a9ee62e8c3088ed1ac8850b9be2d2b231aa4bd43e08c6f513054eab6",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 17,
+        "tag": 0,
+        "encoded_sha256": "91262966a9ee62e8c3088ed1ac8850b9be2d2b231aa4bd43e08c6f513054eab6",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/16",
+      "input_bytes": 16,
+      "input_sha256": "be45cb2605bf36bebde684841a28f0fd43c69850a3dce5fedba69928ee3a8991",
+      "text": {
+        "encoded_bytes": 13,
+        "tag": 10,
+        "encoded_sha256": "0cf38aeca8ef997d8cd5ec05d87eba8c1459e9fe3b367a3b3a08cfeec1c50771",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 13,
+        "tag": 10,
+        "encoded_sha256": "0cf38aeca8ef997d8cd5ec05d87eba8c1459e9fe3b367a3b3a08cfeec1c50771",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/16",
+      "input_bytes": 16,
+      "input_sha256": "497a75132475b65d5255da600c741a1bbf898d67a54dbea89204c23c0a856fed",
+      "text": {
+        "encoded_bytes": 17,
+        "tag": 0,
+        "encoded_sha256": "73abcb38e8de15e6843190092ac70e3787fa75a36e709728f88f683c66e2830e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 17,
+        "tag": 0,
+        "encoded_sha256": "73abcb38e8de15e6843190092ac70e3787fa75a36e709728f88f683c66e2830e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/255",
+      "input_bytes": 255,
+      "input_sha256": "ae53ef4fa49739df77cfc1f4074418f77bb99b00713f097514c8b404e458fedf",
+      "text": {
+        "encoded_bytes": 12,
+        "tag": 10,
+        "encoded_sha256": "ad34ec45928e5521f73eee65e403f85399d0817f463873914ff0841cebc46f0b",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 12,
+        "tag": 10,
+        "encoded_sha256": "ad34ec45928e5521f73eee65e403f85399d0817f463873914ff0841cebc46f0b",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/255",
+      "input_bytes": 255,
+      "input_sha256": "602a049650a351d47b7824ae5d8d4b88d211e0026f0d7a4e47f6da26f1743401",
+      "text": {
+        "encoded_bytes": 23,
+        "tag": 10,
+        "encoded_sha256": "85765703e0be02b3a996344692f362eb047fc8cf1c50bf27ef40de11c87ced92",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 23,
+        "tag": 10,
+        "encoded_sha256": "85765703e0be02b3a996344692f362eb047fc8cf1c50bf27ef40de11c87ced92",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/255",
+      "input_bytes": 255,
+      "input_sha256": "3f8591112c6bbe5c963965954e293108b7208ed2af893e500d859368c654eabe",
+      "text": {
+        "encoded_bytes": 213,
+        "tag": 10,
+        "encoded_sha256": "c561654deb5985b6facca4ae1afd2171d7772190e934524c27e84a7e4581bae7",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 213,
+        "tag": 10,
+        "encoded_sha256": "c561654deb5985b6facca4ae1afd2171d7772190e934524c27e84a7e4581bae7",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/255",
+      "input_bytes": 255,
+      "input_sha256": "a337f3f93630a4aa13128fe34a312d883860380b8837337bec575d73f2fb53bd",
+      "text": {
+        "encoded_bytes": 256,
+        "tag": 0,
+        "encoded_sha256": "c86102765a3ee106e042fa6ea31bfd7f70ef0b419a3499cc25fd6675c2d340d5",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 256,
+        "tag": 0,
+        "encoded_sha256": "c86102765a3ee106e042fa6ea31bfd7f70ef0b419a3499cc25fd6675c2d340d5",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/256",
+      "input_bytes": 256,
+      "input_sha256": "e075f2f51cad23d0537186cfcd50f911ea954f9c2e32a437f45327f1b7899bbb",
+      "text": {
+        "encoded_bytes": 12,
+        "tag": 10,
+        "encoded_sha256": "f5892440c6476f821e705261e5e2a8646d2e522cebe8ae805b7029c1327aaec6",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 12,
+        "tag": 10,
+        "encoded_sha256": "f5892440c6476f821e705261e5e2a8646d2e522cebe8ae805b7029c1327aaec6",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/256",
+      "input_bytes": 256,
+      "input_sha256": "5dd0f11c334cb308b824ce98e3030130954e0f6dd548a1177f41b635fd5a194b",
+      "text": {
+        "encoded_bytes": 23,
+        "tag": 10,
+        "encoded_sha256": "e6edbf74a6117da4aacc87b3fe713ecc2f6604e40d2f3afcf41e1ead4718fb40",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 23,
+        "tag": 10,
+        "encoded_sha256": "e6edbf74a6117da4aacc87b3fe713ecc2f6604e40d2f3afcf41e1ead4718fb40",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/256",
+      "input_bytes": 256,
+      "input_sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "text": {
+        "encoded_bytes": 213,
+        "tag": 10,
+        "encoded_sha256": "776e58bf11d4ba96fcf8794ec3b797e24a2b87df94a974493c4fe193f9eadeea",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 213,
+        "tag": 10,
+        "encoded_sha256": "776e58bf11d4ba96fcf8794ec3b797e24a2b87df94a974493c4fe193f9eadeea",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/256",
+      "input_bytes": 256,
+      "input_sha256": "11093a5d0b7f5324115582683bc2e1e13cd69fff8b03b5b291d59bd32441c232",
+      "text": {
+        "encoded_bytes": 257,
+        "tag": 0,
+        "encoded_sha256": "0e09de119df2b2a2b36fa20e1ca68a893800764a6afe78686ab41d93a8d61f95",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 257,
+        "tag": 0,
+        "encoded_sha256": "0e09de119df2b2a2b36fa20e1ca68a893800764a6afe78686ab41d93a8d61f95",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/257",
+      "input_bytes": 257,
+      "input_sha256": "77608f24da6140277bd789efec57a179b1c1e57f44045ebd2b39e3c1e7e18d42",
+      "text": {
+        "encoded_bytes": 12,
+        "tag": 10,
+        "encoded_sha256": "b98a764832e1a986c132639c3b240882d97739cb0d050af50ba3feec09f97c2f",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 12,
+        "tag": 10,
+        "encoded_sha256": "b98a764832e1a986c132639c3b240882d97739cb0d050af50ba3feec09f97c2f",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/257",
+      "input_bytes": 257,
+      "input_sha256": "b6310091c4a3dc5ae36bdc942abcfe552f2683d0a97c360f20f0bcf7c54bc539",
+      "text": {
+        "encoded_bytes": 23,
+        "tag": 10,
+        "encoded_sha256": "2d33f0661a10b4926ab1c30ce3788b7a8f781bfd70b9e702e739c61b5922ba86",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 23,
+        "tag": 10,
+        "encoded_sha256": "2d33f0661a10b4926ab1c30ce3788b7a8f781bfd70b9e702e739c61b5922ba86",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/257",
+      "input_bytes": 257,
+      "input_sha256": "54acfbfedc4d8da40f76f275e1a98f10af8ef1fb9fb39e5a67a00aabcbe6597c",
+      "text": {
+        "encoded_bytes": 216,
+        "tag": 10,
+        "encoded_sha256": "7e738a4e45a5c3e294c9d95455dd5132e9af0a236cddcf480fed7338a3452ae2",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 216,
+        "tag": 10,
+        "encoded_sha256": "7e738a4e45a5c3e294c9d95455dd5132e9af0a236cddcf480fed7338a3452ae2",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/257",
+      "input_bytes": 257,
+      "input_sha256": "47c9784ed33dd2712c56ae17b1d8faea75b8fab7257945708cfe9ba4a680a985",
+      "text": {
+        "encoded_bytes": 258,
+        "tag": 0,
+        "encoded_sha256": "32215b4258e52fc27b757e8c62594a509aac57982b726d0158f8deacc9e9567e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 258,
+        "tag": 0,
+        "encoded_sha256": "32215b4258e52fc27b757e8c62594a509aac57982b726d0158f8deacc9e9567e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/4095",
+      "input_bytes": 4095,
+      "input_sha256": "ec3a61bfe4f74b1db3d423f57c491060dd0e57a2392591f82c44323b0fd3410c",
+      "text": {
+        "encoded_bytes": 14,
+        "tag": 10,
+        "encoded_sha256": "b37d206248b2270037f3078c5d2f2553dabfa493e0ff233da82e60860112b2a4",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 14,
+        "tag": 10,
+        "encoded_sha256": "b37d206248b2270037f3078c5d2f2553dabfa493e0ff233da82e60860112b2a4",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/4095",
+      "input_bytes": 4095,
+      "input_sha256": "12cd926271151917a504c283f14d689a57786ea4e38a7838d2f9759b85679880",
+      "text": {
+        "encoded_bytes": 25,
+        "tag": 10,
+        "encoded_sha256": "8332da0b6eba5c6bb810c44fd08b5de670d4c63e1e2569d97e6f774e4b22e420",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 25,
+        "tag": 10,
+        "encoded_sha256": "8332da0b6eba5c6bb810c44fd08b5de670d4c63e1e2569d97e6f774e4b22e420",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/4095",
+      "input_bytes": 4095,
+      "input_sha256": "02eb925ab7d50a3333adc330ce64d365f863e21a4c9605b5455211c65f600cb1",
+      "text": {
+        "encoded_bytes": 218,
+        "tag": 10,
+        "encoded_sha256": "4f916687c74b2ad9c146a2904eeba0dcb54c8141f96ed04121d181dbd9c844a3",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 218,
+        "tag": 10,
+        "encoded_sha256": "4f916687c74b2ad9c146a2904eeba0dcb54c8141f96ed04121d181dbd9c844a3",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/4095",
+      "input_bytes": 4095,
+      "input_sha256": "3e2887b85e28bfac9843995a9bee8ae9e24bb087399971fc4b80369522ebe021",
+      "text": {
+        "encoded_bytes": 4096,
+        "tag": 0,
+        "encoded_sha256": "1b9ce785adf7fb81110bf5ecfa38b3035de0d4bcef0a8ea80e32be6ecba06cd6",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 4096,
+        "tag": 0,
+        "encoded_sha256": "1b9ce785adf7fb81110bf5ecfa38b3035de0d4bcef0a8ea80e32be6ecba06cd6",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/4096",
+      "input_bytes": 4096,
+      "input_sha256": "6896d9ea3f73a4434f5832bc65714e7d066f177373f36f34dc8a6f735daa41b1",
+      "text": {
+        "encoded_bytes": 14,
+        "tag": 10,
+        "encoded_sha256": "2f0ff93fdeab791eb987d6df95fae2123e7387396d095a3e216f7d87ae1b218d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 14,
+        "tag": 10,
+        "encoded_sha256": "2f0ff93fdeab791eb987d6df95fae2123e7387396d095a3e216f7d87ae1b218d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/4096",
+      "input_bytes": 4096,
+      "input_sha256": "babbb43faef13b06cb766157dd3ddb93ae964674f1c88a77486a60a714be8fc2",
+      "text": {
+        "encoded_bytes": 25,
+        "tag": 10,
+        "encoded_sha256": "1ae5b8c1e12e914abf205a5715897fb354a0319c3cc6c1b94242cdf711e3878b",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 25,
+        "tag": 10,
+        "encoded_sha256": "1ae5b8c1e12e914abf205a5715897fb354a0319c3cc6c1b94242cdf711e3878b",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/4096",
+      "input_bytes": 4096,
+      "input_sha256": "c8f5d0341d54d951a71b136e6e2afcb14d11ed8489a7ae126a8fee0df6ecf193",
+      "text": {
+        "encoded_bytes": 218,
+        "tag": 10,
+        "encoded_sha256": "6e3d43c602b1c80684f11426a19225a5b2d1c44cfa38e51ad98ac1f347f93fb1",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 218,
+        "tag": 10,
+        "encoded_sha256": "6e3d43c602b1c80684f11426a19225a5b2d1c44cfa38e51ad98ac1f347f93fb1",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/4096",
+      "input_bytes": 4096,
+      "input_sha256": "f9a23bc3c28b38e67960212383c7388f76062a7569488559e83f8702e3657f9c",
+      "text": {
+        "encoded_bytes": 4097,
+        "tag": 0,
+        "encoded_sha256": "1c170ae282b9605080ac3620154f1e71e41400259f04ed58567ddf49851b91a7",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 4097,
+        "tag": 0,
+        "encoded_sha256": "1c170ae282b9605080ac3620154f1e71e41400259f04ed58567ddf49851b91a7",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/4097",
+      "input_bytes": 4097,
+      "input_sha256": "225e68d4d9603bdfca93fe3896ba95ab8a10e6505172d8a386af21c5525b950a",
+      "text": {
+        "encoded_bytes": 14,
+        "tag": 10,
+        "encoded_sha256": "de7dabc33edd1e188ffbf9f3c0b0b01b3983ffcba804ecb51d414b2d19dedf3c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 14,
+        "tag": 10,
+        "encoded_sha256": "de7dabc33edd1e188ffbf9f3c0b0b01b3983ffcba804ecb51d414b2d19dedf3c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/4097",
+      "input_bytes": 4097,
+      "input_sha256": "80e89eb93f3c72ebf206c4f05bde2bf440f3af22bf99e57da3092dbc640eff1c",
+      "text": {
+        "encoded_bytes": 25,
+        "tag": 10,
+        "encoded_sha256": "2cb1bcb8ce20f25869bf03ddc04340db5d0df0815f9351d2ad7e5453e28e0bd8",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 25,
+        "tag": 10,
+        "encoded_sha256": "2cb1bcb8ce20f25869bf03ddc04340db5d0df0815f9351d2ad7e5453e28e0bd8",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/4097",
+      "input_bytes": 4097,
+      "input_sha256": "1e973d029df2b2c66cb42a942c5edb45966f02abaff29fe99410e44d271d0efc",
+      "text": {
+        "encoded_bytes": 218,
+        "tag": 10,
+        "encoded_sha256": "4f53e99a06ad39cce13b77e9df3a278d08c58ef0beb89e2380ccf119b5df29da",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 218,
+        "tag": 10,
+        "encoded_sha256": "4f53e99a06ad39cce13b77e9df3a278d08c58ef0beb89e2380ccf119b5df29da",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/4097",
+      "input_bytes": 4097,
+      "input_sha256": "c4f253949c9909cec7ce3b01b4b5a40bda6aff5cd14f9dec6bae9ab3799dec9c",
+      "text": {
+        "encoded_bytes": 4098,
+        "tag": 0,
+        "encoded_sha256": "710c4ec64dc024ac551f3482887b109ff0a5e75a48d784032c4b85c999680546",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 4098,
+        "tag": 0,
+        "encoded_sha256": "710c4ec64dc024ac551f3482887b109ff0a5e75a48d784032c4b85c999680546",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/65535",
+      "input_bytes": 65535,
+      "input_sha256": "51fecdc444f8748f49729feb8fb3c4fdcb84bd15b31e805c3f2280154a2489aa",
+      "text": {
+        "encoded_bytes": 14,
+        "tag": 10,
+        "encoded_sha256": "edba1269dda061a40387df6ef028ef3998b7cb19baf0015d4ccbe9a218323445",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 14,
+        "tag": 10,
+        "encoded_sha256": "edba1269dda061a40387df6ef028ef3998b7cb19baf0015d4ccbe9a218323445",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/65535",
+      "input_bytes": 65535,
+      "input_sha256": "3be89b62c4bf35a58765f983e68d6041b685c49499158d90a690b94f3f6b5459",
+      "text": {
+        "encoded_bytes": 25,
+        "tag": 10,
+        "encoded_sha256": "1e5f4a91f6c31d25a7ab21bc51b42cc0727848cfe9e34714ecdbe2f3fa31f052",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 25,
+        "tag": 10,
+        "encoded_sha256": "1e5f4a91f6c31d25a7ab21bc51b42cc0727848cfe9e34714ecdbe2f3fa31f052",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/65535",
+      "input_bytes": 65535,
+      "input_sha256": "5f1bf999bcba5e05d4c34a13710d2e4bff005877874dcce49ac87af61076231e",
+      "text": {
+        "encoded_bytes": 218,
+        "tag": 10,
+        "encoded_sha256": "95f80fcb8ac7b43f6c1cb59ba5ce31cc98ba46ecefbcbbb488454e30fa28c13f",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 218,
+        "tag": 10,
+        "encoded_sha256": "95f80fcb8ac7b43f6c1cb59ba5ce31cc98ba46ecefbcbbb488454e30fa28c13f",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/65535",
+      "input_bytes": 65535,
+      "input_sha256": "25051f2cde0b1eaef15768414449d9faed417cfc74ac00ee7affc34a558e3682",
+      "text": {
+        "encoded_bytes": 65536,
+        "tag": 0,
+        "encoded_sha256": "dc273ced15fe63ca26d989486592a0ae1083672c054dd52263b08572689f6a51",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 65536,
+        "tag": 0,
+        "encoded_sha256": "dc273ced15fe63ca26d989486592a0ae1083672c054dd52263b08572689f6a51",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/65536",
+      "input_bytes": 65536,
+      "input_sha256": "156c38442089c1323d3e3ba549a6ac24341c47e8b6367bec4740c9b8c865826e",
+      "text": {
+        "encoded_bytes": 14,
+        "tag": 10,
+        "encoded_sha256": "5bfb26e1137581d5e2b85edcdb8208d1895de3d48645a526e7ee2e4a6543db69",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 14,
+        "tag": 10,
+        "encoded_sha256": "5bfb26e1137581d5e2b85edcdb8208d1895de3d48645a526e7ee2e4a6543db69",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/65536",
+      "input_bytes": 65536,
+      "input_sha256": "48e3edeadcfa64a282db221b96afc1119e2fa278ddc3f332758993289966388f",
+      "text": {
+        "encoded_bytes": 25,
+        "tag": 10,
+        "encoded_sha256": "01a94e576cf3b8daea0a92a61a2311c43fe96a5fdadc43827a03f46cb13fb080",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 25,
+        "tag": 10,
+        "encoded_sha256": "01a94e576cf3b8daea0a92a61a2311c43fe96a5fdadc43827a03f46cb13fb080",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/65536",
+      "input_bytes": 65536,
+      "input_sha256": "7daca2095d0438260fa849183dfc67faa459fdf4936e1bc91eec6b281b27e4c2",
+      "text": {
+        "encoded_bytes": 218,
+        "tag": 10,
+        "encoded_sha256": "65b25cd68eade71dd616c4d0a212f1808829a12fc40dfc27e937222bf667bb57",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 218,
+        "tag": 10,
+        "encoded_sha256": "65b25cd68eade71dd616c4d0a212f1808829a12fc40dfc27e937222bf667bb57",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/65536",
+      "input_bytes": 65536,
+      "input_sha256": "dcc7fe9669a2361284a7e81fd183be0a3282188dcde83f424269201fc604d164",
+      "text": {
+        "encoded_bytes": 65537,
+        "tag": 0,
+        "encoded_sha256": "005d507771b1bc331c49545cf62b6ae70038ff87bb838cca09c5d0e5db9e0ae1",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 65537,
+        "tag": 0,
+        "encoded_sha256": "005d507771b1bc331c49545cf62b6ae70038ff87bb838cca09c5d0e5db9e0ae1",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/65728",
+      "input_bytes": 65728,
+      "input_sha256": "27cf28d24ba101a62b2c9fb046b57f709a079159c51c904a7eefe27f3d999a0f",
+      "text": {
+        "encoded_bytes": 15,
+        "tag": 10,
+        "encoded_sha256": "33a691ad4a157b8f940e72eafd71780b6e811d2eabf5f3c6d622dd2b82889271",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 15,
+        "tag": 10,
+        "encoded_sha256": "33a691ad4a157b8f940e72eafd71780b6e811d2eabf5f3c6d622dd2b82889271",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/65728",
+      "input_bytes": 65728,
+      "input_sha256": "0283f63d5c03a5d3cb625b2c2bd9b9086c2d8bb0815cb068b929761615bfa47e",
+      "text": {
+        "encoded_bytes": 26,
+        "tag": 10,
+        "encoded_sha256": "6bb75797ebf4364722e7e6146066e564ab5f0eb4dc22635e5ff1fcfbcdc7d6a4",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 26,
+        "tag": 10,
+        "encoded_sha256": "6bb75797ebf4364722e7e6146066e564ab5f0eb4dc22635e5ff1fcfbcdc7d6a4",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/65728",
+      "input_bytes": 65728,
+      "input_sha256": "1f4c7bc0482d1bc8bf5b93522a3a64635203a94a47b219b7fab151e6a9a59e35",
+      "text": {
+        "encoded_bytes": 219,
+        "tag": 10,
+        "encoded_sha256": "8db42d038148e2e28673a894c6bf1952361c85c48e2561cd8fbe0733c78af70c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 219,
+        "tag": 10,
+        "encoded_sha256": "8db42d038148e2e28673a894c6bf1952361c85c48e2561cd8fbe0733c78af70c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/65728",
+      "input_bytes": 65728,
+      "input_sha256": "6c357832b0358bb2cb65cbbc9f385be96bd552b08d048cc89a27d0cc580ccaea",
+      "text": {
+        "encoded_bytes": 65729,
+        "tag": 0,
+        "encoded_sha256": "7876626697b1cbe91c2499882fbd3aef694d78fa14dff1ddfad9740bcd17f8fc",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 65729,
+        "tag": 0,
+        "encoded_sha256": "7876626697b1cbe91c2499882fbd3aef694d78fa14dff1ddfad9740bcd17f8fc",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/1048575",
+      "input_bytes": 1048575,
+      "input_sha256": "04713def0c5de392161b4cfc0ecd49623237c6438bc898d15bb6c55b345b7ccf",
+      "text": {
+        "encoded_bytes": 15,
+        "tag": 10,
+        "encoded_sha256": "53649304d4618b417901112ca61a6c8cae1d69bcc6fe4968406caf858f646d6c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 15,
+        "tag": 10,
+        "encoded_sha256": "53649304d4618b417901112ca61a6c8cae1d69bcc6fe4968406caf858f646d6c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/1048575",
+      "input_bytes": 1048575,
+      "input_sha256": "4484c6966f34583f89fa4ca4000d65283a1ff595f563cee5f1a2ad73240da18f",
+      "text": {
+        "encoded_bytes": 26,
+        "tag": 10,
+        "encoded_sha256": "e291e48c50f167d1d89bb9709470daad1324379784115b91e1227254218379ca",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 26,
+        "tag": 10,
+        "encoded_sha256": "e291e48c50f167d1d89bb9709470daad1324379784115b91e1227254218379ca",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/1048575",
+      "input_bytes": 1048575,
+      "input_sha256": "d8222d77ac43a9391cb348ce3a3bb3c0221a4a666e907b5bc77de56a41f37848",
+      "text": {
+        "encoded_bytes": 219,
+        "tag": 10,
+        "encoded_sha256": "da6c579ce0e616d64ebfadb6e4fd231282ee6ee8595dcec873c24c5a3f29a16f",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 219,
+        "tag": 10,
+        "encoded_sha256": "da6c579ce0e616d64ebfadb6e4fd231282ee6ee8595dcec873c24c5a3f29a16f",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/1048575",
+      "input_bytes": 1048575,
+      "input_sha256": "2b6cb1d31ebc9318e30c302bc905159d72f6d207b6035e47ed934ca22446fcfe",
+      "text": {
+        "encoded_bytes": 1048576,
+        "tag": 0,
+        "encoded_sha256": "b99459c07ead7020a41b3134bb77f330c6dcccd3585b439150974424d345ba7e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 1048576,
+        "tag": 0,
+        "encoded_sha256": "b99459c07ead7020a41b3134bb77f330c6dcccd3585b439150974424d345ba7e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "constant/1048576",
+      "input_bytes": 1048576,
+      "input_sha256": "4e29ad18ab9f42d7c233500771a39d7c852b200baf328fd00fbbe3fecea1eb56",
+      "text": {
+        "encoded_bytes": 15,
+        "tag": 10,
+        "encoded_sha256": "96e8de53bba125cd1e30b04ec07335da6fa5ca1f12b294bfb53e9de0ccab1265",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 15,
+        "tag": 10,
+        "encoded_sha256": "96e8de53bba125cd1e30b04ec07335da6fa5ca1f12b294bfb53e9de0ccab1265",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "periodic/1048576",
+      "input_bytes": 1048576,
+      "input_sha256": "0b68c772ba890d917223ce0dbe3315e41e69fe3fac1be70e0fa13f0311dfbb4f",
+      "text": {
+        "encoded_bytes": 26,
+        "tag": 10,
+        "encoded_sha256": "718608455cb4639a66ce32481b323178aa2688e69b5d5882ef850153c5f8150d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 26,
+        "tag": 10,
+        "encoded_sha256": "718608455cb4639a66ce32481b323178aa2688e69b5d5882ef850153c5f8150d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "all_byte_pattern/1048576",
+      "input_bytes": 1048576,
+      "input_sha256": "fbbab289f7f94b25736c58be46a994c441fd02552cc6022352e3d86d2fab7c83",
+      "text": {
+        "encoded_bytes": 219,
+        "tag": 10,
+        "encoded_sha256": "95d523ca9025768a8e8196b4b47fadb948173d82ed5c8b33b37741dea275b2f7",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 219,
+        "tag": 10,
+        "encoded_sha256": "95d523ca9025768a8e8196b4b47fadb948173d82ed5c8b33b37741dea275b2f7",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    },
+    {
+      "case_id": "sha_counter/1048576",
+      "input_bytes": 1048576,
+      "input_sha256": "3eacc08fca91bd8ac63e57eb25caaad17dfe20e43b6254dac3ca2d35759c16d1",
+      "text": {
+        "encoded_bytes": 1048577,
+        "tag": 0,
+        "encoded_sha256": "eb89e5df07b4a7cf85de38761d7dd8fcb1181a2a522ce49719d3ece9a561bc1c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      },
+      "general": {
+        "encoded_bytes": 1048577,
+        "tag": 0,
+        "encoded_sha256": "eb89e5df07b4a7cf85de38761d7dd8fcb1181a2a522ce49719d3ece9a561bc1c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true
+      }
+    }
+  ],
+  "matrix_cases": [
+    {
+      "path": "data/Sample files for publish/Samp1.bin",
+      "input_bytes": 65728,
+      "input_sha256": "bbc49c4f097c0e1aac35f18c806f60483b42eb0498386fe5f22be77d69aecd9f",
+      "text": {
+        "encoded_bytes": 16921,
+        "tag": 10,
+        "encoded_sha256": "96cb17807b45dbce8eb9f7559509d59f4e49c8c076b9b32d704fada530d92184",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 16921,
+        "tag": 10,
+        "encoded_sha256": "96cb17807b45dbce8eb9f7559509d59f4e49c8c076b9b32d704fada530d92184",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/Sample files for publish/Samp2.bin",
+      "input_bytes": 65728,
+      "input_sha256": "c83aa0c8daca58834a9eba6b749abbf132b265f090268fa5a308f773dc9d9a2f",
+      "text": {
+        "encoded_bytes": 25112,
+        "tag": 10,
+        "encoded_sha256": "7ca41d38f3c874680ed8c51df4e9a41b384b36b893eab6c6de414b672f1a7362",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 24007,
+        "tag": 5,
+        "encoded_sha256": "fad2c3d7b252f6f6791153e179c5e8d798f49d51813ab911894480a4857b856d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/Sample files for publish/Samp3.bin",
+      "input_bytes": 65728,
+      "input_sha256": "1cd1969a3e0cb0e913f0e7e270f2a6333ce5513fe00cd39ee2ad5fe51f1b7dd2",
+      "text": {
+        "encoded_bytes": 59380,
+        "tag": 10,
+        "encoded_sha256": "036226c692595806f58cae50489ba7da92b224147d911a3d090e3fc6e3059d67",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 59380,
+        "tag": 10,
+        "encoded_sha256": "036226c692595806f58cae50489ba7da92b224147d911a3d090e3fc6e3059d67",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/Sample files for publish/Samp4.bin",
+      "input_bytes": 65728,
+      "input_sha256": "3e2f1218c86ebe6a9148d8d9f746ac333dc712f9a71e27f6f77ab5a5fdfc7616",
+      "text": {
+        "encoded_bytes": 38886,
+        "tag": 10,
+        "encoded_sha256": "3671ec421f703f4098c4a3efd0edc3186abb737bdde6caf2a67ddf3978fb416f",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 38886,
+        "tag": 10,
+        "encoded_sha256": "3671ec421f703f4098c4a3efd0edc3186abb737bdde6caf2a67ddf3978fb416f",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/artificial/aaa.txt.offset0000017136.bin",
+      "input_bytes": 65728,
+      "input_sha256": "d4fffea4829d1d8a7fba3dcceaddd14abdfab1b4d7afe5c39e3bb87b9489bda1",
+      "text": {
+        "encoded_bytes": 15,
+        "tag": 10,
+        "encoded_sha256": "22819642f9aebf299143498146450ceaca5fb9aad525b4831d0a6476d0bf4fd1",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 15,
+        "tag": 10,
+        "encoded_sha256": "22819642f9aebf299143498146450ceaca5fb9aad525b4831d0a6476d0bf4fd1",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/artificial/alphabet.txt.offset0000017136.bin",
+      "input_bytes": 65728,
+      "input_sha256": "20a304e31fe42f161f94f8c5701c1f136982458fdf05cd9b94dc33b75cbfbde3",
+      "text": {
+        "encoded_bytes": 35,
+        "tag": 10,
+        "encoded_sha256": "8c152fbca09689e185dc636d6fa6b683caf87e5851c9f018e6137c3fd83a523e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 35,
+        "tag": 10,
+        "encoded_sha256": "8c152fbca09689e185dc636d6fa6b683caf87e5851c9f018e6137c3fd83a523e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/artificial/random.txt.offset0000017136.bin",
+      "input_bytes": 65728,
+      "input_sha256": "0bc38e534b3bfb99f4d729567590cdf9378c7e5ed7bb1b0a55dcd475697ef89a",
+      "text": {
+        "encoded_bytes": 49319,
+        "tag": 10,
+        "encoded_sha256": "b866fb406fc122e51b55119f346892f8b5ab02c2f6b02b80806480fdb0791689",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 49319,
+        "tag": 10,
+        "encoded_sha256": "b866fb406fc122e51b55119f346892f8b5ab02c2f6b02b80806480fdb0791689",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "experiments/text_general/inputs/uniform_65728.bin",
+      "input_bytes": 65728,
+      "input_sha256": "a404c908dabf14b0f477e18a340eaf2da5b6b87da45d621fa426473b1d884e30",
+      "text": {
+        "encoded_bytes": 65729,
+        "tag": 0,
+        "encoded_sha256": "a55007478591ec3a529f4cbe21b3f66d5d23c74d67b13892da6e837d2d892b9e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 65729,
+        "tag": 0,
+        "encoded_sha256": "a55007478591ec3a529f4cbe21b3f66d5d23c74d67b13892da6e837d2d892b9e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/originals/artificial/a.txt",
+      "input_bytes": 1,
+      "input_sha256": "ca978112ca1bbdcafac231b39a23dc4da786eff8147c4e72b9807785afee48bb",
+      "text": {
+        "encoded_bytes": 2,
+        "tag": 0,
+        "encoded_sha256": "022a6979e6dab7aa5ae4c3e5e45f7e977112a7e63593820dbec1ec738a24f93c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 2,
+        "tag": 0,
+        "encoded_sha256": "022a6979e6dab7aa5ae4c3e5e45f7e977112a7e63593820dbec1ec738a24f93c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "experiments/text_general/inputs/all_bytes.bin",
+      "input_bytes": 256,
+      "input_sha256": "40aff2e9d2d8922e47afd4648e6967497158785fbd1da870e7110266bf944880",
+      "text": {
+        "encoded_bytes": 213,
+        "tag": 10,
+        "encoded_sha256": "776e58bf11d4ba96fcf8794ec3b797e24a2b87df94a974493c4fe193f9eadeea",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 213,
+        "tag": 10,
+        "encoded_sha256": "776e58bf11d4ba96fcf8794ec3b797e24a2b87df94a974493c4fe193f9eadeea",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "experiments/text_general/inputs/empty.bin",
+      "input_bytes": 0,
+      "input_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "text": {
+        "encoded_bytes": 1,
+        "tag": 0,
+        "encoded_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 1,
+        "tag": 0,
+        "encoded_sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "experiments/text_general/inputs/uniform_1mib.bin",
+      "input_bytes": 1048576,
+      "input_sha256": "e5a5d106640fe271b0a4ec346069d9438ee87781a3e93bc183ee1514a44e3fa7",
+      "text": {
+        "encoded_bytes": 1048577,
+        "tag": 0,
+        "encoded_sha256": "58fa38278ad0529e528cecbb553b5cb04d1c8b55de2999b3f3e7670f3b1032b0",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 1048577,
+        "tag": 0,
+        "encoded_sha256": "58fa38278ad0529e528cecbb553b5cb04d1c8b55de2999b3f3e7670f3b1032b0",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/kennedy.xls.offset0000482008.bin",
+      "input_bytes": 65728,
+      "input_sha256": "d181be5570e30bb00ae31e05cdf90feffc4587b0e492f29e47318a1d9b5275e1",
+      "text": {
+        "encoded_bytes": 4510,
+        "tag": 10,
+        "encoded_sha256": "9db937b3f007d61bbdac2906a682f869be16f58cccb689e0b6d75215a9b27db5",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 3682,
+        "tag": 5,
+        "encoded_sha256": "15d77cff0521259b3a4832e43bbc883f89e49ad5966dffcd8bde9aba31807ce1",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/large/E.coli.offset0002286481.bin",
+      "input_bytes": 65728,
+      "input_sha256": "44be5849207b6b328be354007cf0e70e9c0c516582d4b7b789f38a5d20c5ccd9",
+      "text": {
+        "encoded_bytes": 16371,
+        "tag": 10,
+        "encoded_sha256": "f590416b419bbb2a5c4800f05bbdea347d4aed57cc0269f48fa4ed573cac28a6",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 16371,
+        "tag": 10,
+        "encoded_sha256": "f590416b419bbb2a5c4800f05bbdea347d4aed57cc0269f48fa4ed573cac28a6",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/pizzachili_pitches/pitches.50MB.offset0026181536.bin",
+      "input_bytes": 65728,
+      "input_sha256": "c33562d95baa50b7beafa0efd82027fdc43ba7e061281f49e4b689079951d2ef",
+      "text": {
+        "encoded_bytes": 15121,
+        "tag": 10,
+        "encoded_sha256": "eac4be60f9b5c0578a10f5b63efa31f2b4ecc5e9bf24878982143a1505f7b5c7",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 15121,
+        "tag": 10,
+        "encoded_sha256": "eac4be60f9b5c0578a10f5b63efa31f2b4ecc5e9bf24878982143a1505f7b5c7",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/pizzachili_proteins/proteins.50MB.offset0026181536.bin",
+      "input_bytes": 65728,
+      "input_sha256": "5caa97cc7f4f949fd0603bc0997f7ded7cd14581a044f144f8dd7846bc038343",
+      "text": {
+        "encoded_bytes": 34276,
+        "tag": 10,
+        "encoded_sha256": "a1cd6f135ae336c1c0b46c4f8dbed4f65238d6243fc4038fb1ce98a8c71099c3",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 34276,
+        "tag": 10,
+        "encoded_sha256": "a1cd6f135ae336c1c0b46c4f8dbed4f65238d6243fc4038fb1ce98a8c71099c3",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/ooffice.offset0003043232.bin",
+      "input_bytes": 65728,
+      "input_sha256": "859e5a2161f95a11bfa5ef8dc6f7ed988fc8ecca33399d2333bdb1f9c2618d19",
+      "text": {
+        "encoded_bytes": 32942,
+        "tag": 10,
+        "encoded_sha256": "fdb66ab0aa4d6ceb8e798b3d09147db76360f431c0dcd8c1d1f38c8ff5789265",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 32346,
+        "tag": 5,
+        "encoded_sha256": "9a4e93626ed64f82f9769535a0bdb38f0a15d5e2e2210e84079725d75ba3eada",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/osdb.offset0005009978.bin",
+      "input_bytes": 65728,
+      "input_sha256": "3d367b7e769487c5b6feaf6aca30da3a23afa8d4a3f76854dbdaad523a1da55f",
+      "text": {
+        "encoded_bytes": 24543,
+        "tag": 10,
+        "encoded_sha256": "b905c05980faa68cafa10fabb0856a553fd150e20f00dc8cdecb1064e2f458e2",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 24543,
+        "tag": 10,
+        "encoded_sha256": "b905c05980faa68cafa10fabb0856a553fd150e20f00dc8cdecb1064e2f458e2",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/sao.offset0003593108.bin",
+      "input_bytes": 65728,
+      "input_sha256": "f172149d94d6ca2e7bc7e9cb9e0e2d8dbecd0da5cf331edb7ac018604c1f1e08",
+      "text": {
+        "encoded_bytes": 45978,
+        "tag": 10,
+        "encoded_sha256": "41fcb7da0c90910ea95222df6c66bd04856d20d21962b7c6439679e5cc4940ed",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 44946,
+        "tag": 5,
+        "encoded_sha256": "6f7a9aedcf16f45559b76c3a9709b48d9981c13951f432fbd6335cc768de61f8",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/originals/canterbury/sum",
+      "input_bytes": 38240,
+      "input_sha256": "ee5733cd76ecc2f9d8ff156adc3c02a7a851051dcf43a2d56ff4ee4ff606bdb3",
+      "text": {
+        "encoded_bytes": 10145,
+        "tag": 10,
+        "encoded_sha256": "e13a93f7995c454847e51ac90e75d4d86f48c2663cb6a6abb6c65a70faa09256",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 9396,
+        "tag": 5,
+        "encoded_sha256": "ec7c155aecd0e85abcba2854a08d9f891452a86a441d2c548c4193b2687f4200",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/project/large/E.coli.part0000.bin",
+      "input_bytes": 1048576,
+      "input_sha256": "ab724e675273a502635634000103b451198e344e41ad3cc44ed7351bb88b1076",
+      "text": {
+        "encoded_bytes": 258777,
+        "tag": 10,
+        "encoded_sha256": "7db4ed1233f814bc67197d64dfc423bb7cf29031cdfcbf5c07e7f2366ec45032",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 258777,
+        "tag": 10,
+        "encoded_sha256": "7db4ed1233f814bc67197d64dfc423bb7cf29031cdfcbf5c07e7f2366ec45032",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "text": {
+        "encoded_bytes": 20829,
+        "tag": 10,
+        "encoded_sha256": "9294c3c36285b30f878dbf8957572cd0f101bd84a5687e82264c01e203f3ece3",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 20829,
+        "tag": 10,
+        "encoded_sha256": "9294c3c36285b30f878dbf8957572cd0f101bd84a5687e82264c01e203f3ece3",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "text": {
+        "encoded_bytes": 18522,
+        "tag": 10,
+        "encoded_sha256": "fe8910d595cf846f1c3cc0c9a95ffe5e0a4727bea45da5dc5823e86c7e64dcf6",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 18522,
+        "tag": 10,
+        "encoded_sha256": "fe8910d595cf846f1c3cc0c9a95ffe5e0a4727bea45da5dc5823e86c7e64dcf6",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/enwik8/enwik8.offset0049967136.bin",
+      "input_bytes": 65728,
+      "input_sha256": "48bcf4bd8497e25483d7b403c872203a7061837c30d06035c0164fcd9bde187c",
+      "text": {
+        "encoded_bytes": 21017,
+        "tag": 10,
+        "encoded_sha256": "f15862d3f3056df5b00fa76266dd95fa3356469af883edd4517a7b274182588e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 21017,
+        "tag": 10,
+        "encoded_sha256": "f15862d3f3056df5b00fa76266dd95fa3356469af883edd4517a7b274182588e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/large/bible.txt.offset0001990832.bin",
+      "input_bytes": 65728,
+      "input_sha256": "10766cab4d357cef6758ec9a8df8abc71dab8ca4bdb0fb0b113a997b0ab3e7e8",
+      "text": {
+        "encoded_bytes": 19375,
+        "tag": 10,
+        "encoded_sha256": "fda19557ef32f5c91089b9803b0ba6df3e108480e52ef5ed2697b5896fe75d2a",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 19375,
+        "tag": 10,
+        "encoded_sha256": "fda19557ef32f5c91089b9803b0ba6df3e108480e52ef5ed2697b5896fe75d2a",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/large/world192.txt.offset0001203836.bin",
+      "input_bytes": 65728,
+      "input_sha256": "0b6820afb8a13947cf2ab1203604c1bd7cefa121a54851b7c5f812de1d2fc2ec",
+      "text": {
+        "encoded_bytes": 17513,
+        "tag": 10,
+        "encoded_sha256": "3fbd1f6d6c154349ac1916d14d987ccdd8828557e4b13446edca0b5a35422683",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 17513,
+        "tag": 10,
+        "encoded_sha256": "3fbd1f6d6c154349ac1916d14d987ccdd8828557e4b13446edca0b5a35422683",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/nci.offset0016743858.bin",
+      "input_bytes": 65728,
+      "input_sha256": "7b4fb0fa093d5e8705b27c5bc454509f03b2557a52d3e601752b999e8300f6cc",
+      "text": {
+        "encoded_bytes": 5118,
+        "tag": 10,
+        "encoded_sha256": "086e6c498a49eb01d6762dc6c4550fa2444960e21211b134a10dcfdbe8ea0eb5",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 5118,
+        "tag": 10,
+        "encoded_sha256": "086e6c498a49eb01d6762dc6c4550fa2444960e21211b134a10dcfdbe8ea0eb5",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/samba.offset0010770336.bin",
+      "input_bytes": 65728,
+      "input_sha256": "d8557bb21788f41aabc22afc3d9bfd905915a51bc7c79db20796e737da61bd95",
+      "text": {
+        "encoded_bytes": 5813,
+        "tag": 10,
+        "encoded_sha256": "a8d9244ed1bda7c94eb8dbc7620ff67fc513a4ecbfbea1354c814b5b5fc4b1bb",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 5413,
+        "tag": 5,
+        "encoded_sha256": "e511607232bda5d565a979e4a0ca1bb207705891b61b94cdf5361a1b7187c002",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/text8/text8.offset0049967136.bin",
+      "input_bytes": 65728,
+      "input_sha256": "0ca70378223c136bc8196030bc38c86163105e3581a194750880d1d1262fd771",
+      "text": {
+        "encoded_bytes": 18640,
+        "tag": 10,
+        "encoded_sha256": "732cc9ac94f86748666a17e071a0231e33357bf007d0bfcbf5f508d1dff63b86",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 18640,
+        "tag": 10,
+        "encoded_sha256": "732cc9ac94f86748666a17e071a0231e33357bf007d0bfcbf5f508d1dff63b86",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/originals/canterbury/cp.html",
+      "input_bytes": 24603,
+      "input_sha256": "e0cd21cef5b6c4069461e949be100080c3ce887de6f1dd8626c480528efaaf61",
+      "text": {
+        "encoded_bytes": 6895,
+        "tag": 10,
+        "encoded_sha256": "08a8649764b7bf7ca4c58b035858d4688973af8a1b1ea438bab9749eda074bf6",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 6895,
+        "tag": 10,
+        "encoded_sha256": "08a8649764b7bf7ca4c58b035858d4688973af8a1b1ea438bab9749eda074bf6",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/originals/canterbury/fields.c",
+      "input_bytes": 11150,
+      "input_sha256": "85d73e354cc50cec76cb5a50537cf8dc035f8cbb8480f9e1cbe2f7d6c23393c7",
+      "text": {
+        "encoded_bytes": 2718,
+        "tag": 10,
+        "encoded_sha256": "0c95b347cfb091b71131f51b5b45e4fa706f46e878477d5ababa2cc384c719de",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 2718,
+        "tag": 10,
+        "encoded_sha256": "0c95b347cfb091b71131f51b5b45e4fa706f46e878477d5ababa2cc384c719de",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/originals/canterbury/grammar.lsp",
+      "input_bytes": 3721,
+      "input_sha256": "1b0805dfc0ae706b35aac2bb4e15f02485efd24dda5dbd29de7b2f84d1a88c15",
+      "text": {
+        "encoded_bytes": 1125,
+        "tag": 10,
+        "encoded_sha256": "22a1c45edeadf00c024e83ff30b86e57a9672b2552858ed52427c1fca6303cc3",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 1125,
+        "tag": 10,
+        "encoded_sha256": "22a1c45edeadf00c024e83ff30b86e57a9672b2552858ed52427c1fca6303cc3",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/originals/canterbury/xargs.1",
+      "input_bytes": 4227,
+      "input_sha256": "c58aeb5d2d1e12751d47e7412b45784405fc30a5671b03d480fa05776e183619",
+      "text": {
+        "encoded_bytes": 1465,
+        "tag": 10,
+        "encoded_sha256": "66ad32cfe7f15d71ba99c469d060c65ae27552021b095ad96e98e2ac960bc7fb",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 1465,
+        "tag": 10,
+        "encoded_sha256": "66ad32cfe7f15d71ba99c469d060c65ae27552021b095ad96e98e2ac960bc7fb",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/project/enwik8/enwik8.part0000.bin",
+      "input_bytes": 1048576,
+      "input_sha256": "4fb5efa9f35df431737731bf3c8f38a467b69731940ff82a4ee0e218aae58834",
+      "text": {
+        "encoded_bytes": 293058,
+        "tag": 10,
+        "encoded_sha256": "2abdcb8a0b293c21aef0f74e02d1eb81eeefa045eb99a2f73d6dd2c11cbb5d91",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 293058,
+        "tag": 10,
+        "encoded_sha256": "2abdcb8a0b293c21aef0f74e02d1eb81eeefa045eb99a2f73d6dd2c11cbb5d91",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/project/large/bible.txt.part0000.bin",
+      "input_bytes": 1048576,
+      "input_sha256": "a096ed965b4f9b4d0312e227737fb67dfca32793bca9a085022a8de920e8c800",
+      "text": {
+        "encoded_bytes": 219432,
+        "tag": 10,
+        "encoded_sha256": "e1c5f68332d6d30db79b0f7b7923162f7a90502e1d837ba3d7c1da5fd0fd3956",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 219432,
+        "tag": 10,
+        "encoded_sha256": "e1c5f68332d6d30db79b0f7b7923162f7a90502e1d837ba3d7c1da5fd0fd3956",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/project/silesia/nci.part0000.bin",
+      "input_bytes": 1048576,
+      "input_sha256": "3d234780bf0ef1a8f13459589904c5f6b0abe8da8c3e2119f20201c6bea6010d",
+      "text": {
+        "encoded_bytes": 65460,
+        "tag": 10,
+        "encoded_sha256": "2230e66fe997cf9df2eaaa0127374db1508939530a172ab6a4ad704b8fb78bf9",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 65460,
+        "tag": 10,
+        "encoded_sha256": "2230e66fe997cf9df2eaaa0127374db1508939530a172ab6a4ad704b8fb78bf9",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/project/silesia/samba.part0000.bin",
+      "input_bytes": 1048576,
+      "input_sha256": "fa8147ca0ce5941901483e5cb608fed67c84e1832148ca2b94b6101908c838d0",
+      "text": {
+        "encoded_bytes": 282534,
+        "tag": 10,
+        "encoded_sha256": "f23f30cbba10b37eb461f9ab27de99e8b85da2c6cb0b8af7aecba2986579fa36",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 282534,
+        "tag": 10,
+        "encoded_sha256": "f23f30cbba10b37eb461f9ab27de99e8b85da2c6cb0b8af7aecba2986579fa36",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/calgary/geo.offset0000018336.bin",
+      "input_bytes": 65728,
+      "input_sha256": "613971d3bc0dfd420699bb945c3f5a2d63a6c6652603595da52080bfc847ea0b",
+      "text": {
+        "encoded_bytes": 34179,
+        "tag": 10,
+        "encoded_sha256": "86fd3ada425933b17d3439f9f081ef25b0bb5f32ba21f1674b353be41ad525bc",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 34179,
+        "tag": 10,
+        "encoded_sha256": "86fd3ada425933b17d3439f9f081ef25b0bb5f32ba21f1674b353be41ad525bc",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin",
+      "input_bytes": 65728,
+      "input_sha256": "b7a68b7eef3b7a111816e62f2c2872f5766cbda8b6cdecdcc77963187d59933f",
+      "text": {
+        "encoded_bytes": 15125,
+        "tag": 10,
+        "encoded_sha256": "0c5dde0ec81384ef571edfef246c4380b12f701dbde775c859aabef0398aa2c7",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 14231,
+        "tag": 5,
+        "encoded_sha256": "1f74c0276a9db8c8c9af7e02ecae23198719fa67aeb97b832606b17371afc019",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/calgary/pic.offset0000223744.bin",
+      "input_bytes": 65728,
+      "input_sha256": "66f3b9a2d5261da1743c71f85a1bf3d0cd9033e35395233d157decbea97976a3",
+      "text": {
+        "encoded_bytes": 2060,
+        "tag": 10,
+        "encoded_sha256": "9db910e279effa8b5b27d9a289378b1c1eccba8b17153d83a07f51880fc9bc4e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 2060,
+        "tag": 10,
+        "encoded_sha256": "9db910e279effa8b5b27d9a289378b1c1eccba8b17153d83a07f51880fc9bc4e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin",
+      "input_bytes": 65728,
+      "input_sha256": "35f085eaa358fa67eebd207707b259df3ccb2b7c3975a6071ba70f377d84bd89",
+      "text": {
+        "encoded_bytes": 26798,
+        "tag": 10,
+        "encoded_sha256": "016178c4b786dd51f6b7b08c7eadef9decf297d2c0da4377a5d59d5a5b36db9c",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 25749,
+        "tag": 5,
+        "encoded_sha256": "bad9c3f1e3c3348a5d9166ddd73414ae60cea1310cee7a6687f20002274cb26b",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/mr.offset0004952418.bin",
+      "input_bytes": 65728,
+      "input_sha256": "d0e4e5a8b98608e1eece55b5f4028650e9b78978d802aa6e330b1cef8676808d",
+      "text": {
+        "encoded_bytes": 23013,
+        "tag": 10,
+        "encoded_sha256": "4f5eea3e33f1d7b4250923e8413e5f8ce3f7d66c9ac9903402dee00cc71cd94e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 22429,
+        "tag": 5,
+        "encoded_sha256": "4079a79e917a65df36ca331772afe44a1a343211e983c18fb931514b89ea063b",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin",
+      "input_bytes": 65728,
+      "input_sha256": "00b19b9124be39c83426901e507d9008b0717fd045abf3caba55344be8609d23",
+      "text": {
+        "encoded_bytes": 17082,
+        "tag": 10,
+        "encoded_sha256": "07e4ec1c18abaa72e6191c91f381fa232e451873ec9e6c273f62c379c6dd342a",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 17043,
+        "tag": 5,
+        "encoded_sha256": "4ba313c1cb4773ebc80609de7aac847445cb0ab6e3f22cbd966b031cd8691e40",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin",
+      "input_bytes": 65728,
+      "input_sha256": "4377e68cf90d18c29ddde0e42682d9386d55527ed9fa60ab1a42e96b0a6e7ebe",
+      "text": {
+        "encoded_bytes": 37369,
+        "tag": 10,
+        "encoded_sha256": "898195a6fea1e53489fb354308d20ba45d2d574ad2f9ad273ab6e28eee3bf994",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 37208,
+        "tag": 5,
+        "encoded_sha256": "2b052735fe54623c61e40c75d66cc3195cc2b8defaf35452712be8283d4c9e29",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/originals/calgary/obj1",
+      "input_bytes": 21504,
+      "input_sha256": "8c06109caffd7e794516e4ed10095b0238ea8df63ed66840907cd4dd23e2cf72",
+      "text": {
+        "encoded_bytes": 9342,
+        "tag": 10,
+        "encoded_sha256": "f3ee39cd2f35569a5a30749de7d19dc52949c59c33990999645c6e087dd203e0",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 9342,
+        "tag": 10,
+        "encoded_sha256": "f3ee39cd2f35569a5a30749de7d19dc52949c59c33990999645c6e087dd203e0",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/project/silesia/mozilla.part0000.bin",
+      "input_bytes": 1048576,
+      "input_sha256": "d307112d2151eef3c035e308b0478e831f6039bdd9770bb753207b02e1fd579d",
+      "text": {
+        "encoded_bytes": 635611,
+        "tag": 10,
+        "encoded_sha256": "851d875055691cd015068e7b9148a09037bd8a33c1e2b5c57dbe380566d1ff91",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 635611,
+        "tag": 10,
+        "encoded_sha256": "851d875055691cd015068e7b9148a09037bd8a33c1e2b5c57dbe380566d1ff91",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/project/silesia/x-ray.part0000.bin",
+      "input_bytes": 1048576,
+      "input_sha256": "7d21ad3a7773607c966985ba5abc0919081a8237d76123af1b7a909bbadcc67f",
+      "text": {
+        "encoded_bytes": 578702,
+        "tag": 10,
+        "encoded_sha256": "5b65168448825b9d224dd27550778beb27ed79f4400989d569b9bb08dc2f4a4e",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 536561,
+        "tag": 5,
+        "encoded_sha256": "d79e22b73ca35a98e1cbd4585d194968c2341b2c3f0e04149e26fb693ac61f6a",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/calgary/bib.offset0000022766.bin",
+      "input_bytes": 65728,
+      "input_sha256": "f6982914de2a08e34a940400286f2786415350a9f4a8c1324284a5ab2fe4d0b9",
+      "text": {
+        "encoded_bytes": 17666,
+        "tag": 10,
+        "encoded_sha256": "559ebcbfb4e82d90a2ea4aeb9a7331e2d8a9ad5a214e2fd665c034eb74f758a5",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 17666,
+        "tag": 10,
+        "encoded_sha256": "559ebcbfb4e82d90a2ea4aeb9a7331e2d8a9ad5a214e2fd665c034eb74f758a5",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/calgary/book1.offset0000351521.bin",
+      "input_bytes": 65728,
+      "input_sha256": "9dac1c10073c5bf99651f4b13093b1b5eb6c7d141b661fbfbd64cd14f90a3edf",
+      "text": {
+        "encoded_bytes": 24368,
+        "tag": 10,
+        "encoded_sha256": "c53375020274d65b7d915efe25f9fdadb4df65c6431a95122b8d48de7424ecf5",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 24368,
+        "tag": 10,
+        "encoded_sha256": "c53375020274d65b7d915efe25f9fdadb4df65c6431a95122b8d48de7424ecf5",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/calgary/book2.offset0000272564.bin",
+      "input_bytes": 65728,
+      "input_sha256": "10617ce6f9d0808493a0f325e59708a864a22c7459891b526ab168682cba86b2",
+      "text": {
+        "encoded_bytes": 18265,
+        "tag": 10,
+        "encoded_sha256": "ca96425c8b905c6833fd892f355ccd26bfba1ea4ab89709ee77165185f238bcf",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 18265,
+        "tag": 10,
+        "encoded_sha256": "ca96425c8b905c6833fd892f355ccd26bfba1ea4ab89709ee77165185f238bcf",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/calgary/news.offset0000155690.bin",
+      "input_bytes": 65728,
+      "input_sha256": "a08578d433b1596ec0f9d4077fc9e629b8e348c92b6943a27a856ff282819e37",
+      "text": {
+        "encoded_bytes": 22129,
+        "tag": 10,
+        "encoded_sha256": "9a1cb7efd935d88bbe3f1a47c863e0c7f7c6b2eacb4668e982cb8e3e5e2acb88",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 22129,
+        "tag": 10,
+        "encoded_sha256": "9a1cb7efd935d88bbe3f1a47c863e0c7f7c6b2eacb4668e982cb8e3e5e2acb88",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin",
+      "input_bytes": 65728,
+      "input_sha256": "1db4f81d539ea908e9f2768660f8eb646f98ef58372c7b8836d8a3ff75447595",
+      "text": {
+        "encoded_bytes": 20048,
+        "tag": 10,
+        "encoded_sha256": "3773165973ceb9420d846025a4688378884ce5c30f64acfd2aed880e1b3437f2",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 20048,
+        "tag": 10,
+        "encoded_sha256": "3773165973ceb9420d846025a4688378884ce5c30f64acfd2aed880e1b3437f2",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/calgary/progl.offset0000002959.bin",
+      "input_bytes": 65728,
+      "input_sha256": "fd5f76dafd847df543902322a7f8ef53bbfdf82625749f7fdca0765c76225b85",
+      "text": {
+        "encoded_bytes": 13245,
+        "tag": 10,
+        "encoded_sha256": "b072e663a7a169fbc287897fab75bd4389201077861e324a262dabafba7a1c25",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 13245,
+        "tag": 10,
+        "encoded_sha256": "b072e663a7a169fbc287897fab75bd4389201077861e324a262dabafba7a1c25",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/calgary/trans.offset0000013983.bin",
+      "input_bytes": 65728,
+      "input_sha256": "b64df96a6900e5756d57fd81363d9bc2b842025d6378088ad3bd96826ef44c1c",
+      "text": {
+        "encoded_bytes": 10655,
+        "tag": 10,
+        "encoded_sha256": "e1a4f7a9671229b2aa24db8dcc4d299f617d3bc982e92dd8d3a9d7583918c4ad",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 10655,
+        "tag": 10,
+        "encoded_sha256": "e1a4f7a9671229b2aa24db8dcc4d299f617d3bc982e92dd8d3a9d7583918c4ad",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin",
+      "input_bytes": 65728,
+      "input_sha256": "8284c0ded9864b63acf647ed904382aea14b92763df453d88b19482b16d28d94",
+      "text": {
+        "encoded_bytes": 23600,
+        "tag": 10,
+        "encoded_sha256": "54a4e9029ffe13914d9faf8ac8d11d79f18490dd6ec5622a17190e1a04df7825",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 23600,
+        "tag": 10,
+        "encoded_sha256": "54a4e9029ffe13914d9faf8ac8d11d79f18490dd6ec5622a17190e1a04df7825",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin",
+      "input_bytes": 65728,
+      "input_sha256": "93c4b861c1bf0a09ee9c7f18befebe76212b2d7d2739149677cc5280b8338aa3",
+      "text": {
+        "encoded_bytes": 24143,
+        "tag": 10,
+        "encoded_sha256": "3c49b10a80e97a63687974f1c8da692ecfea806b3befcf3ad8054c2c6b5ea29a",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 24143,
+        "tag": 10,
+        "encoded_sha256": "3c49b10a80e97a63687974f1c8da692ecfea806b3befcf3ad8054c2c6b5ea29a",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin",
+      "input_bytes": 65728,
+      "input_sha256": "7be199968e069f37fe6cb75b23741c395188203a03f6c73493714db28bdc8dc2",
+      "text": {
+        "encoded_bytes": 8470,
+        "tag": 10,
+        "encoded_sha256": "5a322ab46d338a368767a67830774fc36ff9980047c0ebbb659dcbcc1f0f979a",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 8470,
+        "tag": 10,
+        "encoded_sha256": "5a322ab46d338a368767a67830774fc36ff9980047c0ebbb659dcbcc1f0f979a",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin",
+      "input_bytes": 65728,
+      "input_sha256": "3592f23a34cb80539b1447e5e00b4f91d416669ab24a702ed070820e987740ea",
+      "text": {
+        "encoded_bytes": 22759,
+        "tag": 10,
+        "encoded_sha256": "cbf46f096a1cde7e72c12022255885f15b8faaf8ab0e5f05a1d4abaaffed7dfe",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 22759,
+        "tag": 10,
+        "encoded_sha256": "cbf46f096a1cde7e72c12022255885f15b8faaf8ab0e5f05a1d4abaaffed7dfe",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/webster.offset0020696487.bin",
+      "input_bytes": 65728,
+      "input_sha256": "6d73e6d23ebe444c9d2088a7ce934c3bb39d043eb9b8e1c005a61bea68d6a3be",
+      "text": {
+        "encoded_bytes": 17608,
+        "tag": 10,
+        "encoded_sha256": "12b930846a95afc40ce457039801fed049097fdbdf8e1ca45c96f9ee7830fb40",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 17608,
+        "tag": 10,
+        "encoded_sha256": "12b930846a95afc40ce457039801fed049097fdbdf8e1ca45c96f9ee7830fb40",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/xml.offset0002639776.bin",
+      "input_bytes": 65728,
+      "input_sha256": "45548719ee45f94e3de4f5fad4b17a749d4c2d8900f55b4031e443786fcb893c",
+      "text": {
+        "encoded_bytes": 2260,
+        "tag": 10,
+        "encoded_sha256": "1cb9754a0d3b73c0e637c44854bd112080405fa4c5e0bc76731243a92c0e9f56",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 2260,
+        "tag": 10,
+        "encoded_sha256": "1cb9754a0d3b73c0e637c44854bd112080405fa4c5e0bc76731243a92c0e9f56",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/originals/calgary/paper1",
+      "input_bytes": 53161,
+      "input_sha256": "8d9c42d9fa58b5bce1a8b5fae3cc27c9eb7cc7a032bc12a633d44e816497e143",
+      "text": {
+        "encoded_bytes": 15458,
+        "tag": 10,
+        "encoded_sha256": "781d3f8e313414b1d9755e7821e53a5a53a48281b5c978787656de4797532056",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 15458,
+        "tag": 10,
+        "encoded_sha256": "781d3f8e313414b1d9755e7821e53a5a53a48281b5c978787656de4797532056",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/originals/calgary/progc",
+      "input_bytes": 39611,
+      "input_sha256": "151377a9d6aa9b7e872000269707a15e2b038c826340628e6f4d8b4db9ec3c19",
+      "text": {
+        "encoded_bytes": 11620,
+        "tag": 10,
+        "encoded_sha256": "7bf0de4c796c111fb545df0247d1be9cace012bb8abbbf0c10a5430c07cdaa80",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 11620,
+        "tag": 10,
+        "encoded_sha256": "7bf0de4c796c111fb545df0247d1be9cace012bb8abbbf0c10a5430c07cdaa80",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/originals/calgary/progp",
+      "input_bytes": 49379,
+      "input_sha256": "d0cd70ab5f7381a8584b25fa73b3608571a17ee1042cc5c546f63b904614d1bc",
+      "text": {
+        "encoded_bytes": 9881,
+        "tag": 10,
+        "encoded_sha256": "c31bf1f652b3a6be155862f636fd3ab27e2dfd4e3d308f16ce5b701699fd7f9b",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 9881,
+        "tag": 10,
+        "encoded_sha256": "c31bf1f652b3a6be155862f636fd3ab27e2dfd4e3d308f16ce5b701699fd7f9b",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/project/silesia/dickens.part0000.bin",
+      "input_bytes": 1048576,
+      "input_sha256": "afd479dd0e0339643530bf4ee3d10423265c515a06e7994bbe26ccba39aea9ab",
+      "text": {
+        "encoded_bytes": 305266,
+        "tag": 10,
+        "encoded_sha256": "8c4c05847117a1da3180e8c54c3f0f29683ae0eeabccbe9fd62be995baec23bb",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 305266,
+        "tag": 10,
+        "encoded_sha256": "8c4c05847117a1da3180e8c54c3f0f29683ae0eeabccbe9fd62be995baec23bb",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/project/silesia/webster.part0000.bin",
+      "input_bytes": 1048576,
+      "input_sha256": "2e22bff2997b86befa1165366bd320c9535882009e4d5cd7c838542edf13baf2",
+      "text": {
+        "encoded_bytes": 239315,
+        "tag": 10,
+        "encoded_sha256": "e85d8fbce3e099f1dccdbd91c4f71646ba52b3ced4eebf44a556002ef48da9ee",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 239315,
+        "tag": 10,
+        "encoded_sha256": "e85d8fbce3e099f1dccdbd91c4f71646ba52b3ced4eebf44a556002ef48da9ee",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    },
+    {
+      "path": "data/benchmarks/project/silesia/xml.part0000.bin",
+      "input_bytes": 1048576,
+      "input_sha256": "f0e6a94c2cda4d451675ced3fb34ddc6a9186a210df053eee123905f7119c1af",
+      "text": {
+        "encoded_bytes": 119728,
+        "tag": 10,
+        "encoded_sha256": "4a865b1322f4ef5dbbad7582b3c8b766012e3c06af48699354c0e9cd575f54ec",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      },
+      "general": {
+        "encoded_bytes": 119728,
+        "tag": 10,
+        "encoded_sha256": "4a865b1322f4ef5dbbad7582b3c8b766012e3c06af48699354c0e9cd575f54ec",
+        "deterministic": true,
+        "expansion_bound": true,
+        "roundtrip": true,
+        "fresh_process_roundtrip": true,
+        "matches_recorded_size_and_hash": true
+      }
+    }
+  ],
+  "api_checks": [
+    {
+      "check": "text_rejects_oversize",
+      "passed": true
+    },
+    {
+      "check": "general_rejects_oversize",
+      "passed": true
+    },
+    {
+      "check": "decoder_rejects_missing_tag",
+      "passed": true
+    },
+    {
+      "check": "decoder_rejects_unknown_tag",
+      "passed": true
+    }
+  ],
+  "property_input_count": 76,
+  "matrix_input_count": 66,
+  "fresh_process_checks": 284,
+  "finished_utc": "2026-12-14T13:53:30.828331+00:00"
+}

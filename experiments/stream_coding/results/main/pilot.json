@@ -1,0 +1,4452 @@
+{
+  "scope": "Two development-only samples; pre-run format/cost/entropy diagnostic. Not main measurements.",
+  "source_sha256": {
+    "stream_codec.py": "edc74685eb795ca64c412573fd33b2ca632c4c0a98e1d904ed215ad0eeb07c17",
+    "legacy.py": "7a30fd2e509733e3cfc4301068f48c8c89a9141fd0d348b5f0a55ddf36a0dab0",
+    "model_headers.py": "812961361f62f758b7bfab253d8189fdf4bb83c4d2430912f8e28349fdc4e2ba",
+    "probability.py": "4852cc1dceb2aaf46a57b181798527693c4624993309e4740080df7ab6cbefc9",
+    "arithmetic.py": "a47a869c48aa7f71945a850cc87556d5d84f9e5d4bb1cc15eec65282c6fe37fa",
+    "rans.py": "86a42e58aacc2f8cb82556fe1739e3ce66c7e99bb5e61e2581a5d79eacdc80ea",
+    "layouts.py": "efce34a1587ebbada7bfdcc0fff2374bfe9f00d89717785ca20778eabbd1d8b2",
+    "variants.py": "a875383b41e99e0b4e0b1088450f5542f1d51ef7c85dbca05c2bb9035d3b2024",
+    "adaptive.py": "b6d73e33cbf4cbfed2ad1c8dad4f81d9bbf7e044490eb14e3ef61adb837a972d",
+    "worker.py": "1d155ea439b35ea61038a9938359825b47638ebb75e558d21588d00827ea3ea8",
+    "check_codec.py": "f7ffb31009e352ea5b08d6472dcb98edb40dafb565529fc9a5a33f290e7725d4"
+  },
+  "measurements": [
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "legacy_selected",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24552,
+      "native_bytes": 24552,
+      "header_bytes": 161,
+      "encode_ms": 94.40111299954879,
+      "decode_ms": 18.049985001198365,
+      "components": []
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "combined_huffman",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24582,
+      "native_bytes": 24582,
+      "header_bytes": 189,
+      "encode_ms": 107.85544300051697,
+      "decode_ms": 62.88876600046933,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "huffman",
+          "alphabet": 257,
+          "symbols": 12912,
+          "used_symbols": 39,
+          "model_raw_bytes": 52,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5428,
+          "exact_data_bits": 43419,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 52,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5428,
+              "local_complete_bytes": 5486
+            }
+          ],
+          "empirical_entropy_bits": 43192.76793282058,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 88,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2273,
+          "exact_data_bits": 18180,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 88,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2273,
+              "local_complete_bytes": 2367
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "huffman",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 17,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3882,
+          "exact_data_bits": 31051,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 17,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3882,
+              "local_complete_bytes": 3905
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "combined_arithmetic",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24527,
+      "native_bytes": 24527,
+      "header_bytes": 215,
+      "encode_ms": 132.79234399851703,
+      "decode_ms": 83.81581600042409,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "arithmetic",
+          "alphabet": 257,
+          "symbols": 12912,
+          "used_symbols": 39,
+          "model_raw_bytes": 60,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5407,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 60,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5407,
+              "local_complete_bytes": 5473
+            }
+          ],
+          "empirical_entropy_bits": 43192.76793282058,
+          "normalized_cross_entropy_bits": 43218.831293681265
+        },
+        {
+          "stream": "literal",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 97,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2260,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 97,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2260,
+              "local_complete_bytes": 2363
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": 18044.15377732639
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "arithmetic",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3835,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3835,
+              "local_complete_bytes": 3867
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": 30647.870754420623
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "combined_rans",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24524,
+      "native_bytes": 24524,
+      "header_bytes": 215,
+      "encode_ms": 112.81040699941514,
+      "decode_ms": 54.89613999998255,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "rans",
+          "alphabet": 257,
+          "symbols": 12912,
+          "used_symbols": 39,
+          "model_raw_bytes": 60,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5406,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 60,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5406,
+              "local_complete_bytes": 5472
+            }
+          ],
+          "empirical_entropy_bits": 43192.76793282058,
+          "normalized_cross_entropy_bits": 43218.831293681265
+        },
+        {
+          "stream": "literal",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 97,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2259,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 97,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2259,
+              "local_complete_bytes": 2362
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": 18044.15377732639
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "rans",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3834,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3834,
+              "local_complete_bytes": 3866
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": 30647.870754420623
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "split_huffman",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24893,
+      "native_bytes": 24893,
+      "header_bytes": 196,
+      "encode_ms": 119.37206199945649,
+      "decode_ms": 70.70953299989924,
+      "components": [
+        {
+          "stream": "kind",
+          "coder": "huffman",
+          "alphabet": 2,
+          "symbols": 12912,
+          "used_symbols": 2,
+          "model_raw_bytes": 2,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1614,
+          "exact_data_bits": 12912,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 2,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1614,
+              "local_complete_bytes": 1622
+            }
+          ],
+          "empirical_entropy_bits": 10655.10087823676,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "length",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 9568,
+          "used_symbols": 38,
+          "model_raw_bytes": 51,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 4118,
+          "exact_data_bits": 32942,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 51,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 4118,
+              "local_complete_bytes": 4175
+            }
+          ],
+          "empirical_entropy_bits": 32537.667054583817,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 88,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2273,
+          "exact_data_bits": 18180,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 88,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2273,
+              "local_complete_bytes": 2367
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "huffman",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 17,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3882,
+          "exact_data_bits": 31051,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 17,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3882,
+              "local_complete_bytes": 3905
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "split_arithmetic",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24539,
+      "native_bytes": 24539,
+      "header_bytes": 224,
+      "encode_ms": 137.51392700032739,
+      "decode_ms": 95.3512590003811,
+      "components": [
+        {
+          "stream": "kind",
+          "coder": "arithmetic",
+          "alphabet": 2,
+          "symbols": 12912,
+          "used_symbols": 2,
+          "model_raw_bytes": 4,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1336,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 4,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1336,
+              "local_complete_bytes": 1346
+            }
+          ],
+          "empirical_entropy_bits": 10655.10087823676,
+          "normalized_cross_entropy_bits": 10655.100996244375
+        },
+        {
+          "stream": "length",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 9568,
+          "used_symbols": 38,
+          "model_raw_bytes": 59,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 4074,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 59,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 4074,
+              "local_complete_bytes": 4139
+            }
+          ],
+          "empirical_entropy_bits": 32537.667054583817,
+          "normalized_cross_entropy_bits": 32559.338217261055
+        },
+        {
+          "stream": "literal",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 97,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2260,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 97,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2260,
+              "local_complete_bytes": 2363
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": 18044.15377732639
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "arithmetic",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3835,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3835,
+              "local_complete_bytes": 3867
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": 30647.870754420623
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "split_rans",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24535,
+      "native_bytes": 24535,
+      "header_bytes": 224,
+      "encode_ms": 110.61574199993629,
+      "decode_ms": 54.82586799917044,
+      "components": [
+        {
+          "stream": "kind",
+          "coder": "rans",
+          "alphabet": 2,
+          "symbols": 12912,
+          "used_symbols": 2,
+          "model_raw_bytes": 4,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1335,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 4,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1335,
+              "local_complete_bytes": 1345
+            }
+          ],
+          "empirical_entropy_bits": 10655.10087823676,
+          "normalized_cross_entropy_bits": 10655.100996244375
+        },
+        {
+          "stream": "length",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 9568,
+          "used_symbols": 38,
+          "model_raw_bytes": 59,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 4073,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 59,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 4073,
+              "local_complete_bytes": 4138
+            }
+          ],
+          "empirical_entropy_bits": 32537.667054583817,
+          "normalized_cross_entropy_bits": 32559.338217261055
+        },
+        {
+          "stream": "literal",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 97,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2259,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 97,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2259,
+              "local_complete_bytes": 2362
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": 18044.15377732639
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "rans",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3834,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3834,
+              "local_complete_bytes": 3866
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": 30647.870754420623
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "sequence_huffman",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 25059,
+      "native_bytes": 25059,
+      "header_bytes": 208,
+      "encode_ms": 119.21277200053737,
+      "decode_ms": 65.28746199910529,
+      "components": [
+        {
+          "stream": "run_slot",
+          "coder": "huffman",
+          "alphabet": 21,
+          "symbols": 9569,
+          "used_symbols": 6,
+          "model_raw_bytes": 8,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1482,
+          "exact_data_bits": 11850,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 8,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1482,
+              "local_complete_bytes": 1496
+            }
+          ],
+          "empirical_entropy_bits": 8333.3168141579,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "run_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 2284,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 286,
+          "exact_data_bits": 2284,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 286,
+              "local_complete_bytes": 292
+            }
+          ],
+          "empirical_entropy_bits": 1696.142649452831,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 88,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2273,
+          "exact_data_bits": 18180,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 88,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2273,
+              "local_complete_bytes": 2367
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "length",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 9568,
+          "used_symbols": 38,
+          "model_raw_bytes": 51,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 4118,
+          "exact_data_bits": 32942,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 51,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 4118,
+              "local_complete_bytes": 4175
+            }
+          ],
+          "empirical_entropy_bits": 32537.667054583817,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "huffman",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 17,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3882,
+          "exact_data_bits": 31051,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 17,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3882,
+              "local_complete_bytes": 3905
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "sequence_arithmetic",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24547,
+      "native_bytes": 24547,
+      "header_bytes": 236,
+      "encode_ms": 132.19306799874175,
+      "decode_ms": 90.59794899985718,
+      "components": [
+        {
+          "stream": "run_slot",
+          "coder": "arithmetic",
+          "alphabet": 21,
+          "symbols": 9569,
+          "used_symbols": 6,
+          "model_raw_bytes": 10,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1046,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 10,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1046,
+              "local_complete_bytes": 1062
+            }
+          ],
+          "empirical_entropy_bits": 8333.3168141579,
+          "normalized_cross_entropy_bits": 8335.205446295038
+        },
+        {
+          "stream": "run_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 2284,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 286,
+          "exact_data_bits": 2284,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 286,
+              "local_complete_bytes": 292
+            }
+          ],
+          "empirical_entropy_bits": 1696.142649452831,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 97,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2260,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 97,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2260,
+              "local_complete_bytes": 2363
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": 18044.15377732639
+        },
+        {
+          "stream": "length",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 9568,
+          "used_symbols": 38,
+          "model_raw_bytes": 59,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 4074,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 59,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 4074,
+              "local_complete_bytes": 4139
+            }
+          ],
+          "empirical_entropy_bits": 32537.667054583817,
+          "normalized_cross_entropy_bits": 32559.338217261055
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "arithmetic",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3835,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3835,
+              "local_complete_bytes": 3867
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": 30647.870754420623
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "sequence_rans",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24543,
+      "native_bytes": 24543,
+      "header_bytes": 236,
+      "encode_ms": 112.60870399928535,
+      "decode_ms": 56.86550000064017,
+      "components": [
+        {
+          "stream": "run_slot",
+          "coder": "rans",
+          "alphabet": 21,
+          "symbols": 9569,
+          "used_symbols": 6,
+          "model_raw_bytes": 10,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1045,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 10,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1045,
+              "local_complete_bytes": 1061
+            }
+          ],
+          "empirical_entropy_bits": 8333.3168141579,
+          "normalized_cross_entropy_bits": 8335.205446295038
+        },
+        {
+          "stream": "run_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 2284,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 286,
+          "exact_data_bits": 2284,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 286,
+              "local_complete_bytes": 292
+            }
+          ],
+          "empirical_entropy_bits": 1696.142649452831,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 97,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2259,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 97,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2259,
+              "local_complete_bytes": 2362
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": 18044.15377732639
+        },
+        {
+          "stream": "length",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 9568,
+          "used_symbols": 38,
+          "model_raw_bytes": 59,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 4073,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 59,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 4073,
+              "local_complete_bytes": 4138
+            }
+          ],
+          "empirical_entropy_bits": 32537.667054583817,
+          "normalized_cross_entropy_bits": 32559.338217261055
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "rans",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3834,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3834,
+              "local_complete_bytes": 3866
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": 30647.870754420623
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "combined_only_token_arithmetic",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24569,
+      "native_bytes": 24569,
+      "header_bytes": 197,
+      "encode_ms": 126.26759999875503,
+      "decode_ms": 73.4476640009234,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "arithmetic",
+          "alphabet": 257,
+          "symbols": 12912,
+          "used_symbols": 39,
+          "model_raw_bytes": 60,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5407,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 60,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5407,
+              "local_complete_bytes": 5473
+            }
+          ],
+          "empirical_entropy_bits": 43192.76793282058,
+          "normalized_cross_entropy_bits": 43218.831293681265
+        },
+        {
+          "stream": "literal",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 88,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2273,
+          "exact_data_bits": 18180,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 88,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2273,
+              "local_complete_bytes": 2367
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "huffman",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 17,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3882,
+          "exact_data_bits": 31051,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 17,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3882,
+              "local_complete_bytes": 3905
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "combined_only_literal_arithmetic",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24578,
+      "native_bytes": 24578,
+      "header_bytes": 198,
+      "encode_ms": 117.41372799951932,
+      "decode_ms": 66.40033000076073,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "huffman",
+          "alphabet": 257,
+          "symbols": 12912,
+          "used_symbols": 39,
+          "model_raw_bytes": 52,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5428,
+          "exact_data_bits": 43419,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 52,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5428,
+              "local_complete_bytes": 5486
+            }
+          ],
+          "empirical_entropy_bits": 43192.76793282058,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 97,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2260,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 97,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2260,
+              "local_complete_bytes": 2363
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": 18044.15377732639
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "huffman",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 17,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3882,
+          "exact_data_bits": 31051,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 17,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3882,
+              "local_complete_bytes": 3905
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "combined_only_dist_slot_arithmetic",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24544,
+      "native_bytes": 24544,
+      "header_bytes": 198,
+      "encode_ms": 119.05226800081437,
+      "decode_ms": 74.33520199992927,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "huffman",
+          "alphabet": 257,
+          "symbols": 12912,
+          "used_symbols": 39,
+          "model_raw_bytes": 52,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5428,
+          "exact_data_bits": 43419,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 52,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5428,
+              "local_complete_bytes": 5486
+            }
+          ],
+          "empirical_entropy_bits": 43192.76793282058,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 88,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2273,
+          "exact_data_bits": 18180,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 88,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2273,
+              "local_complete_bytes": 2367
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "arithmetic",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3835,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3835,
+              "local_complete_bytes": 3867
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": 30647.870754420623
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "combined_only_token_rans",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24568,
+      "native_bytes": 24568,
+      "header_bytes": 197,
+      "encode_ms": 113.51346499941428,
+      "decode_ms": 60.352557000442175,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "rans",
+          "alphabet": 257,
+          "symbols": 12912,
+          "used_symbols": 39,
+          "model_raw_bytes": 60,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5406,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 60,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5406,
+              "local_complete_bytes": 5472
+            }
+          ],
+          "empirical_entropy_bits": 43192.76793282058,
+          "normalized_cross_entropy_bits": 43218.831293681265
+        },
+        {
+          "stream": "literal",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 88,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2273,
+          "exact_data_bits": 18180,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 88,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2273,
+              "local_complete_bytes": 2367
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "huffman",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 17,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3882,
+          "exact_data_bits": 31051,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 17,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3882,
+              "local_complete_bytes": 3905
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "combined_only_literal_rans",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24577,
+      "native_bytes": 24577,
+      "header_bytes": 198,
+      "encode_ms": 115.52112800018222,
+      "decode_ms": 60.24325699945621,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "huffman",
+          "alphabet": 257,
+          "symbols": 12912,
+          "used_symbols": 39,
+          "model_raw_bytes": 52,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5428,
+          "exact_data_bits": 43419,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 52,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5428,
+              "local_complete_bytes": 5486
+            }
+          ],
+          "empirical_entropy_bits": 43192.76793282058,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 97,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2259,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 97,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2259,
+              "local_complete_bytes": 2362
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": 18044.15377732639
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "huffman",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 17,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3882,
+          "exact_data_bits": 31051,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 17,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3882,
+              "local_complete_bytes": 3905
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "combined_only_dist_slot_rans",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24543,
+      "native_bytes": 24543,
+      "header_bytes": 198,
+      "encode_ms": 115.01899600079923,
+      "decode_ms": 59.80319599984796,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "huffman",
+          "alphabet": 257,
+          "symbols": 12912,
+          "used_symbols": 39,
+          "model_raw_bytes": 52,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5428,
+          "exact_data_bits": 43419,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 52,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5428,
+              "local_complete_bytes": 5486
+            }
+          ],
+          "empirical_entropy_bits": 43192.76793282058,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 88,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2273,
+          "exact_data_bits": 18180,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 88,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2273,
+              "local_complete_bytes": 2367
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "rans",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3834,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3834,
+              "local_complete_bytes": 3866
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": 30647.870754420623
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "combined_rans_literal_adaptive0",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24562,
+      "native_bytes": 24562,
+      "header_bytes": 117,
+      "encode_ms": 121.0885779983073,
+      "decode_ms": 65.4639930016856,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "rans",
+          "alphabet": 257,
+          "symbols": 12912,
+          "used_symbols": 39,
+          "model_raw_bytes": 60,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5406,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 60,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5406,
+              "local_complete_bytes": 5472
+            }
+          ],
+          "empirical_entropy_bits": 43192.76793282058,
+          "normalized_cross_entropy_bits": 43218.831293681265
+        },
+        {
+          "stream": "literal",
+          "coder": "adaptive0",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2395,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "adaptive0",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2395,
+              "local_complete_bytes": 2401
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "rans",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3834,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3834,
+              "local_complete_bytes": 3866
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": 30647.870754420623
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "combined_rans_literal_adaptive16",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24497,
+      "native_bytes": 24497,
+      "header_bytes": 117,
+      "encode_ms": 123.190460000842,
+      "decode_ms": 67.42127199868264,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "rans",
+          "alphabet": 257,
+          "symbols": 12912,
+          "used_symbols": 39,
+          "model_raw_bytes": 60,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5406,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 60,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5406,
+              "local_complete_bytes": 5472
+            }
+          ],
+          "empirical_entropy_bits": 43192.76793282058,
+          "normalized_cross_entropy_bits": 43218.831293681265
+        },
+        {
+          "stream": "literal",
+          "coder": "adaptive16",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2330,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "adaptive16",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2330,
+              "local_complete_bytes": 2336
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "rans",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3834,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3834,
+              "local_complete_bytes": 3866
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": 30647.870754420623
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12810,
+          "exact_data_bits": 102475,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12810,
+              "local_complete_bytes": 12817
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "sequence_all_arithmetic",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24484,
+      "native_bytes": 24484,
+      "header_bytes": 244,
+      "encode_ms": 175.89292400043632,
+      "decode_ms": 140.72883300104877,
+      "components": [
+        {
+          "stream": "run_slot",
+          "coder": "arithmetic",
+          "alphabet": 21,
+          "symbols": 9569,
+          "used_symbols": 6,
+          "model_raw_bytes": 10,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1046,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 10,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1046,
+              "local_complete_bytes": 1062
+            }
+          ],
+          "empirical_entropy_bits": 8333.3168141579,
+          "normalized_cross_entropy_bits": 8335.205446295038
+        },
+        {
+          "stream": "run_low",
+          "coder": "arithmetic",
+          "alphabet": 2,
+          "symbols": 2284,
+          "used_symbols": 2,
+          "model_raw_bytes": 4,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 216,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 4,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 216,
+              "local_complete_bytes": 226
+            }
+          ],
+          "empirical_entropy_bits": 1696.142649452831,
+          "normalized_cross_entropy_bits": 1696.1427444415908
+        },
+        {
+          "stream": "literal",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 97,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2260,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 97,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2260,
+              "local_complete_bytes": 2363
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": 18044.15377732639
+        },
+        {
+          "stream": "length",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 9568,
+          "used_symbols": 38,
+          "model_raw_bytes": 59,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 4074,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 59,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 4074,
+              "local_complete_bytes": 4139
+            }
+          ],
+          "empirical_entropy_bits": 32537.667054583817,
+          "normalized_cross_entropy_bits": 32559.338217261055
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "arithmetic",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3835,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3835,
+              "local_complete_bytes": 3867
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": 30647.870754420623
+        },
+        {
+          "stream": "dist_low",
+          "coder": "arithmetic",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 4,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12809,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 4,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12809,
+              "local_complete_bytes": 12820
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": 102433.80764529045
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "variant": "sequence_all_rans",
+      "input_bytes": 65728,
+      "input_sha256": "de36fb5ccd3b40a025055ce210a5ed3e35f24d8605baeaf52997a921c4bf6d5e",
+      "bytes": 24479,
+      "native_bytes": 24479,
+      "header_bytes": 244,
+      "encode_ms": 118.91504500090377,
+      "decode_ms": 51.611486000183504,
+      "components": [
+        {
+          "stream": "run_slot",
+          "coder": "rans",
+          "alphabet": 21,
+          "symbols": 9569,
+          "used_symbols": 6,
+          "model_raw_bytes": 10,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1045,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 10,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1045,
+              "local_complete_bytes": 1061
+            }
+          ],
+          "empirical_entropy_bits": 8333.3168141579,
+          "normalized_cross_entropy_bits": 8335.205446295038
+        },
+        {
+          "stream": "run_low",
+          "coder": "rans",
+          "alphabet": 2,
+          "symbols": 2284,
+          "used_symbols": 2,
+          "model_raw_bytes": 4,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 216,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 4,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 216,
+              "local_complete_bytes": 226
+            }
+          ],
+          "empirical_entropy_bits": 1696.142649452831,
+          "normalized_cross_entropy_bits": 1696.1427444415908
+        },
+        {
+          "stream": "literal",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 3344,
+          "used_symbols": 67,
+          "model_raw_bytes": 97,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2259,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 97,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2259,
+              "local_complete_bytes": 2362
+            }
+          ],
+          "empirical_entropy_bits": 18042.43870609928,
+          "normalized_cross_entropy_bits": 18044.15377732639
+        },
+        {
+          "stream": "length",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 9568,
+          "used_symbols": 38,
+          "model_raw_bytes": 59,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 4073,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 59,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 4073,
+              "local_complete_bytes": 4138
+            }
+          ],
+          "empirical_entropy_bits": 32537.667054583817,
+          "normalized_cross_entropy_bits": 32559.338217261055
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "rans",
+          "alphabet": 20,
+          "symbols": 9568,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3834,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3834,
+              "local_complete_bytes": 3866
+            }
+          ],
+          "empirical_entropy_bits": 30645.67709350224,
+          "normalized_cross_entropy_bits": 30647.870754420623
+        },
+        {
+          "stream": "dist_low",
+          "coder": "rans",
+          "alphabet": 2,
+          "symbols": 102475,
+          "used_symbols": 2,
+          "model_raw_bytes": 4,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12808,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 4,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12808,
+              "local_complete_bytes": 12819
+            }
+          ],
+          "empirical_entropy_bits": 102433.8055514137,
+          "normalized_cross_entropy_bits": 102433.80764529045
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "legacy_selected",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23502,
+      "native_bytes": 23502,
+      "header_bytes": 203,
+      "encode_ms": 86.05993099990883,
+      "decode_ms": 17.134712999904878,
+      "components": []
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "combined_huffman",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23531,
+      "native_bytes": 23531,
+      "header_bytes": 231,
+      "encode_ms": 103.58867099967028,
+      "decode_ms": 59.76982500033046,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "huffman",
+          "alphabet": 257,
+          "symbols": 12396,
+          "used_symbols": 51,
+          "model_raw_bytes": 77,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5273,
+          "exact_data_bits": 42178,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 77,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5273,
+              "local_complete_bytes": 5356
+            }
+          ],
+          "empirical_entropy_bits": 41903.607126235525,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 105,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2282,
+          "exact_data_bits": 18256,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 105,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2282,
+              "local_complete_bytes": 2393
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "huffman",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 17,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3700,
+          "exact_data_bits": 29597,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 17,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3700,
+              "local_complete_bytes": 3723
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "combined_arithmetic",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23486,
+      "native_bytes": 23486,
+      "header_bytes": 260,
+      "encode_ms": 130.53760700131534,
+      "decode_ms": 84.77860299899476,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "arithmetic",
+          "alphabet": 257,
+          "symbols": 12396,
+          "used_symbols": 51,
+          "model_raw_bytes": 86,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5248,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 86,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5248,
+              "local_complete_bytes": 5340
+            }
+          ],
+          "empirical_entropy_bits": 41903.607126235525,
+          "normalized_cross_entropy_bits": 41953.160272595625
+        },
+        {
+          "stream": "literal",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 116,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2273,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 116,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2273,
+              "local_complete_bytes": 2395
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": 18148.879632981378
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "arithmetic",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3660,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3660,
+              "local_complete_bytes": 3692
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": 29247.52525518389
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "combined_rans",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23484,
+      "native_bytes": 23484,
+      "header_bytes": 260,
+      "encode_ms": 105.46771199915383,
+      "decode_ms": 51.62311200001568,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "rans",
+          "alphabet": 257,
+          "symbols": 12396,
+          "used_symbols": 51,
+          "model_raw_bytes": 86,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5248,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 86,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5248,
+              "local_complete_bytes": 5340
+            }
+          ],
+          "empirical_entropy_bits": 41903.607126235525,
+          "normalized_cross_entropy_bits": 41953.160272595625
+        },
+        {
+          "stream": "literal",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 116,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2272,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 116,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2272,
+              "local_complete_bytes": 2394
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": 18148.879632981378
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "rans",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3659,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3659,
+              "local_complete_bytes": 3691
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": 29247.52525518389
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "split_huffman",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23806,
+      "native_bytes": 23806,
+      "header_bytes": 238,
+      "encode_ms": 108.31658499955665,
+      "decode_ms": 65.53195900050923,
+      "components": [
+        {
+          "stream": "kind",
+          "coder": "huffman",
+          "alphabet": 2,
+          "symbols": 12396,
+          "used_symbols": 2,
+          "model_raw_bytes": 2,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1550,
+          "exact_data_bits": 12396,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 2,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1550,
+              "local_complete_bytes": 1558
+            }
+          ],
+          "empirical_entropy_bits": 10407.876529801735,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "length",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 9065,
+          "used_symbols": 50,
+          "model_raw_bytes": 76,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3991,
+          "exact_data_bits": 31925,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 76,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3991,
+              "local_complete_bytes": 4073
+            }
+          ],
+          "empirical_entropy_bits": 31495.730596433794,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 105,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2282,
+          "exact_data_bits": 18256,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 105,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2282,
+              "local_complete_bytes": 2393
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "huffman",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 17,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3700,
+          "exact_data_bits": 29597,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 17,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3700,
+              "local_complete_bytes": 3723
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "split_arithmetic",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23498,
+      "native_bytes": 23498,
+      "header_bytes": 269,
+      "encode_ms": 128.25644700023986,
+      "decode_ms": 85.82589500110771,
+      "components": [
+        {
+          "stream": "kind",
+          "coder": "arithmetic",
+          "alphabet": 2,
+          "symbols": 12396,
+          "used_symbols": 2,
+          "model_raw_bytes": 4,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1305,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 4,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1305,
+              "local_complete_bytes": 1315
+            }
+          ],
+          "empirical_entropy_bits": 10407.876529801735,
+          "normalized_cross_entropy_bits": 10407.876844092805
+        },
+        {
+          "stream": "length",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 9065,
+          "used_symbols": 50,
+          "model_raw_bytes": 85,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3946,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 85,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3946,
+              "local_complete_bytes": 4037
+            }
+          ],
+          "empirical_entropy_bits": 31495.730596433794,
+          "normalized_cross_entropy_bits": 31530.27119416577
+        },
+        {
+          "stream": "literal",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 116,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2273,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 116,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2273,
+              "local_complete_bytes": 2395
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": 18148.879632981378
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "arithmetic",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3660,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3660,
+              "local_complete_bytes": 3692
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": 29247.52525518389
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "split_rans",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23494,
+      "native_bytes": 23494,
+      "header_bytes": 269,
+      "encode_ms": 105.38249999990512,
+      "decode_ms": 53.86661900047329,
+      "components": [
+        {
+          "stream": "kind",
+          "coder": "rans",
+          "alphabet": 2,
+          "symbols": 12396,
+          "used_symbols": 2,
+          "model_raw_bytes": 4,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1304,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 4,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1304,
+              "local_complete_bytes": 1314
+            }
+          ],
+          "empirical_entropy_bits": 10407.876529801735,
+          "normalized_cross_entropy_bits": 10407.876844092805
+        },
+        {
+          "stream": "length",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 9065,
+          "used_symbols": 50,
+          "model_raw_bytes": 85,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3945,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 85,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3945,
+              "local_complete_bytes": 4036
+            }
+          ],
+          "empirical_entropy_bits": 31495.730596433794,
+          "normalized_cross_entropy_bits": 31530.27119416577
+        },
+        {
+          "stream": "literal",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 116,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2272,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 116,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2272,
+              "local_complete_bytes": 2394
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": 18148.879632981378
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "rans",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3659,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3659,
+              "local_complete_bytes": 3691
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": 29247.52525518389
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "sequence_huffman",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23961,
+      "native_bytes": 23961,
+      "header_bytes": 250,
+      "encode_ms": 109.88684000039939,
+      "decode_ms": 64.20894999973825,
+      "components": [
+        {
+          "stream": "run_slot",
+          "coder": "huffman",
+          "alphabet": 21,
+          "symbols": 9066,
+          "used_symbols": 6,
+          "model_raw_bytes": 8,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1413,
+          "exact_data_bits": 11304,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 8,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1413,
+              "local_complete_bytes": 1427
+            }
+          ],
+          "empirical_entropy_bits": 8092.569001568778,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "run_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 2240,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 280,
+          "exact_data_bits": 2240,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 280,
+              "local_complete_bytes": 286
+            }
+          ],
+          "empirical_entropy_bits": 1686.5607116517322,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 105,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2282,
+          "exact_data_bits": 18256,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 105,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2282,
+              "local_complete_bytes": 2393
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "length",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 9065,
+          "used_symbols": 50,
+          "model_raw_bytes": 76,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3991,
+          "exact_data_bits": 31925,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 76,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3991,
+              "local_complete_bytes": 4073
+            }
+          ],
+          "empirical_entropy_bits": 31495.730596433794,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "huffman",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 17,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3700,
+          "exact_data_bits": 29597,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 17,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3700,
+              "local_complete_bytes": 3723
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "sequence_arithmetic",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23501,
+      "native_bytes": 23501,
+      "header_bytes": 281,
+      "encode_ms": 132.6828099990962,
+      "decode_ms": 85.72582800115924,
+      "components": [
+        {
+          "stream": "run_slot",
+          "coder": "arithmetic",
+          "alphabet": 21,
+          "symbols": 9066,
+          "used_symbols": 6,
+          "model_raw_bytes": 10,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1016,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 10,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1016,
+              "local_complete_bytes": 1032
+            }
+          ],
+          "empirical_entropy_bits": 8092.569001568778,
+          "normalized_cross_entropy_bits": 8095.142529421744
+        },
+        {
+          "stream": "run_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 2240,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 280,
+          "exact_data_bits": 2240,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 280,
+              "local_complete_bytes": 286
+            }
+          ],
+          "empirical_entropy_bits": 1686.5607116517322,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 116,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2273,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 116,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2273,
+              "local_complete_bytes": 2395
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": 18148.879632981378
+        },
+        {
+          "stream": "length",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 9065,
+          "used_symbols": 50,
+          "model_raw_bytes": 85,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3946,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 85,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3946,
+              "local_complete_bytes": 4037
+            }
+          ],
+          "empirical_entropy_bits": 31495.730596433794,
+          "normalized_cross_entropy_bits": 31530.27119416577
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "arithmetic",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3660,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3660,
+              "local_complete_bytes": 3692
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": 29247.52525518389
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "sequence_rans",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23497,
+      "native_bytes": 23497,
+      "header_bytes": 281,
+      "encode_ms": 107.85643000053824,
+      "decode_ms": 57.26767300075153,
+      "components": [
+        {
+          "stream": "run_slot",
+          "coder": "rans",
+          "alphabet": 21,
+          "symbols": 9066,
+          "used_symbols": 6,
+          "model_raw_bytes": 10,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1015,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 10,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1015,
+              "local_complete_bytes": 1031
+            }
+          ],
+          "empirical_entropy_bits": 8092.569001568778,
+          "normalized_cross_entropy_bits": 8095.142529421744
+        },
+        {
+          "stream": "run_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 2240,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 280,
+          "exact_data_bits": 2240,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 280,
+              "local_complete_bytes": 286
+            }
+          ],
+          "empirical_entropy_bits": 1686.5607116517322,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 116,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2272,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 116,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2272,
+              "local_complete_bytes": 2394
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": 18148.879632981378
+        },
+        {
+          "stream": "length",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 9065,
+          "used_symbols": 50,
+          "model_raw_bytes": 85,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3945,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 85,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3945,
+              "local_complete_bytes": 4036
+            }
+          ],
+          "empirical_entropy_bits": 31495.730596433794,
+          "normalized_cross_entropy_bits": 31530.27119416577
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "rans",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3659,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3659,
+              "local_complete_bytes": 3691
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": 29247.52525518389
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "combined_only_token_arithmetic",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23515,
+      "native_bytes": 23515,
+      "header_bytes": 240,
+      "encode_ms": 118.43106199921749,
+      "decode_ms": 100.33941700021387,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "arithmetic",
+          "alphabet": 257,
+          "symbols": 12396,
+          "used_symbols": 51,
+          "model_raw_bytes": 86,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5248,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 86,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5248,
+              "local_complete_bytes": 5340
+            }
+          ],
+          "empirical_entropy_bits": 41903.607126235525,
+          "normalized_cross_entropy_bits": 41953.160272595625
+        },
+        {
+          "stream": "literal",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 105,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2282,
+          "exact_data_bits": 18256,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 105,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2282,
+              "local_complete_bytes": 2393
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "huffman",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 17,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3700,
+          "exact_data_bits": 29597,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 17,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3700,
+              "local_complete_bytes": 3723
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "combined_only_literal_arithmetic",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23533,
+      "native_bytes": 23533,
+      "header_bytes": 242,
+      "encode_ms": 129.59036599932006,
+      "decode_ms": 69.64164700002584,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "huffman",
+          "alphabet": 257,
+          "symbols": 12396,
+          "used_symbols": 51,
+          "model_raw_bytes": 77,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5273,
+          "exact_data_bits": 42178,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 77,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5273,
+              "local_complete_bytes": 5356
+            }
+          ],
+          "empirical_entropy_bits": 41903.607126235525,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 116,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2273,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 116,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2273,
+              "local_complete_bytes": 2395
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": 18148.879632981378
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "huffman",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 17,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3700,
+          "exact_data_bits": 29597,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 17,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3700,
+              "local_complete_bytes": 3723
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "combined_only_dist_slot_arithmetic",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23500,
+      "native_bytes": 23500,
+      "header_bytes": 240,
+      "encode_ms": 129.15366000015638,
+      "decode_ms": 72.56928300012078,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "huffman",
+          "alphabet": 257,
+          "symbols": 12396,
+          "used_symbols": 51,
+          "model_raw_bytes": 77,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5273,
+          "exact_data_bits": 42178,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 77,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5273,
+              "local_complete_bytes": 5356
+            }
+          ],
+          "empirical_entropy_bits": 41903.607126235525,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 105,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2282,
+          "exact_data_bits": 18256,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 105,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2282,
+              "local_complete_bytes": 2393
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "arithmetic",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3660,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3660,
+              "local_complete_bytes": 3692
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": 29247.52525518389
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "combined_only_token_rans",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23515,
+      "native_bytes": 23515,
+      "header_bytes": 240,
+      "encode_ms": 112.27480599882256,
+      "decode_ms": 55.82500700074888,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "rans",
+          "alphabet": 257,
+          "symbols": 12396,
+          "used_symbols": 51,
+          "model_raw_bytes": 86,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5248,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 86,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5248,
+              "local_complete_bytes": 5340
+            }
+          ],
+          "empirical_entropy_bits": 41903.607126235525,
+          "normalized_cross_entropy_bits": 41953.160272595625
+        },
+        {
+          "stream": "literal",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 105,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2282,
+          "exact_data_bits": 18256,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 105,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2282,
+              "local_complete_bytes": 2393
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "huffman",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 17,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3700,
+          "exact_data_bits": 29597,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 17,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3700,
+              "local_complete_bytes": 3723
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "combined_only_literal_rans",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23532,
+      "native_bytes": 23532,
+      "header_bytes": 242,
+      "encode_ms": 111.45544700048049,
+      "decode_ms": 61.17703900054039,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "huffman",
+          "alphabet": 257,
+          "symbols": 12396,
+          "used_symbols": 51,
+          "model_raw_bytes": 77,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5273,
+          "exact_data_bits": 42178,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 77,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5273,
+              "local_complete_bytes": 5356
+            }
+          ],
+          "empirical_entropy_bits": 41903.607126235525,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 116,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2272,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 116,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2272,
+              "local_complete_bytes": 2394
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": 18148.879632981378
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "huffman",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 17,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3700,
+          "exact_data_bits": 29597,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 17,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3700,
+              "local_complete_bytes": 3723
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "combined_only_dist_slot_rans",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23499,
+      "native_bytes": 23499,
+      "header_bytes": 240,
+      "encode_ms": 116.4117680000345,
+      "decode_ms": 64.25737599965942,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "huffman",
+          "alphabet": 257,
+          "symbols": 12396,
+          "used_symbols": 51,
+          "model_raw_bytes": 77,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5273,
+          "exact_data_bits": 42178,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 77,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5273,
+              "local_complete_bytes": 5356
+            }
+          ],
+          "empirical_entropy_bits": 41903.607126235525,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "literal",
+          "coder": "huffman",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 105,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2282,
+          "exact_data_bits": 18256,
+          "attempted_coders": [
+            {
+              "coder": "huffman",
+              "model_raw_bytes": 105,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2282,
+              "local_complete_bytes": 2393
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "rans",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3659,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3659,
+              "local_complete_bytes": 3691
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": 29247.52525518389
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "combined_rans_literal_adaptive0",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23500,
+      "native_bytes": 23500,
+      "header_bytes": 144,
+      "encode_ms": 127.08406999990984,
+      "decode_ms": 63.849218999166624,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "rans",
+          "alphabet": 257,
+          "symbols": 12396,
+          "used_symbols": 51,
+          "model_raw_bytes": 86,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5248,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 86,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5248,
+              "local_complete_bytes": 5340
+            }
+          ],
+          "empirical_entropy_bits": 41903.607126235525,
+          "normalized_cross_entropy_bits": 41953.160272595625
+        },
+        {
+          "stream": "literal",
+          "coder": "adaptive0",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2404,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "adaptive0",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2404,
+              "local_complete_bytes": 2410
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "rans",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3659,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3659,
+              "local_complete_bytes": 3691
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": 29247.52525518389
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "combined_rans_literal_adaptive16",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23424,
+      "native_bytes": 23424,
+      "header_bytes": 144,
+      "encode_ms": 130.93639399994572,
+      "decode_ms": 65.14290899940534,
+      "components": [
+        {
+          "stream": "token",
+          "coder": "rans",
+          "alphabet": 257,
+          "symbols": 12396,
+          "used_symbols": 51,
+          "model_raw_bytes": 86,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 5248,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 86,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 5248,
+              "local_complete_bytes": 5340
+            }
+          ],
+          "empirical_entropy_bits": 41903.607126235525,
+          "normalized_cross_entropy_bits": 41953.160272595625
+        },
+        {
+          "stream": "literal",
+          "coder": "adaptive16",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2328,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "adaptive16",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2328,
+              "local_complete_bytes": 2334
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": null
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "rans",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3659,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3659,
+              "local_complete_bytes": 3691
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": 29247.52525518389
+        },
+        {
+          "stream": "dist_low",
+          "coder": "raw",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 0,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12045,
+          "exact_data_bits": 96359,
+          "attempted_coders": [
+            {
+              "coder": "raw",
+              "model_raw_bytes": 0,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12045,
+              "local_complete_bytes": 12052
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": null
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "sequence_all_arithmetic",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23443,
+      "native_bytes": 23443,
+      "header_bytes": 289,
+      "encode_ms": 176.76767599914456,
+      "decode_ms": 136.30941399969743,
+      "components": [
+        {
+          "stream": "run_slot",
+          "coder": "arithmetic",
+          "alphabet": 21,
+          "symbols": 9066,
+          "used_symbols": 6,
+          "model_raw_bytes": 10,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1016,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 10,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1016,
+              "local_complete_bytes": 1032
+            }
+          ],
+          "empirical_entropy_bits": 8092.569001568778,
+          "normalized_cross_entropy_bits": 8095.142529421744
+        },
+        {
+          "stream": "run_low",
+          "coder": "arithmetic",
+          "alphabet": 2,
+          "symbols": 2240,
+          "used_symbols": 2,
+          "model_raw_bytes": 4,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 215,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 4,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 215,
+              "local_complete_bytes": 225
+            }
+          ],
+          "empirical_entropy_bits": 1686.5607116517322,
+          "normalized_cross_entropy_bits": 1686.5612479303986
+        },
+        {
+          "stream": "literal",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 116,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2273,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 116,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2273,
+              "local_complete_bytes": 2395
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": 18148.879632981378
+        },
+        {
+          "stream": "length",
+          "coder": "arithmetic",
+          "alphabet": 256,
+          "symbols": 9065,
+          "used_symbols": 50,
+          "model_raw_bytes": 85,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3946,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 85,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3946,
+              "local_complete_bytes": 4037
+            }
+          ],
+          "empirical_entropy_bits": 31495.730596433794,
+          "normalized_cross_entropy_bits": 31530.27119416577
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "arithmetic",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3660,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3660,
+              "local_complete_bytes": 3692
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": 29247.52525518389
+        },
+        {
+          "stream": "dist_low",
+          "coder": "arithmetic",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 4,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12044,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "arithmetic",
+              "model_raw_bytes": 4,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12044,
+              "local_complete_bytes": 12055
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": 96314.82969086872
+        }
+      ]
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "variant": "sequence_all_rans",
+      "input_bytes": 65728,
+      "input_sha256": "f1d5b0f46ef0de716a6b0ceb186c1d3fec8c516c162a96ea6f77caa777458885",
+      "bytes": 23437,
+      "native_bytes": 23437,
+      "header_bytes": 289,
+      "encode_ms": 128.24394000017492,
+      "decode_ms": 62.66631400103506,
+      "components": [
+        {
+          "stream": "run_slot",
+          "coder": "rans",
+          "alphabet": 21,
+          "symbols": 9066,
+          "used_symbols": 6,
+          "model_raw_bytes": 10,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 1015,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 10,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 1015,
+              "local_complete_bytes": 1031
+            }
+          ],
+          "empirical_entropy_bits": 8092.569001568778,
+          "normalized_cross_entropy_bits": 8095.142529421744
+        },
+        {
+          "stream": "run_low",
+          "coder": "rans",
+          "alphabet": 2,
+          "symbols": 2240,
+          "used_symbols": 2,
+          "model_raw_bytes": 4,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 214,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 4,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 214,
+              "local_complete_bytes": 224
+            }
+          ],
+          "empirical_entropy_bits": 1686.5607116517322,
+          "normalized_cross_entropy_bits": 1686.5612479303986
+        },
+        {
+          "stream": "literal",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 3331,
+          "used_symbols": 80,
+          "model_raw_bytes": 116,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 2272,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 116,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 2272,
+              "local_complete_bytes": 2394
+            }
+          ],
+          "empirical_entropy_bits": 18145.875191226463,
+          "normalized_cross_entropy_bits": 18148.879632981378
+        },
+        {
+          "stream": "length",
+          "coder": "rans",
+          "alphabet": 256,
+          "symbols": 9065,
+          "used_symbols": 50,
+          "model_raw_bytes": 85,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3945,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 85,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3945,
+              "local_complete_bytes": 4036
+            }
+          ],
+          "empirical_entropy_bits": 31495.730596433794,
+          "normalized_cross_entropy_bits": 31530.27119416577
+        },
+        {
+          "stream": "dist_slot",
+          "coder": "rans",
+          "alphabet": 20,
+          "symbols": 9065,
+          "used_symbols": 15,
+          "model_raw_bytes": 26,
+          "framing_raw_bytes": 6,
+          "payload_bytes": 3659,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 26,
+              "framing_raw_bytes": 6,
+              "payload_bytes": 3659,
+              "local_complete_bytes": 3691
+            }
+          ],
+          "empirical_entropy_bits": 29245.071418976786,
+          "normalized_cross_entropy_bits": 29247.52525518389
+        },
+        {
+          "stream": "dist_low",
+          "coder": "rans",
+          "alphabet": 2,
+          "symbols": 96359,
+          "used_symbols": 2,
+          "model_raw_bytes": 4,
+          "framing_raw_bytes": 7,
+          "payload_bytes": 12043,
+          "exact_data_bits": null,
+          "attempted_coders": [
+            {
+              "coder": "rans",
+              "model_raw_bytes": 4,
+              "framing_raw_bytes": 7,
+              "payload_bytes": 12043,
+              "local_complete_bytes": 12054
+            }
+          ],
+          "empirical_entropy_bits": 96314.82736648491,
+          "normalized_cross_entropy_bits": 96314.82969086872
+        }
+      ]
+    }
+  ]
+}

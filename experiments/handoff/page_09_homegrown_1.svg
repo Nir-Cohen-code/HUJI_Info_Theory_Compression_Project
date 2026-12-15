@@ -1,0 +1,279 @@
+<?xml version="1.0" encoding="utf-8" standalone="no"?>
+<!DOCTYPE svg PUBLIC "-//W3C//DTD SVG 1.1//EN"
+  "http://www.w3.org/Graphics/SVG/1.1/DTD/svg11.dtd">
+<svg xmlns:xlink="http://www.w3.org/1999/xlink" width="544.251969pt" height="408.188976pt" viewBox="0 0 544.251969 408.188976" xmlns="http://www.w3.org/2000/svg" version="1.1">
+ <metadata>
+  <rdf:RDF xmlns:dc="http://purl.org/dc/elements/1.1/" xmlns:cc="http://creativecommons.org/ns#" xmlns:rdf="http://www.w3.org/1999/02/22-rdf-syntax-ns#">
+   <cc:Work>
+    <dc:type rdf:resource="http://purl.org/dc/dcmitype/StillImage"/>
+    <dc:date>2026-12-15T08:41:20.308984</dc:date>
+    <dc:format>image/svg+xml</dc:format>
+    <dc:creator>
+     <cc:Agent>
+      <dc:title>Matplotlib v3.6.3, https://matplotlib.org/</dc:title>
+     </cc:Agent>
+    </dc:creator>
+   </cc:Work>
+  </rdf:RDF>
+ </metadata>
+ <defs>
+  <style type="text/css">*{stroke-linejoin: round; stroke-linecap: butt}</style>
+ </defs>
+ <g id="figure_1">
+  <g id="patch_1">
+   <path d="M 0 408.188976 
+L 544.251969 408.188976 
+L 544.251969 0 
+L 0 0 
+z
+" style="fill: #ffffff"/>
+  </g>
+  <g id="axes_1">
+   <g id="line2d_1">
+    <path d="M 19.84252 94.594802 
+L 524.409449 94.594802 
+" clip-path="url(#p275466177b)" style="fill: none; stroke: #555555; stroke-width: 0.45; stroke-linecap: square"/>
+   </g>
+   <g id="text_1">
+    <text style="fill: #3333b2; font: 18px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="27.850416" transform="rotate(-0 19.84252 27.850416)">Homegrown matrix 1/2: build the baseline</text>
+   </g>
+   <g id="text_2">
+    <text style="fill: #111111; font: 9.5px 'DejaVu Sans'; text-anchor: end" x="532.913386" y="401.234264" transform="rotate(-0 532.913386 401.234264)">9/27</text>
+   </g>
+   <g id="text_3">
+    <text style="fill: #111111; font: 10.4px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="50.42206" transform="rotate(-0 19.84252 50.42206)">H06 default: greedy LZ + global Huffman; history 32 KiB, chain 32, matches 3–258.</text>
+   </g>
+   <g id="text_4">
+    <text style="fill: #111111; font: 700 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="87.348438" transform="rotate(-0 19.84252 87.348438)">ID / tested setting</text>
+   </g>
+   <g id="text_5">
+    <text style="fill: #111111; font: 700 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="87.348438" transform="rotate(-0 240.944882 87.348438)">D text</text>
+   </g>
+   <g id="text_6">
+    <text style="fill: #111111; font: 700 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="87.266407" transform="rotate(-0 297.637795 87.266407)">D gen.</text>
+   </g>
+   <g id="text_7">
+    <text style="fill: #111111; font: 700 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="87.348438" transform="rotate(-0 354.330709 87.348438)">V text</text>
+   </g>
+   <g id="text_8">
+    <text style="fill: #111111; font: 700 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="87.266407" transform="rotate(-0 411.023622 87.266407)">V gen.</text>
+   </g>
+   <g id="text_9">
+    <text style="fill: #111111; font: 700 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="87.348438" transform="rotate(-0 467.716535 87.348438)">Max ms</text>
+   </g>
+   <g id="text_10">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="108.242453" transform="rotate(-0 19.84252 108.242453)">H01 raw store; other mechanisms off</text>
+   </g>
+   <g id="text_11">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="108.242453" transform="rotate(-0 240.944882 108.242453)">569,537</text>
+   </g>
+   <g id="text_12">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="108.242453" transform="rotate(-0 297.637795 108.242453)">498,344</text>
+   </g>
+   <g id="text_13">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="108.242453" transform="rotate(-0 354.330709 108.242453)">996,631</text>
+   </g>
+   <g id="text_14">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="108.242453" transform="rotate(-0 411.023622 108.242453)">481,608</text>
+   </g>
+   <g id="text_15">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="108.242453" transform="rotate(-0 467.716535 108.242453)">0.5</text>
+   </g>
+   <g id="text_16">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'" transform="translate(19.84252 128.084973)">H02 literal Huffman only; one compact</text>
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'" transform="translate(19.84252 139.683109)">model</text>
+   </g>
+   <g id="text_17">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="128.084973" transform="rotate(-0 240.944882 128.084973)">319,871</text>
+   </g>
+   <g id="text_18">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="128.084973" transform="rotate(-0 297.637795 128.084973)">320,166</text>
+   </g>
+   <g id="text_19">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="128.084973" transform="rotate(-0 354.330709 128.084973)">596,922</text>
+   </g>
+   <g id="text_20">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="128.084973" transform="rotate(-0 411.023622 128.084973)">305,210</text>
+   </g>
+   <g id="text_21">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="128.084973" transform="rotate(-0 467.716535 128.084973)">170.3</text>
+   </g>
+   <g id="text_22">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'" transform="translate(19.84252 154.282452)">H03 literal Huffman only; two compact</text>
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'" transform="translate(19.84252 165.880588)">models</text>
+   </g>
+   <g id="text_23">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="154.282452" transform="rotate(-0 240.944882 154.282452)">307,297</text>
+   </g>
+   <g id="text_24">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="154.282452" transform="rotate(-0 297.637795 154.282452)">320,515</text>
+   </g>
+   <g id="text_25">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="154.282452" transform="rotate(-0 354.330709 154.282452)">576,304</text>
+   </g>
+   <g id="text_26">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="154.282452" transform="rotate(-0 411.023622 154.282452)">303,806</text>
+   </g>
+   <g id="text_27">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="154.282452" transform="rotate(-0 467.716535 154.282452)">231.6</text>
+   </g>
+   <g id="text_28">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'" transform="translate(19.84252 180.479931)">H04 greedy LZ + fixed codes; compact</text>
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'" transform="translate(19.84252 192.078067)">off</text>
+   </g>
+   <g id="text_29">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="180.479931" transform="rotate(-0 240.944882 180.479931)">246,032</text>
+   </g>
+   <g id="text_30">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="180.479931" transform="rotate(-0 297.637795 180.479931)">303,336</text>
+   </g>
+   <g id="text_31">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="180.479931" transform="rotate(-0 354.330709 180.479931)">436,379</text>
+   </g>
+   <g id="text_32">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="180.479931" transform="rotate(-0 411.023622 180.479931)">277,596</text>
+   </g>
+   <g id="text_33">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="180.479931" transform="rotate(-0 467.716535 180.479931)">223.7</text>
+   </g>
+   <g id="text_34">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="206.67741" transform="rotate(-0 19.84252 206.67741)">H05 lazy LZ + fixed codes; compact off</text>
+   </g>
+   <g id="text_35">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="206.67741" transform="rotate(-0 240.944882 206.67741)">235,928</text>
+   </g>
+   <g id="text_36">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="206.67741" transform="rotate(-0 297.637795 206.67741)">297,938</text>
+   </g>
+   <g id="text_37">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="206.67741" transform="rotate(-0 354.330709 206.67741)">418,441</text>
+   </g>
+   <g id="text_38">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="206.67741" transform="rotate(-0 411.023622 206.67741)">269,923</text>
+   </g>
+   <g id="text_39">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="206.67741" transform="rotate(-0 467.716535 206.67741)">381.0</text>
+   </g>
+   <g id="text_40">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="226.519929" transform="rotate(-0 19.84252 226.519929)">H06 default H06</text>
+   </g>
+   <g id="text_41">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="226.519929" transform="rotate(-0 240.944882 226.519929)">181,921</text>
+   </g>
+   <g id="text_42">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="226.519929" transform="rotate(-0 297.637795 226.519929)">226,664</text>
+   </g>
+   <g id="text_43">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="226.519929" transform="rotate(-0 354.330709 226.519929)">323,892</text>
+   </g>
+   <g id="text_44">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="226.519929" transform="rotate(-0 411.023622 226.519929)">212,160</text>
+   </g>
+   <g id="text_45">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="226.519929" transform="rotate(-0 467.716535 226.519929)">343.2</text>
+   </g>
+   <g id="text_46">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'" transform="translate(19.84252 246.362449)">H07 H06 + one-byte lazy parsing</text>
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'" transform="translate(19.84252 257.960585)">(selected)</text>
+   </g>
+   <g id="text_47">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="246.362449" transform="rotate(-0 240.944882 246.362449)">176,563</text>
+   </g>
+   <g id="text_48">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="246.362449" transform="rotate(-0 297.637795 246.362449)">225,004</text>
+   </g>
+   <g id="text_49">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="246.362449" transform="rotate(-0 354.330709 246.362449)">315,040</text>
+   </g>
+   <g id="text_50">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="246.362449" transform="rotate(-0 411.023622 246.362449)">209,341</text>
+   </g>
+   <g id="text_51">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="246.362449" transform="rotate(-0 467.716535 246.362449)">343.0</text>
+   </g>
+   <g id="text_52">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="272.559928" transform="rotate(-0 19.84252 272.559928)">H08 H06 + two boundary literal models</text>
+   </g>
+   <g id="text_53">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="272.559928" transform="rotate(-0 240.944882 272.559928)">182,399</text>
+   </g>
+   <g id="text_54">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="272.559928" transform="rotate(-0 297.637795 272.559928)">227,365</text>
+   </g>
+   <g id="text_55">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="272.559928" transform="rotate(-0 354.330709 272.559928)">324,346</text>
+   </g>
+   <g id="text_56">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="272.559928" transform="rotate(-0 411.023622 272.559928)">212,748</text>
+   </g>
+   <g id="text_57">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="272.559928" transform="rotate(-0 467.716535 272.559928)">729.9</text>
+   </g>
+   <g id="text_58">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="292.402448" transform="rotate(-0 19.84252 292.402448)">H09 H07 + two boundary literal models</text>
+   </g>
+   <g id="text_59">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="292.402448" transform="rotate(-0 240.944882 292.402448)">176,903</text>
+   </g>
+   <g id="text_60">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="292.402448" transform="rotate(-0 297.637795 292.402448)">225,729</text>
+   </g>
+   <g id="text_61">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="292.402448" transform="rotate(-0 354.330709 292.402448)">315,214</text>
+   </g>
+   <g id="text_62">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="292.402448" transform="rotate(-0 411.023622 292.402448)">210,009</text>
+   </g>
+   <g id="text_63">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="292.402448" transform="rotate(-0 467.716535 292.402448)">900.5</text>
+   </g>
+   <g id="text_64">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="312.244967" transform="rotate(-0 19.84252 312.244967)">H10 H06: compact tables → dense</text>
+   </g>
+   <g id="text_65">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="240.944882" y="312.244967" transform="rotate(-0 240.944882 312.244967)">186,085</text>
+   </g>
+   <g id="text_66">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="297.637795" y="312.244967" transform="rotate(-0 297.637795 312.244967)">228,786</text>
+   </g>
+   <g id="text_67">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="354.330709" y="312.244967" transform="rotate(-0 354.330709 312.244967)">328,802</text>
+   </g>
+   <g id="text_68">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="411.023622" y="312.244967" transform="rotate(-0 411.023622 312.244967)">213,771</text>
+   </g>
+   <g id="text_69">
+    <text style="fill: #111111; font: 10.5px 'DejaVu Sans'; text-anchor: start" x="467.716535" y="312.244967" transform="rotate(-0 467.716535 312.244967)">304.3</text>
+   </g>
+   <g id="text_70">
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'" transform="translate(19.84252 340.315762)">Compact model tables and raw fallback are on by default. H07 adds one-byte lazy</text>
+    <text style="fill: #111111; font: 11.4px 'DejaVu Sans'" transform="translate(19.84252 352.908024)">parsing and is the selected profile.</text>
+   </g>
+   <g id="text_71">
+    <a xlink:href="../homegrown/results/hour_run/matrix_bytes.csv">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="19.84252" y="400.47442" transform="rotate(-0 19.84252 400.47442)">Matrix / records</text>
+    </a>
+   </g>
+   <g id="text_72">
+    <a xlink:href="test_inventory.csv">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="138.897638" y="400.47442" transform="rotate(-0 138.897638 400.47442)">IDs + parameters</text>
+    </a>
+   </g>
+   <g id="text_73">
+    <a xlink:href="source_index.md">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="274.96063" y="400.47442" transform="rotate(-0 274.96063 400.47442)">Evidence index</text>
+    </a>
+   </g>
+   <g id="text_74">
+    <a xlink:href="../homegrown/results/hour_run/configs.json">
+     <text style="fill: #3333b2; font: 8.5px 'DejaVu Sans'; text-anchor: start" x="405.354331" y="400.47442" transform="rotate(-0 405.354331 400.47442)">Methods</text>
+    </a>
+   </g>
+  </g>
+ </g>
+ <defs>
+  <clipPath id="p275466177b">
+   <rect x="0" y="0" width="544.251969" height="408.188976"/>
+  </clipPath>
+ </defs>
+</svg>

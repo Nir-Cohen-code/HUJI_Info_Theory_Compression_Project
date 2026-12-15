@@ -1,0 +1,4113 @@
+{
+  "status": "passed",
+  "created_utc": "2026-12-14T19:21:27.632928+00:00",
+  "scope": "Independent reporting-only audit of existing parameter registries, raw recorded rows, cohort summaries and handoff inventory. No compressor, decoder, timing benchmark or property test was executed.",
+  "checks": {
+    "exact_parameter_entries": 63,
+    "cohort_byte_comparisons": 252,
+    "core_manifest_identity_comparisons": 2,
+    "legacy_repeat_rows_matching_prior_encoded_and_native_hashes_and_sizes": 198
+  },
+  "data": {
+    "core_inputs": 66,
+    "known_source_groups": 54,
+    "split_counts": {
+      "course": 4,
+      "dev": 33,
+      "holdout": 29
+    },
+    "size_class_counts": {
+      "sample_65728": 43,
+      "small": 12,
+      "stress_1mib": 11
+    },
+    "known_source_groups_do_not_cross_splits": true,
+    "identical_input_hashes_do_not_cross_splits": true,
+    "later_validation_reuses_prior_studies": true,
+    "timing_gate_scope": "Observed encode+decode below 5000 ms for 65728-byte samples only; 1 MiB stress inputs are separate.",
+    "cohorts": {
+      "dev_text": {
+        "split": "dev",
+        "family": "text",
+        "size_classes": [
+          "small",
+          "sample_65728"
+        ],
+        "cases": 12,
+        "known_source_groups": 11,
+        "input_bytes": 569525,
+        "paths": [
+          "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+          "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+          "data/benchmarks/sample_size/enwik8/enwik8.offset0049967136.bin",
+          "data/benchmarks/sample_size/large/bible.txt.offset0001990832.bin",
+          "data/benchmarks/sample_size/large/world192.txt.offset0001203836.bin",
+          "data/benchmarks/sample_size/silesia/nci.offset0016743858.bin",
+          "data/benchmarks/sample_size/silesia/samba.offset0010770336.bin",
+          "data/benchmarks/sample_size/text8/text8.offset0049967136.bin",
+          "data/benchmarks/originals/canterbury/cp.html",
+          "data/benchmarks/originals/canterbury/fields.c",
+          "data/benchmarks/originals/canterbury/grammar.lsp",
+          "data/benchmarks/originals/canterbury/xargs.1"
+        ]
+      },
+      "dev_general": {
+        "split": "dev",
+        "family": "general",
+        "size_classes": [
+          "small",
+          "sample_65728"
+        ],
+        "cases": 8,
+        "known_source_groups": 8,
+        "input_bytes": 498336,
+        "paths": [
+          "data/benchmarks/sample_size/canterbury/kennedy.xls.offset0000482008.bin",
+          "data/benchmarks/sample_size/large/E.coli.offset0002286481.bin",
+          "data/benchmarks/sample_size/pizzachili_pitches/pitches.50MB.offset0026181536.bin",
+          "data/benchmarks/sample_size/pizzachili_proteins/proteins.50MB.offset0026181536.bin",
+          "data/benchmarks/sample_size/silesia/ooffice.offset0003043232.bin",
+          "data/benchmarks/sample_size/silesia/osdb.offset0005009978.bin",
+          "data/benchmarks/sample_size/silesia/sao.offset0003593108.bin",
+          "data/benchmarks/originals/canterbury/sum"
+        ]
+      },
+      "holdout_text": {
+        "split": "holdout",
+        "family": "text",
+        "size_classes": [
+          "small",
+          "sample_65728"
+        ],
+        "cases": 16,
+        "known_source_groups": 16,
+        "input_bytes": 996615,
+        "paths": [
+          "data/benchmarks/sample_size/calgary/bib.offset0000022766.bin",
+          "data/benchmarks/sample_size/calgary/book1.offset0000351521.bin",
+          "data/benchmarks/sample_size/calgary/book2.offset0000272564.bin",
+          "data/benchmarks/sample_size/calgary/news.offset0000155690.bin",
+          "data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin",
+          "data/benchmarks/sample_size/calgary/progl.offset0000002959.bin",
+          "data/benchmarks/sample_size/calgary/trans.offset0000013983.bin",
+          "data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin",
+          "data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin",
+          "data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin",
+          "data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin",
+          "data/benchmarks/sample_size/silesia/webster.offset0020696487.bin",
+          "data/benchmarks/sample_size/silesia/xml.offset0002639776.bin",
+          "data/benchmarks/originals/calgary/paper1",
+          "data/benchmarks/originals/calgary/progc",
+          "data/benchmarks/originals/calgary/progp"
+        ]
+      },
+      "holdout_general": {
+        "split": "holdout",
+        "family": "general",
+        "size_classes": [
+          "small",
+          "sample_65728"
+        ],
+        "cases": 8,
+        "known_source_groups": 8,
+        "input_bytes": 481600,
+        "paths": [
+          "data/benchmarks/sample_size/calgary/geo.offset0000018336.bin",
+          "data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin",
+          "data/benchmarks/sample_size/calgary/pic.offset0000223744.bin",
+          "data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin",
+          "data/benchmarks/sample_size/silesia/mr.offset0004952418.bin",
+          "data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin",
+          "data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin",
+          "data/benchmarks/originals/calgary/obj1"
+        ]
+      }
+    }
+  },
+  "coverage": {
+    "library": {
+      "configurations_or_selectors": 15,
+      "unique_successful_core_pairs": 990,
+      "successful_core_trial_rows": 2970,
+      "all_configurations_cover_all_66_core_inputs": true,
+      "required_repeats_present": true,
+      "status_counts_in_full_trial_source": {
+        "ok": 2970
+      }
+    },
+    "homegrown": {
+      "configurations_or_selectors": 19,
+      "unique_successful_core_pairs": 1254,
+      "successful_core_trial_rows": 3762,
+      "all_configurations_cover_all_66_core_inputs": true,
+      "required_repeats_present": true,
+      "status_counts_in_full_trial_source": {
+        "ok": 4556,
+        "budget_interrupted": 1
+      }
+    },
+    "streams": {
+      "configurations_or_selectors": 29,
+      "unique_successful_core_pairs": 1914,
+      "successful_core_trial_rows": 2178,
+      "all_configurations_cover_all_66_core_inputs": true,
+      "required_repeats_present": true,
+      "status_counts_in_full_trial_source": {
+        "ok": 2178
+      }
+    }
+  },
+  "parameter_checks": [
+    {
+      "id": "L01",
+      "study": "library",
+      "variant": "store",
+      "parameter_source": "experiments/text_general/results/development/method_specs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "complexity": "One branch; no compression model.",
+        "description": "Uncompressed bytes with the common method tag.",
+        "hypothesis": "A raw fallback bounds expansion to one byte.",
+        "parameters": {},
+        "tag": 0
+      }
+    },
+    {
+      "id": "L02",
+      "study": "library",
+      "variant": "deflate6",
+      "parameter_source": "experiments/text_general/results/development/method_specs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "complexity": "LZ77 match parsing plus Huffman coding.",
+        "description": "Raw DEFLATE: LZ77 matches and Huffman coding.",
+        "hypothesis": "An explainable, fast general-purpose baseline.",
+        "parameters": {
+          "level": 6,
+          "wbits": -15
+        },
+        "tag": 1
+      }
+    },
+    {
+      "id": "L03",
+      "study": "library",
+      "variant": "deflate9",
+      "parameter_source": "experiments/text_general/results/development/method_specs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "complexity": "Same model as deflate6; more encoder search.",
+        "description": "Raw DEFLATE with a larger match-search effort.",
+        "hypothesis": "Measure whether more search improves level 6 enough to matter.",
+        "parameters": {
+          "level": 9,
+          "wbits": -15
+        },
+        "tag": 2
+      }
+    },
+    {
+      "id": "L04",
+      "study": "library",
+      "variant": "bzip2_9",
+      "parameter_source": "experiments/text_general/results/development/method_specs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "complexity": "Several reversible transforms plus entropy coding.",
+        "description": "bzip2: BWT, move-to-front/run-length transforms, Huffman coding.",
+        "hypothesis": "A different text model may beat LZ-based methods.",
+        "parameters": {
+          "compresslevel": 9
+        },
+        "tag": 3
+      }
+    },
+    {
+      "id": "L05",
+      "study": "library",
+      "variant": "lzma2_fast",
+      "parameter_source": "experiments/text_general/results/development/method_specs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "complexity": "LZ matching, context models, and range coding.",
+        "description": "Raw LZMA2 with preset 3 and a 1 MiB dictionary.",
+        "hypothesis": "Measure the size/speed cost of faster match parsing.",
+        "parameters": {
+          "dict_size": 1048576,
+          "preset": 3
+        },
+        "tag": 4
+      }
+    },
+    {
+      "id": "L06",
+      "study": "library",
+      "variant": "lzma2",
+      "parameter_source": "experiments/text_general/results/development/method_specs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "complexity": "LZ matching, context models, and range coding.",
+        "description": "Raw LZMA2 with preset 6 and a 1 MiB dictionary.",
+        "hypothesis": "Strong general compression without a dictionary larger than any input.",
+        "parameters": {
+          "dict_size": 1048576,
+          "preset": 6
+        },
+        "tag": 5
+      }
+    },
+    {
+      "id": "L07",
+      "study": "library",
+      "variant": "lzma2_dict8m",
+      "parameter_source": "experiments/text_general/results/development/method_specs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "complexity": "Same algorithm as lzma2; larger memory setting.",
+        "description": "Raw LZMA2 preset 6 with an 8 MiB dictionary.",
+        "hypothesis": "An oversized dictionary should offer no useful extra history here.",
+        "parameters": {
+          "dict_size": 8388608,
+          "preset": 6
+        },
+        "tag": 6
+      }
+    },
+    {
+      "id": "L08",
+      "study": "library",
+      "variant": "xz_lzma2",
+      "parameter_source": "experiments/text_general/results/development/method_specs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "complexity": "Same compression as lzma2 plus container metadata.",
+        "description": "The same 1 MiB LZMA2 settings inside an XZ container.",
+        "hypothesis": "Isolate the byte cost of XZ framing, indexing, and checksum.",
+        "parameters": {
+          "check": "CRC64",
+          "dict_size": 1048576,
+          "preset": 6
+        },
+        "tag": 7
+      }
+    },
+    {
+      "id": "L09",
+      "study": "library",
+      "variant": "brotli5",
+      "parameter_source": "experiments/text_general/results/development/method_specs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "complexity": "LZ parsing, context-based Huffman coding, and a static dictionary.",
+        "description": "Brotli at quality 5 with a 1 MiB window.",
+        "hypothesis": "Brotli's context coding and built-in dictionary may help text quickly.",
+        "parameters": {
+          "lgwin": 20,
+          "mode": "GENERIC",
+          "quality": 5
+        },
+        "tag": 8
+      }
+    },
+    {
+      "id": "L10",
+      "study": "library",
+      "variant": "brotli9",
+      "parameter_source": "experiments/text_general/results/development/method_specs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "complexity": "Same format/model as brotli5; more encoder search.",
+        "description": "Brotli at quality 9 with a 1 MiB window.",
+        "hypothesis": "Measure additional search against quality 5.",
+        "parameters": {
+          "lgwin": 20,
+          "mode": "GENERIC",
+          "quality": 9
+        },
+        "tag": 9
+      }
+    },
+    {
+      "id": "L11",
+      "study": "library",
+      "variant": "brotli11",
+      "parameter_source": "experiments/text_general/results/development/method_specs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "complexity": "Same format family; most expensive encoder search.",
+        "description": "Brotli at quality 11 with a 1 MiB window.",
+        "hypothesis": "Measure maximum search against its encoder-time cost.",
+        "parameters": {
+          "lgwin": 20,
+          "mode": "GENERIC",
+          "quality": 11
+        },
+        "tag": 10
+      }
+    },
+    {
+      "id": "L12",
+      "study": "library",
+      "variant": "delta1_lzma2",
+      "parameter_source": "experiments/text_general/results/development/method_specs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "complexity": "One reversible subtraction stage before the LZMA2 model.",
+        "description": "Byte delta at distance 1, then the baseline raw LZMA2.",
+        "hypothesis": "Test whether neighboring-byte prediction helps; text need not be smooth.",
+        "parameters": {
+          "delta_distance": 1,
+          "dict_size": 1048576,
+          "preset": 6
+        },
+        "tag": 11
+      }
+    },
+    {
+      "id": "L13",
+      "study": "library",
+      "variant": "delta4_lzma2",
+      "parameter_source": "experiments/text_general/results/development/method_specs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "complexity": "One reversible subtraction stage before the LZMA2 model.",
+        "description": "Byte delta at distance 4, then the baseline raw LZMA2.",
+        "hypothesis": "Test four-byte-stride correlation on general binary controls.",
+        "parameters": {
+          "delta_distance": 4,
+          "dict_size": 1048576,
+          "preset": 6
+        },
+        "tag": 12
+      }
+    },
+    {
+      "id": "L14",
+      "study": "library",
+      "variant": "recommended",
+      "parameter_source": "experiments/text_general/selection.json",
+      "comparison": "exact selector membership; descriptive scope text is not a codec parameter",
+      "status": "passed",
+      "parameters": {
+        "members": [
+          "store",
+          "brotli11",
+          "lzma2"
+        ],
+        "scope": "Frozen general selector"
+      }
+    },
+    {
+      "id": "L15",
+      "study": "library",
+      "variant": "text_only",
+      "parameter_source": "experiments/text_general/text_selection.json",
+      "comparison": "exact selector membership; descriptive scope text is not a codec parameter",
+      "status": "passed",
+      "parameters": {
+        "members": [
+          "store",
+          "brotli11"
+        ],
+        "scope": "Supplementary component-removal experiment after primary validation; not a new independently held-out selection study."
+      }
+    },
+    {
+      "id": "H01",
+      "study": "homegrown",
+      "variant": "store",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": false,
+        "context": false,
+        "entropy": false,
+        "lazy": false,
+        "lz": false,
+        "max_match": 258,
+        "min_match": 3,
+        "store": true,
+        "window": 32768
+      }
+    },
+    {
+      "id": "H02",
+      "study": "homegrown",
+      "variant": "huff_only",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": true,
+        "context": false,
+        "entropy": true,
+        "lazy": false,
+        "lz": false,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 32768
+      }
+    },
+    {
+      "id": "H03",
+      "study": "homegrown",
+      "variant": "huff_boundary",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": true,
+        "context": true,
+        "entropy": true,
+        "lazy": false,
+        "lz": false,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 32768
+      }
+    },
+    {
+      "id": "H04",
+      "study": "homegrown",
+      "variant": "lz_fixed",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": false,
+        "context": false,
+        "entropy": false,
+        "lazy": false,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 32768
+      }
+    },
+    {
+      "id": "H05",
+      "study": "homegrown",
+      "variant": "lz_fixed_lazy",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": false,
+        "context": false,
+        "entropy": false,
+        "lazy": true,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 32768
+      }
+    },
+    {
+      "id": "H06",
+      "study": "homegrown",
+      "variant": "lz_huff",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": true,
+        "context": false,
+        "entropy": true,
+        "lazy": false,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 32768
+      }
+    },
+    {
+      "id": "H07",
+      "study": "homegrown",
+      "variant": "lz_huff_lazy",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": true,
+        "context": false,
+        "entropy": true,
+        "lazy": true,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 32768
+      }
+    },
+    {
+      "id": "H08",
+      "study": "homegrown",
+      "variant": "lz_huff_boundary",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": true,
+        "context": true,
+        "entropy": true,
+        "lazy": false,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 32768
+      }
+    },
+    {
+      "id": "H09",
+      "study": "homegrown",
+      "variant": "lz_huff_boundary_lazy",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": true,
+        "context": true,
+        "entropy": true,
+        "lazy": true,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 32768
+      }
+    },
+    {
+      "id": "H10",
+      "study": "homegrown",
+      "variant": "lz_huff_dense",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": false,
+        "context": false,
+        "entropy": true,
+        "lazy": false,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 32768
+      }
+    },
+    {
+      "id": "H11",
+      "study": "homegrown",
+      "variant": "lz_huff_chain8",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 8,
+        "compact": true,
+        "context": false,
+        "entropy": true,
+        "lazy": false,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 32768
+      }
+    },
+    {
+      "id": "H12",
+      "study": "homegrown",
+      "variant": "lz_huff_chain128",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 128,
+        "compact": true,
+        "context": false,
+        "entropy": true,
+        "lazy": false,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 32768
+      }
+    },
+    {
+      "id": "H13",
+      "study": "homegrown",
+      "variant": "lz_huff_window8k",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": true,
+        "context": false,
+        "entropy": true,
+        "lazy": false,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 8192
+      }
+    },
+    {
+      "id": "H14",
+      "study": "homegrown",
+      "variant": "lz_huff_window128k",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": true,
+        "context": false,
+        "entropy": true,
+        "lazy": false,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 131072
+      }
+    },
+    {
+      "id": "H15",
+      "study": "homegrown",
+      "variant": "lz_huff_window1m",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": true,
+        "context": false,
+        "entropy": true,
+        "lazy": false,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 1048576
+      }
+    },
+    {
+      "id": "H16",
+      "study": "homegrown",
+      "variant": "lz_huff_min4",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": true,
+        "context": false,
+        "entropy": true,
+        "lazy": false,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 4,
+        "store": false,
+        "window": 32768
+      }
+    },
+    {
+      "id": "H17",
+      "study": "homegrown",
+      "variant": "prune0_shallower_search",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 8,
+        "compact": true,
+        "context": false,
+        "entropy": true,
+        "lazy": true,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 32768
+      }
+    },
+    {
+      "id": "H18",
+      "study": "homegrown",
+      "variant": "prune0_smaller_window",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": true,
+        "context": false,
+        "entropy": true,
+        "lazy": true,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 8192
+      }
+    },
+    {
+      "id": "H19",
+      "study": "homegrown",
+      "variant": "prune0_without_compact_header",
+      "parameter_source": "experiments/homegrown/results/hour_run/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "chain_limit": 32,
+        "compact": false,
+        "context": false,
+        "entropy": true,
+        "lazy": true,
+        "lz": true,
+        "max_match": 258,
+        "min_match": 3,
+        "store": false,
+        "window": 32768
+      }
+    },
+    {
+      "id": "S01",
+      "study": "streams",
+      "variant": "legacy_selected",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "huffman",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": true,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S02",
+      "study": "streams",
+      "variant": "combined_huffman",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "huffman",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S03",
+      "study": "streams",
+      "variant": "combined_arithmetic",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "arithmetic",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S04",
+      "study": "streams",
+      "variant": "combined_rans",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "rans",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S05",
+      "study": "streams",
+      "variant": "split_huffman",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "huffman",
+        "header_huffman": false,
+        "layout": "split",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S06",
+      "study": "streams",
+      "variant": "split_arithmetic",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "arithmetic",
+        "header_huffman": false,
+        "layout": "split",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S07",
+      "study": "streams",
+      "variant": "split_rans",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "rans",
+        "header_huffman": false,
+        "layout": "split",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S08",
+      "study": "streams",
+      "variant": "sequence_huffman",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "huffman",
+        "header_huffman": false,
+        "layout": "sequence",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S09",
+      "study": "streams",
+      "variant": "sequence_arithmetic",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "arithmetic",
+        "header_huffman": false,
+        "layout": "sequence",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S10",
+      "study": "streams",
+      "variant": "sequence_rans",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "rans",
+        "header_huffman": false,
+        "layout": "sequence",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S11",
+      "study": "streams",
+      "variant": "combined_only_token_arithmetic",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "huffman",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": [
+          [
+            "token",
+            "arithmetic"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S12",
+      "study": "streams",
+      "variant": "combined_only_literal_arithmetic",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "huffman",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": [
+          [
+            "literal",
+            "arithmetic"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S13",
+      "study": "streams",
+      "variant": "combined_only_dist_slot_arithmetic",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "huffman",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": [
+          [
+            "dist_slot",
+            "arithmetic"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S14",
+      "study": "streams",
+      "variant": "combined_only_token_rans",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "huffman",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": [
+          [
+            "token",
+            "rans"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S15",
+      "study": "streams",
+      "variant": "combined_only_literal_rans",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "huffman",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": [
+          [
+            "literal",
+            "rans"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S16",
+      "study": "streams",
+      "variant": "combined_only_dist_slot_rans",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "huffman",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": [
+          [
+            "dist_slot",
+            "rans"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S17",
+      "study": "streams",
+      "variant": "combined_rans_literal_adaptive0",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "rans",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": [
+          [
+            "literal",
+            "adaptive0"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S18",
+      "study": "streams",
+      "variant": "combined_rans_literal_adaptive16",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "rans",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": [
+          [
+            "literal",
+            "adaptive16"
+          ]
+        ]
+      }
+    },
+    {
+      "id": "S19",
+      "study": "streams",
+      "variant": "sequence_all_arithmetic",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "arithmetic",
+        "header_huffman": false,
+        "layout": "sequence",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "arithmetic",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S20",
+      "study": "streams",
+      "variant": "sequence_all_rans",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "rans",
+        "header_huffman": false,
+        "layout": "sequence",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "rans",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S21",
+      "study": "streams",
+      "variant": "explore_model_gamma",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "rans",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "gamma",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S22",
+      "study": "streams",
+      "variant": "explore_header_huffman",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "rans",
+        "header_huffman": true,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S23",
+      "study": "streams",
+      "variant": "explore_model_gamma_header_huffman",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "rans",
+        "header_huffman": true,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "gamma",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S24",
+      "study": "streams",
+      "variant": "explore_low_flat_arithmetic",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "rans",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "arithmetic",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S25",
+      "study": "streams",
+      "variant": "explore_low_flat_rans",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "rans",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "rans",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S26",
+      "study": "streams",
+      "variant": "explore_low_position_raw",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "rans",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "position",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S27",
+      "study": "streams",
+      "variant": "explore_low_position_arithmetic",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "rans",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "position",
+        "low_coder": "arithmetic",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S28",
+      "study": "streams",
+      "variant": "explore_low_position_rans",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "rans",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "position",
+        "low_coder": "rans",
+        "model_style": "rle",
+        "overrides": []
+      }
+    },
+    {
+      "id": "S29",
+      "study": "streams",
+      "variant": "explore_per_stream_auto",
+      "parameter_source": "experiments/stream_coding/results/main/configs.json",
+      "comparison": "exact complete registry parameter dictionary",
+      "status": "passed",
+      "parameters": {
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "coder": "auto",
+        "header_huffman": false,
+        "layout": "combined",
+        "legacy": false,
+        "low_bits": "flat",
+        "low_coder": "auto",
+        "model_style": "rle",
+        "overrides": []
+      }
+    }
+  ],
+  "cohort_comparisons": [
+    {
+      "study": "library",
+      "variant": "store",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 569537,
+      "reported_encoded_bytes": 569537,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "store",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 498344,
+      "reported_encoded_bytes": 498344,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "store",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 996631,
+      "reported_encoded_bytes": 996631,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "store",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 481608,
+      "reported_encoded_bytes": 481608,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "deflate6",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 172779,
+      "reported_encoded_bytes": 172779,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "deflate6",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 215846,
+      "reported_encoded_bytes": 215846,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "deflate6",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 307744,
+      "reported_encoded_bytes": 307744,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "deflate6",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 204618,
+      "reported_encoded_bytes": 204618,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "deflate9",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 171455,
+      "reported_encoded_bytes": 171455,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "deflate9",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 215755,
+      "reported_encoded_bytes": 215755,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "deflate9",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 306388,
+      "reported_encoded_bytes": 306388,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "deflate9",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 203600,
+      "reported_encoded_bytes": 203600,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "bzip2_9",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 148103,
+      "reported_encoded_bytes": 148103,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "bzip2_9",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 206297,
+      "reported_encoded_bytes": 206297,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "bzip2_9",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 269162,
+      "reported_encoded_bytes": 269162,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "bzip2_9",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 168286,
+      "reported_encoded_bytes": 168286,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "lzma2_fast",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 163600,
+      "reported_encoded_bytes": 163600,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "lzma2_fast",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 195064,
+      "reported_encoded_bytes": 195064,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "lzma2_fast",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 299998,
+      "reported_encoded_bytes": 299998,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "lzma2_fast",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 176093,
+      "reported_encoded_bytes": 176093,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "lzma2",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 153172,
+      "reported_encoded_bytes": 153172,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "lzma2",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 183885,
+      "reported_encoded_bytes": 183885,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "lzma2",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 284166,
+      "reported_encoded_bytes": 284166,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "lzma2",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 162870,
+      "reported_encoded_bytes": 162870,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "lzma2_dict8m",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 153172,
+      "reported_encoded_bytes": 153172,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "lzma2_dict8m",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 183885,
+      "reported_encoded_bytes": 183885,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "lzma2_dict8m",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 284166,
+      "reported_encoded_bytes": 284166,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "lzma2_dict8m",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 162870,
+      "reported_encoded_bytes": 162870,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "xz_lzma2",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 153852,
+      "reported_encoded_bytes": 153852,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "xz_lzma2",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 184352,
+      "reported_encoded_bytes": 184352,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "xz_lzma2",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 285092,
+      "reported_encoded_bytes": 285092,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "xz_lzma2",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 163328,
+      "reported_encoded_bytes": 163328,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "brotli5",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 162614,
+      "reported_encoded_bytes": 162614,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "brotli5",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 201488,
+      "reported_encoded_bytes": 201488,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "brotli5",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 299278,
+      "reported_encoded_bytes": 299278,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "brotli5",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 197948,
+      "reported_encoded_bytes": 197948,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "brotli9",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 160629,
+      "reported_encoded_bytes": 160629,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "brotli9",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 200877,
+      "reported_encoded_bytes": 200877,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "brotli9",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 294933,
+      "reported_encoded_bytes": 294933,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "brotli9",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 195996,
+      "reported_encoded_bytes": 195996,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "brotli11",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 139030,
+      "reported_encoded_bytes": 139030,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "brotli11",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 183886,
+      "reported_encoded_bytes": 183886,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "brotli11",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 262175,
+      "reported_encoded_bytes": 262175,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "brotli11",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 164968,
+      "reported_encoded_bytes": 164968,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "delta1_lzma2",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 188239,
+      "reported_encoded_bytes": 188239,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "delta1_lzma2",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 224490,
+      "reported_encoded_bytes": 224490,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "delta1_lzma2",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 349674,
+      "reported_encoded_bytes": 349674,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "delta1_lzma2",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 211134,
+      "reported_encoded_bytes": 211134,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "delta4_lzma2",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 279159,
+      "reported_encoded_bytes": 279159,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "delta4_lzma2",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 265190,
+      "reported_encoded_bytes": 265190,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "delta4_lzma2",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 521646,
+      "reported_encoded_bytes": 521646,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "delta4_lzma2",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 205733,
+      "reported_encoded_bytes": 205733,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "recommended",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 138630,
+      "reported_encoded_bytes": 138630,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "recommended",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 180681,
+      "reported_encoded_bytes": 180681,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "recommended",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 262175,
+      "reported_encoded_bytes": 262175,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "recommended",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 162241,
+      "reported_encoded_bytes": 162241,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "text_only",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 139030,
+      "reported_encoded_bytes": 139030,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "text_only",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 183886,
+      "reported_encoded_bytes": 183886,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "text_only",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 262175,
+      "reported_encoded_bytes": 262175,
+      "status": "passed"
+    },
+    {
+      "study": "library",
+      "variant": "text_only",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 164968,
+      "reported_encoded_bytes": 164968,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "store",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 569537,
+      "reported_encoded_bytes": 569537,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "store",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 498344,
+      "reported_encoded_bytes": 498344,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "store",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 996631,
+      "reported_encoded_bytes": 996631,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "store",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 481608,
+      "reported_encoded_bytes": 481608,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "huff_only",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 319871,
+      "reported_encoded_bytes": 319871,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "huff_only",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 320166,
+      "reported_encoded_bytes": 320166,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "huff_only",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 596922,
+      "reported_encoded_bytes": 596922,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "huff_only",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 305210,
+      "reported_encoded_bytes": 305210,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "huff_boundary",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 307297,
+      "reported_encoded_bytes": 307297,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "huff_boundary",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 320515,
+      "reported_encoded_bytes": 320515,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "huff_boundary",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 576304,
+      "reported_encoded_bytes": 576304,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "huff_boundary",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 303806,
+      "reported_encoded_bytes": 303806,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_fixed",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 246032,
+      "reported_encoded_bytes": 246032,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_fixed",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 303336,
+      "reported_encoded_bytes": 303336,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_fixed",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 436379,
+      "reported_encoded_bytes": 436379,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_fixed",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 277596,
+      "reported_encoded_bytes": 277596,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_fixed_lazy",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 235928,
+      "reported_encoded_bytes": 235928,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_fixed_lazy",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 297938,
+      "reported_encoded_bytes": 297938,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_fixed_lazy",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 418441,
+      "reported_encoded_bytes": 418441,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_fixed_lazy",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 269923,
+      "reported_encoded_bytes": 269923,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 181921,
+      "reported_encoded_bytes": 181921,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 226664,
+      "reported_encoded_bytes": 226664,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 323892,
+      "reported_encoded_bytes": 323892,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 212160,
+      "reported_encoded_bytes": 212160,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_lazy",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176563,
+      "reported_encoded_bytes": 176563,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_lazy",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 225004,
+      "reported_encoded_bytes": 225004,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_lazy",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 315040,
+      "reported_encoded_bytes": 315040,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_lazy",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 209341,
+      "reported_encoded_bytes": 209341,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_boundary",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 182399,
+      "reported_encoded_bytes": 182399,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_boundary",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 227365,
+      "reported_encoded_bytes": 227365,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_boundary",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 324346,
+      "reported_encoded_bytes": 324346,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_boundary",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 212748,
+      "reported_encoded_bytes": 212748,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_boundary_lazy",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176903,
+      "reported_encoded_bytes": 176903,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_boundary_lazy",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 225729,
+      "reported_encoded_bytes": 225729,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_boundary_lazy",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 315214,
+      "reported_encoded_bytes": 315214,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_boundary_lazy",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 210009,
+      "reported_encoded_bytes": 210009,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_dense",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 186085,
+      "reported_encoded_bytes": 186085,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_dense",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 228786,
+      "reported_encoded_bytes": 228786,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_dense",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 328802,
+      "reported_encoded_bytes": 328802,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_dense",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 213771,
+      "reported_encoded_bytes": 213771,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_chain8",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 187731,
+      "reported_encoded_bytes": 187731,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_chain8",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 228782,
+      "reported_encoded_bytes": 228782,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_chain8",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 334130,
+      "reported_encoded_bytes": 334130,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_chain8",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 214600,
+      "reported_encoded_bytes": 214600,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_chain128",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 180082,
+      "reported_encoded_bytes": 180082,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_chain128",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 225981,
+      "reported_encoded_bytes": 225981,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_chain128",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 320462,
+      "reported_encoded_bytes": 320462,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_chain128",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 211186,
+      "reported_encoded_bytes": 211186,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_window8k",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 193229,
+      "reported_encoded_bytes": 193229,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_window8k",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 235956,
+      "reported_encoded_bytes": 235956,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_window8k",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 340455,
+      "reported_encoded_bytes": 340455,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_window8k",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 215490,
+      "reported_encoded_bytes": 215490,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_window128k",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 181500,
+      "reported_encoded_bytes": 181500,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_window128k",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 227143,
+      "reported_encoded_bytes": 227143,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_window128k",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 322967,
+      "reported_encoded_bytes": 322967,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_window128k",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 212599,
+      "reported_encoded_bytes": 212599,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_window1m",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 181500,
+      "reported_encoded_bytes": 181500,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_window1m",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 227143,
+      "reported_encoded_bytes": 227143,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_window1m",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 322967,
+      "reported_encoded_bytes": 322967,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_window1m",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 212599,
+      "reported_encoded_bytes": 212599,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_min4",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 179819,
+      "reported_encoded_bytes": 179819,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_min4",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 228717,
+      "reported_encoded_bytes": 228717,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_min4",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 319555,
+      "reported_encoded_bytes": 319555,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "lz_huff_min4",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 224570,
+      "reported_encoded_bytes": 224570,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "prune0_shallower_search",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 181998,
+      "reported_encoded_bytes": 181998,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "prune0_shallower_search",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 227259,
+      "reported_encoded_bytes": 227259,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "prune0_shallower_search",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 325196,
+      "reported_encoded_bytes": 325196,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "prune0_shallower_search",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 211912,
+      "reported_encoded_bytes": 211912,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "prune0_smaller_window",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 188262,
+      "reported_encoded_bytes": 188262,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "prune0_smaller_window",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 234440,
+      "reported_encoded_bytes": 234440,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "prune0_smaller_window",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 332596,
+      "reported_encoded_bytes": 332596,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "prune0_smaller_window",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 213511,
+      "reported_encoded_bytes": 213511,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "prune0_without_compact_header",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 180709,
+      "reported_encoded_bytes": 180709,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "prune0_without_compact_header",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 227115,
+      "reported_encoded_bytes": 227115,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "prune0_without_compact_header",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 319930,
+      "reported_encoded_bytes": 319930,
+      "status": "passed"
+    },
+    {
+      "study": "homegrown",
+      "variant": "prune0_without_compact_header",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 210965,
+      "reported_encoded_bytes": 210965,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "legacy_selected",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176563,
+      "reported_encoded_bytes": 176563,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "legacy_selected",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 225004,
+      "reported_encoded_bytes": 225004,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "legacy_selected",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 315040,
+      "reported_encoded_bytes": 315040,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "legacy_selected",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 209341,
+      "reported_encoded_bytes": 209341,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_huffman",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176911,
+      "reported_encoded_bytes": 176911,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_huffman",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 225250,
+      "reported_encoded_bytes": 225250,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_huffman",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 315509,
+      "reported_encoded_bytes": 315509,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_huffman",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 209590,
+      "reported_encoded_bytes": 209590,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_arithmetic",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176515,
+      "reported_encoded_bytes": 176515,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_arithmetic",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 221322,
+      "reported_encoded_bytes": 221322,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_arithmetic",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 314585,
+      "reported_encoded_bytes": 314585,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_arithmetic",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 207387,
+      "reported_encoded_bytes": 207387,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_rans",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176484,
+      "reported_encoded_bytes": 176484,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_rans",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 221302,
+      "reported_encoded_bytes": 221302,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_rans",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 314544,
+      "reported_encoded_bytes": 314544,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_rans",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 207366,
+      "reported_encoded_bytes": 207366,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "split_huffman",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 178202,
+      "reported_encoded_bytes": 178202,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "split_huffman",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 227160,
+      "reported_encoded_bytes": 227160,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "split_huffman",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 317534,
+      "reported_encoded_bytes": 317534,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "split_huffman",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 209781,
+      "reported_encoded_bytes": 209781,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "split_arithmetic",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176675,
+      "reported_encoded_bytes": 176675,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "split_arithmetic",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 221382,
+      "reported_encoded_bytes": 221382,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "split_arithmetic",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 314768,
+      "reported_encoded_bytes": 314768,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "split_arithmetic",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 207473,
+      "reported_encoded_bytes": 207473,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "split_rans",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176637,
+      "reported_encoded_bytes": 176637,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "split_rans",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 221358,
+      "reported_encoded_bytes": 221358,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "split_rans",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 314714,
+      "reported_encoded_bytes": 314714,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "split_rans",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 207446,
+      "reported_encoded_bytes": 207446,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_huffman",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 179551,
+      "reported_encoded_bytes": 179551,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_huffman",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 224991,
+      "reported_encoded_bytes": 224991,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_huffman",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 319898,
+      "reported_encoded_bytes": 319898,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_huffman",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 210983,
+      "reported_encoded_bytes": 210983,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_arithmetic",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176880,
+      "reported_encoded_bytes": 176880,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_arithmetic",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 220565,
+      "reported_encoded_bytes": 220565,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_arithmetic",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 315158,
+      "reported_encoded_bytes": 315158,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_arithmetic",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 206992,
+      "reported_encoded_bytes": 206992,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_rans",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176839,
+      "reported_encoded_bytes": 176839,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_rans",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 220541,
+      "reported_encoded_bytes": 220541,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_rans",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 315108,
+      "reported_encoded_bytes": 315108,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_rans",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 206963,
+      "reported_encoded_bytes": 206963,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_token_arithmetic",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176615,
+      "reported_encoded_bytes": 176615,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_token_arithmetic",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 221930,
+      "reported_encoded_bytes": 221930,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_token_arithmetic",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 314966,
+      "reported_encoded_bytes": 314966,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_token_arithmetic",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 207798,
+      "reported_encoded_bytes": 207798,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_literal_arithmetic",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176950,
+      "reported_encoded_bytes": 176950,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_literal_arithmetic",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 224974,
+      "reported_encoded_bytes": 224974,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_literal_arithmetic",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 315488,
+      "reported_encoded_bytes": 315488,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_literal_arithmetic",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 209415,
+      "reported_encoded_bytes": 209415,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_dist_slot_arithmetic",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176772,
+      "reported_encoded_bytes": 176772,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_dist_slot_arithmetic",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 224918,
+      "reported_encoded_bytes": 224918,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_dist_slot_arithmetic",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 315149,
+      "reported_encoded_bytes": 315149,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_dist_slot_arithmetic",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 209354,
+      "reported_encoded_bytes": 209354,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_token_rans",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176605,
+      "reported_encoded_bytes": 176605,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_token_rans",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 221923,
+      "reported_encoded_bytes": 221923,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_token_rans",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 314953,
+      "reported_encoded_bytes": 314953,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_token_rans",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 207790,
+      "reported_encoded_bytes": 207790,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_literal_rans",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176939,
+      "reported_encoded_bytes": 176939,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_literal_rans",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 224967,
+      "reported_encoded_bytes": 224967,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_literal_rans",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 315473,
+      "reported_encoded_bytes": 315473,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_literal_rans",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 209408,
+      "reported_encoded_bytes": 209408,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_dist_slot_rans",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176762,
+      "reported_encoded_bytes": 176762,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_dist_slot_rans",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 224912,
+      "reported_encoded_bytes": 224912,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_dist_slot_rans",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 315136,
+      "reported_encoded_bytes": 315136,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_only_dist_slot_rans",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 209348,
+      "reported_encoded_bytes": 209348,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_rans_literal_adaptive0",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176605,
+      "reported_encoded_bytes": 176605,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_rans_literal_adaptive0",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 220789,
+      "reported_encoded_bytes": 220789,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_rans_literal_adaptive0",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 314873,
+      "reported_encoded_bytes": 314873,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_rans_literal_adaptive0",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 206284,
+      "reported_encoded_bytes": 206284,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_rans_literal_adaptive16",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 175733,
+      "reported_encoded_bytes": 175733,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_rans_literal_adaptive16",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 219453,
+      "reported_encoded_bytes": 219453,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_rans_literal_adaptive16",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 313602,
+      "reported_encoded_bytes": 313602,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "combined_rans_literal_adaptive16",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 205612,
+      "reported_encoded_bytes": 205612,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_all_arithmetic",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176314,
+      "reported_encoded_bytes": 176314,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_all_arithmetic",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 219223,
+      "reported_encoded_bytes": 219223,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_all_arithmetic",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 314304,
+      "reported_encoded_bytes": 314304,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_all_arithmetic",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 202799,
+      "reported_encoded_bytes": 202799,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_all_rans",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176253,
+      "reported_encoded_bytes": 176253,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_all_rans",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 219187,
+      "reported_encoded_bytes": 219187,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_all_rans",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 314227,
+      "reported_encoded_bytes": 314227,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "sequence_all_rans",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 202758,
+      "reported_encoded_bytes": 202758,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_model_gamma",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176249,
+      "reported_encoded_bytes": 176249,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_model_gamma",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 220939,
+      "reported_encoded_bytes": 220939,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_model_gamma",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 314040,
+      "reported_encoded_bytes": 314040,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_model_gamma",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 207139,
+      "reported_encoded_bytes": 207139,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_header_huffman",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 177704,
+      "reported_encoded_bytes": 177704,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_header_huffman",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 221449,
+      "reported_encoded_bytes": 221449,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_header_huffman",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 316123,
+      "reported_encoded_bytes": 316123,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_header_huffman",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 207544,
+      "reported_encoded_bytes": 207544,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_model_gamma_header_huffman",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 178491,
+      "reported_encoded_bytes": 178491,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_model_gamma_header_huffman",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 222201,
+      "reported_encoded_bytes": 222201,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_model_gamma_header_huffman",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 317228,
+      "reported_encoded_bytes": 317228,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_model_gamma_header_huffman",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 208545,
+      "reported_encoded_bytes": 208545,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_flat_arithmetic",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176436,
+      "reported_encoded_bytes": 176436,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_flat_arithmetic",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 220898,
+      "reported_encoded_bytes": 220898,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_flat_arithmetic",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 314571,
+      "reported_encoded_bytes": 314571,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_flat_arithmetic",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 205802,
+      "reported_encoded_bytes": 205802,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_flat_rans",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176425,
+      "reported_encoded_bytes": 176425,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_flat_rans",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 220892,
+      "reported_encoded_bytes": 220892,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_flat_rans",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 314558,
+      "reported_encoded_bytes": 314558,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_flat_rans",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 205795,
+      "reported_encoded_bytes": 205795,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_position_raw",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 177659,
+      "reported_encoded_bytes": 177659,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_position_raw",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 222110,
+      "reported_encoded_bytes": 222110,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_position_raw",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 316173,
+      "reported_encoded_bytes": 316173,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_position_raw",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 208160,
+      "reported_encoded_bytes": 208160,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_position_arithmetic",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 178484,
+      "reported_encoded_bytes": 178484,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_position_arithmetic",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 217685,
+      "reported_encoded_bytes": 217685,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_position_arithmetic",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 317749,
+      "reported_encoded_bytes": 317749,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_position_arithmetic",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 199399,
+      "reported_encoded_bytes": 199399,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_position_rans",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 178627,
+      "reported_encoded_bytes": 178627,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_position_rans",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 217757,
+      "reported_encoded_bytes": 217757,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_position_rans",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 317887,
+      "reported_encoded_bytes": 317887,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_low_position_rans",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 199470,
+      "reported_encoded_bytes": 199470,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_per_stream_auto",
+      "cohort": "dev_text",
+      "cases": 12,
+      "input_bytes": 569525,
+      "computed_encoded_bytes": 176313,
+      "reported_encoded_bytes": 176313,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_per_stream_auto",
+      "cohort": "dev_general",
+      "cases": 8,
+      "input_bytes": 498336,
+      "computed_encoded_bytes": 220886,
+      "reported_encoded_bytes": 220886,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_per_stream_auto",
+      "cohort": "holdout_text",
+      "cases": 16,
+      "input_bytes": 996615,
+      "computed_encoded_bytes": 314499,
+      "reported_encoded_bytes": 314499,
+      "status": "passed"
+    },
+    {
+      "study": "streams",
+      "variant": "explore_per_stream_auto",
+      "cohort": "holdout_general",
+      "cases": 8,
+      "input_bytes": 481600,
+      "computed_encoded_bytes": 205770,
+      "reported_encoded_bytes": 205770,
+      "status": "passed"
+    }
+  ],
+  "source_sha256": {
+    "experiments/handoff/test_inventory.csv": "8f1d13ba8b43be543448709461fced0e761621efb22a24de300f4d13c527436c",
+    "experiments/homegrown/core_datasets.csv": "2d7d54399507d4704a4735c84dc7bb40e6cf83adac88efa0afc9cd5195f08abb",
+    "experiments/homegrown/results/hour_run/cohorts.csv": "2af52cdc5cda4dfff5bbd0a81a18dd2c974f9bd4ab2ba9214d37779a8f8cd450",
+    "experiments/homegrown/results/hour_run/configs.json": "f19ffd37f6f0bee40f9e0d085f175690574be3cd4284e50f00db4c7942c46a22",
+    "experiments/homegrown/results/hour_run/trials.csv": "9941628f157221df47939e7e46b87a16bd2605902e11ecced2ae32838d849e62",
+    "experiments/stream_coding/results/main/cohorts.csv": "ee4542332bff467bdc7c21fe9d66d9b5c3f1bfd107f1d0943a5175c765e3b336",
+    "experiments/stream_coding/results/main/configs.json": "946bbfcfbfeb7e946ceab43832011ded6ea35f113beb60dd5cf05c97589dc2f8",
+    "experiments/stream_coding/results/main/core_datasets.csv": "2d7d54399507d4704a4735c84dc7bb40e6cf83adac88efa0afc9cd5195f08abb",
+    "experiments/stream_coding/results/main/trial_records.jsonl": "7bfbe1dd49f50cc2f38d93f17e3bfb82728ba7c5fd1f89d2125e1bab36d25474",
+    "experiments/text_general/datasets.csv": "2d7d54399507d4704a4735c84dc7bb40e6cf83adac88efa0afc9cd5195f08abb",
+    "experiments/text_general/results/cohorts.csv": "8ebbd75c8eb6d4c1e0ea5f1254a91cc4f0a7265cd7b4bae2d305955974b90df8",
+    "experiments/text_general/results/development/method_specs.json": "71fcbf50b86cd20e84a2f72a02d0533aeddd7999b38f03b595498114f1b1787a",
+    "experiments/text_general/results/development/trials.csv": "a2abdf3dc9a68c46c5daf8ba2379548e9e829053f178b86abf24916fae8b48fc",
+    "experiments/text_general/results/recommended/trials.csv": "9796498bcf76e6502245d60924ebd7f302947a14622947b9bff7d69bbac22a0a",
+    "experiments/text_general/results/text_only/trials.csv": "79f8a09d8736de5d0d2b40552fc1a74d1e37ee15aed58a05b1860cbb58ccd571",
+    "experiments/text_general/results/validation/trials.csv": "de53c81bd8294f081a1d4cd87b6344b0e91e614f6657106f3ee30cbe6ed91329",
+    "experiments/text_general/selection.json": "994cbfd2b240912add69b54a4c0a8ac4ae2a2e994927cd9ac42d4e5c2d4c51a2",
+    "experiments/text_general/text_selection.json": "d92a0bb082ab43c834cab61ff83fd26191d5dfef4a24ecc75b780f318ab485f2"
+  },
+  "source_bytes": {
+    "experiments/handoff/test_inventory.csv": 36457,
+    "experiments/homegrown/core_datasets.csv": 14291,
+    "experiments/homegrown/results/hour_run/cohorts.csv": 75307,
+    "experiments/homegrown/results/hour_run/configs.json": 6824,
+    "experiments/homegrown/results/hour_run/trials.csv": 2437036,
+    "experiments/stream_coding/results/main/cohorts.csv": 89409,
+    "experiments/stream_coding/results/main/configs.json": 14439,
+    "experiments/stream_coding/results/main/core_datasets.csv": 14291,
+    "experiments/stream_coding/results/main/trial_records.jsonl": 6568026,
+    "experiments/text_general/datasets.csv": 14291,
+    "experiments/text_general/results/cohorts.csv": 23731,
+    "experiments/text_general/results/development/method_specs.json": 4316,
+    "experiments/text_general/results/development/trials.csv": 128520,
+    "experiments/text_general/results/recommended/trials.csv": 20391,
+    "experiments/text_general/results/text_only/trials.csv": 19968,
+    "experiments/text_general/results/validation/trials.csv": 127318,
+    "experiments/text_general/selection.json": 13884,
+    "experiments/text_general/text_selection.json": 589
+  },
+  "limitations": [
+    "This audit checks consistency of recorded evidence; it does not independently rerun compression.",
+    "Visual layout and final PDF readability are audited separately.",
+    "The curated validation inputs were reused; these are not results from a new untouched external holdout.",
+    "Repeated rows verify recorded size consistency and timing replication; cohort byte totals count each input once."
+  ]
+}

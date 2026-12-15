@@ -1,0 +1,13 @@
+{
+  "created_utc": "2026-12-14T13:45:53.709032+00:00",
+  "members": [
+    "store",
+    "brotli11"
+  ],
+  "baseline_method": "brotli11",
+  "scope": "Supplementary component-removal experiment after primary validation; not a new independently held-out selection study.",
+  "reason": "The extra LZMA2 branch improves development text by less than the declared 1% materiality threshold. Measure the simpler text-specific implementation directly.",
+  "development_text_extra_branch_gain_percent": 0.2877076889879882,
+  "primary_frozen_general_selection": "selection.json",
+  "transforms": []
+}

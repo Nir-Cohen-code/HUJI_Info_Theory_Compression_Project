@@ -1,0 +1,204 @@
+{
+  "generated_utc": "2026-12-14T18:56:26.093408+00:00",
+  "run_status": "completed",
+  "trial_status_counts": {
+    "ok": 2178
+  },
+  "successful_case_variant_pairs": 1914,
+  "fresh_decoder_checks": 1914,
+  "core_input_count": 66,
+  "selected_variant": "legacy_selected",
+  "source_sha256": {
+    "trials.csv": "5227e30e5f816117e55e7f513eb88230e9f7c84c1209047caf07b6efdda0bfdd",
+    "components.jsonl": "0ef62a9e04fdf435d38032fcf63ca60bb16b09126a02a0f6ea4d07643038bc35",
+    "core_datasets.csv": "2d7d54399507d4704a4735c84dc7bb40e6cf83adac88efa0afc9cd5195f08abb",
+    "trial_records.jsonl": "7bfbe1dd49f50cc2f38d93f17e3bfb82728ba7c5fd1f89d2125e1bab36d25474",
+    "metadata.json": "2cfe53b959321de97d05d9d4e86394ee07a2502654cc0b4ef1b024f0622681d2",
+    "selection.json": "07f83ec20e459e76421703c21061ad2ea14246d725874e8865f37cc1b199c447",
+    "configs.json": "946bbfcfbfeb7e946ceab43832011ded6ea35f113beb60dd5cf05c97589dc2f8",
+    "interruptions/session02_exit143.json": "dbd0cd7a15329f6ca8bbd7e627f71cc8a4accef97ef9772f81af3bd2efcd5253",
+    "interruptions/session02_metadata.json": "b4af0da263d256af8bdf4e0b13717acfd8d0d3e547023ca452af3992c7da0c3b",
+    "interruptions/session02_progress.json": "3dc6b4b5fee51372b2b1179207b31f493ae513382c701162409a03da3d11c08d",
+    "progress.json": "bdfd9b7159e16a67c85d02baf0b4869befc536c46baf5beaede8166cab503acb"
+  },
+  "reporter_sha256": "6bec0208b898ef8ed88d3067485d11f59f8f89f5894123106c17641dcec57bc3",
+  "warnings": [
+    "Segment 2 has no graceful end record; only retained checkpoint time is credited. Unknown postcheckpoint work is excluded."
+  ],
+  "runtime_snapshot_sha256": {
+    "experiments/stream_coding/arithmetic.py": "a47a869c48aa7f71945a850cc87556d5d84f9e5d4bb1cc15eec65282c6fe37fa",
+    "experiments/stream_coding/rans.py": "86a42e58aacc2f8cb82556fe1739e3ce66c7e99bb5e61e2581a5d79eacdc80ea",
+    "experiments/stream_coding/probability.py": "4852cc1dceb2aaf46a57b181798527693c4624993309e4740080df7ab6cbefc9",
+    "experiments/stream_coding/layouts.py": "efce34a1587ebbada7bfdcc0fff2374bfe9f00d89717785ca20778eabbd1d8b2",
+    "experiments/stream_coding/legacy.py": "7a30fd2e509733e3cfc4301068f48c8c89a9141fd0d348b5f0a55ddf36a0dab0",
+    "experiments/stream_coding/model_headers.py": "812961361f62f758b7bfab253d8189fdf4bb83c4d2430912f8e28349fdc4e2ba",
+    "experiments/stream_coding/stream_codec.py": "edc74685eb795ca64c412573fd33b2ca632c4c0a98e1d904ed215ad0eeb07c17",
+    "experiments/stream_coding/variants.py": "a875383b41e99e0b4e0b1088450f5542f1d51ef7c85dbca05c2bb9035d3b2024",
+    "experiments/stream_coding/worker.py": "1d155ea439b35ea61038a9938359825b47638ebb75e558d21588d00827ea3ea8",
+    "experiments/stream_coding/run_matrix.py": "9b4209bb71cf1c576de5e02b5bf303ad16e98652ecf4a350459646e37d9d97b4",
+    "experiments/stream_coding/protocol.json": "20dde5f2957fbb6830ad022282eeb3a441198487366bf5c419a703c566cacf97",
+    "experiments/homegrown/codec.py": "407fb1bfb3c15887d928981d462c1150886afbc3fda05627a4899db4a2a2094f",
+    "experiments/homegrown/configs.py": "c980c42b142354ce4f04b6f5efe1061c22feb2d7a3f6e1e6151e4626fe4ada30",
+    "experiments/homegrown/entropy.py": "36eff6d09deac19cc3062413c47a085c60d48db053642756d4f2b025f1f209f2",
+    "experiments/homegrown/lz77.py": "6f40a3fef7eeeb2180884ef3a959642b1a3248ab30a6d5072c824688ab530e0e",
+    "experiments/homegrown/datasets.py": "a658da285dff53092312000d80f357770fcc7c5d16eeff426e97487567f4e108",
+    "experiments/stream_coding/adaptive.py": "b6d73e33cbf4cbfed2ad1c8dad4f81d9bbf7e044490eb14e3ef61adb837a972d"
+  },
+  "pilot_diagnostics_source": {
+    "path": "/home/nyenyu/HUJI_Info_Theory_Compression_Project/experiments/stream_coding/results/main/pilot.json",
+    "sha256": "2d05e7753aeb1b3b135efee4e8658c101ae8007defa187d742232313a2490d05"
+  },
+  "active_elapsed_seconds": 2248.9768717240004,
+  "segments": [
+    {
+      "index": 1,
+      "started_utc": "2026-12-14T18:14:21.902959+00:00",
+      "active_elapsed_before_seconds": 0.0,
+      "max_seconds": 900.0,
+      "resumed": false,
+      "command": [
+        "experiments/stream_coding/run_matrix.py",
+        "--run",
+        "main",
+        "--max-seconds",
+        "900"
+      ],
+      "ended_utc": "2026-12-14T18:30:05.995492+00:00",
+      "status": "segment_paused",
+      "active_seconds": 904.7723961560005,
+      "active_elapsed_after_seconds": 904.7723961560005
+    },
+    {
+      "index": 2,
+      "started_utc": "2026-12-14T18:30:18.059292+00:00",
+      "active_elapsed_before_seconds": 904.7723961560005,
+      "max_seconds": 900.0,
+      "resumed": true,
+      "command": [
+        "experiments/stream_coding/run_matrix.py",
+        "--run",
+        "main",
+        "--resume",
+        "--max-seconds",
+        "900"
+      ]
+    },
+    {
+      "index": 3,
+      "started_utc": "2026-12-14T18:41:30.956419+00:00",
+      "active_elapsed_before_seconds": 1483.6571740750005,
+      "max_seconds": 300.0,
+      "resumed": true,
+      "command": [
+        "experiments/stream_coding/run_matrix.py",
+        "--run",
+        "main",
+        "--resume",
+        "--max-seconds",
+        "300"
+      ],
+      "ended_utc": "2026-12-14T18:46:44.677653+00:00",
+      "status": "segment_paused",
+      "active_seconds": 300.1685628640007,
+      "active_elapsed_after_seconds": 1783.8257369390012
+    },
+    {
+      "index": 4,
+      "started_utc": "2026-12-14T18:46:56.610703+00:00",
+      "active_elapsed_before_seconds": 1783.8257369390012,
+      "max_seconds": 300.0,
+      "resumed": true,
+      "command": [
+        "experiments/stream_coding/run_matrix.py",
+        "--run",
+        "main",
+        "--resume",
+        "--max-seconds",
+        "300"
+      ],
+      "ended_utc": "2026-12-14T18:52:13.645730+00:00",
+      "status": "segment_paused",
+      "active_seconds": 301.5902978899994,
+      "active_elapsed_after_seconds": 2085.4160348290006
+    },
+    {
+      "index": 5,
+      "started_utc": "2026-12-14T18:52:46.373369+00:00",
+      "active_elapsed_before_seconds": 2085.4160348290006,
+      "max_seconds": 300.0,
+      "resumed": true,
+      "command": [
+        "experiments/stream_coding/run_matrix.py",
+        "--run",
+        "main",
+        "--resume",
+        "--max-seconds",
+        "300"
+      ],
+      "ended_utc": "2026-12-14T18:55:35.462479+00:00",
+      "status": "completed",
+      "active_seconds": 163.56083689499974,
+      "active_elapsed_after_seconds": 2248.9768717240004
+    }
+  ],
+  "recovery": {
+    "recorded_active_elapsed_seconds": 2248.9768717240004,
+    "active_elapsed_source": "metadata.json",
+    "segment_count": 5,
+    "gracefully_ended_segment_count": 4,
+    "archived_interruption_count": 1,
+    "interruptions": [
+      {
+        "record": "interruptions/session02_exit143.json",
+        "session_id": 25495,
+        "segment_index": 2,
+        "exit_code": 143,
+        "recorded_cause": "Unexplained command-session termination; no graceful segment-end record.",
+        "journal_prefix_bytes": 4414933,
+        "journal_prefix_sha256": "aee8c3ad90adfada4231e90cc8408c9c9e0df52e167cf945db9083460609c50e",
+        "retained_complete_records": 1391,
+        "prefix_verified": true,
+        "recorded_trial_status_counts": {
+          "ok": 1391
+        },
+        "last_active_checkpoint_seconds": 1483.6571740750005,
+        "unknown_postcheckpoint_work_seconds": null
+      }
+    ],
+    "incomplete_segments": [
+      {
+        "segment_index": 2,
+        "classification": "archived_interruption_without_segment_end",
+        "started_utc": "2026-12-14T18:30:18.059292+00:00",
+        "ended_utc": null,
+        "credited_checkpoint_seconds": 578.884777919,
+        "actual_uninterrupted_duration_seconds": null
+      }
+    ],
+    "accounting_note": "Recorded active elapsed is accumulated checkpoint time, excluding recovery/setup gaps and unknown work after an ungraceful termination's last checkpoint. It is not total calendar time or a complete measurement of all CPU work. Session exits are recorded separately from committed codec trial statuses; a missing segment-end record does not by itself invalidate completed matrix coverage.",
+    "evidence_sha256": {
+      "interruptions/session02_exit143.json": "dbd0cd7a15329f6ca8bbd7e627f71cc8a4accef97ef9772f81af3bd2efcd5253",
+      "interruptions/session02_metadata.json": "b4af0da263d256af8bdf4e0b13717acfd8d0d3e547023ca452af3992c7da0c3b",
+      "interruptions/session02_progress.json": "3dc6b4b5fee51372b2b1179207b31f493ae513382c701162409a03da3d11c08d",
+      "progress.json": "bdfd9b7159e16a67c85d02baf0b4869befc536c46baf5beaede8166cab503acb"
+    },
+    "warnings": [
+      "Segment 2 has no graceful end record; only retained checkpoint time is credited. Unknown postcheckpoint work is excluded."
+    ]
+  },
+  "validation_note": "Reused validation sources from prior experiments, separated from development within this matrix.",
+  "accounting_note": "Raw component models/framing are not additive wire costs under outer-header compression; full native header plus payloads is exact.",
+  "profile_note": "No entropy estimates are inferred. Missing empirical/cross-entropy fields mean not measured.",
+  "coverage_note": "The planned core matrix is all 29 registered configurations \u00d7 66 inputs; exploration configurations are included. Complete cohort coverage means every manifest case in that cohort. The selected family receives three total repeats; missing cells indicate incomplete recorded coverage.",
+  "selected_observed_sample_gate": {
+    "expected_cases": 43,
+    "successful_cases": 43,
+    "complete_case_coverage": true,
+    "minimum_repeats": 3,
+    "worst_combined_ms": 570.500246,
+    "non_ok_attempts": 0,
+    "passes_observed_gate": true,
+    "interpretation": "Observed machine-level gate, not a guarantee for all inputs/machines; no retuning from these repeats."
+  },
+  "workbook_style_helper_sha256": "47e05e2ccc65be6d0bbc9856e5e502fff16e7ff47696c23c8af7278b82240b44"
+}

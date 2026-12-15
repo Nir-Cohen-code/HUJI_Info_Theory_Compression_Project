@@ -1,0 +1,1288 @@
+dataset_id,method,trial,encoded_bytes,encode_ms,decode_ms,roundtrip
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,brotli5,1,21022,1.872896,0.211672,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,brotli5,2,21022,2.07628,0.183406,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,brotli5,3,21022,1.388828,0.185165,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,lzma2_fast,1,21259,5.957567,0.939031,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,lzma2_fast,2,21259,4.536502,1.041844,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,lzma2_fast,3,21259,4.308354,0.897124,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,delta4_lzma2,1,37735,14.013931,1.906477,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,delta4_lzma2,2,37735,12.325968,2.039211,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,delta4_lzma2,3,37735,11.172525,1.967167,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,store,1,65729,0.008909,0.004925,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,store,2,65729,0.005053,0.00193,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,store,3,65729,0.001669,0.001658,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,deflate9,1,21727,2.729591,0.251376,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,deflate9,2,21727,2.289975,0.273544,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,deflate9,3,21727,2.147625,0.193711,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,delta1_lzma2,1,24910,10.770343,1.286996,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,delta1_lzma2,2,24910,8.531763,1.128851,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,delta1_lzma2,3,24910,10.099429,1.336066,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,lzma2_dict8m,1,20232,19.45525,1.470076,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,lzma2_dict8m,2,20232,17.49861,0.925865,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,lzma2_dict8m,3,20232,12.35119,0.993815,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,bzip2_9,1,19278,3.510934,1.431538,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,bzip2_9,2,19278,3.220021,1.359824,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,bzip2_9,3,19278,3.893071,1.30511,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,xz_lzma2,1,20289,11.525963,0.853165,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,xz_lzma2,2,20289,9.756418,0.84683,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,xz_lzma2,3,20289,10.628696,0.831985,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,lzma2,1,20232,11.22806,0.827848,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,lzma2,2,20232,11.581168,0.870723,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,lzma2,3,20232,9.698915,0.840416,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,deflate6,1,21764,2.42569,0.188752,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,deflate6,2,21764,1.632332,0.185693,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,deflate6,3,21764,1.593384,0.179325,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,brotli11,1,18265,64.469427,0.298767,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,brotli11,2,18265,62.869194,0.213616,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,brotli11,3,18265,65.421244,0.22765,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,brotli9,1,20803,10.297681,0.163616,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,brotli9,2,20803,10.510806,0.16467,True
+data/benchmarks/sample_size/calgary/book2.offset0000272564.bin,brotli9,3,20803,9.792148,0.288181,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,lzma2_dict8m,1,536561,274.626177,28.137147,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,lzma2_dict8m,2,536561,239.317429,29.561546,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,lzma2_dict8m,3,536561,253.92949,30.068538,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,store,1,1048577,0.092051,1.14164,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,store,2,1048577,0.403104,0.315139,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,store,3,1048577,0.047834,0.173407,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,xz_lzma2,1,536617,216.918409,30.551847,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,xz_lzma2,2,536617,186.178349,26.875983,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,xz_lzma2,3,536617,272.55113,29.274032,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,delta4_lzma2,1,527396,247.709611,25.409916,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,delta4_lzma2,2,527396,212.522065,26.83974,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,delta4_lzma2,3,527396,223.542879,29.158499,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,lzma2_fast,1,596614,133.405825,29.277252,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,lzma2_fast,2,596614,133.629695,27.417346,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,lzma2_fast,3,596614,135.805038,27.275275,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,delta1_lzma2,1,553828,219.961133,24.523143,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,delta1_lzma2,2,553828,247.684524,27.576628,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,delta1_lzma2,3,553828,247.037265,27.464465,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,deflate6,1,711475,42.172035,6.868522,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,deflate6,2,711475,41.985274,5.638053,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,deflate6,3,711475,41.36486,5.547239,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,brotli5,1,660512,41.589784,4.911823,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,brotli5,2,660512,41.502086,5.209005,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,brotli5,3,660512,43.662,5.636155,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,deflate9,1,711474,39.782468,6.35446,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,deflate9,2,711474,40.020366,5.541164,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,deflate9,3,711474,39.828334,5.461219,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,lzma2,1,536561,223.31502,35.973374,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,lzma2,2,536561,224.9621,35.05455,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,lzma2,3,536561,245.284193,36.005739,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,brotli9,1,655165,133.203241,5.469512,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,brotli9,2,655165,132.534856,5.184327,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,brotli9,3,655165,132.293406,5.354982,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,brotli11,1,578702,2786.890761,8.073332,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,brotli11,2,578702,2988.650358,7.518889,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,brotli11,3,578702,3243.148598,9.643965,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,bzip2_9,1,487013,75.98103,44.291992,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,bzip2_9,2,487013,76.333237,44.71001,True
+data/benchmarks/project/silesia/x-ray.part0000.bin,bzip2_9,3,487013,76.309206,44.810749,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,bzip2_9,1,17715,5.191819,4.018894,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,bzip2_9,2,17715,5.214502,2.03638,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,bzip2_9,3,17715,5.088125,2.05485,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,lzma2_dict8m,1,19438,25.798006,1.366019,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,lzma2_dict8m,2,19438,20.755297,1.508029,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,lzma2_dict8m,3,19438,19.585929,1.444805,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,xz_lzma2,1,19497,17.497887,1.34956,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,xz_lzma2,2,19497,18.226455,1.455342,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,xz_lzma2,3,19497,17.380735,1.366924,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,brotli11,1,17666,92.046505,0.333956,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,brotli11,2,17666,88.775553,0.332609,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,brotli11,3,17666,93.147638,0.362931,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,delta1_lzma2,1,23885,15.154038,1.859943,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,delta1_lzma2,2,23885,14.802341,1.854765,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,delta1_lzma2,3,23885,15.176227,1.892382,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,deflate6,1,21567,3.015142,0.349695,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,deflate6,2,21567,2.981499,0.330278,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,deflate6,3,21567,3.088689,0.347772,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,delta4_lzma2,1,33399,13.017159,2.530488,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,delta4_lzma2,2,33399,12.41852,3.102095,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,delta4_lzma2,3,33399,12.316388,2.405766,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,store,1,65729,0.010864,0.006749,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,store,2,65729,0.006326,0.006749,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,store,3,65729,0.002423,0.002448,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,brotli9,1,20511,16.914151,0.274757,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,brotli9,2,20511,16.596041,0.287204,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,brotli9,3,20511,15.535945,0.276924,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,lzma2,1,19438,16.730553,1.354468,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,lzma2,2,19438,16.21603,1.328733,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,lzma2,3,19438,16.097394,1.362785,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,deflate9,1,21482,4.462747,0.430093,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,deflate9,2,21482,4.259084,0.382194,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,deflate9,3,21482,4.229494,0.348058,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,lzma2_fast,1,20656,6.275168,1.553741,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,lzma2_fast,2,20656,5.920085,1.548384,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,lzma2_fast,3,20656,6.023749,1.688329,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,brotli5,1,21005,2.171298,0.266653,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,brotli5,2,21005,2.058591,0.250354,True
+data/benchmarks/sample_size/calgary/bib.offset0000022766.bin,brotli5,3,21005,2.031771,0.248591,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,bzip2_9,1,22720,6.763301,2.920228,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,bzip2_9,2,22720,5.519808,2.470005,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,bzip2_9,3,22720,5.831806,7.636624,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,brotli9,1,26491,17.833219,0.338841,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,brotli9,2,26491,16.688617,0.335068,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,brotli9,3,26491,16.84141,0.361311,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,delta1_lzma2,1,30580,18.224777,2.319195,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,delta1_lzma2,2,30580,17.884004,2.603933,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,delta1_lzma2,3,30580,17.440761,2.377578,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,lzma2_fast,1,26832,7.829899,1.881176,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,lzma2_fast,2,26832,7.76597,1.769387,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,lzma2_fast,3,26832,7.41072,2.321594,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,lzma2_dict8m,1,25297,22.337173,1.732369,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,lzma2_dict8m,2,25297,23.098472,1.735759,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,lzma2_dict8m,3,25297,22.802151,1.828001,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,xz_lzma2,1,25353,19.924071,1.729398,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,xz_lzma2,2,25353,18.923903,1.693459,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,xz_lzma2,3,25353,18.439428,1.747335,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,delta4_lzma2,1,47362,18.550899,4.1337,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,delta4_lzma2,2,47362,14.20854,3.691484,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,delta4_lzma2,3,47362,13.815481,3.898134,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,lzma2,1,25297,20.901527,2.013244,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,lzma2,2,25297,20.358679,1.708851,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,lzma2,3,25297,20.596813,1.913872,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,brotli5,1,26796,2.717849,0.355929,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,brotli5,2,26796,2.542619,0.319532,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,brotli5,3,26796,2.510662,0.305706,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,store,1,65729,0.01073,0.00883,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,store,2,65729,0.005235,0.007035,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,store,3,65729,0.002734,0.002845,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,deflate9,1,27171,7.584294,0.459003,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,deflate9,2,27171,8.404727,0.430693,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,deflate9,3,27171,7.725269,0.408782,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,deflate6,1,27270,4.867205,0.413929,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,deflate6,2,27270,4.738364,0.435923,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,deflate6,3,27270,4.631352,0.392508,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,brotli11,1,24143,112.148327,0.46937,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,brotli11,2,24143,112.78458,0.468054,True
+data/benchmarks/sample_size/canterbury/plrabn12.txt.offset0000208066.bin,brotli11,3,24143,113.427181,0.533665,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,store,1,65729,0.009559,0.009629,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,store,2,65729,0.006348,0.007765,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,store,3,65729,0.003337,0.003458,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,brotli5,1,2681,0.586757,0.137423,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,brotli5,2,2681,0.474989,0.064567,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,brotli5,3,2681,0.454104,0.056458,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,brotli11,1,2260,80.709521,0.096681,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,brotli11,2,2260,82.051532,0.097902,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,brotli11,3,2260,82.761084,0.101633,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,lzma2_dict8m,1,2464,12.465489,0.280619,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,lzma2_dict8m,2,2464,12.325687,0.300092,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,lzma2_dict8m,3,2464,12.232951,0.296112,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,deflate9,1,2843,1.530852,0.088924,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,deflate9,2,2843,1.511418,0.072551,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,deflate9,3,2843,1.512428,0.073965,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,delta4_lzma2,1,3715,8.369886,0.437513,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,delta4_lzma2,2,3715,7.869132,0.438293,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,delta4_lzma2,3,3715,8.250274,0.427986,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,xz_lzma2,1,2521,10.167862,0.308981,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,xz_lzma2,2,2521,9.873463,0.269297,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,xz_lzma2,3,2521,9.841371,0.281996,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,lzma2,1,2464,10.045681,0.277285,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,lzma2,2,2464,9.882128,0.277796,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,lzma2,3,2464,10.040768,0.265731,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,deflate6,1,3117,0.680846,0.090774,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,deflate6,2,3117,0.620139,0.101236,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,deflate6,3,3117,0.623144,0.073779,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,bzip2_9,1,2470,9.430117,0.991165,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,bzip2_9,2,2470,8.936469,1.068287,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,bzip2_9,3,2470,9.111856,1.022125,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,brotli9,1,2421,3.57499,0.089331,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,brotli9,2,2421,3.253861,0.081853,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,brotli9,3,2421,3.005264,0.075148,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,delta1_lzma2,1,2896,9.827922,0.563681,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,delta1_lzma2,2,2896,9.628653,0.552365,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,delta1_lzma2,3,2896,9.664428,0.59336,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,lzma2_fast,1,2546,1.55856,0.275224,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,lzma2_fast,2,2546,1.360402,0.251435,True
+data/benchmarks/sample_size/silesia/xml.offset0002639776.bin,lzma2_fast,3,2546,1.3065,0.25641,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,brotli5,1,42149,4.054199,0.685242,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,brotli5,2,42149,3.950201,0.684572,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,brotli5,3,42149,3.983255,0.669894,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,lzma2_fast,1,35969,10.249438,3.619638,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,lzma2_fast,2,35969,10.349161,4.420107,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,lzma2_fast,3,35969,11.181015,3.693258,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,brotli11,1,34179,262.815305,0.832424,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,brotli11,2,34179,254.559927,0.827224,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,brotli11,3,34179,246.782596,0.822045,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,deflate6,1,44179,9.223661,0.604347,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,deflate6,2,44179,9.54237,0.615491,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,deflate6,3,44179,8.560305,0.572876,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,lzma2,1,34520,15.90455,3.212978,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,lzma2,2,34520,14.67768,3.306789,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,lzma2,3,34520,14.129126,3.305683,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,bzip2_9,1,37538,6.384063,3.234006,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,bzip2_9,2,37538,6.635968,3.563778,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,bzip2_9,3,37538,5.924643,3.201932,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,store,1,65729,0.010905,0.009104,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,store,2,65729,0.00673,0.007247,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,store,3,65729,0.002713,0.002752,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,xz_lzma2,1,34577,14.608983,3.637608,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,xz_lzma2,2,34577,14.678061,3.381451,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,xz_lzma2,3,34577,14.573597,3.209678,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,deflate9,1,44159,15.429746,0.620668,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,deflate9,2,44159,15.013391,0.589053,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,deflate9,3,44159,15.413312,0.599327,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,delta4_lzma2,1,36158,15.51128,3.473026,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,delta4_lzma2,2,36158,14.791155,3.427281,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,delta4_lzma2,3,36158,15.832796,3.390856,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,brotli9,1,42084,24.15392,0.603449,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,brotli9,2,42084,22.861676,0.652919,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,brotli9,3,42084,23.241765,0.645856,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,delta1_lzma2,1,51321,12.88548,4.572999,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,delta1_lzma2,2,51321,12.448242,4.507657,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,delta1_lzma2,3,51321,12.816711,4.580565,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,lzma2_dict8m,1,34520,20.797236,3.246642,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,lzma2_dict8m,2,34520,19.131383,3.326488,True
+data/benchmarks/sample_size/calgary/geo.offset0000018336.bin,lzma2_dict8m,3,34520,19.012878,3.288459,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,store,1,65729,0.008211,0.007095,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,store,2,65729,0.006984,0.006917,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,store,3,65729,0.002811,0.003122,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,deflate6,1,20820,2.895081,0.358851,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,deflate6,2,20820,2.98017,0.354938,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,deflate6,3,20820,2.938729,0.351876,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,brotli5,1,20145,2.364234,0.385272,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,brotli5,2,20145,2.271176,0.289451,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,brotli5,3,20145,2.396501,0.282717,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,xz_lzma2,1,19317,20.561584,1.600319,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,xz_lzma2,2,19317,20.274314,1.620666,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,xz_lzma2,3,19317,20.007779,1.514717,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,lzma2,1,19260,21.37339,1.54745,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,lzma2,2,19260,21.031112,1.559214,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,lzma2,3,19260,21.471728,1.56602,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,bzip2_9,1,17326,6.711805,2.336559,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,bzip2_9,2,17326,6.583706,2.284943,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,bzip2_9,3,17326,6.220509,2.258282,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,brotli11,1,17608,100.761594,0.357752,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,brotli11,2,17608,99.716485,0.342199,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,brotli11,3,17608,100.588933,0.379684,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,delta4_lzma2,1,34744,14.814127,2.87033,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,delta4_lzma2,2,34744,14.989302,2.843285,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,delta4_lzma2,3,34744,13.784465,2.844726,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,brotli9,1,19784,16.69527,0.280956,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,brotli9,2,19784,15.980309,0.298947,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,brotli9,3,19784,20.545658,0.272857,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,deflate9,1,20604,5.323636,0.347485,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,deflate9,2,20604,4.610905,0.329445,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,deflate9,3,20604,4.587824,0.333977,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,lzma2_dict8m,1,19260,24.652926,1.458931,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,lzma2_dict8m,2,19260,21.556258,1.475922,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,lzma2_dict8m,3,19260,21.271167,1.499661,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,delta1_lzma2,1,24043,17.985002,1.881231,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,delta1_lzma2,2,24043,18.658057,1.952653,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,delta1_lzma2,3,24043,18.162414,1.996365,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,lzma2_fast,1,20438,5.922686,1.356559,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,lzma2_fast,2,20438,5.339465,1.404119,True
+data/benchmarks/sample_size/silesia/webster.offset0020696487.bin,lzma2_fast,3,20438,5.445577,1.388037,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,brotli5,1,23106,2.467571,0.279148,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,brotli5,2,23106,2.214762,0.28106,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,brotli5,3,23106,2.121497,0.268032,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,xz_lzma2,1,22217,18.723148,1.556239,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,xz_lzma2,2,22217,17.923398,1.552446,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,xz_lzma2,3,22217,18.850778,1.607033,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,deflate6,1,24011,3.82095,0.361071,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,deflate6,2,24011,3.854108,0.365247,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,deflate6,3,24011,3.73769,0.364899,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,delta1_lzma2,1,26757,17.228598,2.243593,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,delta1_lzma2,2,26757,16.968678,2.177084,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,delta1_lzma2,3,26757,16.837055,2.14986,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,deflate9,1,23943,5.341114,0.339417,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,deflate9,2,23943,4.698024,0.345088,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,deflate9,3,23943,4.93705,0.493487,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,store,1,65729,0.012252,0.009154,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,store,2,65729,0.005349,0.006521,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,store,3,65729,0.002452,0.002548,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,bzip2_9,1,20373,6.018425,2.484905,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,bzip2_9,2,20373,6.436079,2.658738,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,bzip2_9,3,20373,5.930993,2.450996,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,lzma2_dict8m,1,22159,22.249643,1.556872,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,lzma2_dict8m,2,22159,20.36239,1.520917,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,lzma2_dict8m,3,22159,21.100463,1.476241,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,lzma2,1,22159,19.654835,1.558102,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,lzma2,2,22159,17.52666,1.455779,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,lzma2,3,22159,18.516026,1.578736,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,brotli11,1,20048,104.470377,0.39446,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,brotli11,2,20048,102.750821,0.386863,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,brotli11,3,20048,101.318532,0.42165,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,lzma2_fast,1,23433,6.504598,1.567991,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,lzma2_fast,2,23433,6.788123,1.53019,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,lzma2_fast,3,23433,6.124465,1.499031,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,brotli9,1,22775,15.340979,0.318732,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,brotli9,2,22775,15.082331,0.282531,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,brotli9,3,22775,15.272296,0.31617,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,delta4_lzma2,1,41607,12.472135,2.939562,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,delta4_lzma2,2,41607,12.021744,2.970529,True
+data/benchmarks/sample_size/calgary/paper2.offset0000008235.bin,delta4_lzma2,3,41607,12.120764,3.076979,True
+data/benchmarks/project/silesia/dickens.part0000.bin,delta1_lzma2,1,353326,413.066695,22.48988,True
+data/benchmarks/project/silesia/dickens.part0000.bin,delta1_lzma2,2,353326,401.584174,23.628066,True
+data/benchmarks/project/silesia/dickens.part0000.bin,delta1_lzma2,3,353326,386.208409,20.993133,True
+data/benchmarks/project/silesia/dickens.part0000.bin,xz_lzma2,1,310153,427.648218,16.246526,True
+data/benchmarks/project/silesia/dickens.part0000.bin,xz_lzma2,2,310153,399.917893,15.336385,True
+data/benchmarks/project/silesia/dickens.part0000.bin,xz_lzma2,3,310153,448.370876,17.204995,True
+data/benchmarks/project/silesia/dickens.part0000.bin,brotli11,1,305266,1837.582944,3.501614,True
+data/benchmarks/project/silesia/dickens.part0000.bin,brotli11,2,305266,2150.991033,4.858693,True
+data/benchmarks/project/silesia/dickens.part0000.bin,brotli11,3,305266,2563.951433,4.175036,True
+data/benchmarks/project/silesia/dickens.part0000.bin,lzma2_fast,1,349432,200.626854,21.914941,True
+data/benchmarks/project/silesia/dickens.part0000.bin,lzma2_fast,2,349432,199.99983,20.376155,True
+data/benchmarks/project/silesia/dickens.part0000.bin,lzma2_fast,3,349432,203.802104,19.462516,True
+data/benchmarks/project/silesia/dickens.part0000.bin,lzma2_dict8m,1,310095,478.605841,15.400495,True
+data/benchmarks/project/silesia/dickens.part0000.bin,lzma2_dict8m,2,310095,482.397056,17.523786,True
+data/benchmarks/project/silesia/dickens.part0000.bin,lzma2_dict8m,3,310095,454.927913,15.300463,True
+data/benchmarks/project/silesia/dickens.part0000.bin,deflate6,1,391494,63.722636,5.777101,True
+data/benchmarks/project/silesia/dickens.part0000.bin,deflate6,2,391494,57.005371,4.413953,True
+data/benchmarks/project/silesia/dickens.part0000.bin,deflate6,3,391494,60.300955,4.365958,True
+data/benchmarks/project/silesia/dickens.part0000.bin,lzma2,1,310095,381.672913,16.007085,True
+data/benchmarks/project/silesia/dickens.part0000.bin,lzma2,2,310095,349.493243,12.998914,True
+data/benchmarks/project/silesia/dickens.part0000.bin,lzma2,3,310095,373.855531,20.934937,True
+data/benchmarks/project/silesia/dickens.part0000.bin,store,1,1048577,0.094951,0.088237,True
+data/benchmarks/project/silesia/dickens.part0000.bin,store,2,1048577,0.088917,0.169365,True
+data/benchmarks/project/silesia/dickens.part0000.bin,store,3,1048577,0.057391,0.06649,True
+data/benchmarks/project/silesia/dickens.part0000.bin,brotli9,1,330254,95.960158,2.54352,True
+data/benchmarks/project/silesia/dickens.part0000.bin,brotli9,2,330254,94.345063,2.520521,True
+data/benchmarks/project/silesia/dickens.part0000.bin,brotli9,3,330254,89.825526,2.520738,True
+data/benchmarks/project/silesia/dickens.part0000.bin,bzip2_9,1,285605,72.118916,35.78144,True
+data/benchmarks/project/silesia/dickens.part0000.bin,bzip2_9,2,285605,69.416484,33.104991,True
+data/benchmarks/project/silesia/dickens.part0000.bin,bzip2_9,3,285605,72.420699,37.952803,True
+data/benchmarks/project/silesia/dickens.part0000.bin,delta4_lzma2,1,560023,247.582595,29.585737,True
+data/benchmarks/project/silesia/dickens.part0000.bin,delta4_lzma2,2,560023,259.763281,30.138528,True
+data/benchmarks/project/silesia/dickens.part0000.bin,delta4_lzma2,3,560023,268.129126,31.332792,True
+data/benchmarks/project/silesia/dickens.part0000.bin,brotli5,1,345421,28.570341,2.733062,True
+data/benchmarks/project/silesia/dickens.part0000.bin,brotli5,2,345421,30.003564,2.995601,True
+data/benchmarks/project/silesia/dickens.part0000.bin,brotli5,3,345421,30.873523,2.673358,True
+data/benchmarks/project/silesia/dickens.part0000.bin,deflate9,1,388932,110.591102,4.216036,True
+data/benchmarks/project/silesia/dickens.part0000.bin,deflate9,2,388932,107.639136,4.250043,True
+data/benchmarks/project/silesia/dickens.part0000.bin,deflate9,3,388932,106.126593,3.907099,True
+data/benchmarks/originals/calgary/obj1,delta4_lzma2,1,13383,3.397794,0.863054,True
+data/benchmarks/originals/calgary/obj1,delta4_lzma2,2,13383,2.907545,0.841585,True
+data/benchmarks/originals/calgary/obj1,delta4_lzma2,3,13383,2.506533,0.827551,True
+data/benchmarks/originals/calgary/obj1,deflate6,1,10312,0.698923,0.127775,True
+data/benchmarks/originals/calgary/obj1,deflate6,2,10312,0.531066,0.17644,True
+data/benchmarks/originals/calgary/obj1,deflate6,3,10312,0.544666,0.114417,True
+data/benchmarks/originals/calgary/obj1,store,1,21505,0.004498,0.003373,True
+data/benchmarks/originals/calgary/obj1,store,2,21505,0.002486,0.002066,True
+data/benchmarks/originals/calgary/obj1,store,3,21505,0.001175,0.000777,True
+data/benchmarks/originals/calgary/obj1,lzma2_fast,1,9544,1.740962,0.650324,True
+data/benchmarks/originals/calgary/obj1,lzma2_fast,2,9544,1.456141,0.610664,True
+data/benchmarks/originals/calgary/obj1,lzma2_fast,3,9544,1.475395,0.610067,True
+data/benchmarks/originals/calgary/obj1,lzma2,1,9371,3.307899,0.683538,True
+data/benchmarks/originals/calgary/obj1,lzma2,2,9371,3.123484,0.611127,True
+data/benchmarks/originals/calgary/obj1,lzma2,3,9371,3.537326,0.650688,True
+data/benchmarks/originals/calgary/obj1,brotli5,1,10103,0.704401,0.133349,True
+data/benchmarks/originals/calgary/obj1,brotli5,2,10103,0.554692,0.119168,True
+data/benchmarks/originals/calgary/obj1,brotli5,3,10103,0.581743,0.119466,True
+data/benchmarks/originals/calgary/obj1,brotli9,1,10105,10.586516,0.138248,True
+data/benchmarks/originals/calgary/obj1,brotli9,2,10105,9.521666,0.132148,True
+data/benchmarks/originals/calgary/obj1,brotli9,3,10105,9.717491,0.137305,True
+data/benchmarks/originals/calgary/obj1,lzma2_dict8m,1,9371,8.993762,0.632782,True
+data/benchmarks/originals/calgary/obj1,lzma2_dict8m,2,9371,5.070597,0.691954,True
+data/benchmarks/originals/calgary/obj1,lzma2_dict8m,3,9371,5.689471,0.623217,True
+data/benchmarks/originals/calgary/obj1,deflate9,1,10312,1.034991,0.117449,True
+data/benchmarks/originals/calgary/obj1,deflate9,2,10312,0.986957,0.115543,True
+data/benchmarks/originals/calgary/obj1,deflate9,3,10312,0.937759,0.111591,True
+data/benchmarks/originals/calgary/obj1,brotli11,1,9342,26.104051,0.174726,True
+data/benchmarks/originals/calgary/obj1,brotli11,2,9342,26.549112,0.18248,True
+data/benchmarks/originals/calgary/obj1,brotli11,3,9342,25.889379,0.162878,True
+data/benchmarks/originals/calgary/obj1,delta1_lzma2,1,11585,3.514224,0.76273,True
+data/benchmarks/originals/calgary/obj1,delta1_lzma2,2,11585,2.640146,0.770605,True
+data/benchmarks/originals/calgary/obj1,delta1_lzma2,3,11585,3.62089,0.840079,True
+data/benchmarks/originals/calgary/obj1,bzip2_9,1,10788,2.066345,0.848032,True
+data/benchmarks/originals/calgary/obj1,bzip2_9,2,10788,2.092437,0.754451,True
+data/benchmarks/originals/calgary/obj1,bzip2_9,3,10788,1.984237,0.737397,True
+data/benchmarks/originals/calgary/obj1,xz_lzma2,1,9429,3.853526,0.695168,True
+data/benchmarks/originals/calgary/obj1,xz_lzma2,2,9429,3.247574,0.666086,True
+data/benchmarks/originals/calgary/obj1,xz_lzma2,3,9429,3.157438,0.677272,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,deflate9,1,662226,41.088945,3.464853,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,deflate9,2,662226,38.843026,3.472382,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,deflate9,3,662226,41.413128,3.693723,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,deflate6,1,662777,21.328317,3.730413,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,deflate6,2,662777,21.417074,3.734326,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,deflate6,3,662777,21.148645,3.687114,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,lzma2_dict8m,1,642034,241.587642,40.667916,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,lzma2_dict8m,2,642034,254.970525,39.414508,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,lzma2_dict8m,3,642034,241.519685,39.10231,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,lzma2,1,642034,220.885277,41.208025,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,lzma2,2,642034,212.757741,41.948977,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,lzma2,3,642034,212.931458,41.710968,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,lzma2_fast,1,646983,120.810256,45.248722,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,lzma2_fast,2,646983,143.358391,42.24089,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,lzma2_fast,3,646983,130.920139,45.102783,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,delta4_lzma2,1,672077,217.118663,40.188076,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,delta4_lzma2,2,672077,191.248984,42.685762,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,delta4_lzma2,3,672077,213.163166,39.66186,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,bzip2_9,1,664086,80.067354,43.896611,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,bzip2_9,2,664086,80.77177,42.120214,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,bzip2_9,3,664086,80.439771,38.540921,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,delta1_lzma2,1,654456,198.581521,38.911909,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,delta1_lzma2,2,654456,169.8088,38.19917,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,delta1_lzma2,3,654456,184.675284,38.393724,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,xz_lzma2,1,642093,189.179239,38.32776,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,xz_lzma2,2,642093,186.649704,39.440272,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,xz_lzma2,3,642093,186.85199,39.208934,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,brotli9,1,643595,61.861856,2.839243,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,brotli9,2,643595,59.614914,2.871646,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,brotli9,3,643595,60.010632,2.828735,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,brotli11,1,635611,2240.575179,5.949416,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,brotli11,2,635611,2665.576987,7.824565,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,brotli11,3,635611,2778.949185,6.260412,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,store,1,1048577,0.155351,0.095367,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,store,2,1048577,0.096176,0.092622,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,store,3,1048577,0.055966,0.071472,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,brotli5,1,648749,15.229968,3.44593,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,brotli5,2,648749,14.137895,3.721829,True
+data/benchmarks/project/silesia/mozilla.part0000.bin,brotli5,3,648749,14.268042,3.449948,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,bzip2_9,1,23814,5.881495,2.631906,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,bzip2_9,2,23814,5.983436,2.476774,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,bzip2_9,3,23814,5.256915,2.454368,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,lzma2_dict8m,1,26118,25.660448,1.512835,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,lzma2_dict8m,2,26118,17.647876,1.516056,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,lzma2_dict8m,3,26118,17.106086,1.851097,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,xz_lzma2,1,26177,19.763959,1.833912,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,xz_lzma2,2,26177,17.288545,1.657238,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,xz_lzma2,3,26177,17.024339,1.483611,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,store,1,65729,0.00842,0.007155,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,store,2,65729,0.006662,0.006636,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,store,3,65729,0.002375,0.002364,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,brotli11,1,24368,97.79903,0.423859,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,brotli11,2,24368,98.511959,0.456285,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,brotli11,3,24368,95.637028,0.559928,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,brotli9,1,26978,17.577358,0.374015,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,brotli9,2,26978,15.657665,0.492486,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,brotli9,3,26978,15.256231,0.330257,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,lzma2_fast,1,27532,6.757965,1.608363,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,lzma2_fast,2,27532,6.274447,1.618061,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,lzma2_fast,3,27532,6.132953,1.575337,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,delta4_lzma2,1,49013,11.937291,3.443031,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,delta4_lzma2,2,49013,10.381212,3.249103,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,delta4_lzma2,3,49013,10.585104,3.227212,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,lzma2,1,26118,17.567948,1.503895,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,lzma2,2,26118,15.510916,1.470686,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,lzma2,3,26118,14.73972,1.459473,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,deflate9,1,27925,4.214206,0.345539,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,deflate9,2,27925,4.492784,0.336171,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,deflate9,3,27925,4.289547,0.323337,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,deflate6,1,27955,5.191941,0.35276,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,deflate6,2,27955,3.418639,0.331132,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,deflate6,3,27955,3.845382,0.445425,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,delta1_lzma2,1,32056,14.452571,2.144833,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,delta1_lzma2,2,32056,13.550053,2.130509,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,delta1_lzma2,3,32056,13.958974,2.067663,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,brotli5,1,27219,2.351829,0.308858,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,brotli5,2,27219,2.137051,0.270151,True
+data/benchmarks/sample_size/calgary/book1.offset0000351521.bin,brotli5,3,27219,2.140569,0.284522,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,brotli5,1,10165,0.996184,0.183504,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,brotli5,2,10165,0.924926,0.121786,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,brotli5,3,10165,0.856098,0.115921,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,deflate9,1,10237,2.648201,0.148873,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,deflate9,2,10237,2.642176,0.153001,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,deflate9,3,10237,2.659534,0.137043,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,brotli9,1,9839,10.102817,0.133817,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,brotli9,2,9839,9.520179,0.140463,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,brotli9,3,9839,9.525991,0.1332,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,delta1_lzma2,1,11306,13.513906,0.860707,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,delta1_lzma2,2,11306,13.68801,0.863432,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,delta1_lzma2,3,11306,12.631926,0.936115,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,bzip2_9,1,8924,2.609703,0.922214,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,bzip2_9,2,8924,2.557702,0.947752,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,bzip2_9,3,8924,2.65221,0.926949,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,lzma2_fast,1,10248,2.478082,0.649165,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,lzma2_fast,2,10248,2.256565,0.673347,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,lzma2_fast,3,10248,2.270223,0.624526,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,deflate6,1,10389,0.833044,0.143974,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,deflate6,2,10389,0.82019,0.173899,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,deflate6,3,10389,0.780581,0.125304,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,store,1,65729,0.007569,0.007835,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,store,2,65729,0.005582,0.006439,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,store,3,65729,0.001944,0.001889,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,lzma2_dict8m,1,9462,16.233223,0.692804,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,lzma2_dict8m,2,9462,15.161746,0.640855,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,lzma2_dict8m,3,9462,14.95001,0.6174,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,xz_lzma2,1,9521,15.867263,0.590827,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,xz_lzma2,2,9521,13.268003,0.615802,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,xz_lzma2,3,9521,13.228925,0.591541,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,brotli11,1,8470,100.302139,0.187203,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,brotli11,2,8470,99.519916,0.204945,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,brotli11,3,8470,95.844072,0.16599,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,delta4_lzma2,1,14810,11.637685,0.996461,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,delta4_lzma2,2,14810,11.672779,0.948645,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,delta4_lzma2,3,14810,11.590118,0.939381,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,lzma2,1,9462,12.25965,0.573607,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,lzma2,2,9462,12.107906,0.587703,True
+data/benchmarks/sample_size/pizzachili_world_leaders/world_leaders.offset0023451226.bin,lzma2,3,9462,12.82264,0.560863,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,delta4_lzma2,1,3385,10.232026,0.292623,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,delta4_lzma2,2,3385,10.169652,0.273938,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,delta4_lzma2,3,3385,9.367701,0.268732,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,brotli11,1,2060,126.787434,0.080086,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,brotli11,2,2060,124.713846,0.122652,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,brotli11,3,2060,127.896952,0.080104,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,delta1_lzma2,1,2843,9.720834,0.367088,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,delta1_lzma2,2,2843,9.427509,0.326407,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,delta1_lzma2,3,2843,9.01526,0.314222,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,xz_lzma2,1,2377,11.284524,0.185143,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,xz_lzma2,2,2377,9.976961,0.172546,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,xz_lzma2,3,2377,9.990061,0.180739,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,lzma2_fast,1,2290,0.925153,0.158351,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,lzma2_fast,2,2290,0.915937,0.148688,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,lzma2_fast,3,2290,0.9259,0.146773,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,brotli9,1,2229,3.1598,0.06472,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,brotli9,2,2229,2.983641,0.067609,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,brotli9,3,2229,2.55645,0.057851,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,store,1,65729,0.007413,0.007059,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,store,2,65729,0.005067,0.005336,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,store,3,65729,0.00193,0.002123,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,lzma2_dict8m,1,2319,12.40257,0.182883,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,lzma2_dict8m,2,2319,12.017564,0.207025,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,lzma2_dict8m,3,2319,12.158452,0.181174,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,lzma2,1,2319,9.71121,0.156601,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,lzma2,2,2319,9.924501,0.16477,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,lzma2,3,2319,9.885606,0.184568,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,deflate9,1,2523,4.26014,0.057106,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,deflate9,2,2523,4.122306,0.049121,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,deflate9,3,2523,4.610822,0.055231,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,bzip2_9,1,2504,1.344872,0.408408,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,bzip2_9,2,2504,1.244982,0.390755,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,bzip2_9,3,2504,1.278738,0.382142,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,deflate6,1,3101,0.549969,0.123494,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,deflate6,2,3101,0.485421,0.059596,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,deflate6,3,3101,0.47279,0.056852,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,brotli5,1,2229,0.439953,0.058401,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,brotli5,2,2229,0.379442,0.0468,True
+data/benchmarks/sample_size/calgary/pic.offset0000223744.bin,brotli5,3,2229,0.426964,0.046713,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,brotli11,1,23013,118.622308,0.36504,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,brotli11,2,23013,121.400285,0.39769,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,brotli11,3,23013,128.908258,0.428385,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,brotli5,1,26914,1.856198,0.312939,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,brotli5,2,26914,1.655617,0.266294,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,brotli5,3,26914,1.664449,0.262226,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,store,1,65729,0.007879,0.007444,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,store,2,65729,0.006312,0.006428,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,store,3,65729,0.00225,0.002254,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,lzma2_dict8m,1,22429,13.431448,1.792543,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,lzma2_dict8m,2,22429,11.561349,1.745147,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,lzma2_dict8m,3,22429,11.784927,1.702466,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,bzip2_9,1,19932,3.5717,1.516173,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,bzip2_9,2,19932,3.536351,1.792741,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,bzip2_9,3,19932,4.532047,1.786084,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,lzma2,1,22429,10.149628,1.753909,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,lzma2,2,22429,9.478821,1.753845,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,lzma2,3,22429,9.587446,1.961219,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,xz_lzma2,1,22485,11.269035,1.647653,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,xz_lzma2,2,22485,9.227922,1.661547,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,xz_lzma2,3,22485,8.814098,1.720008,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,brotli9,1,26910,15.457326,0.324495,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,brotli9,2,26910,14.556911,0.321379,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,brotli9,3,26910,14.87512,0.338545,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,lzma2_fast,1,24619,4.593772,1.508312,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,lzma2_fast,2,24619,4.227491,1.481986,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,lzma2_fast,3,24619,4.296032,1.482726,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,delta1_lzma2,1,27363,9.709011,2.061036,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,delta1_lzma2,2,27363,8.544701,1.873107,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,delta1_lzma2,3,27363,8.456506,1.808107,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,delta4_lzma2,1,23431,11.744741,1.715773,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,delta4_lzma2,2,23431,9.630039,1.766296,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,delta4_lzma2,3,23431,10.185625,1.698732,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,deflate9,1,28966,3.929047,0.309359,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,deflate9,2,28966,3.868599,0.295131,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,deflate9,3,28966,4.09904,0.317057,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,deflate6,1,28998,2.633736,0.294538,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,deflate6,2,28998,2.575185,0.318511,True
+data/benchmarks/sample_size/silesia/mr.offset0004952418.bin,deflate6,3,28998,2.644641,0.296244,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,store,1,65729,0.006948,0.010087,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,store,2,65729,0.008853,0.008375,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,store,3,65729,0.002106,0.002155,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,delta4_lzma2,1,20532,8.704726,1.355415,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,delta4_lzma2,2,20532,8.249633,1.324777,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,delta4_lzma2,3,20532,8.525936,1.269298,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,delta1_lzma2,1,14704,9.572292,1.036891,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,delta1_lzma2,2,14704,10.093133,1.029292,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,delta1_lzma2,3,14704,9.992548,1.105138,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,lzma2_dict8m,1,11730,13.614653,0.77218,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,lzma2_dict8m,2,11730,12.937769,0.787238,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,lzma2_dict8m,3,11730,12.563395,0.81023,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,deflate9,1,13040,2.46916,0.19129,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,deflate9,2,13040,1.960224,0.17136,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,deflate9,3,13040,1.915104,0.179583,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,brotli5,1,12373,1.13764,0.149712,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,brotli5,2,12373,1.080171,0.139973,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,brotli5,3,12373,0.998775,0.144194,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,lzma2,1,11730,11.236231,0.861793,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,lzma2,2,11730,11.231139,0.810233,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,lzma2,3,11730,10.063066,0.699008,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,brotli9,1,12129,10.148685,0.166274,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,brotli9,2,12129,9.524734,0.154314,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,brotli9,3,12129,9.049048,0.155323,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,bzip2_9,1,12722,4.282618,1.322981,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,bzip2_9,2,12722,4.133465,1.387655,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,bzip2_9,3,12722,4.020283,1.399788,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,deflate6,1,13111,1.332067,0.194286,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,deflate6,2,13111,1.291997,0.172511,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,deflate6,3,13111,1.365474,0.176585,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,lzma2_fast,1,12376,2.904532,0.750366,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,lzma2_fast,2,12376,2.739174,0.732714,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,lzma2_fast,3,12376,2.789246,0.734861,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,xz_lzma2,1,11789,11.859031,0.720656,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,xz_lzma2,2,11789,10.924827,0.673888,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,xz_lzma2,3,11789,9.731187,0.695385,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,brotli11,1,10655,72.425663,0.192466,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,brotli11,2,10655,73.646298,0.203153,True
+data/benchmarks/sample_size/calgary/trans.offset0000013983.bin,brotli11,3,10655,81.728229,0.206387,True
+data/benchmarks/project/silesia/webster.part0000.bin,brotli9,1,263792,114.497791,2.836839,True
+data/benchmarks/project/silesia/webster.part0000.bin,brotli9,2,263792,84.958571,3.045658,True
+data/benchmarks/project/silesia/webster.part0000.bin,brotli9,3,263792,81.892178,2.975223,True
+data/benchmarks/project/silesia/webster.part0000.bin,lzma2_dict8m,1,246712,388.651887,11.777997,True
+data/benchmarks/project/silesia/webster.part0000.bin,lzma2_dict8m,2,246712,362.396173,12.354825,True
+data/benchmarks/project/silesia/webster.part0000.bin,lzma2_dict8m,3,246712,347.168574,11.46681,True
+data/benchmarks/project/silesia/webster.part0000.bin,delta1_lzma2,1,292404,296.229115,18.260751,True
+data/benchmarks/project/silesia/webster.part0000.bin,delta1_lzma2,2,292404,283.718963,17.030143,True
+data/benchmarks/project/silesia/webster.part0000.bin,delta1_lzma2,3,292404,326.500782,16.904472,True
+data/benchmarks/project/silesia/webster.part0000.bin,deflate9,1,303104,64.344888,3.501894,True
+data/benchmarks/project/silesia/webster.part0000.bin,deflate9,2,303104,61.213921,3.457323,True
+data/benchmarks/project/silesia/webster.part0000.bin,deflate9,3,303104,61.718483,3.43244,True
+data/benchmarks/project/silesia/webster.part0000.bin,lzma2,1,246712,350.795243,12.49731,True
+data/benchmarks/project/silesia/webster.part0000.bin,lzma2,2,246712,318.898565,12.32643,True
+data/benchmarks/project/silesia/webster.part0000.bin,lzma2,3,246712,314.566268,11.833563,True
+data/benchmarks/project/silesia/webster.part0000.bin,xz_lzma2,1,246769,323.349195,11.709812,True
+data/benchmarks/project/silesia/webster.part0000.bin,xz_lzma2,2,246769,299.979597,11.35627,True
+data/benchmarks/project/silesia/webster.part0000.bin,xz_lzma2,3,246769,318.336036,11.367154,True
+data/benchmarks/project/silesia/webster.part0000.bin,brotli5,1,274089,24.269313,2.498406,True
+data/benchmarks/project/silesia/webster.part0000.bin,brotli5,2,274089,23.104367,2.415819,True
+data/benchmarks/project/silesia/webster.part0000.bin,brotli5,3,274089,22.937689,2.39066,True
+data/benchmarks/project/silesia/webster.part0000.bin,lzma2_fast,1,273358,106.503492,12.806383,True
+data/benchmarks/project/silesia/webster.part0000.bin,lzma2_fast,2,273358,109.842244,14.733888,True
+data/benchmarks/project/silesia/webster.part0000.bin,lzma2_fast,3,273358,99.99199,12.461553,True
+data/benchmarks/project/silesia/webster.part0000.bin,deflate6,1,306289,35.002751,3.599075,True
+data/benchmarks/project/silesia/webster.part0000.bin,deflate6,2,306289,35.186976,3.318579,True
+data/benchmarks/project/silesia/webster.part0000.bin,deflate6,3,306289,35.483243,3.44773,True
+data/benchmarks/project/silesia/webster.part0000.bin,delta4_lzma2,1,441435,268.745618,23.915348,True
+data/benchmarks/project/silesia/webster.part0000.bin,delta4_lzma2,2,441435,256.860596,25.424883,True
+data/benchmarks/project/silesia/webster.part0000.bin,delta4_lzma2,3,441435,275.30739,25.517745,True
+data/benchmarks/project/silesia/webster.part0000.bin,store,1,1048577,0.088931,0.140862,True
+data/benchmarks/project/silesia/webster.part0000.bin,store,2,1048577,0.08311,0.104992,True
+data/benchmarks/project/silesia/webster.part0000.bin,store,3,1048577,0.056071,0.045309,True
+data/benchmarks/project/silesia/webster.part0000.bin,bzip2_9,1,221792,75.935822,28.815043,True
+data/benchmarks/project/silesia/webster.part0000.bin,bzip2_9,2,221792,73.547102,27.940616,True
+data/benchmarks/project/silesia/webster.part0000.bin,bzip2_9,3,221792,73.53793,27.516078,True
+data/benchmarks/project/silesia/webster.part0000.bin,brotli11,1,239315,1400.535212,2.271598,True
+data/benchmarks/project/silesia/webster.part0000.bin,brotli11,2,239315,1384.539199,2.394324,True
+data/benchmarks/project/silesia/webster.part0000.bin,brotli11,3,239315,1358.613584,2.236712,True
+data/Sample files for publish/Samp4.bin,delta4_lzma2,1,47835,8.631333,3.043253,True
+data/Sample files for publish/Samp4.bin,delta4_lzma2,2,47835,7.544593,2.928094,True
+data/Sample files for publish/Samp4.bin,delta4_lzma2,3,47835,7.661736,2.955401,True
+data/Sample files for publish/Samp4.bin,store,1,65729,0.009195,0.002927,True
+data/Sample files for publish/Samp4.bin,store,2,65729,0.004422,0.005571,True
+data/Sample files for publish/Samp4.bin,store,3,65729,0.001634,0.00346,True
+data/Sample files for publish/Samp4.bin,lzma2,1,39583,9.732354,2.282573,True
+data/Sample files for publish/Samp4.bin,lzma2,2,39583,10.463156,2.181634,True
+data/Sample files for publish/Samp4.bin,lzma2,3,39583,9.109193,2.251094,True
+data/Sample files for publish/Samp4.bin,brotli5,1,42156,2.065951,0.304553,True
+data/Sample files for publish/Samp4.bin,brotli5,2,42156,1.91769,0.290221,True
+data/Sample files for publish/Samp4.bin,brotli5,3,42156,1.920818,0.297555,True
+data/Sample files for publish/Samp4.bin,delta1_lzma2,1,42809,8.523372,2.50127,True
+data/Sample files for publish/Samp4.bin,delta1_lzma2,2,42809,8.335612,2.376791,True
+data/Sample files for publish/Samp4.bin,delta1_lzma2,3,42809,8.195897,2.3799,True
+data/Sample files for publish/Samp4.bin,brotli11,1,38886,111.262831,0.527522,True
+data/Sample files for publish/Samp4.bin,brotli11,2,38886,111.167323,0.519046,True
+data/Sample files for publish/Samp4.bin,brotli11,3,38886,111.030319,0.510609,True
+data/Sample files for publish/Samp4.bin,bzip2_9,1,37951,4.234111,2.38903,True
+data/Sample files for publish/Samp4.bin,bzip2_9,2,37951,4.132852,2.354994,True
+data/Sample files for publish/Samp4.bin,bzip2_9,3,37951,4.11813,2.487176,True
+data/Sample files for publish/Samp4.bin,brotli9,1,42170,15.857803,0.335315,True
+data/Sample files for publish/Samp4.bin,brotli9,2,42170,14.44034,0.322312,True
+data/Sample files for publish/Samp4.bin,brotli9,3,42170,14.04595,0.320522,True
+data/Sample files for publish/Samp4.bin,deflate6,1,42874,2.246682,0.362051,True
+data/Sample files for publish/Samp4.bin,deflate6,2,42874,2.231743,0.355324,True
+data/Sample files for publish/Samp4.bin,deflate6,3,42874,2.230261,0.354888,True
+data/Sample files for publish/Samp4.bin,lzma2_fast,1,41605,5.903796,1.999589,True
+data/Sample files for publish/Samp4.bin,lzma2_fast,2,41605,5.538154,1.980444,True
+data/Sample files for publish/Samp4.bin,lzma2_fast,3,41605,5.544084,1.974191,True
+data/Sample files for publish/Samp4.bin,xz_lzma2,1,39641,9.699236,2.19797,True
+data/Sample files for publish/Samp4.bin,xz_lzma2,2,39641,8.926806,2.156851,True
+data/Sample files for publish/Samp4.bin,xz_lzma2,3,39641,8.773165,2.758549,True
+data/Sample files for publish/Samp4.bin,lzma2_dict8m,1,39583,14.538426,2.251167,True
+data/Sample files for publish/Samp4.bin,lzma2_dict8m,2,39583,12.080242,2.211682,True
+data/Sample files for publish/Samp4.bin,lzma2_dict8m,3,39583,11.60345,2.220068,True
+data/Sample files for publish/Samp4.bin,deflate9,1,42847,3.468575,0.38266,True
+data/Sample files for publish/Samp4.bin,deflate9,2,42847,3.49456,0.364128,True
+data/Sample files for publish/Samp4.bin,deflate9,3,42847,3.349634,0.382716,True
+data/Sample files for publish/Samp1.bin,brotli5,1,20011,2.605915,0.408304,True
+data/Sample files for publish/Samp1.bin,brotli5,2,20011,1.455342,0.195865,True
+data/Sample files for publish/Samp1.bin,brotli5,3,20011,1.320143,0.191573,True
+data/Sample files for publish/Samp1.bin,lzma2_fast,1,20215,3.652468,1.01724,True
+data/Sample files for publish/Samp1.bin,lzma2_fast,2,20215,3.365066,1.005353,True
+data/Sample files for publish/Samp1.bin,lzma2_fast,3,20215,3.297571,1.01368,True
+data/Sample files for publish/Samp1.bin,brotli9,1,19846,12.191672,0.213882,True
+data/Sample files for publish/Samp1.bin,brotli9,2,19846,11.129641,0.22749,True
+data/Sample files for publish/Samp1.bin,brotli9,3,19846,10.971505,0.208125,True
+data/Sample files for publish/Samp1.bin,delta1_lzma2,1,24174,9.296306,1.365752,True
+data/Sample files for publish/Samp1.bin,delta1_lzma2,2,24174,8.9632,1.412303,True
+data/Sample files for publish/Samp1.bin,delta1_lzma2,3,24174,8.925861,1.362103,True
+data/Sample files for publish/Samp1.bin,store,1,65729,0.006873,0.007187,True
+data/Sample files for publish/Samp1.bin,store,2,65729,0.005502,0.005824,True
+data/Sample files for publish/Samp1.bin,store,3,65729,0.001687,0.001712,True
+data/Sample files for publish/Samp1.bin,deflate9,1,21197,2.503049,0.237009,True
+data/Sample files for publish/Samp1.bin,deflate9,2,21197,1.78696,0.232018,True
+data/Sample files for publish/Samp1.bin,deflate9,3,21197,1.772086,0.231231,True
+data/Sample files for publish/Samp1.bin,xz_lzma2,1,19361,10.72976,1.052445,True
+data/Sample files for publish/Samp1.bin,xz_lzma2,2,19361,9.846391,0.996821,True
+data/Sample files for publish/Samp1.bin,xz_lzma2,3,19361,9.893152,0.987817,True
+data/Sample files for publish/Samp1.bin,brotli11,1,16921,75.126425,0.32397,True
+data/Sample files for publish/Samp1.bin,brotli11,2,16921,76.617759,0.424372,True
+data/Sample files for publish/Samp1.bin,brotli11,3,16921,76.547443,0.275267,True
+data/Sample files for publish/Samp1.bin,lzma2_dict8m,1,19304,14.425833,1.097348,True
+data/Sample files for publish/Samp1.bin,lzma2_dict8m,2,19304,13.128253,1.170038,True
+data/Sample files for publish/Samp1.bin,lzma2_dict8m,3,19304,12.224774,1.004577,True
+data/Sample files for publish/Samp1.bin,bzip2_9,1,19332,4.090011,1.571685,True
+data/Sample files for publish/Samp1.bin,bzip2_9,2,19332,4.229215,1.637222,True
+data/Sample files for publish/Samp1.bin,bzip2_9,3,19332,4.068519,1.646592,True
+data/Sample files for publish/Samp1.bin,delta4_lzma2,1,34214,8.341193,2.046717,True
+data/Sample files for publish/Samp1.bin,delta4_lzma2,2,34214,8.663022,1.971902,True
+data/Sample files for publish/Samp1.bin,delta4_lzma2,3,34214,8.032716,2.043569,True
+data/Sample files for publish/Samp1.bin,lzma2,1,19304,11.296616,1.145187,True
+data/Sample files for publish/Samp1.bin,lzma2,2,19304,11.315475,1.170452,True
+data/Sample files for publish/Samp1.bin,lzma2,3,19304,11.37543,1.102449,True
+data/Sample files for publish/Samp1.bin,deflate6,1,21257,1.683744,0.243569,True
+data/Sample files for publish/Samp1.bin,deflate6,2,21257,1.602945,0.2418,True
+data/Sample files for publish/Samp1.bin,deflate6,3,21257,1.640065,0.241549,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,lzma2_dict8m,1,24547,16.845405,1.354461,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,lzma2_dict8m,2,24547,15.15763,1.310717,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,lzma2_dict8m,3,24547,16.439599,1.259357,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,brotli5,1,25687,2.071535,0.276269,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,brotli5,2,25687,1.963375,0.2298,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,brotli5,3,25687,1.831922,0.240585,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,bzip2_9,1,22086,4.69608,2.094306,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,bzip2_9,2,22086,4.744063,2.18662,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,bzip2_9,3,22086,4.642958,2.070176,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,delta1_lzma2,1,30015,12.932646,1.740395,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,delta1_lzma2,2,30015,12.963545,1.834011,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,delta1_lzma2,3,30015,12.093141,1.756498,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,store,1,65729,0.01126,0.008212,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,store,2,65729,0.006115,0.005945,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,store,3,65729,0.00204,0.002204,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,deflate6,1,26264,3.137861,0.285943,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,deflate6,2,26264,3.147361,0.280146,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,deflate6,3,26264,3.078612,0.275822,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,deflate9,1,26227,3.828232,0.280038,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,deflate9,2,26227,3.784731,0.275237,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,deflate9,3,26227,3.789687,0.285506,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,brotli9,1,25357,14.252904,0.245193,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,brotli9,2,25357,12.378427,0.248954,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,brotli9,3,25357,12.068665,0.243582,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,delta4_lzma2,1,46644,9.0565,2.596395,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,delta4_lzma2,2,46644,10.988706,2.873186,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,delta4_lzma2,3,46644,9.430793,2.648065,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,lzma2_fast,1,25892,5.289444,1.291687,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,lzma2_fast,2,25892,5.162197,1.243194,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,lzma2_fast,3,25892,5.040449,1.284774,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,lzma2,1,24547,13.910119,1.311831,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,lzma2,2,24547,13.693025,1.495707,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,lzma2,3,24547,14.155169,1.256479,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,xz_lzma2,1,24605,13.082952,1.187169,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,xz_lzma2,2,24605,12.897443,1.204045,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,xz_lzma2,3,24605,12.852108,1.176798,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,brotli11,1,22759,78.610808,0.314547,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,brotli11,2,22759,77.749626,0.320816,True
+data/benchmarks/sample_size/silesia/dickens.offset0005063359.bin,brotli11,3,22759,79.029706,0.334841,True
+data/benchmarks/originals/calgary/paper1,delta4_lzma2,1,32284,9.164508,1.828375,True
+data/benchmarks/originals/calgary/paper1,delta4_lzma2,2,32284,8.270968,1.98083,True
+data/benchmarks/originals/calgary/paper1,delta4_lzma2,3,32284,7.625813,1.952831,True
+data/benchmarks/originals/calgary/paper1,xz_lzma2,1,17281,11.256911,1.018711,True
+data/benchmarks/originals/calgary/paper1,xz_lzma2,2,17281,10.634036,0.96329,True
+data/benchmarks/originals/calgary/paper1,xz_lzma2,3,17281,10.376892,0.946926,True
+data/benchmarks/originals/calgary/paper1,brotli9,1,18136,11.825214,0.189052,True
+data/benchmarks/originals/calgary/paper1,brotli9,2,18136,10.468151,0.180033,True
+data/benchmarks/originals/calgary/paper1,brotli9,3,18136,10.13253,0.180381,True
+data/benchmarks/originals/calgary/paper1,deflate9,1,18519,2.409639,0.22551,True
+data/benchmarks/originals/calgary/paper1,deflate9,2,18519,2.125484,0.217076,True
+data/benchmarks/originals/calgary/paper1,deflate9,3,18519,2.120404,0.227324,True
+data/benchmarks/originals/calgary/paper1,lzma2_fast,1,18057,3.642559,0.911192,True
+data/benchmarks/originals/calgary/paper1,lzma2_fast,2,18057,3.415683,0.906156,True
+data/benchmarks/originals/calgary/paper1,lzma2_fast,3,18057,3.334725,0.89839,True
+data/benchmarks/originals/calgary/paper1,bzip2_9,1,16559,3.394393,1.434716,True
+data/benchmarks/originals/calgary/paper1,bzip2_9,2,16559,3.419744,1.398583,True
+data/benchmarks/originals/calgary/paper1,bzip2_9,3,16559,3.483068,1.434978,True
+data/benchmarks/originals/calgary/paper1,delta1_lzma2,1,21225,9.769771,1.318351,True
+data/benchmarks/originals/calgary/paper1,delta1_lzma2,2,21225,8.617165,1.216355,True
+data/benchmarks/originals/calgary/paper1,delta1_lzma2,3,21225,9.921932,1.245806,True
+data/benchmarks/originals/calgary/paper1,lzma2_dict8m,1,17222,12.672894,0.953236,True
+data/benchmarks/originals/calgary/paper1,lzma2_dict8m,2,17222,12.382343,0.913455,True
+data/benchmarks/originals/calgary/paper1,lzma2_dict8m,3,17222,11.753483,0.911261,True
+data/benchmarks/originals/calgary/paper1,store,1,53162,0.007208,0.005759,True
+data/benchmarks/originals/calgary/paper1,store,2,53162,0.004103,0.005117,True
+data/benchmarks/originals/calgary/paper1,store,3,53162,0.001819,0.001616,True
+data/benchmarks/originals/calgary/paper1,brotli5,1,18293,1.231691,0.169176,True
+data/benchmarks/originals/calgary/paper1,brotli5,2,18293,1.277304,0.160975,True
+data/benchmarks/originals/calgary/paper1,brotli5,3,18293,1.26342,0.173724,True
+data/benchmarks/originals/calgary/paper1,deflate6,1,18553,1.773432,0.222448,True
+data/benchmarks/originals/calgary/paper1,deflate6,2,18553,1.764325,0.219047,True
+data/benchmarks/originals/calgary/paper1,deflate6,3,18553,1.700194,0.214139,True
+data/benchmarks/originals/calgary/paper1,lzma2,1,17222,10.316896,0.960052,True
+data/benchmarks/originals/calgary/paper1,lzma2,2,17222,10.374535,0.955079,True
+data/benchmarks/originals/calgary/paper1,lzma2,3,17222,10.489445,0.874149,True
+data/benchmarks/originals/calgary/paper1,brotli11,1,15458,59.723889,0.230501,True
+data/benchmarks/originals/calgary/paper1,brotli11,2,15458,58.123417,0.26384,True
+data/benchmarks/originals/calgary/paper1,brotli11,3,15458,57.047751,0.225455,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,delta1_lzma2,1,30413,10.505007,1.768856,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,delta1_lzma2,2,30413,9.87661,1.737636,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,delta1_lzma2,3,30413,9.862349,1.754162,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,deflate6,1,26326,2.154184,0.290855,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,deflate6,2,26326,2.063917,0.281429,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,deflate6,3,26326,2.044562,0.284959,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,brotli5,1,25883,1.614211,0.229216,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,brotli5,2,25883,1.521238,0.228771,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,brotli5,3,25883,1.50631,0.230031,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,lzma2_fast,1,25501,4.616376,1.347567,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,lzma2_fast,2,25501,4.344745,1.337789,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,lzma2_fast,3,25501,4.338294,1.335266,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,lzma2_dict8m,1,24370,17.301315,1.38749,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,lzma2_dict8m,2,24370,15.083737,1.355788,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,lzma2_dict8m,3,24370,13.85853,1.415421,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,brotli11,1,22129,78.797636,0.34067,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,brotli11,2,22129,79.811961,0.361243,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,brotli11,3,22129,79.994248,0.336289,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,delta4_lzma2,1,43138,8.514565,2.475836,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,delta4_lzma2,2,43138,8.437049,2.256105,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,delta4_lzma2,3,43138,8.716484,2.502108,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,brotli9,1,25751,13.279444,0.245537,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,brotli9,2,25751,13.184305,0.273047,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,brotli9,3,25751,13.183917,0.24845,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,deflate9,1,26281,2.237514,0.286952,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,deflate9,2,26281,2.28174,0.284946,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,deflate9,3,26281,2.284648,0.371377,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,store,1,65729,0.008844,0.006719,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,store,2,65729,0.004919,0.00577,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,store,3,65729,0.00196,0.001945,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,lzma2,1,24370,12.325844,1.444027,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,lzma2,2,24370,11.139652,1.328341,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,lzma2,3,24370,11.2325,1.326962,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,bzip2_9,1,24664,4.186742,1.938668,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,bzip2_9,2,24664,3.996054,1.905501,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,bzip2_9,3,24664,4.008489,1.974493,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,xz_lzma2,1,24429,12.968709,1.354777,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,xz_lzma2,2,24429,12.082334,1.416849,True
+data/benchmarks/sample_size/calgary/news.offset0000155690.bin,xz_lzma2,3,24429,12.147729,1.40526,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,lzma2,1,17043,16.848516,0.958275,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,lzma2,2,17043,15.639275,1.013011,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,lzma2,3,17043,15.993256,0.995301,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,xz_lzma2,1,17101,16.45111,0.894657,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,xz_lzma2,2,17101,14.850881,0.888793,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,xz_lzma2,3,17101,15.090041,0.904827,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,delta4_lzma2,1,31245,14.208898,1.883278,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,delta4_lzma2,2,31245,13.498548,1.935141,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,delta4_lzma2,3,31245,12.557848,1.967205,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,lzma2_dict8m,1,17043,18.597527,0.928414,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,lzma2_dict8m,2,17043,17.429875,0.94687,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,lzma2_dict8m,3,17043,17.108566,0.91315,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,deflate6,1,19056,2.776023,0.251054,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,deflate6,2,19056,2.814561,0.222546,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,deflate6,3,19056,2.794956,0.221821,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,brotli5,1,19303,1.765733,0.204809,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,brotli5,2,19303,1.656593,0.185735,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,brotli5,3,19303,1.670054,0.197787,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,deflate9,1,18812,8.013567,0.233017,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,deflate9,2,18812,8.225622,0.236926,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,deflate9,3,18812,8.574695,0.256307,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,delta1_lzma2,1,20672,15.943491,1.342611,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,delta1_lzma2,2,20672,14.865681,1.423587,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,delta1_lzma2,3,20672,14.50993,1.348787,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,brotli11,1,17082,72.752442,0.203153,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,brotli11,2,17082,70.576438,0.214745,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,brotli11,3,17082,74.127315,0.203703,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,lzma2_fast,1,18582,4.950579,0.967297,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,lzma2_fast,2,18582,4.815742,0.971078,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,lzma2_fast,3,18582,4.615693,0.985199,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,store,1,65729,0.007153,0.007336,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,store,2,65729,0.004461,0.005255,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,store,3,65729,0.001811,0.001863,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,bzip2_9,1,14784,4.023588,1.551022,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,bzip2_9,2,14784,4.003511,1.457985,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,bzip2_9,3,14784,4.110314,1.484375,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,brotli9,1,18481,10.774477,0.195272,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,brotli9,2,18481,10.340117,0.193215,True
+data/benchmarks/sample_size/silesia/reymont.offset0003280737.bin,brotli9,3,18481,10.149089,0.199154,True
+data/benchmarks/originals/calgary/progp,brotli9,1,10620,10.33097,0.149011,True
+data/benchmarks/originals/calgary/progp,brotli9,2,10620,9.265258,0.143285,True
+data/benchmarks/originals/calgary/progp,brotli9,3,10620,8.983911,0.154795,True
+data/benchmarks/originals/calgary/progp,brotli11,1,9881,54.987963,0.154373,True
+data/benchmarks/originals/calgary/progp,brotli11,2,9881,55.447993,0.169403,True
+data/benchmarks/originals/calgary/progp,brotli11,3,9881,58.561052,0.204381,True
+data/benchmarks/originals/calgary/progp,brotli5,1,10851,1.107355,0.136598,True
+data/benchmarks/originals/calgary/progp,brotli5,2,10851,0.982739,0.124864,True
+data/benchmarks/originals/calgary/progp,brotli5,3,10851,0.966109,0.131928,True
+data/benchmarks/originals/calgary/progp,lzma2_fast,1,10800,2.446665,0.637308,True
+data/benchmarks/originals/calgary/progp,lzma2_fast,2,10800,2.274633,0.653216,True
+data/benchmarks/originals/calgary/progp,lzma2_fast,3,10800,2.345555,0.609129,True
+data/benchmarks/originals/calgary/progp,delta4_lzma2,1,19382,7.378987,1.224807,True
+data/benchmarks/originals/calgary/progp,delta4_lzma2,2,19382,7.134275,1.319952,True
+data/benchmarks/originals/calgary/progp,delta4_lzma2,3,19382,6.788384,1.165883,True
+data/benchmarks/originals/calgary/progp,bzip2_9,1,10711,3.08735,1.055776,True
+data/benchmarks/originals/calgary/progp,bzip2_9,2,10711,3.565677,1.206829,True
+data/benchmarks/originals/calgary/progp,bzip2_9,3,10711,3.497711,1.202476,True
+data/benchmarks/originals/calgary/progp,lzma2_dict8m,1,10296,12.141364,0.674143,True
+data/benchmarks/originals/calgary/progp,lzma2_dict8m,2,10296,10.987373,0.660135,True
+data/benchmarks/originals/calgary/progp,lzma2_dict8m,3,10296,10.825976,0.670264,True
+data/benchmarks/originals/calgary/progp,lzma2,1,10296,9.355556,0.66904,True
+data/benchmarks/originals/calgary/progp,lzma2,2,10296,9.054805,0.663594,True
+data/benchmarks/originals/calgary/progp,lzma2,3,10296,8.897318,0.632821,True
+data/benchmarks/originals/calgary/progp,xz_lzma2,1,10353,9.321556,0.700949,True
+data/benchmarks/originals/calgary/progp,xz_lzma2,2,10353,9.24258,0.658913,True
+data/benchmarks/originals/calgary/progp,xz_lzma2,3,10353,9.501837,0.649305,True
+data/benchmarks/originals/calgary/progp,deflate9,1,11163,3.425115,0.182329,True
+data/benchmarks/originals/calgary/progp,deflate9,2,11163,3.423849,0.168013,True
+data/benchmarks/originals/calgary/progp,deflate9,3,11163,3.656835,0.236627,True
+data/benchmarks/originals/calgary/progp,deflate6,1,11223,1.174652,0.163461,True
+data/benchmarks/originals/calgary/progp,deflate6,2,11223,1.231294,0.214608,True
+data/benchmarks/originals/calgary/progp,deflate6,3,11223,1.132329,0.157923,True
+data/benchmarks/originals/calgary/progp,delta1_lzma2,1,13078,9.034314,1.031777,True
+data/benchmarks/originals/calgary/progp,delta1_lzma2,2,13078,9.267196,1.052001,True
+data/benchmarks/originals/calgary/progp,delta1_lzma2,3,13078,8.944397,0.995911,True
+data/benchmarks/originals/calgary/progp,store,1,49380,0.006672,0.005722,True
+data/benchmarks/originals/calgary/progp,store,2,49380,0.004723,0.004875,True
+data/benchmarks/originals/calgary/progp,store,3,49380,0.001679,0.001686,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,delta1_lzma2,1,30593,13.505777,2.005696,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,delta1_lzma2,2,30593,13.385629,2.298311,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,delta1_lzma2,3,30593,13.197319,1.942664,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,brotli5,1,26202,2.148442,0.26617,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,brotli5,2,26202,1.974747,0.256243,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,brotli5,3,26202,2.035625,0.254042,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,lzma2,1,24930,15.304474,1.418096,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,lzma2,2,24930,14.88321,1.425178,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,lzma2,3,24930,14.950788,1.439693,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,lzma2_fast,1,26362,6.639021,1.442747,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,lzma2_fast,2,26362,6.642396,1.488964,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,lzma2_fast,3,26362,5.955702,1.45812,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,deflate6,1,26695,3.365024,0.329887,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,deflate6,2,26695,3.276083,0.294538,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,deflate6,3,26695,3.333429,0.291188,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,delta4_lzma2,1,47322,12.67576,3.019774,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,delta4_lzma2,2,47322,10.33211,2.953048,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,delta4_lzma2,3,47322,10.117442,3.115941,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,brotli9,1,25959,15.667389,0.263568,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,brotli9,2,25959,13.464691,0.270138,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,brotli9,3,25959,15.268037,0.273423,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,store,1,65729,0.010357,0.007882,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,store,2,65729,0.005132,0.0048,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,store,3,65729,0.002479,0.002395,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,xz_lzma2,1,24989,16.226662,1.52644,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,xz_lzma2,2,24989,16.899145,1.799976,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,xz_lzma2,3,24989,17.32058,1.618195,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,brotli11,1,23600,91.72098,0.413695,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,brotli11,2,23600,93.826991,0.392989,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,brotli11,3,23600,92.699728,0.423958,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,bzip2_9,1,22469,5.275427,2.360943,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,bzip2_9,2,22469,5.074929,2.208274,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,bzip2_9,3,22469,5.097988,2.150378,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,deflate9,1,26658,4.25011,0.32478,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,deflate9,2,26658,4.256646,0.381213,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,deflate9,3,26658,4.744008,0.315348,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,lzma2_dict8m,1,24930,19.720005,1.501794,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,lzma2_dict8m,2,24930,19.538241,1.564812,True
+data/benchmarks/sample_size/canterbury/asyoulik.txt.offset0000029725.bin,lzma2_dict8m,3,24930,18.19261,1.550326,True
+data/benchmarks/project/silesia/xml.part0000.bin,brotli5,1,136813,14.141895,1.625303,True
+data/benchmarks/project/silesia/xml.part0000.bin,brotli5,2,136813,13.335804,1.724011,True
+data/benchmarks/project/silesia/xml.part0000.bin,brotli5,3,136813,14.633031,1.561017,True
+data/benchmarks/project/silesia/xml.part0000.bin,delta4_lzma2,1,214646,172.300778,13.527059,True
+data/benchmarks/project/silesia/xml.part0000.bin,delta4_lzma2,2,214646,171.49087,12.410508,True
+data/benchmarks/project/silesia/xml.part0000.bin,delta4_lzma2,3,214646,156.984474,12.991582,True
+data/benchmarks/project/silesia/xml.part0000.bin,lzma2_fast,1,135766,43.767912,6.597579,True
+data/benchmarks/project/silesia/xml.part0000.bin,lzma2_fast,2,135766,40.674188,6.639318,True
+data/benchmarks/project/silesia/xml.part0000.bin,lzma2_fast,3,135766,44.176574,6.617408,True
+data/benchmarks/project/silesia/xml.part0000.bin,lzma2,1,124245,178.930293,6.124109,True
+data/benchmarks/project/silesia/xml.part0000.bin,lzma2,2,124245,174.829051,6.087827,True
+data/benchmarks/project/silesia/xml.part0000.bin,lzma2,3,124245,176.953377,6.220957,True
+data/benchmarks/project/silesia/xml.part0000.bin,bzip2_9,1,108057,84.899375,16.566647,True
+data/benchmarks/project/silesia/xml.part0000.bin,bzip2_9,2,108057,84.014448,17.032144,True
+data/benchmarks/project/silesia/xml.part0000.bin,bzip2_9,3,108057,94.490148,19.466483,True
+data/benchmarks/project/silesia/xml.part0000.bin,brotli9,1,130801,39.938064,1.348513,True
+data/benchmarks/project/silesia/xml.part0000.bin,brotli9,2,130801,38.99645,1.399085,True
+data/benchmarks/project/silesia/xml.part0000.bin,brotli9,3,130801,38.153841,1.378784,True
+data/benchmarks/project/silesia/xml.part0000.bin,store,1,1048577,0.090335,0.076217,True
+data/benchmarks/project/silesia/xml.part0000.bin,store,2,1048577,0.083913,0.08304,True
+data/benchmarks/project/silesia/xml.part0000.bin,store,3,1048577,0.044878,0.041572,True
+data/benchmarks/project/silesia/xml.part0000.bin,brotli11,1,119728,1130.476968,1.433379,True
+data/benchmarks/project/silesia/xml.part0000.bin,brotli11,2,119728,1055.25697,1.33702,True
+data/benchmarks/project/silesia/xml.part0000.bin,brotli11,3,119728,996.058519,1.309997,True
+data/benchmarks/project/silesia/xml.part0000.bin,delta1_lzma2,1,145753,153.680647,8.834951,True
+data/benchmarks/project/silesia/xml.part0000.bin,delta1_lzma2,2,145753,159.28457,8.894341,True
+data/benchmarks/project/silesia/xml.part0000.bin,delta1_lzma2,3,145753,153.421348,8.864587,True
+data/benchmarks/project/silesia/xml.part0000.bin,deflate9,1,147456,44.561105,1.533722,True
+data/benchmarks/project/silesia/xml.part0000.bin,deflate9,2,147456,46.213269,1.599694,True
+data/benchmarks/project/silesia/xml.part0000.bin,deflate9,3,147456,44.950447,1.538182,True
+data/benchmarks/project/silesia/xml.part0000.bin,lzma2_dict8m,1,124245,170.436775,5.610586,True
+data/benchmarks/project/silesia/xml.part0000.bin,lzma2_dict8m,2,124245,164.87384,5.401783,True
+data/benchmarks/project/silesia/xml.part0000.bin,lzma2_dict8m,3,124245,164.646139,5.490086,True
+data/benchmarks/project/silesia/xml.part0000.bin,xz_lzma2,1,124301,155.174507,8.003926,True
+data/benchmarks/project/silesia/xml.part0000.bin,xz_lzma2,2,124301,159.957523,5.463482,True
+data/benchmarks/project/silesia/xml.part0000.bin,xz_lzma2,3,124301,152.612023,5.641156,True
+data/benchmarks/project/silesia/xml.part0000.bin,deflate6,1,152256,16.078982,1.546235,True
+data/benchmarks/project/silesia/xml.part0000.bin,deflate6,2,152256,15.97067,1.656988,True
+data/benchmarks/project/silesia/xml.part0000.bin,deflate6,3,152256,15.812249,1.491829,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,xz_lzma2,1,25805,12.894379,1.34107,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,xz_lzma2,2,25805,11.08645,1.363522,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,xz_lzma2,3,25805,10.671217,1.349454,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,bzip2_9,1,29936,4.139767,2.007492,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,bzip2_9,2,29936,4.245767,1.921967,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,bzip2_9,3,29936,4.149017,1.973212,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,lzma2,1,25749,11.072727,1.357389,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,lzma2,2,25749,11.671755,1.325622,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,lzma2,3,25749,10.917352,1.351094,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,lzma2_dict8m,1,25749,18.26287,1.349231,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,lzma2_dict8m,2,25749,13.208186,1.397954,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,lzma2_dict8m,3,25749,13.22024,1.387628,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,brotli5,1,30333,1.812112,0.283477,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,brotli5,2,30333,1.761201,0.275723,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,brotli5,3,30333,1.743193,0.273793,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,lzma2_fast,1,27436,5.631942,1.434779,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,lzma2_fast,2,27436,4.549346,1.413068,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,lzma2_fast,3,27436,4.205481,2.353225,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,delta1_lzma2,1,35380,9.578651,2.115547,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,delta1_lzma2,2,35380,9.284092,2.027122,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,delta1_lzma2,3,35380,9.310316,2.010747,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,deflate9,1,32152,3.808681,0.325855,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,deflate9,2,32152,3.785934,0.311008,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,deflate9,3,32152,3.776243,0.311721,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,brotli11,1,26798,94.46852,0.375843,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,brotli11,2,26798,91.801737,0.384157,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,brotli11,3,26798,92.104471,0.366601,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,delta4_lzma2,1,38754,10.067833,2.139675,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,delta4_lzma2,2,38754,8.939691,2.114359,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,delta4_lzma2,3,38754,8.774453,2.103259,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,store,1,65729,0.010216,0.008452,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,store,2,65729,0.004727,0.006603,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,store,3,65729,0.002621,0.002787,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,brotli9,1,30229,16.988602,0.32444,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,brotli9,2,30229,14.6587,0.321278,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,brotli9,3,30229,15.561455,0.325003,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,deflate6,1,32166,3.361297,0.432794,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,deflate6,2,32166,3.476438,0.39256,True
+data/benchmarks/sample_size/silesia/mozilla.offset0025577376.bin,deflate6,3,32166,3.423742,0.350796,True
+data/Sample files for publish/Samp2.bin,delta1_lzma2,1,26766,13.963904,1.651233,True
+data/Sample files for publish/Samp2.bin,delta1_lzma2,2,26766,12.73609,1.599145,True
+data/Sample files for publish/Samp2.bin,delta1_lzma2,3,26766,12.926852,1.586129,True
+data/Sample files for publish/Samp2.bin,lzma2_fast,1,25777,7.190407,1.553474,True
+data/Sample files for publish/Samp2.bin,lzma2_fast,2,25777,8.022979,1.437852,True
+data/Sample files for publish/Samp2.bin,lzma2_fast,3,25777,6.555432,1.39314,True
+data/Sample files for publish/Samp2.bin,deflate9,1,28994,29.097748,0.297874,True
+data/Sample files for publish/Samp2.bin,deflate9,2,28994,28.427971,0.271825,True
+data/Sample files for publish/Samp2.bin,deflate9,3,28994,28.114286,0.281951,True
+data/Sample files for publish/Samp2.bin,brotli9,1,27511,13.705074,0.456108,True
+data/Sample files for publish/Samp2.bin,brotli9,2,27511,13.455867,0.265795,True
+data/Sample files for publish/Samp2.bin,brotli9,3,27511,13.563374,0.273571,True
+data/Sample files for publish/Samp2.bin,lzma2,1,24007,15.300561,1.53191,True
+data/Sample files for publish/Samp2.bin,lzma2,2,24007,13.678143,1.515053,True
+data/Sample files for publish/Samp2.bin,lzma2,3,24007,12.807262,1.504706,True
+data/Sample files for publish/Samp2.bin,bzip2_9,1,25000,4.024609,1.74229,True
+data/Sample files for publish/Samp2.bin,bzip2_9,2,25000,3.957993,1.782329,True
+data/Sample files for publish/Samp2.bin,bzip2_9,3,25000,3.995441,1.757398,True
+data/Sample files for publish/Samp2.bin,store,1,65729,0.008913,0.00497,True
+data/Sample files for publish/Samp2.bin,store,2,65729,0.003604,0.006022,True
+data/Sample files for publish/Samp2.bin,store,3,65729,0.001737,0.001964,True
+data/Sample files for publish/Samp2.bin,deflate6,1,29565,5.704965,0.295098,True
+data/Sample files for publish/Samp2.bin,deflate6,2,29565,5.749169,0.291386,True
+data/Sample files for publish/Samp2.bin,deflate6,3,29565,5.562777,0.286458,True
+data/Sample files for publish/Samp2.bin,lzma2_dict8m,1,24007,16.044829,1.531715,True
+data/Sample files for publish/Samp2.bin,lzma2_dict8m,2,24007,14.932058,1.504856,True
+data/Sample files for publish/Samp2.bin,lzma2_dict8m,3,24007,15.32017,1.497154,True
+data/Sample files for publish/Samp2.bin,xz_lzma2,1,24065,14.896926,1.787904,True
+data/Sample files for publish/Samp2.bin,xz_lzma2,2,24065,13.149496,1.544539,True
+data/Sample files for publish/Samp2.bin,xz_lzma2,3,24065,13.052581,1.52158,True
+data/Sample files for publish/Samp2.bin,brotli5,1,27718,2.010373,0.266376,True
+data/Sample files for publish/Samp2.bin,brotli5,2,27718,1.883792,0.250686,True
+data/Sample files for publish/Samp2.bin,brotli5,3,27718,1.910141,0.257152,True
+data/Sample files for publish/Samp2.bin,delta4_lzma2,1,30044,10.644216,2.436236,True
+data/Sample files for publish/Samp2.bin,delta4_lzma2,2,30044,10.291657,1.937724,True
+data/Sample files for publish/Samp2.bin,delta4_lzma2,3,30044,10.759792,1.953089,True
+data/Sample files for publish/Samp2.bin,brotli11,1,25112,127.529589,0.548312,True
+data/Sample files for publish/Samp2.bin,brotli11,2,25112,124.105124,0.559701,True
+data/Sample files for publish/Samp2.bin,brotli11,3,25112,122.508285,0.55043,True
+data/benchmarks/originals/calgary/progc,bzip2_9,1,12545,2.532803,1.017813,True
+data/benchmarks/originals/calgary/progc,bzip2_9,2,12545,2.482879,1.005625,True
+data/benchmarks/originals/calgary/progc,bzip2_9,3,12545,2.489034,1.014104,True
+data/benchmarks/originals/calgary/progc,store,1,39612,0.004957,0.00519,True
+data/benchmarks/originals/calgary/progc,store,2,39612,0.003436,0.003634,True
+data/benchmarks/originals/calgary/progc,store,3,39612,0.001258,0.001227,True
+data/benchmarks/originals/calgary/progc,xz_lzma2,1,12561,7.134296,0.730215,True
+data/benchmarks/originals/calgary/progc,xz_lzma2,2,12561,6.564222,0.667962,True
+data/benchmarks/originals/calgary/progc,xz_lzma2,3,12561,6.673174,0.712126,True
+data/benchmarks/originals/calgary/progc,brotli5,1,12916,0.98797,0.138313,True
+data/benchmarks/originals/calgary/progc,brotli5,2,12916,0.896283,0.12161,True
+data/benchmarks/originals/calgary/progc,brotli5,3,12916,0.889683,0.120436,True
+data/benchmarks/originals/calgary/progc,deflate9,1,13325,1.387516,0.157486,True
+data/benchmarks/originals/calgary/progc,deflate9,2,13325,1.35058,0.145423,True
+data/benchmarks/originals/calgary/progc,deflate9,3,13325,1.676444,0.210122,True
+data/benchmarks/originals/calgary/progc,brotli11,1,11620,39.112114,0.162892,True
+data/benchmarks/originals/calgary/progc,brotli11,2,11620,39.497354,0.183361,True
+data/benchmarks/originals/calgary/progc,brotli11,3,11620,38.78454,0.170717,True
+data/benchmarks/originals/calgary/progc,lzma2,1,12505,6.97353,0.738448,True
+data/benchmarks/originals/calgary/progc,lzma2,2,12505,6.99004,0.669529,True
+data/benchmarks/originals/calgary/progc,lzma2,3,12505,6.519078,0.671519,True
+data/benchmarks/originals/calgary/progc,lzma2_dict8m,1,12505,8.883085,0.693489,True
+data/benchmarks/originals/calgary/progc,lzma2_dict8m,2,12505,8.503199,0.702373,True
+data/benchmarks/originals/calgary/progc,lzma2_dict8m,3,12505,7.953309,0.78967,True
+data/benchmarks/originals/calgary/progc,brotli9,1,12813,11.597952,0.15222,True
+data/benchmarks/originals/calgary/progc,brotli9,2,12813,10.379957,0.192267,True
+data/benchmarks/originals/calgary/progc,brotli9,3,12813,8.985663,0.168714,True
+data/benchmarks/originals/calgary/progc,delta4_lzma2,1,23470,5.919608,1.390388,True
+data/benchmarks/originals/calgary/progc,delta4_lzma2,2,23470,5.46678,1.318193,True
+data/benchmarks/originals/calgary/progc,delta4_lzma2,3,23470,6.024108,1.312775,True
+data/benchmarks/originals/calgary/progc,delta1_lzma2,1,15718,6.277501,0.946974,True
+data/benchmarks/originals/calgary/progc,delta1_lzma2,2,15718,6.067823,0.950457,True
+data/benchmarks/originals/calgary/progc,delta1_lzma2,3,15718,6.168606,0.951111,True
+data/benchmarks/originals/calgary/progc,deflate6,1,13338,1.098311,0.162233,True
+data/benchmarks/originals/calgary/progc,deflate6,2,13338,1.051258,0.151435,True
+data/benchmarks/originals/calgary/progc,deflate6,3,13338,1.032519,0.157834,True
+data/benchmarks/originals/calgary/progc,lzma2_fast,1,13070,2.54113,0.736534,True
+data/benchmarks/originals/calgary/progc,lzma2_fast,2,13070,2.283636,0.694991,True
+data/benchmarks/originals/calgary/progc,lzma2_fast,3,13070,2.446712,0.705516,True
+data/Sample files for publish/Samp3.bin,lzma2_fast,1,60178,6.815329,4.485158,True
+data/Sample files for publish/Samp3.bin,lzma2_fast,2,60178,6.448313,3.569548,True
+data/Sample files for publish/Samp3.bin,lzma2_fast,3,60178,6.422201,3.532166,True
+data/Sample files for publish/Samp3.bin,lzma2_dict8m,1,59747,10.25532,4.309726,True
+data/Sample files for publish/Samp3.bin,lzma2_dict8m,2,59747,13.278407,3.799845,True
+data/Sample files for publish/Samp3.bin,lzma2_dict8m,3,59747,11.180183,3.578844,True
+data/Sample files for publish/Samp3.bin,deflate9,1,60842,1.406406,0.181311,True
+data/Sample files for publish/Samp3.bin,deflate9,2,60842,1.318388,0.098223,True
+data/Sample files for publish/Samp3.bin,deflate9,3,60842,1.401643,0.116524,True
+data/Sample files for publish/Samp3.bin,xz_lzma2,1,59805,7.520149,3.71046,True
+data/Sample files for publish/Samp3.bin,xz_lzma2,2,59805,7.461617,3.68345,True
+data/Sample files for publish/Samp3.bin,xz_lzma2,3,59805,8.583781,4.225568,True
+data/Sample files for publish/Samp3.bin,brotli9,1,60845,11.283976,0.293029,True
+data/Sample files for publish/Samp3.bin,brotli9,2,60845,10.277534,0.280583,True
+data/Sample files for publish/Samp3.bin,brotli9,3,60845,10.511776,0.273643,True
+data/Sample files for publish/Samp3.bin,brotli5,1,60858,0.885424,0.265519,True
+data/Sample files for publish/Samp3.bin,brotli5,2,60858,0.6263,0.256507,True
+data/Sample files for publish/Samp3.bin,brotli5,3,60858,0.582384,0.29257,True
+data/Sample files for publish/Samp3.bin,lzma2,1,59747,8.336757,4.065896,True
+data/Sample files for publish/Samp3.bin,lzma2,2,59747,7.91639,3.619215,True
+data/Sample files for publish/Samp3.bin,lzma2,3,59747,7.815783,3.568485,True
+data/Sample files for publish/Samp3.bin,delta4_lzma2,1,59120,8.491507,4.238506,True
+data/Sample files for publish/Samp3.bin,delta4_lzma2,2,59120,8.22307,3.552959,True
+data/Sample files for publish/Samp3.bin,delta4_lzma2,3,59120,7.488601,3.523492,True
+data/Sample files for publish/Samp3.bin,deflate6,1,60844,1.271205,0.105537,True
+data/Sample files for publish/Samp3.bin,deflate6,2,60844,1.218231,0.09568,True
+data/Sample files for publish/Samp3.bin,deflate6,3,60844,1.210009,0.095228,True
+data/Sample files for publish/Samp3.bin,brotli11,1,59380,157.900712,0.523013,True
+data/Sample files for publish/Samp3.bin,brotli11,2,59380,150.982319,0.49129,True
+data/Sample files for publish/Samp3.bin,brotli11,3,59380,147.693272,0.492186,True
+data/Sample files for publish/Samp3.bin,bzip2_9,1,62228,6.232023,2.465209,True
+data/Sample files for publish/Samp3.bin,bzip2_9,2,62228,5.930281,2.479115,True
+data/Sample files for publish/Samp3.bin,bzip2_9,3,62228,5.170954,2.527738,True
+data/Sample files for publish/Samp3.bin,delta1_lzma2,1,62088,6.989372,3.676402,True
+data/Sample files for publish/Samp3.bin,delta1_lzma2,2,62088,9.425048,3.785964,True
+data/Sample files for publish/Samp3.bin,delta1_lzma2,3,62088,8.44567,3.658796,True
+data/Sample files for publish/Samp3.bin,store,1,65729,0.007283,0.006973,True
+data/Sample files for publish/Samp3.bin,store,2,65729,0.002439,0.004791,True
+data/Sample files for publish/Samp3.bin,store,3,65729,0.001988,0.001968,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,brotli5,1,49943,1.950425,0.44699,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,brotli5,2,49943,1.917035,0.449666,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,brotli5,3,49943,1.850507,0.443301,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,delta4_lzma2,1,36323,7.839001,2.232763,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,delta4_lzma2,2,36323,10.339395,2.281038,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,delta4_lzma2,3,36323,8.370594,2.237988,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,store,1,65729,0.008115,0.006823,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,store,2,65729,0.003562,0.005249,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,store,3,65729,0.001646,0.001745,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,deflate6,1,48603,1.884607,0.351764,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,deflate6,2,48603,1.805102,0.347646,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,deflate6,3,48603,1.808315,0.357633,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,lzma2_fast,1,42406,5.400625,2.176373,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,lzma2_fast,2,42406,5.152525,2.174812,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,lzma2_fast,3,42406,6.387809,2.176826,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,bzip2_9,1,35807,3.833469,1.882433,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,bzip2_9,2,35807,5.031708,1.851204,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,bzip2_9,3,35807,3.947761,1.891741,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,brotli11,1,37369,155.966857,0.626477,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,brotli11,2,37369,155.048537,0.563487,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,brotli11,3,37369,155.989697,0.626813,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,lzma2,1,37208,7.045638,2.274419,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,lzma2,2,37208,8.141949,2.268979,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,lzma2,3,37208,6.859636,2.275641,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,deflate9,1,48603,1.824374,0.346759,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,deflate9,2,48603,1.813208,0.335775,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,deflate9,3,48603,1.772703,0.340869,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,xz_lzma2,1,37265,7.040252,2.228018,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,xz_lzma2,2,37265,8.182939,2.269621,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,xz_lzma2,3,37265,7.030531,2.857959,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,brotli9,1,49128,14.82002,0.492869,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,brotli9,2,49128,14.501857,0.436768,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,brotli9,3,49128,16.03194,0.445936,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,lzma2_dict8m,1,37208,14.777856,2.239076,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,lzma2_dict8m,2,37208,11.969808,2.278922,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,lzma2_dict8m,3,37208,10.954757,2.238675,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,delta1_lzma2,1,42480,7.892782,2.286775,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,delta1_lzma2,2,42480,8.69882,2.311542,True
+data/benchmarks/sample_size/silesia/x-ray.offset0004204256.bin,delta1_lzma2,3,42480,7.492639,2.291204,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,brotli11,1,13245,70.663207,0.199503,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,brotli11,2,13245,73.031011,0.201564,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,brotli11,3,13245,68.98558,0.19787,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,bzip2_9,1,14786,3.635854,1.421629,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,bzip2_9,2,14786,3.596393,1.342412,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,bzip2_9,3,14786,3.661888,1.345125,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,brotli9,1,14566,10.148386,0.162687,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,brotli9,2,14566,10.442466,0.169498,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,brotli9,3,14566,9.126528,0.16696,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,deflate9,1,15243,3.20757,0.180838,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,deflate9,2,15243,3.203843,0.174342,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,deflate9,3,15243,3.21765,0.181396,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,lzma2_dict8m,1,14136,14.00431,0.748183,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,lzma2_dict8m,2,14136,12.519043,0.790155,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,lzma2_dict8m,3,14136,12.862756,0.748157,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,delta1_lzma2,1,17495,9.816819,1.059498,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,delta1_lzma2,2,17495,9.776762,1.085333,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,delta1_lzma2,3,17495,10.531798,1.038326,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,deflate6,1,15341,2.154625,0.181301,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,deflate6,2,15341,1.510273,0.171813,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,deflate6,3,15341,1.62218,0.171873,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,brotli5,1,14934,1.212877,0.15739,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,brotli5,2,14934,1.165322,0.202386,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,brotli5,3,14934,1.139788,0.144155,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,lzma2,1,14136,10.911852,0.796719,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,lzma2,2,14136,12.175595,0.74021,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,lzma2,3,14136,11.245248,0.742388,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,xz_lzma2,1,14193,10.903512,0.756877,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,xz_lzma2,2,14193,10.791368,0.744657,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,xz_lzma2,3,14193,10.683888,1.198214,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,delta4_lzma2,1,26489,8.302159,1.608254,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,delta4_lzma2,2,26489,9.817912,1.498152,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,delta4_lzma2,3,26489,8.877045,1.44408,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,store,1,65729,0.010211,0.005781,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,store,2,65729,0.005745,0.006505,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,store,3,65729,0.002999,0.002973,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,lzma2_fast,1,14996,3.110216,0.803576,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,lzma2_fast,2,14996,2.950676,0.788943,True
+data/benchmarks/sample_size/calgary/progl.offset0000002959.bin,lzma2_fast,3,14996,4.3981,1.389691,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,bzip2_9,1,16997,3.795209,1.311188,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,bzip2_9,2,16997,3.772081,1.343701,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,bzip2_9,3,16997,3.765698,1.36427,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,xz_lzma2,1,14289,11.659659,0.815237,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,xz_lzma2,2,14289,11.626295,0.818601,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,xz_lzma2,3,14289,10.825273,0.801227,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,deflate9,1,18073,3.448178,0.217046,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,deflate9,2,18073,3.289126,0.204927,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,deflate9,3,18073,3.198728,0.203612,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,delta4_lzma2,1,23054,9.102293,1.41212,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,delta4_lzma2,2,23054,9.101814,1.476603,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,delta4_lzma2,3,23054,9.116772,1.422462,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,brotli11,1,15125,73.761987,0.2885,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,brotli11,2,15125,71.549329,0.230975,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,brotli11,3,15125,71.842374,0.236991,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,brotli9,1,16830,11.230755,0.210348,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,brotli9,2,16830,10.733982,0.20524,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,brotli9,3,16830,10.691598,0.203883,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,brotli5,1,16974,1.308476,0.19524,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,brotli5,2,16974,1.298094,0.185955,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,brotli5,3,16974,1.256885,0.17895,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,delta1_lzma2,1,19490,11.250341,1.331564,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,delta1_lzma2,2,19490,9.607766,1.354107,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,delta1_lzma2,3,19490,9.40808,1.326042,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,deflate6,1,18203,1.939634,0.21691,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,deflate6,2,18203,1.907942,0.223562,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,deflate6,3,18203,1.907923,0.215585,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,lzma2_fast,1,15247,2.990701,0.930979,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,lzma2_fast,2,15247,2.842269,0.920537,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,lzma2_fast,3,15247,3.909149,0.882912,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,store,1,65729,0.009167,0.007083,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,store,2,65729,0.003917,0.005934,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,store,3,65729,0.001922,0.001892,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,lzma2,1,14231,12.74798,0.951479,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,lzma2,2,14231,11.244177,1.481607,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,lzma2,3,14231,11.522107,0.877207,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,lzma2_dict8m,1,14231,16.326124,0.935323,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,lzma2_dict8m,2,14231,14.076463,0.925311,True
+data/benchmarks/sample_size/calgary/obj2.offset0000090543.bin,lzma2_dict8m,3,14231,13.113725,0.936811,True

@@ -1,0 +1,149 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-12-14T18:58:22.007232+00:00",
+  "run_status": "completed",
+  "csv_backed_sheets": 12,
+  "total_sheets": 13,
+  "header_row": 4,
+  "first_data_row": 5,
+  "checks": {
+    "text_cells": 387441,
+    "boolean_cells": 59623,
+    "numeric_cells": 345875,
+    "literal_percent_formats": 718,
+    "fraction_percent_formats": 4408,
+    "blank_cells": 55285
+  },
+  "sheets": [
+    {
+      "sheet": "Selected feature checks",
+      "source": "selected_features.csv",
+      "data_rows": 1,
+      "columns": 25,
+      "compared_data_cells": 25,
+      "headers_match": true,
+      "row_count_match": true
+    },
+    {
+      "sheet": "Cohorts",
+      "source": "cohorts.csv",
+      "data_rows": 319,
+      "columns": 39,
+      "compared_data_cells": 12441,
+      "headers_match": true,
+      "row_count_match": true
+    },
+    {
+      "sheet": "Case measurements",
+      "source": "measured.csv",
+      "data_rows": 1914,
+      "columns": 49,
+      "compared_data_cells": 93786,
+      "headers_match": true,
+      "row_count_match": true
+    },
+    {
+      "sheet": "Components",
+      "source": "components_measured.csv",
+      "data_rows": 11814,
+      "columns": 30,
+      "compared_data_cells": 354420,
+      "headers_match": true,
+      "row_count_match": true
+    },
+    {
+      "sheet": "Coder attempts",
+      "source": "coder_options.csv",
+      "data_rows": 12606,
+      "columns": 20,
+      "compared_data_cells": 252120,
+      "headers_match": true,
+      "row_count_match": true
+    },
+    {
+      "sheet": "Component cohorts",
+      "source": "component_cohorts.csv",
+      "data_rows": 2012,
+      "columns": 30,
+      "compared_data_cells": 60360,
+      "headers_match": true,
+      "row_count_match": true
+    },
+    {
+      "sheet": "Pilot entropy diagnostics",
+      "source": "pilot_component_diagnostics.csv",
+      "data_rows": 178,
+      "columns": 15,
+      "compared_data_cells": 2670,
+      "headers_match": true,
+      "row_count_match": true
+    },
+    {
+      "sheet": "Header accounting",
+      "source": "header_accounting.csv",
+      "data_rows": 1914,
+      "columns": 27,
+      "compared_data_cells": 51678,
+      "headers_match": true,
+      "row_count_match": true
+    },
+    {
+      "sheet": "Matched comparisons",
+      "source": "ablations.csv",
+      "data_rows": 396,
+      "columns": 40,
+      "compared_data_cells": 15840,
+      "headers_match": true,
+      "row_count_match": true
+    },
+    {
+      "sheet": "Failures",
+      "source": "failures.csv",
+      "data_rows": 0,
+      "columns": 15,
+      "compared_data_cells": 0,
+      "headers_match": true,
+      "row_count_match": true
+    },
+    {
+      "sheet": "Core returned bytes",
+      "source": "matrix_bytes.csv",
+      "data_rows": 66,
+      "columns": 37,
+      "compared_data_cells": 2442,
+      "headers_match": true,
+      "row_count_match": true
+    },
+    {
+      "sheet": "Core native bytes",
+      "source": "matrix_native_bytes.csv",
+      "data_rows": 66,
+      "columns": 37,
+      "compared_data_cells": 2442,
+      "headers_match": true,
+      "row_count_match": true
+    }
+  ],
+  "all_data_cells_equal_within_csv_rounding": true,
+  "formula_cells": 0,
+  "csv_float_absolute_tolerance": "5.00001E-7",
+  "source_sha256": {
+    "metadata.json": "2cfe53b959321de97d05d9d4e86394ee07a2502654cc0b4ef1b024f0622681d2",
+    "summary.json": "a26614e4d2e1b0923ca405b8f1899f9d67a79d3b6b7db568a8834b22d18ff85a",
+    "test_matrix.xlsx": "9eceb118e4580b5aee2c582c90de6be0b55b608ae9d4748fd8468764cdd0a446",
+    "selected_features.csv": "08603ac4689eed12d141375f356757410cde4a635dc563c37853e780e213ead4",
+    "cohorts.csv": "ee4542332bff467bdc7c21fe9d66d9b5c3f1bfd107f1d0943a5175c765e3b336",
+    "measured.csv": "28bd538954178e4d5f5c7ca2567b245b5b5d32873cb9dfa06e18ea4eaccd8200",
+    "components_measured.csv": "926b2c5251ba0f12cbb2b3be6ad487372638814ffa6dee3abd67b945131a0c25",
+    "coder_options.csv": "ffbd5ac6987153ab82423ce3933de015e5bfb7e065b0642e5d95dc1f2e45aecf",
+    "component_cohorts.csv": "bb33e88715ebfed25c97e99cb95dd478231b38ea86b24058089554930f00181e",
+    "pilot_component_diagnostics.csv": "c0d5c673f1c02b4a7c390b31ee65900409efea242059ee43f69185ca41f8aacb",
+    "header_accounting.csv": "ad3dc39a4c81a4381c4a552d3ce586dc0c55a66b2f6aab5265a147e97785755d",
+    "ablations.csv": "9417c2dd4274f497d9932a61582e1b59387704cbd10e5e19f9da641be7284569",
+    "failures.csv": "6bd7cba082cce03c277eb53229983f551cf3839316c5f97f4f9e6ba1da9beb60",
+    "matrix_bytes.csv": "2083053de52a08877dada44d15c7eeb224c9c29ab43ec276e09e472e98c69d8d",
+    "matrix_native_bytes.csv": "d08391f30f2696e466faa1d02ba613b2c4b4557467d7ac46f75ba7011a44cfb6"
+  },
+  "checker_sha256": "779a28badf6d7c5e7886abbe7f01199fb32f4d677fffca8f49ca479ac8ba1bc5",
+  "scope": "Underlying Excel values, source rows/headers, literal text/formula safety, and numeric display units. CSV/JSON remain authoritative. This does not run codecs or claim to visually inspect every Excel viewer."
+}

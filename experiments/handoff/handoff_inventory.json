@@ -1,0 +1,4172 @@
+{
+  "snapshot_local": "2026-12-15 08:41:15 Jerusalem",
+  "generated_utc": "2026-12-15T06:41:24.179077+00:00",
+  "pages": 27,
+  "page_size": "4:3 landscape, 192 \u00d7 144 mm",
+  "minimum_intended_font_pt": 8.5,
+  "body_font_pt": "10.3\u201311.4",
+  "generator_sha256": "bb46a4c634bdad9b4766e366baa643bcd28cbfe09eeffca1f8b4b055db370d8d",
+  "common_data": {
+    "core_inputs": 66,
+    "splits": {
+      "course": 4,
+      "dev": 33,
+      "holdout": 29
+    },
+    "sizes": {
+      "sample_65728": 43,
+      "small": 12,
+      "stress_1mib": 11
+    },
+    "corpus_counts": {
+      "originals": 54,
+      "project": 590,
+      "sample_size": 120
+    }
+  },
+  "configuration_count": 63,
+  "inventory": [
+    {
+      "id": "L01",
+      "study": "library",
+      "entity_kind": "configuration",
+      "identifier": "store",
+      "parameters": {
+        "tag": 0,
+        "description": "Uncompressed bytes with the common method tag.",
+        "parameters": {},
+        "hypothesis": "A raw fallback bounds expansion to one byte.",
+        "complexity": "One branch; no compression model."
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "L02",
+      "study": "library",
+      "entity_kind": "configuration",
+      "identifier": "deflate6",
+      "parameters": {
+        "tag": 1,
+        "description": "Raw DEFLATE: LZ77 matches and Huffman coding.",
+        "parameters": {
+          "level": 6,
+          "wbits": -15
+        },
+        "hypothesis": "An explainable, fast general-purpose baseline.",
+        "complexity": "LZ77 match parsing plus Huffman coding."
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "L03",
+      "study": "library",
+      "entity_kind": "configuration",
+      "identifier": "deflate9",
+      "parameters": {
+        "tag": 2,
+        "description": "Raw DEFLATE with a larger match-search effort.",
+        "parameters": {
+          "level": 9,
+          "wbits": -15
+        },
+        "hypothesis": "Measure whether more search improves level 6 enough to matter.",
+        "complexity": "Same model as deflate6; more encoder search."
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "L04",
+      "study": "library",
+      "entity_kind": "configuration",
+      "identifier": "bzip2_9",
+      "parameters": {
+        "tag": 3,
+        "description": "bzip2: BWT, move-to-front/run-length transforms, Huffman coding.",
+        "parameters": {
+          "compresslevel": 9
+        },
+        "hypothesis": "A different text model may beat LZ-based methods.",
+        "complexity": "Several reversible transforms plus entropy coding."
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "L05",
+      "study": "library",
+      "entity_kind": "configuration",
+      "identifier": "lzma2_fast",
+      "parameters": {
+        "tag": 4,
+        "description": "Raw LZMA2 with preset 3 and a 1 MiB dictionary.",
+        "parameters": {
+          "preset": 3,
+          "dict_size": 1048576
+        },
+        "hypothesis": "Measure the size/speed cost of faster match parsing.",
+        "complexity": "LZ matching, context models, and range coding."
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "L06",
+      "study": "library",
+      "entity_kind": "configuration",
+      "identifier": "lzma2",
+      "parameters": {
+        "tag": 5,
+        "description": "Raw LZMA2 with preset 6 and a 1 MiB dictionary.",
+        "parameters": {
+          "preset": 6,
+          "dict_size": 1048576
+        },
+        "hypothesis": "Strong general compression without a dictionary larger than any input.",
+        "complexity": "LZ matching, context models, and range coding."
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "L07",
+      "study": "library",
+      "entity_kind": "configuration",
+      "identifier": "lzma2_dict8m",
+      "parameters": {
+        "tag": 6,
+        "description": "Raw LZMA2 preset 6 with an 8 MiB dictionary.",
+        "parameters": {
+          "preset": 6,
+          "dict_size": 8388608
+        },
+        "hypothesis": "An oversized dictionary should offer no useful extra history here.",
+        "complexity": "Same algorithm as lzma2; larger memory setting."
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "L08",
+      "study": "library",
+      "entity_kind": "configuration",
+      "identifier": "xz_lzma2",
+      "parameters": {
+        "tag": 7,
+        "description": "The same 1 MiB LZMA2 settings inside an XZ container.",
+        "parameters": {
+          "preset": 6,
+          "dict_size": 1048576,
+          "check": "CRC64"
+        },
+        "hypothesis": "Isolate the byte cost of XZ framing, indexing, and checksum.",
+        "complexity": "Same compression as lzma2 plus container metadata."
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "L09",
+      "study": "library",
+      "entity_kind": "configuration",
+      "identifier": "brotli5",
+      "parameters": {
+        "tag": 8,
+        "description": "Brotli at quality 5 with a 1 MiB window.",
+        "parameters": {
+          "quality": 5,
+          "lgwin": 20,
+          "mode": "GENERIC"
+        },
+        "hypothesis": "Brotli's context coding and built-in dictionary may help text quickly.",
+        "complexity": "LZ parsing, context-based Huffman coding, and a static dictionary."
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "L10",
+      "study": "library",
+      "entity_kind": "configuration",
+      "identifier": "brotli9",
+      "parameters": {
+        "tag": 9,
+        "description": "Brotli at quality 9 with a 1 MiB window.",
+        "parameters": {
+          "quality": 9,
+          "lgwin": 20,
+          "mode": "GENERIC"
+        },
+        "hypothesis": "Measure additional search against quality 5.",
+        "complexity": "Same format/model as brotli5; more encoder search."
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "L11",
+      "study": "library",
+      "entity_kind": "configuration",
+      "identifier": "brotli11",
+      "parameters": {
+        "tag": 10,
+        "description": "Brotli at quality 11 with a 1 MiB window.",
+        "parameters": {
+          "quality": 11,
+          "lgwin": 20,
+          "mode": "GENERIC"
+        },
+        "hypothesis": "Measure maximum search against its encoder-time cost.",
+        "complexity": "Same format family; most expensive encoder search."
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "L12",
+      "study": "library",
+      "entity_kind": "configuration",
+      "identifier": "delta1_lzma2",
+      "parameters": {
+        "tag": 11,
+        "description": "Byte delta at distance 1, then the baseline raw LZMA2.",
+        "parameters": {
+          "preset": 6,
+          "dict_size": 1048576,
+          "delta_distance": 1
+        },
+        "hypothesis": "Test whether neighboring-byte prediction helps; text need not be smooth.",
+        "complexity": "One reversible subtraction stage before the LZMA2 model."
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "L13",
+      "study": "library",
+      "entity_kind": "configuration",
+      "identifier": "delta4_lzma2",
+      "parameters": {
+        "tag": 12,
+        "description": "Byte delta at distance 4, then the baseline raw LZMA2.",
+        "parameters": {
+          "preset": 6,
+          "dict_size": 1048576,
+          "delta_distance": 4
+        },
+        "hypothesis": "Test four-byte-stride correlation on general binary controls.",
+        "complexity": "One reversible subtraction stage before the LZMA2 model."
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "L14",
+      "study": "library",
+      "entity_kind": "selector",
+      "identifier": "recommended",
+      "parameters": {
+        "members": [
+          "store",
+          "brotli11",
+          "lzma2"
+        ],
+        "scope": "Frozen general selector"
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "L15",
+      "study": "library",
+      "entity_kind": "selector",
+      "identifier": "text_only",
+      "parameters": {
+        "members": [
+          "store",
+          "brotli11"
+        ],
+        "scope": "Supplementary component-removal experiment after primary validation; not a new independently held-out selection study."
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "recorded_run": 198
+      },
+      "source_paths": [
+        "experiments/text_general/results/development/trials.csv",
+        "experiments/text_general/results/validation/trials.csv",
+        "experiments/text_general/results/recommended/trials.csv",
+        "experiments/text_general/results/text_only/trials.csv"
+      ]
+    },
+    {
+      "id": "LV1",
+      "study": "library",
+      "entity_kind": "verification",
+      "identifier": "candidate boundary/matrix/fresh/API checks",
+      "parameters": {
+        "property_inputs": 76,
+        "matrix_inputs": 66,
+        "fresh_decoders": 284,
+        "api_checks": 4
+      },
+      "status": "COMPLETED",
+      "successful_trials": null,
+      "successful_input_pairs": null,
+      "attempted_inputs": null,
+      "failed_attempts": 0,
+      "expected_core_inputs": null,
+      "target_repeats": null,
+      "minimum_repeats_observed": null,
+      "maximum_repeats_observed": null,
+      "phase_counts": {},
+      "source_paths": [
+        "experiments/text_general/results/candidate_checks.json"
+      ]
+    },
+    {
+      "id": "H01",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "store",
+      "parameters": {
+        "store": true,
+        "lz": false,
+        "entropy": false,
+        "context": false,
+        "lazy": false,
+        "compact": false,
+        "window": 32768,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "core_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 0
+    },
+    {
+      "id": "H02",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "huff_only",
+      "parameters": {
+        "store": false,
+        "lz": false,
+        "entropy": true,
+        "context": false,
+        "lazy": false,
+        "compact": true,
+        "window": 32768,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "selected_feature_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 114
+    },
+    {
+      "id": "H03",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "huff_boundary",
+      "parameters": {
+        "store": false,
+        "lz": false,
+        "entropy": true,
+        "context": true,
+        "lazy": false,
+        "compact": true,
+        "window": 32768,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "core_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 0
+    },
+    {
+      "id": "H04",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "lz_fixed",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": false,
+        "context": false,
+        "lazy": false,
+        "compact": false,
+        "window": 32768,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "core_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 0
+    },
+    {
+      "id": "H05",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "lz_fixed_lazy",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": false,
+        "context": false,
+        "lazy": true,
+        "compact": false,
+        "window": 32768,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "selected_feature_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 113
+    },
+    {
+      "id": "H06",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "lz_huff",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": true,
+        "context": false,
+        "lazy": false,
+        "compact": true,
+        "window": 32768,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "selected_feature_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 113
+    },
+    {
+      "id": "H07",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "lz_huff_lazy",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": true,
+        "context": false,
+        "lazy": true,
+        "compact": true,
+        "window": 32768,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "selected_feature_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 113
+    },
+    {
+      "id": "H08",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "lz_huff_boundary",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": true,
+        "context": true,
+        "lazy": false,
+        "compact": true,
+        "window": 32768,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "core_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 0
+    },
+    {
+      "id": "H09",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "lz_huff_boundary_lazy",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": true,
+        "context": true,
+        "lazy": true,
+        "compact": true,
+        "window": 32768,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "core_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 0
+    },
+    {
+      "id": "H10",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "lz_huff_dense",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": true,
+        "context": false,
+        "lazy": false,
+        "compact": false,
+        "window": 32768,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "core_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 0
+    },
+    {
+      "id": "H11",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "lz_huff_chain8",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": true,
+        "context": false,
+        "lazy": false,
+        "compact": true,
+        "window": 32768,
+        "chain_limit": 8,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "core_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 0
+    },
+    {
+      "id": "H12",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "lz_huff_chain128",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": true,
+        "context": false,
+        "lazy": false,
+        "compact": true,
+        "window": 32768,
+        "chain_limit": 128,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "core_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 0
+    },
+    {
+      "id": "H13",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "lz_huff_window8k",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": true,
+        "context": false,
+        "lazy": false,
+        "compact": true,
+        "window": 8192,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "core_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 0
+    },
+    {
+      "id": "H14",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "lz_huff_window128k",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": true,
+        "context": false,
+        "lazy": false,
+        "compact": true,
+        "window": 131072,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "core_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 0
+    },
+    {
+      "id": "H15",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "lz_huff_window1m",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": true,
+        "context": false,
+        "lazy": false,
+        "compact": true,
+        "window": 1048576,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "core_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 0
+    },
+    {
+      "id": "H16",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "lz_huff_min4",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": true,
+        "context": false,
+        "lazy": false,
+        "compact": true,
+        "window": 32768,
+        "chain_limit": 32,
+        "min_match": 4,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_main": 33,
+        "validation_main": 33,
+        "core_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 0
+    },
+    {
+      "id": "H17",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "prune0_shallower_search",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": true,
+        "context": false,
+        "lazy": true,
+        "compact": true,
+        "window": 32768,
+        "chain_limit": 8,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_feature_pruning": 33,
+        "validation_main": 33,
+        "selected_feature_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 113
+    },
+    {
+      "id": "H18",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "prune0_smaller_window",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": true,
+        "context": false,
+        "lazy": true,
+        "compact": true,
+        "window": 8192,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_feature_pruning": 33,
+        "validation_main": 33,
+        "selected_feature_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 114
+    },
+    {
+      "id": "H19",
+      "study": "homegrown",
+      "entity_kind": "configuration",
+      "identifier": "prune0_without_compact_header",
+      "parameters": {
+        "store": false,
+        "lz": true,
+        "entropy": true,
+        "context": false,
+        "lazy": true,
+        "compact": false,
+        "window": 32768,
+        "chain_limit": 32,
+        "min_match": 3,
+        "max_match": 258
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_feature_pruning": 33,
+        "validation_main": 33,
+        "selected_feature_repeats": 132
+      },
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/trials.csv",
+        "experiments/homegrown/results/hour_run/configs.json"
+      ],
+      "extension_successful_trials": 114
+    },
+    {
+      "id": "HV1",
+      "study": "homegrown",
+      "entity_kind": "verification",
+      "identifier": "preflight native/returned/malformed/fresh",
+      "parameters": {
+        "native": 144,
+        "returned": 144,
+        "malformed": 39,
+        "fresh": 32
+      },
+      "status": "COMPLETED",
+      "successful_trials": null,
+      "successful_input_pairs": null,
+      "attempted_inputs": null,
+      "failed_attempts": 0,
+      "expected_core_inputs": null,
+      "target_repeats": null,
+      "minimum_repeats_observed": null,
+      "maximum_repeats_observed": null,
+      "phase_counts": {},
+      "source_paths": [
+        "experiments/homegrown/correctness.json"
+      ]
+    },
+    {
+      "id": "HP1",
+      "study": "homegrown",
+      "entity_kind": "pilot",
+      "identifier": "development cost pilot",
+      "parameters": {
+        "measurements": 48
+      },
+      "status": "COMPLETED",
+      "successful_trials": null,
+      "successful_input_pairs": null,
+      "attempted_inputs": null,
+      "failed_attempts": 0,
+      "expected_core_inputs": null,
+      "target_repeats": null,
+      "minimum_repeats_observed": null,
+      "maximum_repeats_observed": null,
+      "phase_counts": {},
+      "source_paths": [
+        "experiments/homegrown/pilot.json"
+      ]
+    },
+    {
+      "id": "HV2",
+      "study": "homegrown",
+      "entity_kind": "verification",
+      "identifier": "selected wrapper/core/boundary/CLI checks",
+      "parameters": {
+        "core": 66,
+        "boundary": 30,
+        "fresh_including_CLI": 97
+      },
+      "status": "COMPLETED",
+      "successful_trials": null,
+      "successful_input_pairs": null,
+      "attempted_inputs": null,
+      "failed_attempts": 0,
+      "expected_core_inputs": null,
+      "target_repeats": null,
+      "minimum_repeats_observed": null,
+      "maximum_repeats_observed": null,
+      "phase_counts": {},
+      "source_paths": [
+        "experiments/homegrown/results/hour_run/selected_checks.json"
+      ]
+    },
+    {
+      "id": "S01",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "legacy_selected",
+      "parameters": {
+        "layout": "combined",
+        "coder": "huffman",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": true
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33,
+        "selected_family_repeats": 132
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Unchanged previous selected codec and complete framing."
+    },
+    {
+      "id": "S02",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "combined_huffman",
+      "parameters": {
+        "layout": "combined",
+        "coder": "huffman",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 198,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 3,
+      "minimum_repeats_observed": 3,
+      "maximum_repeats_observed": 3,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33,
+        "selected_family_repeats": 132
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+    },
+    {
+      "id": "S03",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "combined_arithmetic",
+      "parameters": {
+        "layout": "combined",
+        "coder": "arithmetic",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+    },
+    {
+      "id": "S04",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "combined_rans",
+      "parameters": {
+        "layout": "combined",
+        "coder": "rans",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+    },
+    {
+      "id": "S05",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "split_huffman",
+      "parameters": {
+        "layout": "split",
+        "coder": "huffman",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+    },
+    {
+      "id": "S06",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "split_arithmetic",
+      "parameters": {
+        "layout": "split",
+        "coder": "arithmetic",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+    },
+    {
+      "id": "S07",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "split_rans",
+      "parameters": {
+        "layout": "split",
+        "coder": "rans",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+    },
+    {
+      "id": "S08",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "sequence_huffman",
+      "parameters": {
+        "layout": "sequence",
+        "coder": "huffman",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+    },
+    {
+      "id": "S09",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "sequence_arithmetic",
+      "parameters": {
+        "layout": "sequence",
+        "coder": "arithmetic",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+    },
+    {
+      "id": "S10",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "sequence_rans",
+      "parameters": {
+        "layout": "sequence",
+        "coder": "rans",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+    },
+    {
+      "id": "S11",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "combined_only_token_arithmetic",
+      "parameters": {
+        "layout": "combined",
+        "coder": "huffman",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [
+          [
+            "token",
+            "arithmetic"
+          ]
+        ],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Replace only token Huffman coding with arithmetic; other fields unchanged."
+    },
+    {
+      "id": "S12",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "combined_only_literal_arithmetic",
+      "parameters": {
+        "layout": "combined",
+        "coder": "huffman",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [
+          [
+            "literal",
+            "arithmetic"
+          ]
+        ],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Replace only literal Huffman coding with arithmetic; other fields unchanged."
+    },
+    {
+      "id": "S13",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "combined_only_dist_slot_arithmetic",
+      "parameters": {
+        "layout": "combined",
+        "coder": "huffman",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [
+          [
+            "dist_slot",
+            "arithmetic"
+          ]
+        ],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Replace only dist_slot Huffman coding with arithmetic; other fields unchanged."
+    },
+    {
+      "id": "S14",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "combined_only_token_rans",
+      "parameters": {
+        "layout": "combined",
+        "coder": "huffman",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [
+          [
+            "token",
+            "rans"
+          ]
+        ],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Replace only token Huffman coding with rans; other fields unchanged."
+    },
+    {
+      "id": "S15",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "combined_only_literal_rans",
+      "parameters": {
+        "layout": "combined",
+        "coder": "huffman",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [
+          [
+            "literal",
+            "rans"
+          ]
+        ],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Replace only literal Huffman coding with rans; other fields unchanged."
+    },
+    {
+      "id": "S16",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "combined_only_dist_slot_rans",
+      "parameters": {
+        "layout": "combined",
+        "coder": "huffman",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [
+          [
+            "dist_slot",
+            "rans"
+          ]
+        ],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Replace only dist_slot Huffman coding with rans; other fields unchanged."
+    },
+    {
+      "id": "S17",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "combined_rans_literal_adaptive0",
+      "parameters": {
+        "layout": "combined",
+        "coder": "rans",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [
+          [
+            "literal",
+            "adaptive0"
+          ]
+        ],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Keep the rANS token/distance streams; use an implicit adaptive literal model, with/without previous-symbol context."
+    },
+    {
+      "id": "S18",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "combined_rans_literal_adaptive16",
+      "parameters": {
+        "layout": "combined",
+        "coder": "rans",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [
+          [
+            "literal",
+            "adaptive16"
+          ]
+        ],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Keep the rANS token/distance streams; use an implicit adaptive literal model, with/without previous-symbol context."
+    },
+    {
+      "id": "S19",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "sequence_all_arithmetic",
+      "parameters": {
+        "layout": "sequence",
+        "coder": "arithmetic",
+        "low_bits": "flat",
+        "low_coder": "arithmetic",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Code literal-run and distance low bits as well as the main sequence fields; compare to sequence with raw low bits."
+    },
+    {
+      "id": "S20",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "sequence_all_rans",
+      "parameters": {
+        "layout": "sequence",
+        "coder": "rans",
+        "low_bits": "flat",
+        "low_coder": "rans",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_initial": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": null,
+      "change": null,
+      "question": "Code literal-run and distance low bits as well as the main sequence fields; compare to sequence with raw low bits."
+    },
+    {
+      "id": "S21",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "explore_model_gamma",
+      "parameters": {
+        "layout": "combined",
+        "coder": "rans",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "gamma",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_exploration": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": "combined_rans",
+      "change": "model_gamma",
+      "question": "model_gamma"
+    },
+    {
+      "id": "S22",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "explore_header_huffman",
+      "parameters": {
+        "layout": "combined",
+        "coder": "rans",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": true,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_exploration": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": "combined_rans",
+      "change": "header_huffman",
+      "question": "header_huffman"
+    },
+    {
+      "id": "S23",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "explore_model_gamma_header_huffman",
+      "parameters": {
+        "layout": "combined",
+        "coder": "rans",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "gamma",
+        "header_huffman": true,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_exploration": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": "combined_rans",
+      "change": "model_gamma_header_huffman",
+      "question": "model_gamma_header_huffman"
+    },
+    {
+      "id": "S24",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "explore_low_flat_arithmetic",
+      "parameters": {
+        "layout": "combined",
+        "coder": "rans",
+        "low_bits": "flat",
+        "low_coder": "arithmetic",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_exploration": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": "combined_rans",
+      "change": "low_flat_arithmetic",
+      "question": "low_flat_arithmetic"
+    },
+    {
+      "id": "S25",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "explore_low_flat_rans",
+      "parameters": {
+        "layout": "combined",
+        "coder": "rans",
+        "low_bits": "flat",
+        "low_coder": "rans",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_exploration": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": "combined_rans",
+      "change": "low_flat_rans",
+      "question": "low_flat_rans"
+    },
+    {
+      "id": "S26",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "explore_low_position_raw",
+      "parameters": {
+        "layout": "combined",
+        "coder": "rans",
+        "low_bits": "position",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_exploration": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": "combined_rans",
+      "change": "low_position_raw",
+      "question": "low_position_raw"
+    },
+    {
+      "id": "S27",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "explore_low_position_arithmetic",
+      "parameters": {
+        "layout": "combined",
+        "coder": "rans",
+        "low_bits": "position",
+        "low_coder": "arithmetic",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_exploration": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": "combined_rans",
+      "change": "low_position_arithmetic",
+      "question": "low_position_arithmetic"
+    },
+    {
+      "id": "S28",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "explore_low_position_rans",
+      "parameters": {
+        "layout": "combined",
+        "coder": "rans",
+        "low_bits": "position",
+        "low_coder": "rans",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_exploration": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": "combined_rans",
+      "change": "low_position_rans",
+      "question": "low_position_rans"
+    },
+    {
+      "id": "S29",
+      "study": "streams",
+      "entity_kind": "configuration",
+      "identifier": "explore_per_stream_auto",
+      "parameters": {
+        "layout": "combined",
+        "coder": "auto",
+        "low_bits": "flat",
+        "low_coder": "auto",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": false
+      },
+      "status": "COMPLETED",
+      "successful_trials": 66,
+      "successful_input_pairs": 66,
+      "attempted_inputs": 66,
+      "failed_attempts": 0,
+      "expected_core_inputs": 66,
+      "target_repeats": 1,
+      "minimum_repeats_observed": 1,
+      "maximum_repeats_observed": 1,
+      "phase_counts": {
+        "development_exploration": 33,
+        "core_validation": 33
+      },
+      "source_paths": [
+        "experiments/stream_coding/results/main/trial_records.jsonl",
+        "experiments/stream_coding/results/main/configs.json"
+      ],
+      "parent": "combined_rans",
+      "change": "per_stream_auto",
+      "question": "per_stream_auto"
+    },
+    {
+      "id": "SV1",
+      "study": "streams",
+      "entity_kind": "verification",
+      "identifier": "correctness",
+      "parameters": {
+        "native_roundtrips": 232,
+        "returned_roundtrips": 232,
+        "determinism_checks": 232,
+        "fresh_decoders": 61,
+        "framing_rejections": 448,
+        "model_vector_roundtrips": 8,
+        "case_categories": 0
+      },
+      "status": "COMPLETED",
+      "successful_trials": null,
+      "successful_input_pairs": null,
+      "attempted_inputs": null,
+      "failed_attempts": 0,
+      "expected_core_inputs": null,
+      "target_repeats": null,
+      "minimum_repeats_observed": null,
+      "maximum_repeats_observed": null,
+      "phase_counts": {},
+      "source_paths": [
+        "experiments/stream_coding/correctness.json"
+      ]
+    },
+    {
+      "id": "SV2",
+      "study": "streams",
+      "entity_kind": "verification",
+      "identifier": "arithmetic_checks",
+      "parameters": {
+        "checks": 399,
+        "expected_rejections": 306,
+        "maximum_symbols_limit": 8388608,
+        "largest_symbols_tested": 1048576,
+        "case_categories": 12
+      },
+      "status": "COMPLETED",
+      "successful_trials": null,
+      "successful_input_pairs": null,
+      "attempted_inputs": null,
+      "failed_attempts": 0,
+      "expected_core_inputs": null,
+      "target_repeats": null,
+      "minimum_repeats_observed": null,
+      "maximum_repeats_observed": null,
+      "phase_counts": {},
+      "source_paths": [
+        "experiments/stream_coding/arithmetic_checks.json"
+      ]
+    },
+    {
+      "id": "SV3",
+      "study": "streams",
+      "entity_kind": "verification",
+      "identifier": "rans_tests",
+      "parameters": {
+        "roundtrip_cases": 41,
+        "determinism_cases": 41,
+        "independent_encoder_oracle_cases": 41,
+        "independent_decoder_oracle_cases": 41,
+        "rejection_cases": 40,
+        "total_tested_symbols": 562105,
+        "largest_stream_symbols": 70001,
+        "case_categories": 41
+      },
+      "status": "COMPLETED",
+      "successful_trials": null,
+      "successful_input_pairs": null,
+      "attempted_inputs": null,
+      "failed_attempts": 0,
+      "expected_core_inputs": null,
+      "target_repeats": null,
+      "minimum_repeats_observed": null,
+      "maximum_repeats_observed": null,
+      "phase_counts": {},
+      "source_paths": [
+        "experiments/stream_coding/rans_tests.json"
+      ]
+    },
+    {
+      "id": "SV4",
+      "study": "streams",
+      "entity_kind": "verification",
+      "identifier": "adaptive_checks",
+      "parameters": {
+        "checks": 321062,
+        "expected_rejections": 450,
+        "case_categories": 16
+      },
+      "status": "COMPLETED",
+      "successful_trials": null,
+      "successful_input_pairs": null,
+      "attempted_inputs": null,
+      "failed_attempts": 0,
+      "expected_core_inputs": null,
+      "target_repeats": null,
+      "minimum_repeats_observed": null,
+      "maximum_repeats_observed": null,
+      "phase_counts": {},
+      "source_paths": [
+        "experiments/stream_coding/adaptive_checks.json"
+      ]
+    },
+    {
+      "id": "SV5",
+      "study": "streams",
+      "entity_kind": "verification",
+      "identifier": "layout inversion and malformed checks (documented record)",
+      "parameters": {
+        "roundtrips": 278,
+        "rejections": 44,
+        "record_type": "Documentation record; no standalone JSON"
+      },
+      "status": "COMPLETED",
+      "successful_trials": null,
+      "successful_input_pairs": null,
+      "attempted_inputs": null,
+      "failed_attempts": 0,
+      "expected_core_inputs": null,
+      "target_repeats": null,
+      "minimum_repeats_observed": null,
+      "maximum_repeats_observed": null,
+      "phase_counts": {},
+      "source_paths": [
+        "experiments/stream_coding/LAYOUTS.md"
+      ]
+    },
+    {
+      "id": "SP1",
+      "study": "streams",
+      "entity_kind": "pilot",
+      "identifier": "two-development-sample pilot",
+      "parameters": {
+        "measurements": 40,
+        "inputs": 2
+      },
+      "status": "COMPLETED",
+      "successful_trials": null,
+      "successful_input_pairs": null,
+      "attempted_inputs": null,
+      "failed_attempts": 0,
+      "expected_core_inputs": null,
+      "target_repeats": null,
+      "minimum_repeats_observed": null,
+      "maximum_repeats_observed": null,
+      "phase_counts": {},
+      "source_paths": [
+        "experiments/stream_coding/pilot.json"
+      ]
+    }
+  ],
+  "source_index": [
+    {
+      "repository_path": "compression_project_guidelines.pdf",
+      "relative_from_handoff": "../../compression_project_guidelines.pdf",
+      "snapshot_bytes": 88545,
+      "snapshot_sha256": "3355402563edf8fd22ba08282322f4bded49804e8e96980f6fffbfdfeef9e6c1",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "data/benchmarks/README.md",
+      "relative_from_handoff": "../../data/benchmarks/README.md",
+      "snapshot_bytes": 6323,
+      "snapshot_sha256": "eeb205e0ec99553a62928689e7759b66352aefc9454a2f037ce0266844fe739d",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "data/benchmarks/manifest.csv",
+      "relative_from_handoff": "../../data/benchmarks/manifest.csv",
+      "snapshot_bytes": 204559,
+      "snapshot_sha256": "8f0f5ba2c833698a751ea80ed0327bde1d4e2d3f2261918ca6e7a83aff5f5104",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "data/benchmarks/sources.json",
+      "relative_from_handoff": "../../data/benchmarks/sources.json",
+      "snapshot_bytes": 11946,
+      "snapshot_sha256": "f397d48d6ac8363518c998ed3792b321ee83daf19217966cafbdb67f8044fcab",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/handoff/build_input_inventory.py",
+      "relative_from_handoff": "build_input_inventory.py",
+      "snapshot_bytes": 7255,
+      "snapshot_sha256": "923c38380b81369dfb0a61aff38b95a43eefc80f0a89d5fe36120faf02f0b371",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/handoff/input_coverage.json",
+      "relative_from_handoff": "input_coverage.json",
+      "snapshot_bytes": 3031,
+      "snapshot_sha256": "0018762b73c1bb31160b859ac2749541d8fee1bc8814f5e8ec7e48068bb9c020",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/handoff/presentation_data_audit.json",
+      "relative_from_handoff": "presentation_data_audit.json",
+      "snapshot_bytes": 115494,
+      "snapshot_sha256": "1737de7687f429a71bdaaf22989c6974f4c275e7c36360d02a44d23621374f4d",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/handoff/terms_slides.json",
+      "relative_from_handoff": "terms_slides.json",
+      "snapshot_bytes": 9463,
+      "snapshot_sha256": "239d805b599390e5708d5a74ddca13ad3656b5a1690c60b09605a0aedfc100bd",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/handoff/tested_inputs.csv",
+      "relative_from_handoff": "tested_inputs.csv",
+      "snapshot_bytes": 273060,
+      "snapshot_sha256": "712b805f500be339b5802577c573aa397598720d1aedfda9a89364d7de74b77f",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/ALGORITHM.md",
+      "relative_from_handoff": "../homegrown/ALGORITHM.md",
+      "snapshot_bytes": 11668,
+      "snapshot_sha256": "ac319772e3cf920400ea42f5d92f41027e2c3efc469c8f337face25c4b084cdf",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/CORRECTNESS.md",
+      "relative_from_handoff": "../homegrown/CORRECTNESS.md",
+      "snapshot_bytes": 6721,
+      "snapshot_sha256": "3b8a88886e21831c77d78818b4b4a3227743288d8bfd6b193c9dac382ce3c0d2",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/README.md",
+      "relative_from_handoff": "../homegrown/README.md",
+      "snapshot_bytes": 25728,
+      "snapshot_sha256": "6b4c9729d1061afd604950f4605b795fb3d700cd868e98c6c59c876314ad63d9",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/core_datasets.csv",
+      "relative_from_handoff": "../homegrown/core_datasets.csv",
+      "snapshot_bytes": 14291,
+      "snapshot_sha256": "2d7d54399507d4704a4735c84dc7bb40e6cf83adac88efa0afc9cd5195f08abb",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/correctness.json",
+      "relative_from_handoff": "../homegrown/correctness.json",
+      "snapshot_bytes": 150871,
+      "snapshot_sha256": "765561a2e28188ba20ed8ed15a09e322850591534d55ea3a52a8c1d377133b27",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/extension_datasets.csv",
+      "relative_from_handoff": "../homegrown/extension_datasets.csv",
+      "snapshot_bytes": 237318,
+      "snapshot_sha256": "ffdc9618da032d24d40bc9c88e2846c80967336d27cb20d72135a58038fdecdf",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/pilot.json",
+      "relative_from_handoff": "../homegrown/pilot.json",
+      "snapshot_bytes": 26706,
+      "snapshot_sha256": "2db7f9e409d6d61877dda7a1da32c6a8261b739cc68a5a5a50cd748cb274266d",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/results/hour_run/ablations.csv",
+      "relative_from_handoff": "../homegrown/results/hour_run/ablations.csv",
+      "snapshot_bytes": 108660,
+      "snapshot_sha256": "0d5513224cd56c5950994f12b6b0ca7bb780f5a4e0084e51fa26a81c14a16d24",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/results/hour_run/configs.json",
+      "relative_from_handoff": "../homegrown/results/hour_run/configs.json",
+      "snapshot_bytes": 6824,
+      "snapshot_sha256": "f19ffd37f6f0bee40f9e0d085f175690574be3cd4284e50f00db4c7942c46a22",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/results/hour_run/matrix_bytes.csv",
+      "relative_from_handoff": "../homegrown/results/hour_run/matrix_bytes.csv",
+      "snapshot_bytes": 22752,
+      "snapshot_sha256": "1ebe898b8e680bad18f2c415c7e1cb3b346763c498cd7331a619e020de804b63",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/results/hour_run/matrix_native_bytes.csv",
+      "relative_from_handoff": "../homegrown/results/hour_run/matrix_native_bytes.csv",
+      "snapshot_bytes": 22785,
+      "snapshot_sha256": "ca5e74baeb1584422d4242fe03b621f79c26f40fbbc627b205f76fef612e08eb",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/results/hour_run/measured.csv",
+      "relative_from_handoff": "../homegrown/results/hour_run/measured.csv",
+      "snapshot_bytes": 1254752,
+      "snapshot_sha256": "b2cdfa4b2388493957458638ecac915f4a610b40d336180a0582771f3dcc83b7",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/results/hour_run/metadata.json",
+      "relative_from_handoff": "../homegrown/results/hour_run/metadata.json",
+      "snapshot_bytes": 6210,
+      "snapshot_sha256": "58fc2a461ed36eb1e9613b22e16eed2d656c3b6d44f9bfdb8e0eb90227bc0152",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/results/hour_run/selected_checks.json",
+      "relative_from_handoff": "../homegrown/results/hour_run/selected_checks.json",
+      "snapshot_bytes": 52011,
+      "snapshot_sha256": "7f664031c2adb6ba1a5d53fef48c364e5c859c4654754a5435fc58df0c6b000d",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/results/hour_run/selection.json",
+      "relative_from_handoff": "../homegrown/results/hour_run/selection.json",
+      "snapshot_bytes": 4745,
+      "snapshot_sha256": "aa167a016b2a95ed40b15c03a37c328c4b700341270c9c312a2fc347e45a0eca",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/results/hour_run/summary_metadata.json",
+      "relative_from_handoff": "../homegrown/results/hour_run/summary_metadata.json",
+      "snapshot_bytes": 1942,
+      "snapshot_sha256": "2ae2c70cf35ab62f48aafaf5f9c290376272f0c1d15915aba19f08be10a74bc4",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/homegrown/results/hour_run/trials.csv",
+      "relative_from_handoff": "../homegrown/results/hour_run/trials.csv",
+      "snapshot_bytes": 2437036,
+      "snapshot_sha256": "9941628f157221df47939e7e46b87a16bd2605902e11ecced2ae32838d849e62",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/ADAPTIVE.md",
+      "relative_from_handoff": "../stream_coding/ADAPTIVE.md",
+      "snapshot_bytes": 5215,
+      "snapshot_sha256": "8a213cbed6af05702fc57503254d1f744c97ca65191148777bfab5f549bed0bf",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/ARITHMETIC.md",
+      "relative_from_handoff": "../stream_coding/ARITHMETIC.md",
+      "snapshot_bytes": 5759,
+      "snapshot_sha256": "f089c1dfbe617e8c287d6fcbda689f1346ac60e46cd7a0290d2dde6ebe392ee6",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/FORMAT.md",
+      "relative_from_handoff": "../stream_coding/FORMAT.md",
+      "snapshot_bytes": 14812,
+      "snapshot_sha256": "7f5e5e61a5f4485e3abf5d545f15967b9cbc89280f1b3c4f47d29232131aedd0",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/LAYOUTS.md",
+      "relative_from_handoff": "../stream_coding/LAYOUTS.md",
+      "snapshot_bytes": 13863,
+      "snapshot_sha256": "1542c8103c538a64bed480fd2914ed4579124613a67a274e75b750a57e0be70f",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/RANS.md",
+      "relative_from_handoff": "../stream_coding/RANS.md",
+      "snapshot_bytes": 5216,
+      "snapshot_sha256": "883721aa0eec9d9e4df40ff82185aaec92655dbc7f84c002c75678f349dd9a57",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/README.md",
+      "relative_from_handoff": "../stream_coding/README.md",
+      "snapshot_bytes": 19509,
+      "snapshot_sha256": "1c091e0831e4e9feca64edca6148986cc765e1821006eff8ff9c8e1a7510afc3",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/adaptive_checks.json",
+      "relative_from_handoff": "../stream_coding/adaptive_checks.json",
+      "snapshot_bytes": 8582,
+      "snapshot_sha256": "eb6b11df9f91371420b2a14097a48fd81d7eecdb532dcbf6464a0a349e4e91d0",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/arithmetic_checks.json",
+      "relative_from_handoff": "../stream_coding/arithmetic_checks.json",
+      "snapshot_bytes": 6704,
+      "snapshot_sha256": "68b575167ad96b7519d4752786571e04f5117be5bcc44b43225ae67bcf3aeea9",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/audit_results.py",
+      "relative_from_handoff": "../stream_coding/audit_results.py",
+      "snapshot_bytes": 15541,
+      "snapshot_sha256": "66853cbd6acef9edded21f3d04a05dcc163db4e5b7e3d71e032a5f79b22f795f",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/correctness.json",
+      "relative_from_handoff": "../stream_coding/correctness.json",
+      "snapshot_bytes": 2808,
+      "snapshot_sha256": "8fc4516b2517624b255b0a79e6bbebc8953c26d9dc5cd8b2535fe4778aa94f31",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/pilot.json",
+      "relative_from_handoff": "../stream_coding/pilot.json",
+      "snapshot_bytes": 138407,
+      "snapshot_sha256": "2d05e7753aeb1b3b135efee4e8658c101ae8007defa187d742232313a2490d05",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/protocol.json",
+      "relative_from_handoff": "../stream_coding/protocol.json",
+      "snapshot_bytes": 3830,
+      "snapshot_sha256": "20dde5f2957fbb6830ad022282eeb3a441198487366bf5c419a703c566cacf97",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/rans_tests.json",
+      "relative_from_handoff": "../stream_coding/rans_tests.json",
+      "snapshot_bytes": 447441,
+      "snapshot_sha256": "d3a407f3142b445cd95ad7d16a955e8e87e78e2bfaa71c8086e757a33e903edd",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/report.py",
+      "relative_from_handoff": "../stream_coding/report.py",
+      "snapshot_bytes": 59417,
+      "snapshot_sha256": "6bec0208b898ef8ed88d3067485d11f59f8f89f5894123106c17641dcec57bc3",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/ablations.csv",
+      "relative_from_handoff": "../stream_coding/results/main/ablations.csv",
+      "snapshot_bytes": 174077,
+      "snapshot_sha256": "9417c2dd4274f497d9932a61582e1b59387704cbd10e5e19f9da641be7284569",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/adaptive_checks.json",
+      "relative_from_handoff": "../stream_coding/results/main/adaptive_checks.json",
+      "snapshot_bytes": 8582,
+      "snapshot_sha256": "eb6b11df9f91371420b2a14097a48fd81d7eecdb532dcbf6464a0a349e4e91d0",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/arithmetic_checks.json",
+      "relative_from_handoff": "../stream_coding/results/main/arithmetic_checks.json",
+      "snapshot_bytes": 6704,
+      "snapshot_sha256": "68b575167ad96b7519d4752786571e04f5117be5bcc44b43225ae67bcf3aeea9",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/audit_results.json",
+      "relative_from_handoff": "../stream_coding/results/main/audit_results.json",
+      "snapshot_bytes": 7967,
+      "snapshot_sha256": "059a6d50a6442c45d43536abdd1d364ebe7fa38862554a6f1d252e27041d33d9",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/homegrown/codec.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/homegrown/codec.py",
+      "snapshot_bytes": 7644,
+      "snapshot_sha256": "407fb1bfb3c15887d928981d462c1150886afbc3fda05627a4899db4a2a2094f",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/homegrown/configs.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/homegrown/configs.py",
+      "snapshot_bytes": 4614,
+      "snapshot_sha256": "c980c42b142354ce4f04b6f5efe1061c22feb2d7a3f6e1e6151e4626fe4ada30",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/homegrown/datasets.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/homegrown/datasets.py",
+      "snapshot_bytes": 8864,
+      "snapshot_sha256": "a658da285dff53092312000d80f357770fcc7c5d16eeff426e97487567f4e108",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/homegrown/entropy.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/homegrown/entropy.py",
+      "snapshot_bytes": 10475,
+      "snapshot_sha256": "36eff6d09deac19cc3062413c47a085c60d48db053642756d4f2b025f1f209f2",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/homegrown/lz77.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/homegrown/lz77.py",
+      "snapshot_bytes": 6604,
+      "snapshot_sha256": "6f40a3fef7eeeb2180884ef3a959642b1a3248ab30a6d5072c824688ab530e0e",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/stream_coding/adaptive.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/stream_coding/adaptive.py",
+      "snapshot_bytes": 16466,
+      "snapshot_sha256": "b6d73e33cbf4cbfed2ad1c8dad4f81d9bbf7e044490eb14e3ef61adb837a972d",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/stream_coding/arithmetic.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/stream_coding/arithmetic.py",
+      "snapshot_bytes": 14578,
+      "snapshot_sha256": "a47a869c48aa7f71945a850cc87556d5d84f9e5d4bb1cc15eec65282c6fe37fa",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/stream_coding/layouts.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/stream_coding/layouts.py",
+      "snapshot_bytes": 12837,
+      "snapshot_sha256": "efce34a1587ebbada7bfdcc0fff2374bfe9f00d89717785ca20778eabbd1d8b2",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/stream_coding/legacy.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/stream_coding/legacy.py",
+      "snapshot_bytes": 379,
+      "snapshot_sha256": "7a30fd2e509733e3cfc4301068f48c8c89a9141fd0d348b5f0a55ddf36a0dab0",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/stream_coding/model_headers.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/stream_coding/model_headers.py",
+      "snapshot_bytes": 2345,
+      "snapshot_sha256": "812961361f62f758b7bfab253d8189fdf4bb83c4d2430912f8e28349fdc4e2ba",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/stream_coding/probability.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/stream_coding/probability.py",
+      "snapshot_bytes": 2062,
+      "snapshot_sha256": "4852cc1dceb2aaf46a57b181798527693c4624993309e4740080df7ab6cbefc9",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/stream_coding/protocol.json",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/stream_coding/protocol.json",
+      "snapshot_bytes": 3830,
+      "snapshot_sha256": "20dde5f2957fbb6830ad022282eeb3a441198487366bf5c419a703c566cacf97",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/stream_coding/rans.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/stream_coding/rans.py",
+      "snapshot_bytes": 4505,
+      "snapshot_sha256": "86a42e58aacc2f8cb82556fe1739e3ce66c7e99bb5e61e2581a5d79eacdc80ea",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/stream_coding/run_matrix.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/stream_coding/run_matrix.py",
+      "snapshot_bytes": 30385,
+      "snapshot_sha256": "9b4209bb71cf1c576de5e02b5bf303ad16e98652ecf4a350459646e37d9d97b4",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/stream_coding/stream_codec.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/stream_coding/stream_codec.py",
+      "snapshot_bytes": 12446,
+      "snapshot_sha256": "edc74685eb795ca64c412573fd33b2ca632c4c0a98e1d904ed215ad0eeb07c17",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/stream_coding/variants.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/stream_coding/variants.py",
+      "snapshot_bytes": 6568,
+      "snapshot_sha256": "a875383b41e99e0b4e0b1088450f5542f1d51ef7c85dbca05c2bb9035d3b2024",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/code/experiments/stream_coding/worker.py",
+      "relative_from_handoff": "../stream_coding/results/main/code/experiments/stream_coding/worker.py",
+      "snapshot_bytes": 3942,
+      "snapshot_sha256": "1d155ea439b35ea61038a9938359825b47638ebb75e558d21588d00827ea3ea8",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/coder_options.csv",
+      "relative_from_handoff": "../stream_coding/results/main/coder_options.csv",
+      "snapshot_bytes": 5615359,
+      "snapshot_sha256": "ffbd5ac6987153ab82423ce3933de015e5bfb7e065b0642e5d95dc1f2e45aecf",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/cohorts.csv",
+      "relative_from_handoff": "../stream_coding/results/main/cohorts.csv",
+      "snapshot_bytes": 89409,
+      "snapshot_sha256": "ee4542332bff467bdc7c21fe9d66d9b5c3f1bfd107f1d0943a5175c765e3b336",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/comparison.png",
+      "relative_from_handoff": "../stream_coding/results/main/comparison.png",
+      "snapshot_bytes": 237589,
+      "snapshot_sha256": "43e91779a191edfe585cf6d306f0d44035dd06f7c7f92e4d30d2324adb06ff4f",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/comparison.svg",
+      "relative_from_handoff": "../stream_coding/results/main/comparison.svg",
+      "snapshot_bytes": 27140,
+      "snapshot_sha256": "a255912b824a1a0f47593bbe5fa30a2529bd1e7367f36378fd858a91ba7a5f06",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/component_cohorts.csv",
+      "relative_from_handoff": "../stream_coding/results/main/component_cohorts.csv",
+      "snapshot_bytes": 521495,
+      "snapshot_sha256": "bb33e88715ebfed25c97e99cb95dd478231b38ea86b24058089554930f00181e",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/component_costs.png",
+      "relative_from_handoff": "../stream_coding/results/main/component_costs.png",
+      "snapshot_bytes": 95568,
+      "snapshot_sha256": "8ee7217f0d8644edc12e45de79198d8166b79997fdb3220726ebcc07d0fa7803",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/component_costs.svg",
+      "relative_from_handoff": "../stream_coding/results/main/component_costs.svg",
+      "snapshot_bytes": 9312,
+      "snapshot_sha256": "5b87d8d6d78455303a5884c9d4cf0d6750da24da9bea73a1af0ddb80e570b878",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/components.jsonl",
+      "relative_from_handoff": "../stream_coding/results/main/components.jsonl",
+      "snapshot_bytes": 4704234,
+      "snapshot_sha256": "0ef62a9e04fdf435d38032fcf63ca60bb16b09126a02a0f6ea4d07643038bc35",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/components_measured.csv",
+      "relative_from_handoff": "../stream_coding/results/main/components_measured.csv",
+      "snapshot_bytes": 6438690,
+      "snapshot_sha256": "926b2c5251ba0f12cbb2b3be6ad487372638814ffa6dee3abd67b945131a0c25",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/configs.json",
+      "relative_from_handoff": "../stream_coding/results/main/configs.json",
+      "snapshot_bytes": 14439,
+      "snapshot_sha256": "946bbfcfbfeb7e946ceab43832011ded6ea35f113beb60dd5cf05c97589dc2f8",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/core_datasets.csv",
+      "relative_from_handoff": "../stream_coding/results/main/core_datasets.csv",
+      "snapshot_bytes": 14291,
+      "snapshot_sha256": "2d7d54399507d4704a4735c84dc7bb40e6cf83adac88efa0afc9cd5195f08abb",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/correctness.json",
+      "relative_from_handoff": "../stream_coding/results/main/correctness.json",
+      "snapshot_bytes": 2808,
+      "snapshot_sha256": "8fc4516b2517624b255b0a79e6bbebc8953c26d9dc5cd8b2535fe4778aa94f31",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/development_state.json",
+      "relative_from_handoff": "../stream_coding/results/main/development_state.json",
+      "snapshot_bytes": 8527,
+      "snapshot_sha256": "810c7cb82756e39b07619a8a56cf66f1a0763b092806ff8b3aab257dfdb6c075",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/events.jsonl",
+      "relative_from_handoff": "../stream_coding/results/main/events.jsonl",
+      "snapshot_bytes": 10542,
+      "snapshot_sha256": "d9aa1817094c2167763173af15211c19af126992276e23ad16e1b8fab500f746",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/failures.csv",
+      "relative_from_handoff": "../stream_coding/results/main/failures.csv",
+      "snapshot_bytes": 122,
+      "snapshot_sha256": "6bd7cba082cce03c277eb53229983f551cf3839316c5f97f4f9e6ba1da9beb60",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/header_accounting.csv",
+      "relative_from_handoff": "../stream_coding/results/main/header_accounting.csv",
+      "snapshot_bytes": 767972,
+      "snapshot_sha256": "ad3dc39a4c81a4381c4a552d3ce586dc0c55a66b2f6aab5265a147e97785755d",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/interruptions/session02_exit143.json",
+      "relative_from_handoff": "../stream_coding/results/main/interruptions/session02_exit143.json",
+      "snapshot_bytes": 963,
+      "snapshot_sha256": "dbd0cd7a15329f6ca8bbd7e627f71cc8a4accef97ef9772f81af3bd2efcd5253",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/interruptions/session02_metadata.json",
+      "relative_from_handoff": "../stream_coding/results/main/interruptions/session02_metadata.json",
+      "snapshot_bytes": 6099,
+      "snapshot_sha256": "b4af0da263d256af8bdf4e0b13717acfd8d0d3e547023ca452af3992c7da0c3b",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/interruptions/session02_progress.json",
+      "relative_from_handoff": "../stream_coding/results/main/interruptions/session02_progress.json",
+      "snapshot_bytes": 416,
+      "snapshot_sha256": "3dc6b4b5fee51372b2b1179207b31f493ae513382c701162409a03da3d11c08d",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/matrix_bytes.csv",
+      "relative_from_handoff": "../stream_coding/results/main/matrix_bytes.csv",
+      "snapshot_bytes": 26958,
+      "snapshot_sha256": "2083053de52a08877dada44d15c7eeb224c9c29ab43ec276e09e472e98c69d8d",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/matrix_native_bytes.csv",
+      "relative_from_handoff": "../stream_coding/results/main/matrix_native_bytes.csv",
+      "snapshot_bytes": 27022,
+      "snapshot_sha256": "d08391f30f2696e466faa1d02ba613b2c4b4557467d7ac46f75ba7011a44cfb6",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/measured.csv",
+      "relative_from_handoff": "../stream_coding/results/main/measured.csv",
+      "snapshot_bytes": 1229666,
+      "snapshot_sha256": "28bd538954178e4d5f5c7ca2567b245b5b5d32873cb9dfa06e18ea4eaccd8200",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/metadata.json",
+      "relative_from_handoff": "../stream_coding/results/main/metadata.json",
+      "snapshot_bytes": 7856,
+      "snapshot_sha256": "2cfe53b959321de97d05d9d4e86394ee07a2502654cc0b4ef1b024f0622681d2",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/pilot.json",
+      "relative_from_handoff": "../stream_coding/results/main/pilot.json",
+      "snapshot_bytes": 138407,
+      "snapshot_sha256": "2d05e7753aeb1b3b135efee4e8658c101ae8007defa187d742232313a2490d05",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/pilot_component_diagnostics.csv",
+      "relative_from_handoff": "../stream_coding/results/main/pilot_component_diagnostics.csv",
+      "snapshot_bytes": 54164,
+      "snapshot_sha256": "c0d5c673f1c02b4a7c390b31ee65900409efea242059ee43f69185ca41f8aacb",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/progress.json",
+      "relative_from_handoff": "../stream_coding/results/main/progress.json",
+      "snapshot_bytes": 430,
+      "snapshot_sha256": "bdfd9b7159e16a67c85d02baf0b4869befc536c46baf5beaede8166cab503acb",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/rans_tests.json",
+      "relative_from_handoff": "../stream_coding/results/main/rans_tests.json",
+      "snapshot_bytes": 447441,
+      "snapshot_sha256": "d3a407f3142b445cd95ad7d16a955e8e87e78e2bfaa71c8086e757a33e903edd",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/selected_features.csv",
+      "relative_from_handoff": "../stream_coding/results/main/selected_features.csv",
+      "snapshot_bytes": 1109,
+      "snapshot_sha256": "08603ac4689eed12d141375f356757410cde4a635dc563c37853e780e213ead4",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/selection.json",
+      "relative_from_handoff": "../stream_coding/results/main/selection.json",
+      "snapshot_bytes": 19355,
+      "snapshot_sha256": "07f83ec20e459e76421703c21061ad2ea14246d725874e8865f37cc1b199c447",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/stage1_selection.json",
+      "relative_from_handoff": "../stream_coding/results/main/stage1_selection.json",
+      "snapshot_bytes": 5451,
+      "snapshot_sha256": "20e00801d15f3412d55187fd57af6ca7e9e666441301afb1f3e722cff1ea7af5",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/summary.json",
+      "relative_from_handoff": "../stream_coding/results/main/summary.json",
+      "snapshot_bytes": 9882,
+      "snapshot_sha256": "a26614e4d2e1b0923ca405b8f1899f9d67a79d3b6b7db568a8834b22d18ff85a",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/test_matrix.xlsx",
+      "relative_from_handoff": "../stream_coding/results/main/test_matrix.xlsx",
+      "snapshot_bytes": 3812926,
+      "snapshot_sha256": "9eceb118e4580b5aee2c582c90de6be0b55b608ae9d4748fd8468764cdd0a446",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/trial_records.jsonl",
+      "relative_from_handoff": "../stream_coding/results/main/trial_records.jsonl",
+      "snapshot_bytes": 6568026,
+      "snapshot_sha256": "7bfbe1dd49f50cc2f38d93f17e3bfb82728ba7c5fd1f89d2125e1bab36d25474",
+      "note": "Live journal; only complete committed lines counted"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/trials.csv",
+      "relative_from_handoff": "../stream_coding/results/main/trials.csv",
+      "snapshot_bytes": 1354645,
+      "snapshot_sha256": "5227e30e5f816117e55e7f513eb88230e9f7c84c1209047caf07b6efdda0bfdd",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/results/main/workbook_checks.json",
+      "relative_from_handoff": "../stream_coding/results/main/workbook_checks.json",
+      "snapshot_bytes": 4986,
+      "snapshot_sha256": "347259e780dfbe3e872c77670da68d862984fdd2c94d89cb535578771b868684",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/stream_coding/variants.py",
+      "relative_from_handoff": "../stream_coding/variants.py",
+      "snapshot_bytes": 6568,
+      "snapshot_sha256": "a875383b41e99e0b4e0b1088450f5542f1d51ef7c85dbca05c2bb9035d3b2024",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/ALGORITHMS.md",
+      "relative_from_handoff": "../text_general/ALGORITHMS.md",
+      "snapshot_bytes": 12631,
+      "snapshot_sha256": "e0b00fcd1aa4751e7bfae7d19f7005a0fede0939957f3f535cd095bd73f87451",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/README.md",
+      "relative_from_handoff": "../text_general/README.md",
+      "snapshot_bytes": 13883,
+      "snapshot_sha256": "a3282359b5e2a115647a6cfb5311f32e728a2326f4bd03539f2845d9176600e8",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/datasets.csv",
+      "relative_from_handoff": "../text_general/datasets.csv",
+      "snapshot_bytes": 14291,
+      "snapshot_sha256": "2d7d54399507d4704a4735c84dc7bb40e6cf83adac88efa0afc9cd5195f08abb",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/protocol.json",
+      "relative_from_handoff": "../text_general/protocol.json",
+      "snapshot_bytes": 3734,
+      "snapshot_sha256": "41ffe5d67c293a0784b3c03bb2bda390495da2fe8166ec302e97ec9e4d70b173",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/ablations.csv",
+      "relative_from_handoff": "../text_general/results/ablations.csv",
+      "snapshot_bytes": 11442,
+      "snapshot_sha256": "ff6e6c5fa732651a9dcb52b4a2c5af592d504c72e0eb847a6225a10bdbdac311",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/candidate_checks.json",
+      "relative_from_handoff": "../text_general/results/candidate_checks.json",
+      "snapshot_bytes": 120349,
+      "snapshot_sha256": "6edca22d5c4e84f5b6beeed1090683879cdeae7f8ef5a777e6c0e8bdcf91ccba",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/cohorts.csv",
+      "relative_from_handoff": "../text_general/results/cohorts.csv",
+      "snapshot_bytes": 23731,
+      "snapshot_sha256": "8ebbd75c8eb6d4c1e0ea5f1254a91cc4f0a7265cd7b4bae2d305955974b90df8",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/development/measurements.csv",
+      "relative_from_handoff": "../text_general/results/development/measurements.csv",
+      "snapshot_bytes": 179913,
+      "snapshot_sha256": "c1f0e7f6f3fd9648eee623ebf8cbe9200f73e29c9d6191301887d2986618f099",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/development/metadata.json",
+      "relative_from_handoff": "../text_general/results/development/metadata.json",
+      "snapshot_bytes": 2330,
+      "snapshot_sha256": "d8412cfd9edac68e6bb268ea3f9c8ff69ee8d99772775357b1587b2800b8edaa",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/development/method_specs.json",
+      "relative_from_handoff": "../text_general/results/development/method_specs.json",
+      "snapshot_bytes": 4316,
+      "snapshot_sha256": "71fcbf50b86cd20e84a2f72a02d0533aeddd7999b38f03b595498114f1b1787a",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/development/trials.csv",
+      "relative_from_handoff": "../text_general/results/development/trials.csv",
+      "snapshot_bytes": 128520,
+      "snapshot_sha256": "a2abdf3dc9a68c46c5daf8ba2379548e9e829053f178b86abf24916fae8b48fc",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/matrix_bytes.csv",
+      "relative_from_handoff": "../text_general/results/matrix_bytes.csv",
+      "snapshot_bytes": 20971,
+      "snapshot_sha256": "35ce0e7d13fd671ac7cf9a6001c3b1605bb3bdb044563f2a49194411ae6ce0d5",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/recommended/measurements.csv",
+      "relative_from_handoff": "../text_general/results/recommended/measurements.csv",
+      "snapshot_bytes": 28262,
+      "snapshot_sha256": "ba6291441966f915331bf9386078a7bd4e4ac8c166ebebe731699c3f40ac4f29",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/recommended/metadata.json",
+      "relative_from_handoff": "../text_general/results/recommended/metadata.json",
+      "snapshot_bytes": 2220,
+      "snapshot_sha256": "cd56a44b1f436394670db7c02f22f033a7d291c77cfcc927e86f38da6c95ce4e",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/recommended/trials.csv",
+      "relative_from_handoff": "../text_general/results/recommended/trials.csv",
+      "snapshot_bytes": 20391,
+      "snapshot_sha256": "9796498bcf76e6502245d60924ebd7f302947a14622947b9bff7d69bbac22a0a",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/text_only/measurements.csv",
+      "relative_from_handoff": "../text_general/results/text_only/measurements.csv",
+      "snapshot_bytes": 28084,
+      "snapshot_sha256": "92098e7fa10506c6c8ebcad5dc7de2886cb0be4d8f4d005a99a949e5deee0a15",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/text_only/metadata.json",
+      "relative_from_handoff": "../text_general/results/text_only/metadata.json",
+      "snapshot_bytes": 2422,
+      "snapshot_sha256": "35840f41a35559de47b0a2e3849ebca165df2429b6a227ed4e04891d82331161",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/text_only/trials.csv",
+      "relative_from_handoff": "../text_general/results/text_only/trials.csv",
+      "snapshot_bytes": 19968,
+      "snapshot_sha256": "79f8a09d8736de5d0d2b40552fc1a74d1e37ee15aed58a05b1860cbb58ccd571",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/validation/measurements.csv",
+      "relative_from_handoff": "../text_general/results/validation/measurements.csv",
+      "snapshot_bytes": 181032,
+      "snapshot_sha256": "7eab04083b9ec2656c9dcda5ec80d60bce897fb7024c417c6538482c03c25a99",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/validation/metadata.json",
+      "relative_from_handoff": "../text_general/results/validation/metadata.json",
+      "snapshot_bytes": 2358,
+      "snapshot_sha256": "ef2af8fc4705bc6cfec42730671866a4426f6dd38387b472b2b56c8407d4d01e",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/results/validation/trials.csv",
+      "relative_from_handoff": "../text_general/results/validation/trials.csv",
+      "snapshot_bytes": 127318,
+      "snapshot_sha256": "de53c81bd8294f081a1d4cd87b6344b0e91e614f6657106f3ee30cbe6ed91329",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/selection.json",
+      "relative_from_handoff": "../text_general/selection.json",
+      "snapshot_bytes": 13884,
+      "snapshot_sha256": "994cbfd2b240912add69b54a4c0a8ac4ae2a2e994927cd9ac42d4e5c2d4c51a2",
+      "note": "Recorded evidence or code/documentation source"
+    },
+    {
+      "repository_path": "experiments/text_general/text_selection.json",
+      "relative_from_handoff": "../text_general/text_selection.json",
+      "snapshot_bytes": 589,
+      "snapshot_sha256": "d92a0bb082ab43c834cab61ff83fd26191d5dfef4a24ecc75b780f318ab485f2",
+      "note": "Recorded evidence or code/documentation source"
+    }
+  ],
+  "stream_snapshot": {
+    "status": "completed",
+    "last_committed_phase": "selected_family_repeats",
+    "committed_records": 2178,
+    "committed_bytes": 6568026,
+    "committed_prefix_sha256": "7bfbe1dd49f50cc2f38d93f17e3bfb82728ba7c5fd1f89d2125e1bab36d25474",
+    "successful_trials": 2178,
+    "registered_configurations": 29,
+    "process_interruption_records": [
+      "experiments/stream_coding/results/main/interruptions/session02_exit143.json"
+    ],
+    "selection": {
+      "selected_variant": "legacy_selected",
+      "config": {
+        "layout": "combined",
+        "coder": "huffman",
+        "low_bits": "flat",
+        "low_coder": "raw",
+        "model_style": "rle",
+        "header_huffman": false,
+        "overrides": [],
+        "auto_methods": [
+          "raw",
+          "huffman",
+          "arithmetic",
+          "rans"
+        ],
+        "legacy": true
+      },
+      "dev_score": {
+        "ratio": 0.3100179974540187,
+        "encoded_bytes": 176563,
+        "input_bytes": 569525,
+        "primary_cases": 12,
+        "worst_sample_combined_ms": 209.438731,
+        "primary_encode_ms_sum": 857.945834
+      },
+      "development_scores": {
+        "legacy_selected": {
+          "ratio": 0.3100179974540187,
+          "encoded_bytes": 176563,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 209.438731,
+          "primary_encode_ms_sum": 857.945834
+        },
+        "combined_huffman": {
+          "ratio": 0.3106290329660682,
+          "encoded_bytes": 176911,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 418.422385,
+          "primary_encode_ms_sum": 1068.083911
+        },
+        "combined_arithmetic": {
+          "ratio": 0.309933716693736,
+          "encoded_bytes": 176515,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 417.38965,
+          "primary_encode_ms_sum": 1304.888918
+        },
+        "combined_rans": {
+          "ratio": 0.30987928536938675,
+          "encoded_bytes": 176484,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 337.371916,
+          "primary_encode_ms_sum": 1022.355844
+        },
+        "split_huffman": {
+          "ratio": 0.3128958342478381,
+          "encoded_bytes": 178202,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 366.349415,
+          "primary_encode_ms_sum": 1025.894861
+        },
+        "split_arithmetic": {
+          "ratio": 0.310214652561345,
+          "encoded_bytes": 176675,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 561.326364,
+          "primary_encode_ms_sum": 1222.903962
+        },
+        "split_rans": {
+          "ratio": 0.31014793029278787,
+          "encoded_bytes": 176637,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 333.950661,
+          "primary_encode_ms_sum": 1034.606983
+        },
+        "sequence_huffman": {
+          "ratio": 0.31526447478161623,
+          "encoded_bytes": 179551,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 416.286535,
+          "primary_encode_ms_sum": 1085.071114
+        },
+        "sequence_arithmetic": {
+          "ratio": 0.31057460164171896,
+          "encoded_bytes": 176880,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 551.560794,
+          "primary_encode_ms_sum": 1271.255602
+        },
+        "sequence_rans": {
+          "ratio": 0.3105026118256442,
+          "encoded_bytes": 176839,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 349.480601,
+          "primary_encode_ms_sum": 1040.630377
+        },
+        "combined_only_token_arithmetic": {
+          "ratio": 0.3101093016109916,
+          "encoded_bytes": 176615,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 391.178403,
+          "primary_encode_ms_sum": 1146.031119
+        },
+        "combined_only_literal_arithmetic": {
+          "ratio": 0.3106975110837979,
+          "encoded_bytes": 176950,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 418.867074,
+          "primary_encode_ms_sum": 1120.65895
+        },
+        "combined_only_dist_slot_arithmetic": {
+          "ratio": 0.31038496993108294,
+          "encoded_bytes": 176772,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 422.920787,
+          "primary_encode_ms_sum": 1096.471446
+        },
+        "combined_only_token_rans": {
+          "ratio": 0.3100917431192661,
+          "encoded_bytes": 176605,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 321.736244,
+          "primary_encode_ms_sum": 1020.431868
+        },
+        "combined_only_literal_rans": {
+          "ratio": 0.31067819674289976,
+          "encoded_bytes": 176939,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 348.409029,
+          "primary_encode_ms_sum": 1028.024862
+        },
+        "combined_only_dist_slot_rans": {
+          "ratio": 0.31036741143935737,
+          "encoded_bytes": 176762,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 432.44466,
+          "primary_encode_ms_sum": 1069.391534
+        },
+        "combined_rans_literal_adaptive0": {
+          "ratio": 0.3100917431192661,
+          "encoded_bytes": 176605,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 529.329974,
+          "primary_encode_ms_sum": 1142.440534
+        },
+        "combined_rans_literal_adaptive16": {
+          "ratio": 0.30856064264079713,
+          "encoded_bytes": 175733,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 553.083966,
+          "primary_encode_ms_sum": 1114.8804639999998
+        },
+        "sequence_all_arithmetic": {
+          "ratio": 0.30958079101005226,
+          "encoded_bytes": 176314,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 673.760519,
+          "primary_encode_ms_sum": 1599.27961
+        },
+        "sequence_all_rans": {
+          "ratio": 0.3094736842105263,
+          "encoded_bytes": 176253,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 349.553027,
+          "primary_encode_ms_sum": 1024.705365
+        },
+        "explore_model_gamma": {
+          "ratio": 0.3094666608138361,
+          "encoded_bytes": 176249,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 299.308826,
+          "primary_encode_ms_sum": 1027.971302
+        },
+        "explore_header_huffman": {
+          "ratio": 0.3120214213599052,
+          "encoded_bytes": 177704,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 279.677426,
+          "primary_encode_ms_sum": 1037.858965
+        },
+        "explore_model_gamma_header_huffman": {
+          "ratio": 0.3134032746587068,
+          "encoded_bytes": 178491,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 328.935585,
+          "primary_encode_ms_sum": 1025.726736
+        },
+        "explore_low_flat_arithmetic": {
+          "ratio": 0.3097950046091041,
+          "encoded_bytes": 176436,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 532.424505,
+          "primary_encode_ms_sum": 1348.661908
+        },
+        "explore_low_flat_rans": {
+          "ratio": 0.30977569026820595,
+          "encoded_bytes": 176425,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 286.21222,
+          "primary_encode_ms_sum": 1038.209279
+        },
+        "explore_low_position_raw": {
+          "ratio": 0.31194240814714014,
+          "encoded_bytes": 177659,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 501.844636,
+          "primary_encode_ms_sum": 1228.400502
+        },
+        "explore_low_position_arithmetic": {
+          "ratio": 0.3133909837144989,
+          "encoded_bytes": 178484,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 709.224825,
+          "primary_encode_ms_sum": 1665.468764
+        },
+        "explore_low_position_rans": {
+          "ratio": 0.31364207014617446,
+          "encoded_bytes": 178627,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 377.289436,
+          "primary_encode_ms_sum": 1262.492741
+        },
+        "explore_per_stream_auto": {
+          "ratio": 0.3095790351608797,
+          "encoded_bytes": 176313,
+          "input_bytes": 569525,
+          "primary_cases": 12,
+          "worst_sample_combined_ms": 565.88257,
+          "primary_encode_ms_sum": 2150.206115
+        }
+      },
+      "direct_knockouts": {
+        "stream_framing_control": "combined_huffman"
+      },
+      "selected_family": [
+        "legacy_selected",
+        "combined_huffman"
+      ],
+      "stage1_anchor": "legacy_selected",
+      "exploration": {
+        "model_gamma": "explore_model_gamma",
+        "header_huffman": "explore_header_huffman",
+        "model_gamma_header_huffman": "explore_model_gamma_header_huffman",
+        "low_flat_arithmetic": "explore_low_flat_arithmetic",
+        "low_flat_rans": "explore_low_flat_rans",
+        "low_position_raw": "explore_low_position_raw",
+        "low_position_arithmetic": "explore_low_position_arithmetic",
+        "low_position_rans": "explore_low_position_rans",
+        "per_stream_auto": "explore_per_stream_auto"
+      },
+      "pruning": [
+        {
+          "round": 0,
+          "current": "legacy_selected",
+          "comparisons": {
+            "stream_framing_control": "combined_huffman"
+          },
+          "chosen": "legacy_selected",
+          "scores": {
+            "legacy_selected": {
+              "ratio": 0.3100179974540187,
+              "encoded_bytes": 176563,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 209.438731,
+              "primary_encode_ms_sum": 857.945834
+            },
+            "combined_huffman": {
+              "ratio": 0.3106290329660682,
+              "encoded_bytes": 176911,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 418.422385,
+              "primary_encode_ms_sum": 1068.083911
+            },
+            "combined_arithmetic": {
+              "ratio": 0.309933716693736,
+              "encoded_bytes": 176515,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 417.38965,
+              "primary_encode_ms_sum": 1304.888918
+            },
+            "combined_rans": {
+              "ratio": 0.30987928536938675,
+              "encoded_bytes": 176484,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 337.371916,
+              "primary_encode_ms_sum": 1022.355844
+            },
+            "split_huffman": {
+              "ratio": 0.3128958342478381,
+              "encoded_bytes": 178202,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 366.349415,
+              "primary_encode_ms_sum": 1025.894861
+            },
+            "split_arithmetic": {
+              "ratio": 0.310214652561345,
+              "encoded_bytes": 176675,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 561.326364,
+              "primary_encode_ms_sum": 1222.903962
+            },
+            "split_rans": {
+              "ratio": 0.31014793029278787,
+              "encoded_bytes": 176637,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 333.950661,
+              "primary_encode_ms_sum": 1034.606983
+            },
+            "sequence_huffman": {
+              "ratio": 0.31526447478161623,
+              "encoded_bytes": 179551,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 416.286535,
+              "primary_encode_ms_sum": 1085.071114
+            },
+            "sequence_arithmetic": {
+              "ratio": 0.31057460164171896,
+              "encoded_bytes": 176880,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 551.560794,
+              "primary_encode_ms_sum": 1271.255602
+            },
+            "sequence_rans": {
+              "ratio": 0.3105026118256442,
+              "encoded_bytes": 176839,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 349.480601,
+              "primary_encode_ms_sum": 1040.630377
+            },
+            "combined_only_token_arithmetic": {
+              "ratio": 0.3101093016109916,
+              "encoded_bytes": 176615,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 391.178403,
+              "primary_encode_ms_sum": 1146.031119
+            },
+            "combined_only_literal_arithmetic": {
+              "ratio": 0.3106975110837979,
+              "encoded_bytes": 176950,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 418.867074,
+              "primary_encode_ms_sum": 1120.65895
+            },
+            "combined_only_dist_slot_arithmetic": {
+              "ratio": 0.31038496993108294,
+              "encoded_bytes": 176772,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 422.920787,
+              "primary_encode_ms_sum": 1096.471446
+            },
+            "combined_only_token_rans": {
+              "ratio": 0.3100917431192661,
+              "encoded_bytes": 176605,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 321.736244,
+              "primary_encode_ms_sum": 1020.431868
+            },
+            "combined_only_literal_rans": {
+              "ratio": 0.31067819674289976,
+              "encoded_bytes": 176939,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 348.409029,
+              "primary_encode_ms_sum": 1028.024862
+            },
+            "combined_only_dist_slot_rans": {
+              "ratio": 0.31036741143935737,
+              "encoded_bytes": 176762,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 432.44466,
+              "primary_encode_ms_sum": 1069.391534
+            },
+            "combined_rans_literal_adaptive0": {
+              "ratio": 0.3100917431192661,
+              "encoded_bytes": 176605,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 529.329974,
+              "primary_encode_ms_sum": 1142.440534
+            },
+            "combined_rans_literal_adaptive16": {
+              "ratio": 0.30856064264079713,
+              "encoded_bytes": 175733,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 553.083966,
+              "primary_encode_ms_sum": 1114.8804639999998
+            },
+            "sequence_all_arithmetic": {
+              "ratio": 0.30958079101005226,
+              "encoded_bytes": 176314,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 673.760519,
+              "primary_encode_ms_sum": 1599.27961
+            },
+            "sequence_all_rans": {
+              "ratio": 0.3094736842105263,
+              "encoded_bytes": 176253,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 349.553027,
+              "primary_encode_ms_sum": 1024.705365
+            },
+            "explore_model_gamma": {
+              "ratio": 0.3094666608138361,
+              "encoded_bytes": 176249,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 299.308826,
+              "primary_encode_ms_sum": 1027.971302
+            },
+            "explore_header_huffman": {
+              "ratio": 0.3120214213599052,
+              "encoded_bytes": 177704,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 279.677426,
+              "primary_encode_ms_sum": 1037.858965
+            },
+            "explore_model_gamma_header_huffman": {
+              "ratio": 0.3134032746587068,
+              "encoded_bytes": 178491,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 328.935585,
+              "primary_encode_ms_sum": 1025.726736
+            },
+            "explore_low_flat_arithmetic": {
+              "ratio": 0.3097950046091041,
+              "encoded_bytes": 176436,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 532.424505,
+              "primary_encode_ms_sum": 1348.661908
+            },
+            "explore_low_flat_rans": {
+              "ratio": 0.30977569026820595,
+              "encoded_bytes": 176425,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 286.21222,
+              "primary_encode_ms_sum": 1038.209279
+            },
+            "explore_low_position_raw": {
+              "ratio": 0.31194240814714014,
+              "encoded_bytes": 177659,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 501.844636,
+              "primary_encode_ms_sum": 1228.400502
+            },
+            "explore_low_position_arithmetic": {
+              "ratio": 0.3133909837144989,
+              "encoded_bytes": 178484,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 709.224825,
+              "primary_encode_ms_sum": 1665.468764
+            },
+            "explore_low_position_rans": {
+              "ratio": 0.31364207014617446,
+              "encoded_bytes": 178627,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 377.289436,
+              "primary_encode_ms_sum": 1262.492741
+            },
+            "explore_per_stream_auto": {
+              "ratio": 0.3095790351608797,
+              "encoded_bytes": 176313,
+              "input_bytes": 569525,
+              "primary_cases": 12,
+              "worst_sample_combined_ms": 565.88257,
+              "primary_encode_ms_sum": 2150.206115
+            }
+          },
+          "decision": "stable"
+        }
+      ],
+      "selected_at_utc": "2026-12-14T18:32:11.204829+00:00",
+      "based_only_on_split": "dev",
+      "selection_policy": "variants.select_variant: recorded runtime policy; preserve prior 1% simplicity band. Additions explored only at the initial anchor; direct removals recomputed until stable, at most six rounds.",
+      "configs_sha256": "946bbfcfbfeb7e946ceab43832011ded6ea35f113beb60dd5cf05c97589dc2f8",
+      "code_sha256": {
+        "experiments/stream_coding/arithmetic.py": "a47a869c48aa7f71945a850cc87556d5d84f9e5d4bb1cc15eec65282c6fe37fa",
+        "experiments/stream_coding/rans.py": "86a42e58aacc2f8cb82556fe1739e3ce66c7e99bb5e61e2581a5d79eacdc80ea",
+        "experiments/stream_coding/probability.py": "4852cc1dceb2aaf46a57b181798527693c4624993309e4740080df7ab6cbefc9",
+        "experiments/stream_coding/layouts.py": "efce34a1587ebbada7bfdcc0fff2374bfe9f00d89717785ca20778eabbd1d8b2",
+        "experiments/stream_coding/legacy.py": "7a30fd2e509733e3cfc4301068f48c8c89a9141fd0d348b5f0a55ddf36a0dab0",
+        "experiments/stream_coding/model_headers.py": "812961361f62f758b7bfab253d8189fdf4bb83c4d2430912f8e28349fdc4e2ba",
+        "experiments/stream_coding/stream_codec.py": "edc74685eb795ca64c412573fd33b2ca632c4c0a98e1d904ed215ad0eeb07c17",
+        "experiments/stream_coding/variants.py": "a875383b41e99e0b4e0b1088450f5542f1d51ef7c85dbca05c2bb9035d3b2024",
+        "experiments/stream_coding/worker.py": "1d155ea439b35ea61038a9938359825b47638ebb75e558d21588d00827ea3ea8",
+        "experiments/stream_coding/run_matrix.py": "9b4209bb71cf1c576de5e02b5bf303ad16e98652ecf4a350459646e37d9d97b4",
+        "experiments/stream_coding/protocol.json": "20dde5f2957fbb6830ad022282eeb3a441198487366bf5c419a703c566cacf97",
+        "experiments/homegrown/codec.py": "407fb1bfb3c15887d928981d462c1150886afbc3fda05627a4899db4a2a2094f",
+        "experiments/homegrown/configs.py": "c980c42b142354ce4f04b6f5efe1061c22feb2d7a3f6e1e6151e4626fe4ada30",
+        "experiments/homegrown/entropy.py": "36eff6d09deac19cc3062413c47a085c60d48db053642756d4f2b025f1f209f2",
+        "experiments/homegrown/lz77.py": "6f40a3fef7eeeb2180884ef3a959642b1a3248ab30a6d5072c824688ab530e0e",
+        "experiments/homegrown/datasets.py": "a658da285dff53092312000d80f357770fcc7c5d16eeff426e97487567f4e108",
+        "experiments/stream_coding/adaptive.py": "b6d73e33cbf4cbfed2ad1c8dad4f81d9bbf7e044490eb14e3ef61adb837a972d"
+      }
+    }
+  },
+  "planned_exploration_templates": [
+    "model_gamma",
+    "header_huffman",
+    "model_gamma_header_huffman",
+    "low_flat_arithmetic",
+    "low_flat_rans",
+    "low_position_raw",
+    "low_position_arithmetic",
+    "low_position_rans",
+    "per_stream_auto"
+  ],
+  "interpretation": [
+    "Method/control identifiers expand exactly through the matrix labels and test_inventory.csv.",
+    "COMPLETED means required successful core cells/repeats; RUNNING means partial observed coverage; PLANNED means no recorded cells.",
+    "Later validation reuses earlier data. Derived regions are not independent new source documents.",
+    "Corpus sizes and ratios count each input once; repeat trials are timing/determinism evidence.",
+    "Full metadata/padding and every attempted encoder count. Native statistics can differ from returned raw output.",
+    "The first hour used interrupted/resumed active time; the stream study is completed and finite.",
+    "Finite verification and observed time gates do not establish exhaustive correctness or universal speed."
+  ]
+}

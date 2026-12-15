@@ -1,0 +1,13 @@
+{
+  "phase": "selected_family_repeats",
+  "active_elapsed_seconds": 2248.9768717240004,
+  "segment_elapsed_seconds": 163.56083689499974,
+  "successful_trials": 2178,
+  "failed_trials": 0,
+  "unique_successful_pairs": 1914,
+  "fresh_decoder_checks": 1914,
+  "worker_wall_seconds": 2197.118465188989,
+  "measured_encode_seconds": 1025.398549465,
+  "measured_decode_seconds": 469.553383783,
+  "selected_variant": "legacy_selected"
+}

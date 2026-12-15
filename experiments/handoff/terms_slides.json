@@ -1,0 +1,235 @@
+[
+  {
+    "before": "Library matrix 1/2: store, DEFLATE and LZMA",
+    "slug": "terms_library_lz",
+    "title": "Terms: store, DEFLATE, bzip2 and LZMA2",
+    "subtitle": "Names and knobs used in the next matrix. KiB = 1,024 bytes; MiB = 1,048,576 bytes.",
+    "rows": [
+      [
+        "Store",
+        "Keep the original bytes with a method tag. A baseline for expansion.",
+        "No compression settings."
+      ],
+      [
+        "DEFLATE",
+        "Replace repeats with backward matches, then Huffman-code symbols. Level controls encoder effort; window limits look-back.",
+        "Levels 6 / 9; 32 KiB window; raw format."
+      ],
+      [
+        "bzip2",
+        "Reorder bytes to expose similar symbols, then use move-to-front, run-length and Huffman coding.",
+        "Level 9 (largest block setting)."
+      ],
+      [
+        "LZMA2",
+        "Backward matches plus context prediction and range coding. Preset controls effort; dictionary is the history size.",
+        "Presets 3 / 6; dictionary 1 / 8 MiB."
+      ],
+      [
+        "Raw / XZ",
+        "Raw omits the outer container. XZ wraps LZMA2 with framing, an index and CRC64 integrity check.",
+        "XZ control: preset 6, 1 MiB dictionary."
+      ]
+    ],
+    "guide": "../text_general/ALGORITHMS.md"
+  },
+  {
+    "before": "Library matrix 2/2: Brotli, filters and selectors",
+    "slug": "terms_library_brotli",
+    "title": "Terms: Brotli, delta filters and selectors",
+    "subtitle": "These tests change search effort, preprocessing or which complete encoding is returned.",
+    "rows": [
+      [
+        "Brotli",
+        "Backward matches, context-based Huffman codes and a built-in dictionary. Quality changes encoder effort.",
+        "Quality 5 / 9 / 11; 1 MiB window; generic mode."
+      ],
+      [
+        "Delta filter",
+        "Replace each byte with its difference from a prior byte, then compress. Distance selects how far back to predict.",
+        "Distances 1 / 4; then LZMA2 preset 6, 1 MiB."
+      ],
+      [
+        "General selector",
+        "Try several complete encodings and return the smallest tagged result. Every attempted encoder is timed.",
+        "Store + Brotli 11 + LZMA2 preset 6 / 1 MiB."
+      ],
+      [
+        "Text selector",
+        "Remove the LZMA2 branch to test whether its extra work helps the text objective.",
+        "Store + Brotli 11; same settings as above."
+      ]
+    ],
+    "guide": "../text_general/selection.json"
+  },
+  {
+    "before": "Homegrown matrix 1/2: build the baseline",
+    "slug": "terms_homegrown_baseline",
+    "title": "Terms: building the homegrown codec",
+    "subtitle": "LZ = Lempel–Ziv matching. A literal is a byte; a match copies earlier output.",
+    "rows": [
+      [
+        "Greedy / lazy LZ",
+        "Greedy takes the current match. Lazy checks one byte ahead and can emit a literal to reach a better match.",
+        "Greedy / one-byte lazy; match lengths 3–258."
+      ],
+      [
+        "Fixed / Huffman",
+        "Fixed uses predetermined code widths. Huffman gives frequent symbols shorter codes, with a transmitted model.",
+        "Fixed codes / canonical Huffman; LZ on or off."
+      ],
+      [
+        "Literal context",
+        "One global literal model, or two models split by start/previous whitespace versus other positions.",
+        "1 / 2 tables; whitespace = TAB, LF, CR, space."
+      ],
+      [
+        "Compact tables",
+        "Compress unused entries in the code-length tables instead of writing the dense representation.",
+        "Compact / dense model tables."
+      ],
+      [
+        "Raw fallback",
+        "Compare the complete compressed candidate with tagged original bytes; return the smaller representation.",
+        "On for every profile; raw = input + one byte."
+      ]
+    ],
+    "guide": "../homegrown/ALGORITHM.md"
+  },
+  {
+    "before": "Homegrown matrix 2/2: search and removals",
+    "slug": "terms_homegrown_search",
+    "title": "Terms: search settings and feature removal",
+    "subtitle": "Search settings affect the chosen matches; they are encoder decisions, not decoder settings.",
+    "rows": [
+      [
+        "History window",
+        "How far backward a match may refer. A larger window permits more distant repeats.",
+        "8 / 32 / 128 / 1,024 KiB."
+      ],
+      [
+        "Chain limit",
+        "Maximum previous candidates checked in a hash chain at each search. More probes cost more encoder work.",
+        "8 / 32 / 128; default 32."
+      ],
+      [
+        "Minimum match",
+        "Shortest match the parser will accept. Raising it can avoid costly short references.",
+        "3 / 4 bytes; maximum stays 258."
+      ],
+      [
+        "Parent / ablation",
+        "A parent is the reference configuration. An ablation removes one feature while holding the others fixed.",
+        "H06: greedy baseline. H07: same settings + lazy."
+      ],
+      [
+        "Selected defaults",
+        "Starting point for the direct removals; greedy-only tests have a different parent.",
+        "32 KiB history, chain 32, compact tables, Huffman, raw fallback."
+      ]
+    ],
+    "guide": "../homegrown/results/hour_run/configs.json"
+  },
+  {
+    "before": "Stream matrix 1/2: layouts and coders",
+    "slug": "terms_stream_layouts",
+    "title": "Terms: stream layouts and entropy coders",
+    "subtitle": "A stream groups one kind of field. The matches stay fixed; organization and coding change.",
+    "rows": [
+      [
+        "Combined / split",
+        "Combined groups the literal marker with match length. Split separates literal/match kind from match length.",
+        "Combined: 4 streams. Split: 5 streams."
+      ],
+      [
+        "Sequence",
+        "Describe a run of literals before each match, plus the final run; then code lengths and distances separately.",
+        "6 streams; includes literal-run low bits."
+      ],
+      [
+        "Huffman",
+        "Give common symbols shorter whole-bit codes. Transmit canonical code lengths so decoding can rebuild them.",
+        "Observed symbol counts; separate model per field."
+      ],
+      [
+        "Arithmetic",
+        "Narrow an interval according to symbol probabilities, allowing more flexible bit costs than whole-bit codes.",
+        "Static 32-bit coder; frequencies total 4,096."
+      ],
+      [
+        "rANS",
+        "Range asymmetric numeral systems: encode symbols into an integer state. Here encoding runs backward, decoding forward.",
+        "Same 4,096-frequency model; 4-byte state per stream."
+      ]
+    ],
+    "guide": "../stream_coding/LAYOUTS.md"
+  },
+  {
+    "before": "Stream matrix 2/2: individual fields and context",
+    "slug": "terms_stream_fields",
+    "title": "Terms: field substitutions and adaptive models",
+    "subtitle": "These controls replace one field's coder or literal model while keeping the same matches.",
+    "rows": [
+      [
+        "Token / literal",
+        "Token says literal versus match length; literal carries the actual byte when a literal occurs.",
+        "257 token symbols; 256 literal symbols."
+      ],
+      [
+        "Distance slot / low bits",
+        "The slot gives the distance's magnitude; the remaining low bits recover its exact value. Runs use a similar split.",
+        "20 distance slots; low bits are binary."
+      ],
+      [
+        "Static / adaptive0",
+        "Static sends a learned frequency table. Adaptive0 updates one global literal model during coding and decoding.",
+        "Adaptive0: no learned literal table sent."
+      ],
+      [
+        "Adaptive16",
+        "Use global counts plus one of 16 models chosen by the previous literal's top four bits, not a byte copied by a match.",
+        "16 contexts; local counts ×4; add 1 per symbol."
+      ],
+      [
+        "Rescale / all-fields",
+        "Rescale halves adaptive counts when the model total grows too large. All-fields variants also code sequence low bits.",
+        "Rescale above 32,768; low bits: arithmetic / rANS."
+      ]
+    ],
+    "guide": "../stream_coding/ADAPTIVE.md"
+  },
+  {
+    "before": "Nine more controls: headers and low bits",
+    "slug": "terms_stream_headers",
+    "title": "Terms: metadata and low-bit experiments",
+    "subtitle": "Payload savings count only after paying for the models, headers, states and padding.",
+    "rows": [
+      [
+        "Model vector",
+        "Stores code lengths or frequencies. Run-length coding groups repeated entries; gamma codes positive counts with a length prefix.",
+        "Default: run-length + variable-length integers; alternative: gamma-coded runs."
+      ],
+      [
+        "Header coding",
+        "Huffman-code the complete internal header, including stream descriptions and models.",
+        "Off / on; also combined with gamma model coding."
+      ],
+      [
+        "Flat / bit position",
+        "Flat keeps low bits together. Position streams group bits by significance to model different distributions.",
+        "Flat / position; raw, arithmetic or rANS."
+      ],
+      [
+        "Per-stream auto",
+        "Try multiple coders per stream and choose by its complete local cost; this need not optimize a shared header.",
+        "Menu: raw / Huffman / arithmetic / rANS."
+      ],
+      [
+        "Native / returned",
+        "Native is the compressed candidate. Returned is the chosen output after raw fallback.",
+        "All nine controls start from S04: combined rANS."
+      ]
+    ],
+    "guide": "../stream_coding/FORMAT.md"
+  }
+]

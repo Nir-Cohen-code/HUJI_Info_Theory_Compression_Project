@@ -1,0 +1,611 @@
+{
+  "legacy_selected": {
+    "config": {
+      "layout": "combined",
+      "coder": "huffman",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": true
+    },
+    "question": "Unchanged previous selected codec and complete framing."
+  },
+  "combined_huffman": {
+    "config": {
+      "layout": "combined",
+      "coder": "huffman",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+  },
+  "combined_arithmetic": {
+    "config": {
+      "layout": "combined",
+      "coder": "arithmetic",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+  },
+  "combined_rans": {
+    "config": {
+      "layout": "combined",
+      "coder": "rans",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+  },
+  "split_huffman": {
+    "config": {
+      "layout": "split",
+      "coder": "huffman",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+  },
+  "split_arithmetic": {
+    "config": {
+      "layout": "split",
+      "coder": "arithmetic",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+  },
+  "split_rans": {
+    "config": {
+      "layout": "split",
+      "coder": "rans",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+  },
+  "sequence_huffman": {
+    "config": {
+      "layout": "sequence",
+      "coder": "huffman",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+  },
+  "sequence_arithmetic": {
+    "config": {
+      "layout": "sequence",
+      "coder": "arithmetic",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+  },
+  "sequence_rans": {
+    "config": {
+      "layout": "sequence",
+      "coder": "rans",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Same LZ parse; vary layout and main-stream entropy coder; raw low bits and RLE model headers."
+  },
+  "combined_only_token_arithmetic": {
+    "config": {
+      "layout": "combined",
+      "coder": "huffman",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [
+        [
+          "token",
+          "arithmetic"
+        ]
+      ],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Replace only token Huffman coding with arithmetic; other fields unchanged."
+  },
+  "combined_only_literal_arithmetic": {
+    "config": {
+      "layout": "combined",
+      "coder": "huffman",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [
+        [
+          "literal",
+          "arithmetic"
+        ]
+      ],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Replace only literal Huffman coding with arithmetic; other fields unchanged."
+  },
+  "combined_only_dist_slot_arithmetic": {
+    "config": {
+      "layout": "combined",
+      "coder": "huffman",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [
+        [
+          "dist_slot",
+          "arithmetic"
+        ]
+      ],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Replace only dist_slot Huffman coding with arithmetic; other fields unchanged."
+  },
+  "combined_only_token_rans": {
+    "config": {
+      "layout": "combined",
+      "coder": "huffman",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [
+        [
+          "token",
+          "rans"
+        ]
+      ],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Replace only token Huffman coding with rans; other fields unchanged."
+  },
+  "combined_only_literal_rans": {
+    "config": {
+      "layout": "combined",
+      "coder": "huffman",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [
+        [
+          "literal",
+          "rans"
+        ]
+      ],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Replace only literal Huffman coding with rans; other fields unchanged."
+  },
+  "combined_only_dist_slot_rans": {
+    "config": {
+      "layout": "combined",
+      "coder": "huffman",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [
+        [
+          "dist_slot",
+          "rans"
+        ]
+      ],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Replace only dist_slot Huffman coding with rans; other fields unchanged."
+  },
+  "combined_rans_literal_adaptive0": {
+    "config": {
+      "layout": "combined",
+      "coder": "rans",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [
+        [
+          "literal",
+          "adaptive0"
+        ]
+      ],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Keep the rANS token/distance streams; use an implicit adaptive literal model, with/without previous-symbol context."
+  },
+  "combined_rans_literal_adaptive16": {
+    "config": {
+      "layout": "combined",
+      "coder": "rans",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [
+        [
+          "literal",
+          "adaptive16"
+        ]
+      ],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Keep the rANS token/distance streams; use an implicit adaptive literal model, with/without previous-symbol context."
+  },
+  "sequence_all_arithmetic": {
+    "config": {
+      "layout": "sequence",
+      "coder": "arithmetic",
+      "low_bits": "flat",
+      "low_coder": "arithmetic",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Code literal-run and distance low bits as well as the main sequence fields; compare to sequence with raw low bits."
+  },
+  "sequence_all_rans": {
+    "config": {
+      "layout": "sequence",
+      "coder": "rans",
+      "low_bits": "flat",
+      "low_coder": "rans",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "Code literal-run and distance low bits as well as the main sequence fields; compare to sequence with raw low bits."
+  },
+  "explore_model_gamma": {
+    "config": {
+      "layout": "combined",
+      "coder": "rans",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "gamma",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "model_gamma",
+    "parent": "combined_rans",
+    "change": "model_gamma"
+  },
+  "explore_header_huffman": {
+    "config": {
+      "layout": "combined",
+      "coder": "rans",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": true,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "header_huffman",
+    "parent": "combined_rans",
+    "change": "header_huffman"
+  },
+  "explore_model_gamma_header_huffman": {
+    "config": {
+      "layout": "combined",
+      "coder": "rans",
+      "low_bits": "flat",
+      "low_coder": "raw",
+      "model_style": "gamma",
+      "header_huffman": true,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "model_gamma_header_huffman",
+    "parent": "combined_rans",
+    "change": "model_gamma_header_huffman"
+  },
+  "explore_low_flat_arithmetic": {
+    "config": {
+      "layout": "combined",
+      "coder": "rans",
+      "low_bits": "flat",
+      "low_coder": "arithmetic",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "low_flat_arithmetic",
+    "parent": "combined_rans",
+    "change": "low_flat_arithmetic"
+  },
+  "explore_low_flat_rans": {
+    "config": {
+      "layout": "combined",
+      "coder": "rans",
+      "low_bits": "flat",
+      "low_coder": "rans",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "low_flat_rans",
+    "parent": "combined_rans",
+    "change": "low_flat_rans"
+  },
+  "explore_low_position_raw": {
+    "config": {
+      "layout": "combined",
+      "coder": "rans",
+      "low_bits": "position",
+      "low_coder": "raw",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "low_position_raw",
+    "parent": "combined_rans",
+    "change": "low_position_raw"
+  },
+  "explore_low_position_arithmetic": {
+    "config": {
+      "layout": "combined",
+      "coder": "rans",
+      "low_bits": "position",
+      "low_coder": "arithmetic",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "low_position_arithmetic",
+    "parent": "combined_rans",
+    "change": "low_position_arithmetic"
+  },
+  "explore_low_position_rans": {
+    "config": {
+      "layout": "combined",
+      "coder": "rans",
+      "low_bits": "position",
+      "low_coder": "rans",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "low_position_rans",
+    "parent": "combined_rans",
+    "change": "low_position_rans"
+  },
+  "explore_per_stream_auto": {
+    "config": {
+      "layout": "combined",
+      "coder": "auto",
+      "low_bits": "flat",
+      "low_coder": "auto",
+      "model_style": "rle",
+      "header_huffman": false,
+      "overrides": [],
+      "auto_methods": [
+        "raw",
+        "huffman",
+        "arithmetic",
+        "rans"
+      ],
+      "legacy": false
+    },
+    "question": "per_stream_auto",
+    "parent": "combined_rans",
+    "change": "per_stream_auto"
+  }
+}

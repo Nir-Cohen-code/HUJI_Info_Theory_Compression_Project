@@ -1,0 +1,22 @@
+{
+  "status": "passed",
+  "pdf_pages": 27,
+  "aspect_ratio": "4:3",
+  "configuration_ids_extracted_from_actual_pdf": 63,
+  "cohort_values_present_on_expected_pdf_pages": 252,
+  "sample_time_maxima_present_on_expected_pages": 63,
+  "relative_svg_links_verified": 108,
+  "source_files_with_verified_hashes": 120,
+  "editable_svg_slides": 27,
+  "all_configuration_entries_complete": true,
+  "main_successful_trials_all_studies": 9704,
+  "stream_trials": 2178,
+  "pdf_sha256": "a4c72198185309a4a32cedc97a48b98130b7b0121b03746bdb9294ef8f524d9c",
+  "pdf_text_extracted_with_mutool": true,
+  "abbreviations_defined_before_first_use": true,
+  "simplified_flowchart_before_matrices": true,
+  "no_text_overlaps": true,
+  "terms_slides_before_all_full_matrices": 7,
+  "visual_review": "The retained 20 slides were previously inspected. All seven new terms slides visually inspected; full deck checked for text overlap and clipping.",
+  "full_per_file_measurements": "Linked CSVs/workbooks; not every raw row is reproduced inside the PDF."
+}

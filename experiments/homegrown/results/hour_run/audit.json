@@ -1,0 +1,33 @@
+{
+  "status": "passed",
+  "checked_utc": "2026-12-14T17:44:18.653210+00:00",
+  "active_seconds": 3600.0074341630007,
+  "status_counts": {
+    "ok": 4556,
+    "budget_interrupted": 1
+  },
+  "core_inputs": 66,
+  "core_variants": 19,
+  "core_successful_pairs": 1254,
+  "core_repeats_per_pair": 3,
+  "core_successful_trials": 3762,
+  "extension_successful_trials": 794,
+  "extension_successful_regions": 114,
+  "extension_attempted_regions": 114,
+  "extension_completed_seven_variant_regions": 113,
+  "extension_pair_counts_per_region": {
+    "7": 113,
+    "3": 1
+  },
+  "extension_sizes": {
+    "extension_65728": 70,
+    "tail": 15,
+    "extension_1mib": 29
+  },
+  "runtime_sources_match_frozen_snapshots": true,
+  "resumed_trial_prefixes_preserved": true,
+  "selection_and_configs_preserved": true,
+  "worker_wall_seconds_matches_rows": true,
+  "trials_sha256": "9941628f157221df47939e7e46b87a16bd2605902e11ecced2ae32838d849e62",
+  "selection_sha256": "aa167a016b2a95ed40b15c03a37c328c4b700341270c9c312a2fc347e45a0eca"
+}

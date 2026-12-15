@@ -1,0 +1,24 @@
+{
+  "recorded_utc": "2026-12-14T18:41:30.719753+00:00",
+  "session_id": 25495,
+  "exit_code": 143,
+  "cause": "Unexplained command-session termination; no graceful segment-end record.",
+  "metadata_status": "running",
+  "last_progress": {
+    "phase": "core_validation",
+    "active_elapsed_seconds": 1483.6571740750005,
+    "segment_elapsed_seconds": 578.884777919,
+    "successful_trials": 1391,
+    "failed_trials": 0,
+    "unique_successful_pairs": 1391,
+    "fresh_decoder_checks": 1391,
+    "worker_wall_seconds": 1453.774440309986,
+    "measured_encode_seconds": 676.747270994,
+    "measured_decode_seconds": 289.704910494,
+    "selected_variant": "legacy_selected"
+  },
+  "journal_bytes": 4414933,
+  "journal_sha256": "aee8c3ad90adfada4231e90cc8408c9c9e0df52e167cf945db9083460609c50e",
+  "complete_journal_records": 1391,
+  "active_time_note": "Reported active elapsed resumes from the last committed checkpoint; uncommitted work after it is excluded."
+}
