@@ -1,0 +1,3732 @@
+ Department of Electrical Engineering Science, University of Essex
+%C Colchester, Essex, UK
+%K *
+
+%A Corbett, C.
+%D 1983
+%T Figure processing within nroff
+%J Presented at EUUG Meeting
+%C Dublin, Ireland
+%O September
+%K *
+
+%A Cormack, G.V.
+%A Horspool, R.N.
+%D 1984
+%T Algorithms for adaptive Huffman codes
+%J Information Processing Letters
+%V 18
+%N 3
+%P 159-166
+%O March
+%K *
+
+%A Cormack, G.V.
+%A Horspool, R.N.
+%D 1985
+%T Data compression using dynamic Markov modelling
+%R Research Report
+%I Computer Science Department, University of Waterloo
+%O April; submitted to Comm ACM
+%K *
+
+%A Costigan, D.M.
+%D 1978
+%T Electronic delivery of documents and graphics
+%I Van Nostrand Reinhold
+%C New York, NY
+
+%A Coulon, D.
+%A Kayser, D.
+%D 1979
+%T Construction of natural language sentence acceptors by a supervised-learning technique
+%J IEEE Trans Pattern Analysis and Machine Intelligence
+%V PAMI-1
+%N 1
+%P 94-99
+%O January
+%K *
+
+%A Cove, J.F.
+%A Walsh, B.C.
+%D 1988
+%T A taxonomy of browsing
+%R Working Paper 85/2
+%I Computer Science Department, University of Liverpool
+%O April
+%K *
+
+%A Cox, B.J.
+%D 1986
+%T Object oriented programming
+%I Addison-Wesley
+%C Reading, MA
+
+%A Crochiere, R.E.
+%A Rabiner, L.R.
+%D 1975
+%T Optimum FIR digital filter implementations for decimation, interpolation, and narrow-band filtering
+%J IEEE Trans Acoustics, Speech and Signal Processing
+%V ASSP-23
+%N 5
+%P 444-456
+%O October
+%K *
+
+%A Crochiere, R.E.
+%A Rabiner, L.R.
+%D 1976
+%T Further considerations in the design of decimators and interpolators
+%J IEEE Trans Acoustics, Speech and Signal Processing
+%V ASSP-24
+%N 4
+%P 296-311
+%O August
+%K *
+
+%A Croft, W.B.
+%A Lefkowitz, L.S.
+%D 1984
+%T Task support in an office system
+%J ACM Trans Office Information Systems
+%V 2
+%N 3
+%P 197-212
+%O July
+%K *
+
+%A Croft, W.B.
+%D 1984
+%T The role of context and adaptation in user interfaces
+%J IJMMS
+%V 21
+%N 4
+%P 283-292
+%O October
+
+%A Csuri, C.
+%D 1974
+%T Computer graphics and art
+%J Proc IEEE
+%O April
+
+%A Cuff, R.N.
+%D 1982
+%T Database query using menus and natural language fragments
+%R PhD Thesis
+%I Man-Machine Systems Laboratory, Department of Electrical Engineering Science, University of Essex
+%C Colchester, Essex, UK
+
+%A Cuff, R.N.
+%D 1984
+%T HERCULES: database query using natural language fragments
+%J Proc 3rd British National Conference on Database Systems
+%C Leeds
+%O July
+%K *
+
+%A Cullingford, R.E.
+%D 1978
+%T Script application: computer understanding of newspaper stories
+%R PhD Thesis, Research Report 116
+%I Yale University
+
+%A Cullingford, R.E.
+%A Krueger, M.W.
+%A Selfridge, M.
+%A Bienkowski, M.A.
+%D 1982
+%T Automated explanations as a component of a computer-aided design system
+%J IEEE Trans Systems, Man and Cybernetics
+%V SMC-12
+%N 2
+%P 168-181
+%O March/April
+%K *
+
+%A Cullingford, R.E.
+%A Pazzani, M.J.
+%D 1984
+%T Word-meaning selection in multiprocess language understanding programs
+%J IEEE Trans Pattern Analysis and Machine Intelligence
+%V PAMI-6
+%N 4
+%P 493-509
+%O July
+%K *
+
+%A Curry, G.
+%A Baer, L.
+%A Lipkie, D.
+%A Lee, B.
+%D 1982
+%T Traits: an approach to multiple-inheritance subclassing
+%J ACM Conference on Office Information Systems
+%P 1-9
+%O June
+%K *
+
+%A Damper, R.I.
+%A MacDonald, S.L.
+%D 1984
+%T Template adaptation in speech recognition
+%J Proc Institute of Acoustics
+%V 6
+%N 4
+%P 293-299
+%K *
+
+%A Damper, R.I.
+%A MacDonald, S.L.
+%D 1984
+%T Statistical clustering procedures applied to low-cost speech recognition
+%J J Biomed Engineering
+%V 6
+%P 265-271
+%O October
+%K *
+
+%A Darragh, J.J.
+%A Witten, I.H.
+%A Cleary, J.G.
+%D 1983
+%T Adaptive text compression to enhance a modem
+%R Research Report 83/132/21
+%I Computer Science Department, University of Calgary
+%K KReport
+
+%A Davis, R.
+%D 1979
+%T Interactive transfer of expertise: acquisition of new inference rules
+%J Artificial Intelligence
+%V 12
+%N 2
+%P 121-157
+%K *
+
+%A Davis, R.
+%A Lenat, D.B.
+%D 1982
+%T Knowledge-based systems in artificial intelligence
+%I McGraw Hill
+%C New York, NY
+
+%A Day, J.D.
+%A Zimmermann, H.
+%D 1983
+%T The OSI reference model
+%J Proc IEEE
+%V 71
+%N 12
+%P 1334-1340
+%O December
+
+%A Defude, B.
+%D 1984
+%T Knowledge based systems versus thesaurus: an architecture problem about expert systems design
+%J Proc 3rd Joint BCS and ACM Symposium (King's College, Cambridge)
+%I Cambridge University Press
+%P 267-280
+%O July
+%K *
+
+%A de\|Beaugrande, R.
+%D 1980
+%T Text, discourse and process: towards a multidisciplinary science of texts
+%I Ablex Publishing Corporation
+%C Norwood, NJ
+
+%A de\|Jong, G.
+%D 1979
+%T Prediction and substantiation: two processes that comprise understanding
+%J Proc International Joint Conference on Artificial Intelligence
+%C Tokyo, Japan
+%P 217-222
+%O August
+
+%A de\|Jong, G.
+%D 1981
+%T Generalizations based on explanations
+%J Proc IJCAI 81
+%P 67-69
+%K *
+
+%A de\|Jong, S.P.
+%D 1980
+%T The system for business automation (SBA): a unified application development system
+%B Information Processing 80
+%E S.H.Lavington
+%P 469-474
+%I North Holland
+%K *
+
+%A de\|Leon, L.
+%A Harris, W.G.
+%A Evens, M.
+%D 1983
+%T Is there really trouble with Unix?
+%J Proc ACM CHI 83 Human Factors in Computing Systems
+%P 125-129
+%C Boston, MA
+%O December 12-15
+
+%A Dietterich, T.G.
+%A Michalski, R.S.
+%D 1983
+%T A comparative review of selected methods for learning from examples
+%B Machine learning
+%E R.S. Michalski, J.G. Carbonell, and T.M. Mitchell
+%I Tioga
+%P 41-81
+
+%A Denning, P.J.
+%D 1982
+%T Computer-based predictive writing
+%J Comm ACM
+%V 25
+%N 5
+%P 315-316
+%O May
+%K *
+
+%A Denning, P.J.
+%D 1984
+%T Educational ruminations
+%J Comm ACM
+%V 27
+%N 10
+%P 979-983
+%O October
+
+%A Denning, P.J.
+%D 1985
+%T The science of computing: what is Computer Science?
+%J American Scientist
+%V 73
+%O January/February
+%K *
+
+%A Dewdney, A.K.
+%D 1984
+%T Computer recreations
+%J Scientific American
+%V 250
+%N 5
+%P 14-22
+%O May
+
+%A Downs, T.
+%A Cook, A.S.
+%A Rogers, G.
+%D 1984
+%T A partitioning approach to yield estimation for large circuits and systems
+%J IEEE Trans Circuits and Systems
+%V CAS-31
+%N 5
+%P 472-485
+%O May
+%K *
+
+%A Downs, T.
+%D 1985
+%T An approach to the modeling of software testing with some applications
+%J IEEE Trans Software Engineering
+%V SE-11
+%N 4
+%P 375-386
+%O April
+%K *
+
+%A Drummond, M.
+%D 1983
+%T A proposal to study the cost-effectiveness of planning, acting, and sensing
+%R DAI Working paper
+%I Department of Artificial Intelligence, University of Edinburgh
+%K *
+
+%A Dubes, R.
+%A Jain, A.K.
+%D 1979
+%T Validity studies in clustering methodologies
+%J Pattern Recognition
+%V 11
+%P 225-254
+%K *
+
+%A Duda, R.
+%A Gaschnig, J.
+%A Hart, P.
+%D 1979
+%T Model design in the Prospector consultant system for mineral exploration
+%E D. Michie
+%B Expert systems in the microelectronic age
+%I Edinburgh University Press
+%K *
+
+%A Dumais, S.
+%A Landauer, T.
+%D 1982
+%T Psychological investigations of natural terminology for command and query languages
+%B Directions in human/computer interactions
+%E Badre and Shneiderman
+%I Ablex Publishing Corporation
+%C Norwood, NJ
+%P 95-110
+
+%A Dumais, S.
+%A Landauer, T.
+%D 1983
+%T Using examples to describe categories
+%J Proc ACM CHI 83 Human Factors in Computing Systems
+%P 112-115
+%C Boston, MA
+%O December 12-15
+%K *
+
+%A Dunham, M.O.
+%A Gray, R.M.
+%D 1985
+%T An algorithm for the design of labeled-transition finite-state vector quantization
+%J IEEE Trans Communications
+%V COM-33
+%N 1
+%P 83-89
+%O January
+%K *
+
+%A Dyer, M.G.
+%D 1983
+%T In-depth understanding
+%I MIT Press
+%C Cambridge, MA
+
+%A Dynkin, E.B.
+%D 1965
+%T Controlled random sequences
+%J Theoretical Probability and its Applications
+%V X
+%N 1
+%K *
+
+%A Eason, K.D.
+%A Damodaran, L
+%D 1979
+%T Design procedures for user involvement and user support
+%J Infotech - Man Computer Communications
+%C London, England
+
+%A Edelsbrunner, H.
+%A Maurer, H.A.
+%D 1985
+%T Finding extreme points in three dimensions and solving the post-office problem in the plane
+%J Information Processing Letters
+%V 21
+%P 39-47
+%O 10 July
+%K *
+
+%A Efron, B.
+%A Thisted, R.
+%D 1976
+%T Estimating the number of unseen species: how many words did Shakespeare know?
+%J Biometrika
+%V 63
+%N 3
+%P 435-447
+%K *
+
+%A Eisenstadt, E.
+%A Hasemar, T.
+%D 1985
+%T An improved user interface for Prolog
+%E B.Shackel
+%B Human-Computer Interaction: Proceedings INTERACT 84
+%I North Holland
+%P 109-113
+%K *
+
+%A Ekeberg, O.
+%D 1986
+%T Robust dictionary lookup using associative methods
+%R Research Report
+%I Computer Vision and Associative Pattern Processing Laboratory, Department of Computing Science, Royal Institute of Technology
+%C Stockholm, Sweden
+%K *
+
+%A Elias, P.
+%D 1955
+%T Predictive coding: Part I and Part II
+%J IRE Trans Information Theory
+%V IT-1
+%N 1
+%P 16-33
+%K *
+
+%A Elias, P.
+%D 1970
+%T Bounds on performance of optimum quantizers
+%J IEEE Trans Information Theory
+%V IT-16
+%N 2
+%P 172-184
+%O March
+%K *
+
+%A Elias, P.
+%D 1975
+%T Universal codeword sets and representations of the integers
+%J IEEE Trans Information Theory
+%V IT-21
+%N 2
+%P 194-203
+%O March
+%K *
+
+%A Elliott, S.J.
+%A Nelson, P.A.
+%D 1985
+%T An algorithm for multichannel LMS adaptive filtering
+%R Research Report
+%I Institute of Sound and Vibration Research, University of Southampton
+%C Southampton, England
+%K *
+
+%A Ellis, C.A.
+%A Nutt, G.J.
+%D 1979
+%T On the equivalence of office models
+%R Research Report SSL-79-8
+%I Xerox PARC
+%O December
+%K *
+
+%A Ellis, C.A.
+%T Formal and informal models of office activity
+%R Research Report
+%I Xerox PARC
+%K *
+
+%A Ellis, C.A.
+%A Bernal, M.
+%D 1982
+%T Officetalk-D: an experimental office information system
+%J Proc ACM Conference 
+%P 131-140
+%K *
+
+%A Embley, D.W.
+%A Nagy, G.
+%D 1981
+%T Behavioral aspects of text editors
+%J Computing Surveys
+%V 13
+%N 1
+%P 33-70
+%O March
+%K *
+
+%A Engel F.L.
+%A Andriessen J.J.
+%A Schmitz, H.J.R.
+%D 1983
+%T What, where and whence: means for improving electronic data access
+%J IJMMS
+%V 18
+%P 145-160
+
+%A Englebart, D.C.
+%A English, W.K.
+%D 1968
+%T A research center for augmenting human intellect
+%J Proc Fall Joint Computer Conference
+%V 33
+%P 395-410
+%I AFIPS Press
+%C Arlington, VA
+
+%A Ernvall, J.
+%A Nevalainen, O.
+%D 1984
+%T Estimating the length of minimal spanning trees in compression of files
+%J BIT
+%V 24
+%P 19-32
+%K *
+
+%A Even, S.
+%A Rodeh, M.
+%D 1978
+%T Economical encodings of commas between strings
+%J Comm ACM
+%V 21
+%P 315-317
+%O April
+%K *
+
+%A Even, S.
+%A Pratt, V.
+%A Rodeh, M.
+%D 1981
+%T Linear algorithm for data compression via string matching
+%J J ACM
+%V 28
+%N 1
+%P 16-24
+%O January
+
+%A Everitt, B.
+%D 1974
+%T Cluster analysis
+%I Heineman
+%C London, England
+
+%A Fano, R.M.
+%D 1949
+%T The transmission of information
+%R Technical Report 65
+%I Research Laboratory of Electronics, MIT
+%C Cambridge, MA
+
+%A Feigenbaum, E.A.
+%A McCorduck, P.
+%D 1983
+%T The fifth generation
+%I Addison-Wesley
+%C Reading, MA
+
+%A Ferrans, J.C.
+%D 1982
+%T SEDL \(em a language for specifying integrity constraints on office forms
+%J SIGOA Newsletter (Proc SIGOA Conference on Office Information Systems)
+%V 3
+%N 3/4
+%P 123-130
+%C Philadelphia, PA
+%O June 21-23
+%K *
+
+%A Fikes, R.
+%A Kehler, T.
+%D 1985
+%T The role of frame-based representation in reasoning
+%J Comm ACM
+%V 28
+%N 9
+%P 904-920
+%O September
+%K *
+
+%A Filipski, A.
+%A Hanko, J.
+%D 1986
+%T Making UNIX secure
+%J Byte
+%P 113-128
+%O April
+
+%A Fillmore, C.J.
+%D 1968
+%T The case for case
+%E E.Bach and R.T.Harms
+%B Universals in linguistic theory
+%P 1-88
+%I Holt, Reinhart and Winston
+%C Chicago, IL
+%K *
+
+%A Finkel, R.A.
+%A Bentley, J.L.
+%D 1974
+%T Quad trees -- a data structure for retrieval on composite keys
+%J Acta Informatica
+%V 4
+%N 1
+%P 1-9
+
+%A Fischer, G.
+%A Lemke, A.
+%A Schwab, T.
+%D 1985
+%T Knowledge-based help systems
+%J Proc Human Factors in Computer Systems
+%C San Francisco, CA
+%P 161-167
+%O April
+%K *
+
+%A Fitter, M.
+%D 1979
+%T Toward more natural interactive systems
+%J IJMMS
+%V 11
+%P 339-350
+
+%A Fogel, L.J.
+%A Owens, A.J.
+%A Walsh, M.J.
+%D 1966
+%T Artificial intelligence through simulated evolution
+%I Wiley
+
+%A Foley, J.D.
+%A Wallace, V.L.
+%A Chan, P.
+%D 1984
+%T The human factors of computer graphics interaction techniques
+%J IEEE Computer Graphics and Applications
+%V 4
+%N 11
+%P 13-48
+%O November
+%K *
+
+%A Foster, J.
+%A Gray, R.M.
+%A Dunham, M.O.
+%D 1985
+%T Finite-state vector quantization for waveform coding
+%J IEEE Trans Information Theory
+%V IT-31
+%O May
+
+%A Freij, G.J.
+%A Cheetham, B.M.G.
+%D 1985
+%T Improved sequential linear prediction by selective time-domain coefficient extraction
+%R Report
+%K *
+
+%A Friedman, J.H.
+%A Baskett, F.
+%A Shustek, L.J.
+%D 1975
+%T An algorithm for finding nearest neighbors
+%J IEEE Trans Computers
+%V C-24
+%P 1000-1006
+%O October
+%K *
+
+%A Friedman, J.H.
+%A Bentley, J.L.
+%A Finkel, R.A.
+%D 1977
+%T An algorithm for finding best matches in logarithmic expected time
+%J ACM Trans Mathematical Software
+%V 3
+%N 3
+%P 209-226
+%O September
+%K *
+
+%A Fukunaga, K.
+%A Narendra, P.M.
+%D 1975
+%T A branch and bound algorithm for computing \fIk\fP-nearest neighbors
+%J IEEE Trans Computers
+%V C-24
+%P 750-753
+%O July
+%K *
+
+%A Fulton, M.A.
+%T A social cognition research model for studying human-computer communication
+%R Research Report
+%I Oklahoma State University Business College
+%C Stillwater, OK
+%K *
+
+%A Gaines, B.R.
+%D 1976
+%T On a danger in the assumption of causality
+%J IEEE Trans Systems, Man and Cybernetics
+%V SMC-6
+%P 56-59
+
+%A Gaines, B.R.
+%D 1981
+%T Autopoiesis: some questions
+%E M.Zeleny
+%B Autopoiesis:  a theory of living organization
+%I North Holland
+%C New York, NY
+%P 145-154
+
+%A Gaines, B.R.
+%D 1981
+%T The technology of interaction -- dialog programming rules
+%J IJMMS
+%V 14
+%N 1
+%P 133-150
+%O January
+
+%A Gaines, B.R.
+%D 1983
+%T From word processing to image processing in office systems
+%J Proc International Electrical, Electronics Conference
+%V 2
+%P 622-625
+%C Toronto, ON
+%O September 26-28
+%K *
+
+%A Gaines, B.R.
+%D 1984
+%T Fundamentals of decision: probabilistic, possibilistic and other forms of uncertainty in decision analysis
+%J Studies in the Management Sciences
+%V 20
+%P 47-65
+
+%A Gaines, B.R.
+%D 1985
+%T Expert systems and simulation in planning flexible manufacturing systems
+%J Proc Workshop on Coupling Symbolic and Numerical Computing in Expert Systems
+%I Boeing Computer Services AI Center
+%C Bellevue, WA
+%O August 27-29
+
+%A Gaines, B.R.
+%D 1985
+%T The design of expert systems for planning flexible manufacturing
+%R Research Report
+%I Computer Science Department, University of Calgary
+
+%A Gaines, B.R.
+%A Shaw, M.L.G
+%D 1986
+%T Foundations of dialog engineering: the development of human-computer interaction Part II
+%J IJMMS
+%V 24
+%N 2
+%P 101-123
+%O February
+
+%A Gaines, B.R.
+%D 1986
+%T An overview of knowledge acquisition and transfer
+%J Proc AAAI Workshop on Knowledge Acquisition for Knowledge-based Systems
+%C Banff, AL
+%O November
+
+%A Galitz, W.O.
+%D 1980
+%T Human factors in office automation
+%I Life Office Management Association
+%C Atlanta, GA 
+
+%A Gardner, M.
+%T In which `monster' curves force redefinition of the word `curve'
+%J Scientific American
+%P 124-133
+%K*
+
+%A Gargantini, I.
+%A Atkinson, H.H.
+%D 1984
+%T Linear quadtrees: a blocking technique for contour filling
+%J Pattern Recognition
+%V 17
+%N 3
+%P 285-293
+%K *
+
+%A Gargantini, I.A.
+%D 1983
+%T Recent results on linear quadtrees and related techniques
+%R Report 111
+%I Computer Science Department, University of Western Ontario
+%C London, ON
+%O December (to appear in \fIPattern recognition\fP)
+%K *
+
+%A Garudadri, H.
+%A Beddoes, M.P.
+%A Gilbert, J.H.V.
+%A Benguerel, A.P.
+%T Identification of invariant acoustic cues in stop consonants using the Wigner distribution
+%J 
+%K *
+
+%A Garvey, T.D.
+%A Lowrance, J.D.
+%A Fischler, M.A.
+%D 1981
+%T An inference technique for integrating knowledge from disparate sources
+%J Proc 7th International Joint Conference on Artificial Intelligence
+%P 319-325
+%C Vancouver, BC
+%O August
+%K *
+
+%A Gehani, N.H.
+%D 1983
+%T An electronic form system -- an experience in prototyping
+%J Software -- Practice and Experience
+%V 13
+%P 479-486
+%K *
+
+%A Gehani, N.H.
+%D 1983
+%T High level form definition in office information systems
+%J Computer J
+%V 26
+%N 1
+%P 52-59
+%K *
+
+%A Geller, V.J.
+%A Lesk, M.E.
+%D 1981
+%T How users search: a comparison of menu and attribute retrieval systems on a library catalog
+%R Internal Report
+%I Bell Laboratories
+%K *
+
+%A Genesereth, M.R.
+%A Ginsberg, M.L.
+%D 1985
+%T Logic programming
+%J Comm ACM
+%V 28
+%N 9
+%P 933-941
+%O September
+%K *
+
+%A Genesereth, M.R.
+%A Ginsberg, M.L.
+%A Rosenschein, J.S.
+%D 1985
+%T Solving the prisoner's dilemma
+%R Research Report STAN-CS-84-1032
+%I Computer Science Department, Stanford University
+%C Stanford, CA
+%K *
+
+%A Giles, R.
+%D 1976
+%T Lucasiewicz logic and fuzzy set theory
+%J IJMMS
+%V 8
+%P 313-327
+
+%A Ginsberg, M.L.
+%D 1985
+%T Does probability have a place in non-monotonic reasoning?
+%J Proc IJCAI
+%P 107-110
+%K *
+
+%A Georgeff, M.
+%A Lansky, A.L.
+%A Bessiere, P.
+%D 1985
+%T A procedural logic
+%J Proc International Joint Conference on Artificial Intelligence
+%C Los Angeles, CA
+%O August
+%K *
+
+%A Gersham, A.V.
+%D 1982
+%T A framework for conceptual analyzers
+%E W.G. Lenhert and M.H. Ringle
+%B Strategies for natural language processing
+%I Lawrence Erlbaum Associates
+%P 177-202
+
+%A Gersho, A.
+%D 1979
+%T Asymptotically optimal block quantization
+%J IEEE Trans Information Theory
+%V IT-25
+%N 4
+%P 373-380
+%O July
+%K *
+
+%A Gevarter, W.B.
+%D 1983
+%T An overview of computer-based natural language processing
+%R NASA Technical Memorandum 85635
+%C Washington, DC
+
+%A Gevarter, W.B.
+%D 1983
+%T Expert systems: limited but powerful
+%J IEEE Spectrum
+%P 39-45
+%O August
+
+%A Gibbon, D.
+%A Richter, H.\0(Editors)
+%D 1984
+%T Intonation, Accent and Rhythm
+%I de Gruyter
+%C Berlin
+
+%A Gibbs, R.W.
+%A Tenney, Y.J.
+%D 1980
+%T The concept of scripts in understanding stories
+%J J Psycholinguistic Research
+%V 9
+%N 3
+%P 275-284
+%K *
+
+%A Gibson, B.
+%A Wittig, R.
+%D 1983
+%T The Develnet LAN: architecture and experience
+%J Proc International Electrical, Electronics Conference
+%V 1
+%P 26-29
+%C Toronto, ON
+%O September 26-28
+%K *
+
+%A Girill, T.R.
+%A Luk, C.H.
+%D 1983
+%T DOCUMENT: an interactive, online solution to four documentation problems
+%J Comm ACM
+%V 26
+%N 5
+%P 328-337
+%O May
+
+%A Glinert, E.P.
+%A Tanimoto, S.L.
+%D 1984
+%T Pict: an interactive graphical programming environment
+%J IEEE Computer
+%V 17
+%N 11
+%P 7-25
+%O November
+%K *
+
+%A Glinert, E.P.
+%A Ladner, R.E.
+%D 1984
+%T A large font virtual terminal interface
+%J Comm ACM
+%V 27
+%N 7
+%P 567-572
+%O June
+%K *
+
+%A Godfrey, D.
+%A Chang, E.\0(Editors)
+%D 1981
+%T The Telidon book
+%I Press Porcepic
+%C Toronto, ON
+
+%A Goldshlager, L.M.
+%D 1980
+%T Short algorithms for space-filling curves
+%J Software -- Practice and Experience
+%V 11
+%P 99-100
+%O September
+%K *
+
+%A Good, D.I.
+%D 1982
+%T The proof of a distributed system in Gypsy
+%R Technical Report 30
+%I Institute for Computing Science, University of Texas at Austin
+%C Austin, TX
+%O September
+%K *
+
+%A Gordon, J.
+%A Shortliffe, E.H.
+%D 1984
+%T The Dempster-Shafer theory of evidence
+%B Rule-based expert systems
+%E B.G.Buchanan and E.H.Shortliffe
+%I Addison-Wesley
+%C Reading, MA
+%P 272-292
+
+%A Gordon, J.
+%A Shortliffe, E.H.
+%D 1985
+%T A method for managing evidential reasoning in a hierarchical hypothesis space
+%J Artificial Intelligence
+%V 26
+%P 323-357
+
+%A Gosling, J.A.
+%D 1981
+%T A redisplay algorithm
+%J SIGOA Newsletter (Proc ACM Symposium on Text manipulation)
+%C Portland, OR
+%V 2
+%N 1/2
+%P 123-129
+%O Spring/Summer
+
+%A Gosling, J.A.
+%A Rosenthal, D.S.H.
+%D 1983
+%T A network window-manager
+%R Report
+%I Information Technology Center, Carnegie-Mellon University
+%C Pittsburgh, PA
+%K *
+
+%A Grampp, F.T.
+%A Morris, R.H.
+%D 1984
+%T UNIX operating system security
+%J Bell System Technical J
+%V 62
+%N 8, part 2
+%P 1649-1672
+%O October
+
+%A Grasser, A.C.
+%D 1981
+%T Prose comprehension beyond the word
+%I Springer-Verlag
+%C New York, NY
+
+%A Gray, R.M.
+%A Kieffer, J.C.
+%A Linde, Y.
+%D 1980
+%T Locally optimal block quantizer design
+%J Information and Control
+%V 45
+%P 178-198
+%K *
+
+%A Gray, R.M.
+%D 1984
+%T Hardware realization of waveform vector quantizers
+%J IEEE Trans
+%V SAC-2
+%N 2
+
+%A Green, M.
+%D 1982
+%T Towards a user interface prototyping system
+%J Proc Graphics Interface 82
+%P 37-45
+%K *
+
+%A Greenberg, S.
+%D 1984
+%T User modeling in interactive computer systems
+%R MSc Thesis
+%I Computer Science Department, University of Calgary
+
+%A Greenberg, S.
+%A Witten, I.H.
+%D 1984
+%T Comparison of menu displays for ordered lists
+%J Proc Canadian Information Processing Society Conference
+%C Calgary, AL
+%P 464-469
+%O May
+%K KConference
+
+%A Greenberg, S.
+%A Witten, I.H.
+%D 1985
+%T Adaptive personalized interfaces -- a question of viability
+%J Behaviour and Information Technology
+%V 4
+%N 1
+%P 31-45
+%O January-March
+%K KJournal
+
+%A Greenberg, S.
+%A Witten, I.H.
+%D 1985
+%T Interactive end-user creation of workbench hierarchies within a window system
+%J Proc Canadian Information Processing Society Conference
+%C Montreal, QUE
+%P 408-416
+%O May
+%K KConference
+
+%A Greenberg, S.
+%A Peterson, M.
+%A Witten, I.H.
+%D 1986
+%T Issues and experiences in the design of a window management system
+%J Proc Canadian Information Processing Society Conference
+%C Edmonton, AL
+%P 33-44
+%K KConference
+
+%A Grice, H.P.
+%D 1957
+%T Meaning
+%J Philosophical Review
+%V LXVI
+%N 3
+%P 377-388
+%K *
+
+%A Grice, H.P.
+%D 1969
+%T Utterer's meaning and intentions
+%J Philosophical Review
+%V LXXVIII
+%N 2
+%P 147-177
+%K *
+
+%A Grossner, C.P.
+%A Radhakrishnan, T.
+%A Pospiech, A.
+%D 1983
+%T An integrated workstation for the visually handicapped
+%J IEEE Micro
+%P 8-16
+%O June
+%K *
+
+%A Gullichsen, E.
+%A Chang, E.
+%D 1985
+%T Generative design in architecture using an expert system
+%R Research Report
+%I Computer Science Department, University of Victoria
+%O February
+%K *
+
+%A Hagelbarger, D.W.
+%A Thompson, R.A.
+%D 1983
+%T Experiments in teleterminal design
+%J IEEE Spectrum
+%P 40-45
+%O October
+%K *
+
+%A Halbert, D.C.
+%D 1984
+%T Programming by example
+%R Technical Report
+%I Xerox PARC, (Office Products Division)
+%C Palo Alto, CA
+%O December
+
+%A Hammond, P.
+%A Sergot, M.
+%D 1983
+%T A Prolog shell for logic based expert systems
+%J Proc Expert Systems 83
+%I Churchill College
+%C Cambridge, England
+%P 95-104
+%O December
+%K *
+
+%A Hammond, P.
+%D 1984
+%T Representation of DHSS regulations as a logic program
+%J Proc Expert Systems 83
+%I Churchill College
+%C Cambridge, England
+%P 225-235
+%O December
+%K *
+
+%A Hanson, S.J.
+%A Kraut, R.E.
+%A Farber, J.M.
+%D 1984
+%T Interface design and multivariate analysis of UNIX command use
+%J ACM Trans Office Information Systems
+%V 2
+%N 1
+%O March
+
+%A Harrison, A.F.
+%A Bramson, R.M.
+%T The art of thinking
+%I Berkley Books
+%C New York, NY
+%K *
+
+%A Harth, E.
+%D 1982
+%T Windows on the mind
+%I Harvester Press
+%C Brighton, Sussex
+
+%A Hartigan, J.A.
+%D 1975
+%T Clustering algorithms
+%I Wiley
+
+%A Hartley, J.
+%D 1978
+%T Designing instructional text
+%I Kogan Page
+%C London, England
+
+%A Hartley, J.
+%D 1982
+%T Designing instructional text
+%E D.H. Jonassen
+%B The technology of text
+%I Educational Technology Publications
+%C Englewood Cliffs, NJ
+
+%A Hasling, D.W.
+%A Clancey, W.J.
+%A Rennels, G.
+%D 1984
+%T Strategic explanations for a diagnostic consultation system
+%J IJMMS
+%V 20
+%P 3-19
+%K *
+
+%A Haugeland, J.
+%D 1979
+%T Understanding natural language
+%V LXXVI
+%N 11
+%P 619-632
+%O November
+%K *
+
+%A Hayes, P.
+%T The naive physics manifesto
+%K *
+
+%A Hayes, P.J.
+%A Ball, E.
+%A Reddy, R.
+%D 1983
+%T Breaking the man-machine communication barrier
+%J IEEE Computer
+%P 19-30
+%O March
+%K *
+
+%A Hayes, P.J.
+%D 1984
+%T Executable interface definitions using form-based interface abstractions
+%R Report CMS-CS-84-110
+%I Computer Science Department, Carnegie-Mellon University
+%K *
+
+%A Hayes, P.J.
+%A Szekely, P.A.
+%A Lerner, R.A.
+%D 1985
+%T Design alternatives for user interface management systems based on experience with Cousin
+%J Proc Human Factors in Computer Systems
+%C San Francisco, CA
+%P 169-175
+%O April
+%K *
+
+%A Hayes, P.J.
+%A Lerner, R.A.
+%A Szekely, P.A.
+%T The COUSIN user interface project
+%K *
+
+%A Hayes-Roth, F.
+%D 1985
+%T Rule-based systems
+%J Comm ACM
+%V 28
+%N 9
+%P 921-932
+%O September
+%K *
+
+%A Hays, D.G.
+%D 1964
+%T Dependency theory -- a formalism and some observations
+%J Language
+%V 40
+%P 511-25
+
+%A Heath, F.G.
+%A Foulk, P.W.
+%A Li, D.Y.
+%D 1984
+%T Analysis and restructuring of concurrent systems using Prolog
+%J Proc IEEE Part E
+%V 131
+%N 5
+%P 169-176
+%O September
+%K *
+
+%A Heckbert, P.
+%D 1982
+%T Color image quantization for frame buffer display
+%J Proc SIGGRAPH 82
+%C Boston, MA
+%P 297-307
+%O July
+%K *
+
+%A Held, G.
+%D 1984
+%T Data compression: techniques and applications
+%I Wiley
+%C New York, NY
+
+%A Hendrix, G.G
+%A Sacerdoti, E.D.
+%A Sagalowicz, D.
+%A Slocum, J.
+%D 1978
+%T Developing a natural language interface to complex data
+%J ACM Trans Database Systems
+%V 3
+%N 2
+%O June
+
+%A Hester, J.H.
+%A Hirschberg, D.S.
+%D 1985
+%T Self-organizing linear search
+%J Computing Surveys
+%V 17
+%N 3
+%P 295-311
+%O September
+
+%A Hewitt, C.
+%D 1977
+%T Viewing control structures as patterns of passing messages
+%J Artificial Intelligence
+%V 8
+%P 323-364
+
+%A Hewitt, C.
+%A de\|Jong, P.S.
+%D 1982
+%T Open systems
+%R AI Memo 691
+%I MIT Artificial Intelligence Laboratory
+%O December
+%K *
+
+%A Hewitt, C.
+%A de\|Jong, P.S.
+%D 1983
+%T Analyzing the roles of descriptions and actions in open systems
+%R AI Memo 727
+%I MIT Artificial Intelligence Laboratory
+%O April
+%K *
+
+%A Hewitt, C.
+%A de\|Jong, P.S.
+%D 1983
+%T Message passing semantics as a foundation for reasoning in open systems
+%R Research Report
+%I MIT Artificial Intelligence Laboratory
+%O May
+%K *
+
+%A Hibbard, P.
+%D 1983
+%T User manual for MINT -- the SPICE document preparation system
+%R Technical Report
+%I Computer Science Department, Carnegie-Mellon University
+%C Pittsburgh, PA
+
+%A Hilbert, D.
+%D 1891
+%T Ueber die stetige Abbildung einer Linie auf ein Flachenstuck
+%J Math Annalen
+%V 38
+%P 459-460
+%K *
+
+%A Hill, D.R.
+%A Dohrn, C.
+%A Darragh, J.
+%A Esau, R.
+%A Levinson, D.
+%A Unger, B.
+%A Witten, I.H.
+%D 1984
+%T Using speech output as a medium for human-computer dialogue
+%J Proc Canadian Information Processing Society Conference
+%C Calgary, AL
+%P 470-476
+%O May
+%K KConference
+
+%A Hill, D.R.
+%A Witten, I.H.
+%A Neal, R.
+%A Lomow, G.
+%D 1984
+%T Jecl and Hide: practical questions for the Jade user interface
+%J Proc Canadian Information Processing Society Conference
+%C Calgary, AL
+%P 373-380
+%O May
+%K KConference
+
+%A Hiltz, S.R.
+%A Turoff, M.
+%D 1985
+%T Structuring computer-mediated communication systems to avoid information overload
+%J CACM
+%V 28
+%N 7
+%P 680-689
+%O July
+
+%A Hintikka, K.J.
+%D 1975
+%T The intentions of intentionality
+%I D. Reidel
+%C Dordrecht, Holland
+
+%A Ho, C.S.
+%A Hong, Y.C.
+%A Kuo, T.S.
+%D 1986
+%T A society model for office information systems
+%J ACM Trans Office Information Systems
+%V 4
+%N 2
+%P 104-137
+%O April
+%K *
+
+%A Horspool, R.N.
+%A Cormack, G.V.
+%D 1984
+%T A general-purpose data compression technique with practical computer applications
+%J Proc Canadian Information Processing Society Conference
+%C Calgary, AL
+%P 138-141
+%O May
+%K *
+
+%A Horspool, R.N.
+%A Cormack, G.V.
+%D 1985
+%T Comments on `Data compression using static Huffman code-decode tables'
+%O submitted to CACM, November 1985
+%K *
+
+%A Horspool, R.N.
+%A Cormack, G.V.
+%D 1986
+%T Dynamic Markov modelling -- a prediction technique
+%J Proc International Conference on the System Sciences
+%C Honolulu, HA
+%O January
+%K *
+
+%A Hosticka, B.J.
+%D 1985
+%T Performance comparison of analog and digital circuits
+%J Proc IEEE
+%V 73
+%N 1
+%P 25-29
+%O January
+
+%A Hou, H.S.
+%A Andrews, H.C.
+%D 1978
+%T Cubic splines for image interpolation and digital filtering
+%J IEEE Trans Acoustics, Speech and Signal Processing
+%V ASSP-26
+%N 6
+%P 508-517
+%O December
+%K *
+
+%A Hovy, E.H.
+%T Integrating text planning and production in generation
+%J Proc IJCAI
+%P 848-851
+%K *
+
+%A Hunter, R.
+%A Robinson, A.H.
+%D 1980
+%T International digital facsimile coding standards
+%J Proc IEEE
+%V 68
+%N 7
+%P 854-867
+%O July
+%K *
+
+%A Hutchings, E.
+%D 1983
+%T The autonomous Viking
+%J Science
+%V 219
+%P 803-808
+%O February 18
+
+%A Jackendoff, R.
+%D 1985
+%T Semantics and cognition
+%I MIT Press
+%C Cambridge, MA
+
+%A Jakobsson, M.
+%D 1985
+%T Compression of character strings by an adaptive dictionary
+%J BIT
+%V 25
+%N 4
+%P 593-603
+%K *
+
+%A Jantsch, E.
+%D 1981
+%T Autopoiesis: a central aspect of dissipative self-organization
+%E M.Zeleny
+%B Autopoiesis:  a theory of living organization
+%I North Holland
+%C New York, NY
+%P 65-88
+
+%A Jarvis, J.F.
+%D 1984
+%T Robotics
+%J IEEE Computer
+%P 283-292
+%O October
+%K *
+
+%A Jarvis, R.A.
+%D 1983
+%T Growing polyhedral obstacles for planning collision-free paths
+%J Australian Computer J
+%V 15
+%N 3
+%P 103-111
+%O August
+%K *
+
+%A Jaynes, J.
+%D 1976
+%T The origin of consciousness in the breakdown of the bicameral mind
+%I Houghton Mifflin
+%C Boston, MA
+
+%A Jefferson, D.R.
+%D 1985
+%T Virtual time
+%J ACM Trans Programming Languages and Systems
+%V 7
+%N 3
+%P 404-425
+%O July
+%K *
+
+%A Johnson, W.L.
+%A Soloway, E.
+%A Cutler, B.
+%A Draper, S.W.
+%D 1983
+%T Bug catalogue: I
+%R Research Report
+%I Cognition and Programming Project, Computer Science Department, Yale University
+%O October
+%K *
+
+%A Jones, H.
+%D 1976
+%T Stanley Morison displayed
+%I Frederick Muller
+%C London, England
+
+%A Jones, L.P.
+%A Iyengar, S.S.
+%D 1984
+%T Space and time efficient virtual quadtrees
+%J IEEE Trans Pattern Analysis and Machine Intelligence
+%V PAMI-6
+%N 2
+%P 244-247
+%O March
+%K *
+
+%A Kaczmarek, T.
+%A Mark, W.
+%A Sondheimer, N.
+%D 1983
+%T The Consul/CUE interface: an integrated interactive environment
+%J Proc ACM CHI 83 Human Factors in Computing Systems
+%P 98-102
+%C Boston, MA
+%O December 12-15
+%K *
+
+%A Kaehler, T.
+%A Patterson, D.
+%D 1986
+%T A taste of Smalltalk
+%I W.W. Norton
+%C New York, NY
+
+%A Kang, A.N.C.
+%A Lee, R.C.T.
+%A Chang, C-L.
+%A Chang, S-K.
+%D 1977
+%T Storage reduction through minimal spanning trees and spanning forests
+%J IEEE Trans Computers
+%V C-26
+%N 5
+%P 425-434
+%O May
+%K *
+
+%A Kawaguchi, E.
+%A Endo, T.
+%D 1980
+%T On a method of binary-picture representation and its application to data compression
+%J IEEE Trans Pattern Analysis and Machine Intelligence
+%V PAMI-2
+%N 1
+%P 27-35
+%O January
+%K *
+
+%A Kawaguchi, E.
+%A Endo, T.
+%A Matsunaga, J.I.
+%D 1983
+%T Depth-first picture expression viewed from digital picture processing
+%J IEEE Trans Pattern Analysis and Machine Intelligence
+%V PAMI-5
+%N 4
+%P 373-384
+%O July
+%K *
+
+%A Kelley, J.F.
+%A Chapanis, A.
+%D 1982
+%T How professional persons keep their calendars: implications for computerization
+%J J Occupational Psychology
+%V 55
+%P 241-256
+%K *
+
+%A Kennedy, H.C.\0(Editor)
+%D 1980
+%T Selected works of Guiseppe Peano
+%I Allen and Unwin
+%C Winchester, MA
+
+%A Keye, M.
+%D 1984
+%T Technique for real time pitch period estimation
+%R Submitted to \fIElectronics Letters\fP
+%K *
+
+%A Kidd, A.L.
+%A Cooper, M.B.
+%D 1985
+%T Man-machine interface issues in the construction and use of an expert system
+%J IJMMS
+%V 22
+%P 91-102
+%K *
+
+%A Kigger, J.
+%D 1984
+%T The depth/breadth trade-off in the design of menu-driven user interfaces
+%J IJMMS
+%V 20
+
+%A Klir, G.J.
+%A Parviz, B.
+%D 1985
+%T General reconstruction characteristics of probabilistic and possibilistic systems
+%R Research Report
+%K *
+
+%A Knuth, D.E.
+%A Plass, M.F.
+%D 1981
+%T Breaking paragraphs into lines
+%J Software -- Practice and Experience
+%V 11
+%P 1119-1184
+
+%A Knuth, D.E.
+%D 1983
+%T The WEB system of structured documentation
+%R Report STAN-CS-83-980
+%I Computer Science Department, University of Stanford
+%C Stanford, CA
+
+%A Knuth, D.E.
+%D 1984
+%T Literate programming
+%J Computer J
+%V 27
+%N 2
+%P 97-111
+%K *
+
+%A Kolata, G.
+%D 1986
+%T Shakespeare's new poem: an ode to statistics
+%J Science
+%V 231
+%P 335-336
+%O 24 January
+
+%A Kolodner, J.
+%D 1983
+%T Towards an understanding of the role of experience from novice to expert
+%J IJMMS
+%V 19
+%K *
+
+%A Kolodner, J.L.
+%D 1983
+%T Reconstructive memory: a computer model
+%J Cognitive Science
+%V 7
+%P 281-328
+%K *
+
+%A Kolodner, J.L.
+%D 1983
+%T Maintaining organization in a dynamic long-term memory
+%J Cognitive Science
+%V 7
+%P 243-280
+%K *
+
+%A Konopasek, M.
+%A Jayaraman, S.
+%D 1984
+%T Expert systems for personal computers: the TK!Solver approach
+%J Byte
+%P 137-156
+%O May
+%K *
+
+%A Koontz, H.
+%A O'Donnell, C.
+%D 1972
+%T Principles of management: an analysis of managerial functions
+%I McGraw Hill
+
+%A Korein, J.
+%A Badler, N.
+%D 1983
+%T Temporal anti-aliasing in computer generated animation
+%J Computer Graphics
+%V 17
+%N 3
+%P 377-388
+%O July
+%K *
+
+%A Kornfeld, W.A.
+%A Hewitt, C.E.
+%D 1981
+%T The scientific community metaphor
+%J IEEE Trans Systems, Man and Cybernetics
+%V SMC-11
+%N 1
+%P 24-33
+%O January
+%K *
+
+%A Kowalski, R.
+%D 1983
+%T Logic for expert systems
+%J Proc Expert Systems 83
+%I Churchill College
+%C Cambridge, England
+%P 80-93
+%O December
+%K *
+
+%A Kraut, R.E.
+%A Hanson, S.J.
+%A Farber, J.M.
+%D 1983
+%T Command use and interface design
+%J Proc ACM CHI 83 Human Factors in Computing Systems
+%P 120-123
+%C Boston, MA
+%O December 12-15
+%K *
+
+%A Klir, G.J.
+%D 1985
+%T Architecture of systems problem solving
+%I Plenum Press
+%C New York, NY
+
+%A Kunin, J.S.
+%D 1982
+%T Analysis and specification of office procedures
+%R PhD Thesis
+%I Department of Electrical Engineering and Computer Science, MIT
+%O February
+
+%A Lamb, M.
+%A Buckley, V.
+%D 1984
+%T New techniques for gesture-based dialogue
+%J Proc 1st IFIP Conference on Human-Computer Interaction
+%C London, England
+%O 4-7 September
+%K *
+
+%A Langdon, G.G
+%D 1981
+%T Tutorial on arithmetic coding
+%R Research Report RJ3128
+%I IBM Research Laboratory
+%C San Jose, CA
+%K *
+
+%A Langdon, G.G
+%D 1984
+%T An introduction to arithmetic coding
+%J IBM J Research and Development
+%V 28
+%N 2
+%P 135-149
+%O March
+%K *
+
+%A Langdon, G.G
+%D 1983
+%T A note on the Ziv-Lempel model for compressing individual sequences
+%J IEEE Trans Information Theory
+%V IT-30
+%P 284-287
+%O March
+%K *
+
+%A Langdon, G.G.
+%A Rissanen, J.J.
+%D 1983
+%T A doubly-adaptive file compression algorithm
+%J IEEE Trans Communications
+%V COM-31
+%N 11
+%P 1253-1255
+%O November
+%K *
+
+%A Langdon, G.G.
+%A Rissanen, J.J.
+%D 1982
+%T A simple general binary source code
+%J IEEE Trans Information Theory
+%V IT-28
+%P 800-803
+%O September
+
+%A Langley, P.
+%D 1983
+%T Learning search strategies through discrimination
+%J IJMMS
+%V 18
+%P 513-541
+%K *
+
+%A Lansky, A.L.
+%D 1985
+%T Behavioral planning for multi-agent domains
+%R NSF Proposal
+%I SRI International
+%K *
+
+%A Latremouille, S.
+%A Lee, E.
+%D 1981
+%T The design of videotex tree indexes: the use of descriptors and the enhancement of single index pages
+%J Telidon Behavioural Research
+%V 2
+%I Department of Communications
+%O May
+
+%A Lauer, H.C.
+%A Needham, R.M.
+%D 1977
+%T On the duality of operating system structures
+%J Operating Systems: Theory and Practice
+%K *
+
+%A Lazowska, E.D.
+%A Levy, H.M.
+%A Almes, G.T.
+%A Fischer, M.J.
+%A Fowler, R.J.
+%A Vestal, S.C.
+%D 1981
+%T The architecture of the Eden system
+%J Proc Eighth Symposium on Operating System Principles
+%P 148-159
+%C Pacific Grove, CA
+%O December
+%K *
+
+%A Lebowitz, M.
+%D 1980
+%T Generalization and memory in an integrated understanding system
+%R PhD Thesis
+%I Yale University
+%C New Haven, CT
+
+%A Lebowitz, M.
+%D 1981
+%T The nature of generalization in understanding
+%J Proc IJCAI 81
+%P 348-353
+%K *
+
+%A Lebowitz, M.
+%D 1983
+%T Generalization from natural language text
+%J Cognitive Science
+%V 7
+%P 1-40
+%K *
+
+%A Lee, A.
+%A Lochovsky, F.H.
+%D 1983
+%T Enhancing the usability of an office information system through direct manipulation
+%J Proc ACM CHI 83 Human Factors in Computing Systems
+%P 130-134
+%C Boston, MA
+%O December 12-15
+%K *
+
+%A Lee, D.T.
+%D 1982
+%T On \fIk\fP-nearest neighbor Voroni diagrams in the plane
+%J IEEE Trans Computers
+%V C-31
+%N 6
+%P 478-487
+%O June
+%K *
+
+%A Lee, D.T.
+%A Preparata, F.P.
+%D 1984
+%T Computational geometry -- a survey
+%J IEEE Trans Computers
+%V C-33
+%N 12
+%P 1072-1101
+%O December
+
+%A Lefebvre, V.A.
+%D 1977
+%T The structure of awareness
+%I Sage Publications
+%C Beverly Hills, CA
+%O (english translation by A.Rapoport)
+
+%A Lehar, A.F.
+%A Stevens, R.J.
+%D 1984
+%T High-speed manipulation of the color chromaticity of digital images
+%J IEEE Computer Graphics and Applications
+%P 34-39
+%O February
+%K *
+
+%A Lehnert, W.G.
+%D 1977
+%T A conceptual theory of question answering
+%J Proc International Joint Conference on Artificial Intelligence
+%I MIT
+%C Cambridge, MA
+%P 158-164
+%O August
+
+%A Lehnert, W.G.
+%D 1978
+%T The process of question answering
+%I Lawrence Erlbaum Associates
+%C Hillsdale, NJ
+%K *
+
+%A Lehnert, W.G.
+%A Dyer, M.G.
+%A Johnson, P.N.
+%A Yang, C.J.
+%A Harley, S.
+%D 1983
+%T BORIS: an experiment in in-depth understanding of narratives
+%J Artificial Intelligence
+%V 20
+%P 15-62
+%K *
+
+%A Lemer, L.
+%D 1974
+%T A.R.T.H.U.R. The life and opinions of a digital computer
+%I Harvester Press
+%C Sussex, England
+
+%A Lempel, A.
+%A Ziv, J.
+%T Compression of two-dimensional data
+%K *
+
+%A Lenat, D.
+%D 1983
+%T The role of heuristics in learning by discovery: three case studies
+%B Machine learning
+%E R.S. Michalski, J.G. Carbonell, and T.M. Mitchell
+%I Tioga
+%P 243-306
+
+%A Lenat, D.B.
+%A Sutherland, W.R.
+%A Gibbons, J.
+%D 1982
+%T Heuristic search for new microcircuit structures: an application of artificial intelligence
+%J AI Magazine
+%P 17-33
+%O Summer
+%K *
+
+%A Lenat, D.B.
+%D 1983
+%T EURISKO: a program that learns new heuristics and domain concepts
+%J Artificial Intelligence
+%V 21
+%P 61-98
+%K *
+
+%A Lenat, D.B.
+%A Brown, J.S.
+%D 1984
+%T Why AM and EURISKO appear to work
+%J Artificial Intelligence
+%V 23
+%P 269-294
+
+%A Lenat, D.B.
+%A Prakesh, M.
+%A Shepherd, M.
+%D 1986
+%T CYC: using common sense knowledge to overcome brittleness and knowledge acquisition bottlenecks
+%J The AI Magazine
+%P 65-85
+%O Winter
+%K *
+
+%A Lewis, J.
+%D 1963
+%T Typography: basic principles.  Influences and trends since the 19th century
+%I Van Nostrand Reinhold
+%C New York, NY
+
+%A Lewis, J.W.
+%D 1983
+%T An effective graphics user interface for rules
+%J Proc ACM CHI 83 Human Factors in Computing Systems
+%P 139-143
+%C Boston, MA
+%O December 12-15
+%K *
+
+%A Lewis, J.M.
+%T Analysing the action of UNIX-users
+%D 1986
+%O March
+%I University of Edinburgh, Department of Artificial Intelligence
+%K *
+
+%A Li, D.Y.
+%A Heath, F.G.
+%D 1983
+%T ILEX: an intelligent relational database system
+%J Proc ACM Conference on Personal and Small Computers
+%C San Diego, CA
+%P 245-252
+%O December
+%K *
+
+%A Liang, F.M.
+%D 1983
+%T Word hy-phen-a-tion by com-put-er
+%R PhD Thesis
+%I Computer Science Department, Stanford University
+%C Stanford, CA
+%K *
+
+%A Lieberman, H.
+%D 1978
+%T How to color in a coloring book
+%J Proc SIGGRAPH 78
+%P 111-116
+%K *
+
+%A Lieberman, H.
+%D 1984
+%T Seeing what your programs are doing
+%J IJMMS
+%V 21
+%N 4
+%P 311-331
+%O October
+
+%A Linde, Y.
+%A Buzo, A.
+%A Gray, R.M.
+%D 1980
+%T An algorithm for vector quantizer design
+%J IEEE Trans Communications
+%V COM-28
+%N 1
+%P 84-95
+%O January
+%K *
+
+%A Linington, P.F.
+%D 1983
+%T Fundamentals of the layer service definitions and protocol specifications
+%J Proc IEEE
+%V 71
+%N 12
+%P 1341-1345
+%O December
+
+%A Ljolje, A.
+%A Fallside, F.
+%D 1986
+%T Synthesis of natural sounding pitch contours in isolated utterances using hidden Markov models
+%J IEEE Trans Acoustics, Speech and Signal Processing
+%V ASSP-34
+%N 5
+%P 1074-1079
+%O October
+%K *
+
+%A Lloyd, J.W.
+%D 1984
+%T Foundations of logic programming
+%I Springer-Verlag
+%C Berlin
+
+%A Lowrance, R.
+%A Wagner, R.A.
+%D 1975
+%T An extension of the string-to-string correction problem
+%J J ACM
+%V 22
+%N 2
+%P 177-183
+%O April
+%K *
+
+%A Lozano-Perez, T.
+%A Wesley, M.A.
+%D 1979
+%T An algorithm for planning collision-free paths among polyhedral obstacles
+%J Comm ACM
+%V 22
+%N 10
+%P 560-570
+%O October
+%K *
+
+%A Lozano-Perez, T.
+%D 1981
+%T Automatic planning of manipulator transfer movements
+%J IEEE Trans Systems, Man and Cybernetics
+%V SMC-11
+%N 10
+%P 681-698
+%O October
+
+%A Lozano-Perez, T.
+%D 1983
+%T Robot programming
+%J Proc IEEE
+%V 71
+%N 7
+%P 821-841
+%O July
+
+%A Lu, M.I.
+%A Chen, C.F.
+%T Modified Huffman code
+%R Research Report
+%I Departmental of Electrical Engineering, Tatung Institute of Technology
+%C Taipei, Taiwan
+%K *
+
+%A Lynch, T.J.
+%D 1985
+%T Data compression -- techniques and applications
+%I Lifetime Learning Publications
+%C Belmont, CA
+
+%A MacMillan, S.A.
+%D 1984
+%T User models to personalize an intelligent agent
+%R PhD Thesis
+%I Stanford University
+
+%A MacQueen, J.B.
+%D 1967
+%T Some methods for classification and analysis of multivariate observations
+%J Proc 5th Berkeley Symposium on Mathematical Statistics and Probability
+%V 1
+%P 281-297
+
+%A Maguire, M.
+%D 1982
+%T An evaluation of published recommendations on the design of man-computer dialogues
+%J IJMMS
+%V 16
+%N 3
+%P 237-261
+%O April
+
+%A Malcolm, M.
+%A Dyment, D.
+%D 1983
+%T Experience designing the Waterloo Port user interface
+%J Proc ACM Conference on Personal and Small Computers
+%C San Diego, CA
+%P 168-175
+%O December
+%K *
+
+%A Mannos, J.L.
+%A Sakrison, D.J.
+%D 1974
+%T The effects of a visual fidelity criterion on the encoding of images
+%J IEEE Trans Information Theory
+%V IT-20
+%N 4
+%O July
+%K *
+
+%A Mantei, M.
+%D 1982
+%T Disorientation behavior in person-computer interactions
+%R PhD Thesis
+%I University of Southern California
+%C Los Angeles, CA
+
+%A Maragos, P.A.
+%A Schafer, R.W.
+%A Mersereau, R.M.
+%D 1984
+%T Two-dimensional linear prediction and its application to adaptive predictive coding of images
+%J IEEE Trans Acoustics, Speech and Signal Processing
+%V ASSP-32
+%N 6
+%P 1213-1229
+%O December
+%K *
+
+%A Marchetti, C.
+%D 1980
+%T Society as a learning system: discovery, invention, and innovation cycles revisited
+%J Technological Forecasting and Social Change
+%V 18
+%P 267-282
+%K *
+
+%A Martin, T.
+%D 1980
+%T Information retrieval
+%B Human interaction with computers
+%E Smith and Green
+%I Academic Press
+%C London, England
+%P 161-175
+
+%A Maslow, A.H.
+%D 1954
+%T Motivation and personality
+%I Harper and Row
+%C New York, NY
+
+%A Maslow, A.H.
+%D 1968
+%T Toward a psychology of being
+%I Van Nostrand Reinhold
+%C New York, NY
+%O second edition
+
+%A Masrani, R.
+%A Keenan, T.P.
+%D 1984
+%T Security and privacy in cellular telephone systems
+%J Proc AFIPS Conference on Computer Security
+%C Toronto, ON
+%O September
+%K *
+
+%A Masrani, R.
+%A Witten, I.H.
+%D 1984
+%T Natural language processing in object-oriented Prolog
+%R Unpublished note
+%O September
+
+%A Mathews, M.V.
+%D 1969
+%T The technology of computer music
+%I MIT Press
+
+%A Maturana, H.R.
+%D 1975
+%T The organization of the living: a theory of the living organization
+%J IJMMS
+%V 7
+%P 313-332
+
+%A Maturana, H.R.
+%A Varela, F.J.
+%D 1980
+%T Autopoiesis and cognition
+%I D. Reidel
+%C Dordrecht, Holland
+
+%A Mazer, M.S.
+%A Lochovsky, F.H.
+%D 1984
+%T Logical routing specification in office information systems
+%J ACM Trans Office Information Systems
+%V 2
+%N 4
+%P 303-330
+%O October
+
+%A McCarthy, J.
+%D 1980
+%T Circumscription -- a form of non-monotonic reasoning
+%J Artificial Intelligence
+%V 13
+%P 27-39
+%K *
+
+%A McCracken, D.L.
+%A Akscyn, R.M.
+%D 1984
+%T Experience with the ZOG human-computer interface system
+%J IJMMS
+%V 21
+%N 4
+%P 293-310
+%O October
+
+%A McCulloch, W.S.
+%D 1954
+%T Through the den of the metaphysician
+%J British J Philosophy of Science
+%V 5
+%P 18-31
+
+%A McDermott, J.
+%A Steele, B.
+%D 1981
+%T Extending a knowledge-based system to deal with ad hoc constraints
+%J Proc 7th International Joint Conference on Artificial Intelligence
+%P 824-828
+
+%A McDermott, J.
+%T Artificial intelligence meets natural stupidity
+%B Mind Design
+%E J. Haugeland
+%I MIT Press
+%C Cambridge, MA
+%P 143-160
+%K *
+
+%A McDermott, J.
+%D 1982
+%T A temporal logic for reasoning about processes and plans
+%J Cognitive Science
+%V 6
+%P 101-155
+%K *
+
+%A McDonald, D.
+%D 1977
+%T Language generation: the linguistics component
+%J Proc International Joint Conference on Artificial Intelligence
+%P 142
+%K *
+
+%A McDonald, D.D.
+%A Pustejovsky, J.D.
+%D 1985
+%T Description-directed natural language generation
+%J Proc IJCAI
+%P 799-805
+%K *
+
+%A McKeown, K.R.
+%A Wish, M.
+%A Matthews, K.
+%T Tailoring explanations for the user
+%J Proc IJCAI
+%P 794-798
+%K *
+
+%A McLean, R.S.
+%D 1983
+%T Ontario Ministry of Education specifies its microcomputer
+%J Proc 4th Canadian Symposium on Instructional Technology
+%C Winnipeg, MN
+%O October 19-21
+%K *
+
+%A Meehan, J.R.
+%D 1977
+%T TALESPIN, an interactive program that writes stories
+%J Proc 5th International Joint Conference on Artificial Intelligence
+%P 91-98
+
+%A Mervis, C.B.
+%A Rosch, E.
+%D 1981
+%T Categorization of natural objects
+%J Annual Review of Psychology
+%V 32
+%P 89-115
+
+%A Michaelsen, R.H.
+%A Michie, D.
+%A Boulanger, A.
+%D 1985
+%T The technology of expert systems
+%J Byte
+%P 303-312
+%O April
+%K *
+
+%A Miller, P.L.
+%D 1983
+%T ATTENDING: critiquing a physician's management plan
+%J IEEE Trans Pattern Analysis and Machine Intelligence
+%V PAMI-5
+%N 5
+%P 449-461
+%O September
+%K *
+
+%A Mitchell, T.M.
+%D 1982
+%T Generalization as search
+%J Artificial Intelligence
+%V 18
+%P 203-226
+%K *
+
+%A Mitchell, T.M.
+%D 1983
+%T Learning and problem solving
+%J Proc IJCAI 83
+%P 1139-1151
+%C Karlsruhe, W.Germany
+%O August
+%K *
+
+%A Moffat, A.
+%D 1986
+%T Predictive text compression based on the future rather than the past
+%R Research Report
+%I Computer Science Department, University of Canterbury
+%C Christchurch, New Zealand
+%K *
+
+%A Moher, T.G.
+%D 1985
+%T Estimating the distribution of software complexity \fIwithin\fP a program
+%J Proc Human Factors in Computer Systems
+%C San Francisco, CA
+%P 61-64
+%O April
+%K *
+
+%A Mooney, R.
+%A de\|Jong, G.
+%T Learning schemata for natural language processing
+%J Proc IJCAI
+%P 681-687
+%K *
+
+%A Morison, S.
+%D 1951
+%T First principles of typography
+%I Cambridge University Press
+%C Cambridge, England
+
+%A Morrin, T.H.
+%D 1974
+%T A black-white representation of a gray-scale picture
+%J IEEE Trans Computers
+%V C-23
+%P 184-186
+%O February
+%K *
+
+%A Morris, R.
+%A Cherry, L.L.
+%D 1975
+%T Computer detection of typographical errors
+%J IEEE Trans Professional Communications
+%V PC-18
+%N 1
+%P 54-56
+%O March
+%K *
+
+%A Morris, R.
+%A Thompson, K.
+%D 1979
+%T Password security: a case history
+%J Comm ACM
+%V 22
+%N 11
+%P 594-597
+%O November
+%K *
+
+%A Moses, J.
+%D 1971
+%T Symbolic integration: the stormy decade
+%J Comm ACM
+%V 14
+%N 8
+%P 548-560
+
+%A Mullen, J.
+%D 1984
+%T Unlimited vocabulary speech synthesis with low data rates
+%J Electronics and Power
+%P 850-852
+%O November/December
+%K *
+
+%A Mycielski, J.
+%D 1985
+%T Can mathematics explain natural intelligence?
+%R Research Report UC-32
+%I Los Alamos National Laboratory
+%C Los Alamos, NM
+%O July
+%K *
+
+%A Mycroft, A.
+%A O'Keefe, R.A.
+%D 1984
+%T A polymorphic type system for Prolog
+%J Artificial Intelligence
+%V 23
+%P 295-307
+%K *
+
+%A Myers, B.A
+%D 1986
+%T Visual programming, programming by example, and program visualization: a taxonomy
+%J Proc ACM CHI 86 Human Factors in Computing Systems
+%P 59-66
+%C Boston, MA
+%O April 13-17
+%K *
+
+%A Nagy, G.
+%A Wagle, S.
+%D 1979
+%T Geographic data processing
+%J Computing Surveys
+%V 11
+%N 2
+%P 139-181
+%O June
+%K *
+
+%A Nagy, G.
+%A Paton, K.
+%D 1982
+%T Intelligent facsimile
+%P Proc Harvard Computer Graphics Week
+%I Graduate School of Design, Harvard University
+%K *
+
+%A Nagy, G.
+%D 1983
+%T Candide's practical principles of experimental pattern recognition
+%J IEEE Trans Pattern Analysis and Machine Intelligence
+%V PAMI-5
+%N 2
+%P 199-200
+%O March
+%K *
+
+%A Nagy, G.
+%D 1983
+%T Optical scanning devices
+%J IEEE Computer
+%P 13-24
+%O May
+%K *
+
+%A Nagy, G.
+%A Seth, S.
+%T Hierarchical image representation with application to optically scanned documents
+%R Discussion paper
+%K *
+
+%A Nagy, G.
+%D 1984
+%T Advances in information extraction techniques
+%J Remote Sensing of Environment
+%V 15
+%P 167-175
+%K *
+
+%A Naiman, A.
+%D 1984
+%T Some new ingredients for the cookbook approach to anti-aliased text
+%J Proc Graphics Interface 84
+%I National Computer Graphics Association of Canada
+%P 99-108
+%O May
+
+%A Nakatani, L.H.
+%A Rohrlich, J.A.
+%D 1983
+%T Soft machines: A philosophy of user-computer interface design
+%J Proceedings Human Factors in Computer Systems
+%C Boston, MA
+%O December 12-15
+%K *
+
+%A Nasanen, R.
+%D 1984
+%T Visibility of halftone dot textures
+%J IEEE Trans Systems, Man and Cybernetics
+%V SMC-14
+%N 6
+%P 920-924
+%O November/December
+%K *
+
+%A Nau, D.S.
+%D 1983
+%T Expert computer systems
+%J IEEE Computer
+%V 16
+%N 2
+%P 63-85
+%O February
+
+%A Neal, R.M.
+%A Lomow, G.A.
+%A Peterson, M.W.
+%A Unger, B.W.
+%A Witten, I.H.
+%D 1984
+%T Inter-process communication in a distributed programming environment
+%J Proc Canadian Information Processing Society Conference
+%C Calgary, AL
+%P 361-364
+%O May
+%K KConference
+
+%A Nelson, G.A.
+%A Pfeifer, L.L.
+%A Wood, R.C.
+%D 1972
+%T High-speed octave band digital filtering
+%J IEEE Trans Audio and Electroacoustics
+%V AU-20
+%P 58-65
+%O March
+%K *
+
+%A Niblett, B.\0(Editor)
+%D 1980
+%T Computer science and law
+%I Cambridge University Press
+%C Cambridge, England
+
+%A Nicol, R.C.
+%A Fenn, B.A.
+%A Turkington, R.D.
+%D 1980
+%T Transmission techniques for picture viewdata
+%J Proc International Broadcasting Convention
+%K *
+
+%A Nicholson, R.T.
+%D 1985
+%T Usage patterns in an integrated voice and data communications system
+%J ACM Trans Office Information Systems
+%V 3
+%N 3
+%P 307-314
+%O July
+
+%A Nierstrasz, O.M.
+%D 1985
+%T An object-oriented system
+%E D.Tsichritzis
+%B Office automation
+%I Springer-Verlag
+%C Berlin
+%P 167-189
+
+%A Nilsson, N.J.
+%D 1986
+%T Probabilistic logic
+%J Artificial Intelligence
+%V 28
+%P 71-87
+
+%A Nilsson, N.J.
+%D 1980
+%T Principles of artificial intelligence
+%I Tioga
+%C Palo Alto, CA
+
+%A Nilsson, N.J.
+%D 1980
+%T The interplay between experimental and theoretical methods in artificial intelligence
+%R Technical Note 229
+%I SRI International
+%O September
+%K *
+
+%A Nilsson, N.J.
+%D 1981
+%T Artificial intelligence: engineering, science, or slogan?
+%R Technical Note 248
+%I SRI International
+%O July
+%K *
+
+%A Nix, R.
+%D 1983
+%T Editing by example
+%R PhD Dissertation
+%I Computer Science Department, Yale University
+%C New Haven, CT
+
+%A Nix, R.
+%D 1984
+%T Editing by example
+%J Proc 11th ACM Symposium on Principles of Programming Languages
+%C Salt Lake City, UT
+%P 186-195
+%O January
+
+%A Noakes, P.D.
+%A Aish, R.
+%D 1984
+%T A new peripheral for three-dimensional computer input
+%J IEEE Micro
+%V 4
+%N 5
+%P 26-35
+%O October
+
+%A Nooteboom, S.G.
+%D 1983
+%T The temporal organization of speech and the process of spoken-word recognition
+%J IPO Annual Progress Report
+%V 18
+%P 32-36
+%K *
+
+%A Norman, D.A.
+%D 1981
+%T The trouble about Unix
+%J Datamation
+%V 27
+%N 12
+%P 139-150
+
+%A Norman, D.A.
+%D 1984
+%T Stages and levels in human-machine interaction
+%J IJMMS
+%V 21
+%N 4
+%P 365-375
+%O October
+
+%A Norman, D.A.
+%A Draper, S.W.\0(Editors)
+%D 1986
+%T User centered system design \(em new perspectives on human-computer interaction
+%I Lawrence Erlbaum Associates
+%C Hillsdale, NJ
+
+%A Norman, K.L.
+%A Weldon, L.J.
+%A Shneiderman, B.
+%D 1985
+%T Cognitive representations of windows and multiple screen layouts of computer interfaces
+%R Research Report CAR-TR-123, CS-TR-1498
+%I Computer Science Department, University of Maryland
+%O May
+
+%A Null, A.
+%D 1971
+%T Space-filling curves or how to waste time with a plotter
+%J Software -- Practice and Experience
+%V 1
+%P 403-410
+%K *
+
+%A Oren, T.I.
+%A Brzozowski, J.A.
+%A Gilmore, P.C.
+%D 1982
+%T Crisis in Canadian academic Computer Science: facts and recommendations
+%R Report prepared by the Executive Committee of Canadian Computer Science Departments Chairmen
+%O January
+
+%A O'Shea, T.
+%A Self, J.
+%D 1983
+%T Learning and teaching with computers: artificial intelligence in education
+%I Prentice-Hall
+%C Englewood Cliffs, NJ
+
+%A O'Shea, T.
+%A Eisenstadt, M.\0(Editors)
+%D 1984
+%T Artificial intelligence: tools, techniques, and applications
+%I Harper and Row
+%C New York, NY
+
+%A Ogawa, Y.
+%A Shima, K.
+%A Sugawara, T.
+%A Takagi, S.
+%D 1984
+%T Knowledge representation and inference environment: KRINE -- an approach to integration of frame, Prolog and graphics
+%J Proc International Conference on Fifth Generation Computer Systems
+%I ICOT
+%P 643-651
+%K *
+
+%A Pake, G.E.
+%D 1985
+%T Research at Xerox PARC: a founder's assessment
+%J IEEE Spectrum
+%V 22
+%N 10
+%P 54-61
+%O October
+
+%A Paliwal, K.K.
+%A Espeland, O.
+%D 1983
+%T Some considerations about the shape of the window filter in an adaptive gradient lattice algorithm
+%R Report
+%I Division of Telecommunications, University of Trondheim
+%C Trondheim-NTH, Norway
+%K *
+
+%A Papamichalis, P.E.
+%D 1985
+%T Markov-Huffman coding of LPC parameters
+%J IEEE Trans Acoustics, Speech and Signal Processing
+%C ASSP-33
+%N 2
+%P 451-453
+%O April
+
+%A Park, O.C.
+%A Tennyson, R.D.
+%D 1983
+%T Computer-based instructional systems for adaptive education: a review
+%J Contemporary Education Review
+%V 2
+%N 2
+%P 121-135
+%O Fall
+%K *
+
+%A Parker-Rhodes, A.F.
+%D 1978
+%T Inferential semantics
+%I Harvester Press
+%C Brighton, Sussex
+
+%A Patil, R.S.
+%A Szolovits, P.
+%A Schwartz, W.B.
+%D 1981
+%T Causal understanding of patient illness in medical diagnosis
+%J Proc 7th International Joint Conference on Artificial Intelligence
+%P 893-899
+%K *
+
+%A Patil, R.S.
+%A Szolovits, P.
+%A Schwartz, W.B.
+%T Information acquisition in diagnosis
+%J Proc International Joint Conference on Artificial Intelligence
+%P 345-348
+%K *
+
+%A Patten, T.
+%D 1986
+%T Interpreting systemic grammar as a computational representation: a problem solving approach to text generation
+%R PhD Thesis
+%I University of Edinburgh
+
+%A Paulus, E.
+%D 1980
+%T The concept of the NN-error risk with respect to an arbitrary separating surface and its applications to clustering
+%J Proc IEEE Conference
+%K *
+
+%A Pavlidis, T.
+%D 1981
+%T Contour filling in raster graphics
+%J ACM Computer Graphics
+%V 15
+%N 3
+%P 29-36
+%O August
+%K *
+
+%A Pawlak, Z.
+%D 1982
+%T Rough sets
+%J Int J Computer and Information Systems
+%V 11
+%N 5
+%P 341-356
+%K *
+
+%A Pawlak, Z.
+%D 1985
+%T Rough sets and fuzzy sets
+%J Fuzzy Sets and Systems
+%P 99-103
+%K *
+
+%A Paxton, A.L
+%A Turner, E.J.
+%D 1984
+%T The application of human factors to the needs of the novice computer user
+%J IJMMS
+%V 20
+%N 2
+%P 137-156
+%O February
+
+%A Peano, G.
+%D 1890
+%T Sur une courbe, qui remplit toute une aire plane
+%J Math Annalen
+%V 36
+%P 157-160
+%K *
+
+%A Pearl, J.
+%D 1985
+%T Fusion, propagation, and structuring in Bayesian networks
+%R Technical Report CSD-850022 R-42, Revision I
+%I Cognitive Systems Laboratory, Computer Science Department, UCLA
+%O June
+
+%A Pearl, J.
+%D 1986
+%T Fusion, propagation, and structuring in belief networks
+%J Artificial Intelligence
+%V 29
+%N 3
+%P 241-288
+%O September
+
+%A Peng, X.T.
+%A Tu, X.C.
+%A Wang, P.Z.
+%D 1986
+%T Studies on parametric fuzzy controllers
+%R Research Report
+%K *
+
+%A Pereiro, L.M.
+%A Nagr, R.
+%D 1984
+%T Delta-Prolog: a distributed logic programming language
+%R Submitted to Int Conference on 5th Generation Systems
+%C Tokyo, Japan
+%O November 
+%K *
+
+%A Perlman, G.
+%D 1981
+%T Two papers in cognitive engineering: The design of an interface to a programming system, and MENUNIX: a menu-based interface to Unix (user manual)
+%R Research Report 8105
+%I Center for Human Information Processing, University of California
+%C San Diego, CA
+%O November
+%K *
+
+%A Perlman, G.
+%D 1984
+%T Natural artificial languages: low-level processes
+%J IJMMS
+%V 20
+%N 4
+%P 373-419
+%O April
+
+%A Perry, T.S.
+%A Wallich, P.
+%D 1985
+%T Inside the PARC: the `information architects'
+%J IEEE Spectrum
+%V 22
+%N 10
+%P 62-75
+%O October
+
+%A Peters, A.M.
+%D 1983
+%T The units of language acquisition
+%I Cambridge University Press
+%C Cambridge, England
+
+%A Phillips, J.
+%D 1983
+%T Self-describing programming environments
+%R PhD Thesis
+%I Computer Science Department, Stanford University
+%C Stanford, CA
+
+%A Pierce, J.R.
+%D 1962
+%T Symbols, signals and noise
+%I Hutchinson
+%C London, England
+
+%A Pike, R.
+%D 1983
+%T Graphics in overlapping bitmap layers
+%J ACM Trans Graphics
+%V 2
+%N 2
+%P 135-160
+%O April
+%K *
+
+%A Poggio, A.
+%A Garcia Luna Aceves, J.J.
+%A Craighill, E.J.
+%A Moran, D.
+%A Aguilar, L.
+%A Worthington, D.
+%A Hight, J.
+%D 1985
+%T CCWS: a computer-based, multimedia information system
+%J IEEE Computer
+%V 18
+%N 10
+%P 92-103
+%O October
+
+%A Poritz, A.B.
+%D 1982
+%T Linear predictive hidden Markov models and the speech signal
+%J Proc 
+%P 1291-1294
+%K *
+
+%A Post, E.
+%D 1983
+%T Real programmers don't use Pascal
+%J Datamation
+%P 263-265
+%O July
+%K *
+
+%A Postel, J.B.
+%D 1980
+%T Internetwork protocol approaches
+%J IEEE Trans Communications
+%V COM-28
+%N 4
+%P 604-611
+%O April
+%K *
+
+%A Potmesil, M.
+%A Chakravarty, I.
+%D 1983
+%T Modeling motion blur in computer-generated images
+%J ACM Computer Graphics
+%V 17
+%N 3
+%P 389-399
+%O July
+%K *
+
+%A Poulton, A.S.
+%D 1983
+%T Microcomputer speech synthesis and recognition
+%I Sigma Technical Press
+%C Wilmslow, Cheshire, UK
+
+%A Preucil, M.
+%A Sebela, Z.
+%D 1982
+%T Computer-assisted simulation of a coal-mine winding system
+%J Proc 4th Formator Symposium on Mathematical Methods for the Analysis of Large-scale Systems
+%C Prague
+%P 391-404
+%O May 18-21
+%K *
+
+%A Prusinkiewicz, P.
+%A Christopher, M.
+%D 1984
+%T Hologram-like transmission of pictures
+%R Technical Report CS-84-17
+%I Computer Science Department, University of Regina
+%O November
+%K *
+
+%A Purvy, R.
+%A Farrell, J.
+%A Klose, P.
+%D 1983
+%T The design of Star's records processing: data processing for the noncomputer professional
+%J ACM Trans Office Information Systems
+%V 1
+%N 1
+%P 3-24
+%O January
+%K *
+
+%A Quinlan, J.R.
+%D 1983
+%T Inferno: a cautious approach to uncertain inference
+%J Computer J
+%V 26
+%N 3
+%P 255-269
+
+%A Qureshi, S.U.H.
+%D 1985
+%T Adaptive equalization
+%J Proc IEEE
+%V 73
+%N 9
+%P 1349-1387
+%O September
+
+%A Rabiner, L.R.
+%A Crochiere, R.E.
+%D 1975
+%T A novel implementation for narrow-band FIR digital filters
+%J IEEE Trans Acoustics, Speech and Signal Processing
+%V ASSP-23
+%N 5
+%P 457-464
+%O October
+%K *
+
+%A Radhakrishnan, T.
+%A Grossner, C.P.
+%D 1985
+%T Cuenet \(em a distributed computing facility
+%J IEEE Micro
+%P 42-52
+%O February
+%K *
+
+%A Raeder, G.
+%D 1985
+%T A survey of current graphical programming techniques
+%J IEEE Computer
+%V 18
+%N 8
+%P 11-25
+
+%A Rashid, R.F.
+%D 1980
+%T An interprocess communication facility for Unix
+%R Technical Report
+%I Computer Science Department, Carnegie-Mellon University
+%O February
+
+%A Rashid, R.F.
+%A Robertson, G.G.
+%D 1981
+%T Accent: a communication oriented network operating system kernel
+%J Proc Eighth Symposium on Operating System Principles
+%P 64-75
+%C Pacific Grove, CA
+%O December
+
+%A Rasmussen, J.
+%D 1983
+%T Skills, rules, and knowledge; signals, signs, and symbols, and other distinctions in human performance models
+%J IEEE Trans Systems, Man and Cybernetics
+%V SMC-13
+%N 3
+%P 257-266
+%O May/June
+%K *
+
+%A Rassbach, M.E.
+%D 1980
+%T CLASSY: an adaptive clustering algorithm
+%J Proc IEEE Conference
+%P 442-444
+%K *
+
+%A Rawlings, C.
+%A Fox, J.
+%D 1983
+%T The UNIT package -- a critical appraisal of a frame-based knowledge representation system
+%J Proc Expert Systems 83
+%I Churchill College
+%C Cambridge, England
+%P 15-29
+%O December
+%K *
+
+%A Redell, D.D.
+%A White, J.E.
+%D 1983
+%T Interconnecting electronic mail systems
+%J IEEE Computer
+%V 16
+%N 9
+%P 55-63
+%O September
+%K *
+
+%A Reeds, J.A.
+%A Weinberger, P.J.
+%D 1984
+%T File security and the UNIX system \fIcrypt\fP command
+%J Bell System Technical J
+%V 63
+%N 8, part 2
+%P 1673-1684
+%O October
+
+%A Reichardt, J.
+%D 1971
+%T The computer in art
+%I Studio Vista
+%C London, England
+
+%A Reiter, R.
+%D 1980
+%T A logic for default reasoning
+%J Artificial Intelligence
+%V 13
+%P 81-132
+%K *
+
+%A Reynolds, J.K.
+%A Postel, J.B.
+%A Katz, A.R.
+%A Finn, G.C.
+%A DeSchon, A.L.
+%D 1985
+%T The DARPA experimental multimedia mail system
+%J IEEE Computer
+%V 18
+%N 10
+%P 82-89
+%O October
+
+%A Rich, C.
+%D 1982
+%T Knowledge representation languages and predicate calculus: how to have your cake and eat it too
+%J Proc National Conference on Artificial Intelligence
+%P 193-196
+
+%A Rich, E.
+%D 1984
+%T The gradual expansion of artificial intelligence
+%J IEEE Computer
+%V 17
+%N 5
+%P 4-12
+%O May
+
+%A Riesbeck, C.K.
+%D 1975
+%T Conceptual analysis
+%B Conceptual information processing
+%E R.C.Schank
+%I North Holland
+%C Amsterdam
+
+%A Riesbeck, C.K.
+%D 1981
+%T Failure-driven reminding for incremental learning
+%J Proc IJCAI 81
+%P 115-120
+%K *
+
+%A Riesbeck, C.K.
+%D 1982
+%T Realistic language comprehension
+%E W.G. Lenhert and M.H. Ringle
+%B Strategies for natural language processing
+%I Lawrence Erlbaum Associates
+%P 37-54
+
+%A Riesbeck, C.K.
+%D 1984
+%T Knowledge reorganization and reasoning style
+%J IJMMS
+%V 20
+%P 45-61
+%K *
+
+%A Rissanen, J.
+%A Langdon, G.G.
+%T Arithmetic coding
+%J IBM J Research and Development
+%D 1979
+%V 23
+%N 2
+%P 149-162
+%O March
+%K *
+
+%A Rissanen, J.
+%D 1984
+%T Complexity of strings in the class of Markov sources
+%R Research Report
+%I IBM Research Laboratory
+%C San Jose, CA
+%K *
+
+%A Rissanen, J.
+%D 1986
+%T Stochastic complexity and sufficient statistics
+%R Research Report
+
+%A Ritchie, D.M.
+%D 1981
+%T On the security of UNIX
+%R Programmers Manual for UNIX System III Volume II: Supplementary Documents
+%I Western Electric Corporation
+
+%A Ritchie, G.D.
+%A Hanna, F.K.
+%D 1984
+%T AM: a case study in AI methodology
+%J Artificial Intelligence
+%V 23
+%P 249-268
+%K *
+
+%A Roberts, M.G.
+%D 1982
+%T Local order estimating Markovian analysis for noiseless source coding and authorship identification
+%R PhD Thesis
+%I Stanford University
+
+%A Rogers, H.
+%D 1943
+%T Paragraphs on printing
+%I William E. Rudges
+%C New York, NY
+%O re-published by Dover Publications, New York, 1979
+
+%A Rosenthal, D.S.H.
+%D 1982
+%T Managing graphical resources
+%J Computer Graphics
+%V 16
+%N 4
+%P 38-45
+%O December
+%K *
+
+%A Ross, P.
+%A Jones, J.
+%A Millington, M.
+%D 1985
+%T User modelling in command-driven computer systems
+%R DAI Research Paper No 264
+%I Department of Artificial Intelligence, University of Edinburgh
+%K *
+
+%A Rouse, S.H.
+%A Rouse, W.B.
+%D 1980
+%T Computer-based manuals for procedural information
+%J IEEE Trans Systems, Man and Cybernetics
+%V SMC-10
+%N 8
+%P 506-510
+%O August
+
+%A Rowe, N.C.
+%D 1984
+%T Modelling degrees of item interest for a general database query system
+%J IJMMS
+%V 20
+%N 5
+%P 421-443
+%O May
+%K *
+
+%A Runciman, C.
+%A Thimbleby, H.
+%D 1986
+%T Equal opportunity interactive systems
+%R Report
+%I Computer Science Department, University of York
+%C York 
+%K *
+
+%A Rychener, M.D.
+%D 1979
+%T A semantic network of production rules in a system for describing computer structures
+%J Proc 6th Joint Conference on Artificial Intelligence
+%P 738-743
+
+%A Ryman, R.
+%A Singh, B.
+%D 1982
+%T The Benesh notation computerized editor
+%J Proc Dance in Canada Conference
+%O June
+
+%A Sagan, H.
+%D 1986
+%T Approximating polygons for Lebesgue's and Schoenberg's space filling curves
+%J American Mathematical Monthly
+%P 361-368
+%O May
+%K *
+
+%A Sammut, C.
+%A Banerji, R.
+%D 1983
+%T Hierarchical memories: an aid to concept learning
+%J Proc International Machine Learning Workshop
+%P 74-80
+%I Allerton House
+%C Monticello, IL
+%O June 22-24
+%K *
+
+%A Sammut, C.
+%A Banerji, R.
+%D 1986
+%T Learning concepts by asking questions
+%B Machine learning Volume 2
+%E R.S. Michalski, J.G. Carbonell, and T.M. Mitchell
+%I Morgan Kaufmann Inc
+%C Los Altos, CA
+%P 167-191
+%K *
+
+%A Sandewall, E.
+%T A functional approach to non-monotonic logic
+%J Proc IJCAI
+%P 100-106
+%K *
+
+%A Sakata, S.
+%A Ueda, T.
+%D 1985
+%T A distributed interoffice mail system
+%J IEEE Computer
+%V 18
+%N 10
+%P 106-116
+%O October
+
+%A Samet, H.
+%D 1983
+%T A quadtree medial axis transform
+%J Comm ACM
+%V 26
+%N 9
+%P 680-693
+%O September
+
+%A Samet, H.
+%D 1984
+%T The quadtree and related hierarchical data structures
+%J Computing Surveys
+%V 16
+%N 4
+%P 187-260
+%O June
+
+%A Santisteban, A.
+%D 1983
+%T The perceptual color space of digital image display terminals
+%J IBM J Research and Development
+%V 27
+%N 2
+%P 127-132
+%O March
+%K *
+
+%A Sawaragi, Y.
+%A Yoshikawa
+%D 1970
+%T Discrete-time markovian decision processes with incomplete state observation
+%J The Annals of Mathematical Statistics
+%V 41
+%N 1
+%P 78-86
+%K *
+
+%A Schank, R.C.\0(Editor)
+%D 1975
+%T Conceptual information processing
+%I North Holland
+
+%A Schank, R.C.
+%A Abelson, R.
+%D 1977
+%T Scripts, plans, goals and understanding
+%I Lawrence Erlbaum Associates
+
+%A Schank, R.C.
+%D 1980
+%T Language and memory
+%J Cognitive Science
+%V 4
+%P 243-284
+%K *
+
+%A Schank, R.C.
+%A Slade, S.
+%T Advisory systems
+%K *
+
+%A Scharf, T.F.
+%D 1984
+%T Sounding out speech synthesis
+%J Electronics and Power
+%P 847-849
+%O November/December
+%K *
+
+%A Schroeder, M.E.
+%D 1969
+%T Images from computers
+%J IEEE Spectrum
+%O March
+%K *
+
+%A Schulert, A.J.
+%A Rogers, G.T.
+%A Hamilton, J.A.
+%D 1985
+%T ADM \(em a dialog manager
+%J Proc ACM CHI 85 Human Factors in Computing Systems
+%P 177-183
+%O April
+%K *
+
+%A Searle, J.R.
+%D 1980
+%T Minds, brains, and programs
+%J Behavioral and Brain Sciences
+%V 3
+%P 417-457
+%K *
+
+%A Searle, J.R.
+%D 1983
+%T Intentionality
+%I Cambridge University Press
+%C Cambridge, England
+
+%A Seely\|Brown, J.
+%A Burton, R.R.
+%A Bell, A.G.
+%D 1975
+%T SOPHIE \(em a step toward creating a reactive learning environment
+%J IJMMS
+%V 7
+%N 5
+%P 675-696
+%O September
+
+%A Segre, A.M.
+%A Sherwood, B.A.
+%A Dickerson, W.B.
+%D 1983
+%T An expert system for the production of phoneme strings from unmarked english text using machine induced rules
+%J Proc Association for Computational Linguistics
+%C Pisa, Italy
+%O September
+%K *
+
+%A Selim, S.Z.
+%A Ismail, M.A.
+%D 1984
+%T \fIK\fP-means-type algorithms: a generalized convergence theorem and characterization of local optimality
+%J IEEE Trans Pattern Analysis and Machine Intelligence
+%V PAMI-6
+%N 1
+%P 81-87
+%O January
+%K *
+
+%A Sergot, M.
+%T Prospects for representing the law as logic programs
+%B In Clark and Tarnlund's book
+%K *
+
+%A Seybold
+%D 1985
+%T Apple Laserwriter
+%J Seybold Report on Publishing Systems
+%V 14
+%N 9
+%O January 28
+%K *
+
+%A Shafer, G.
+%D 1976
+%T A mathematical theory of evidence
+%I Princeton University

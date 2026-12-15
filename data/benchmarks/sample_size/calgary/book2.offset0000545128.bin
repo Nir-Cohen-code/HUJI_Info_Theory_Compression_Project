@@ -1,0 +1,1680 @@
+o abort the
+current synthesis in the event of an interrupt signal from the user.
+.pp
+If the main computer system is time-shared, the synthesis-by-rule
+procedure is best executed by an independent processor.
+For example, a 16-bit microcomputer controlling a hardware
+formant synthesizer has been used to run the
+ISP system in real time without too much difficulty (Witten and Abbess, 1979).
+.[
+Witten Abbess 1979
+.]
+An important task is to define an interface between the two which
+allows the main process to control relevant aspects of the prosody of
+the speech in a way which is appropriate to the state of the interaction,
+without having to bother about such things as matching the intonation contour
+to the utterance and the details of syllable rhythm.
+Halliday's notation appears to be quite suitable for this purpose.
+.pp
+If there is only one synthesizer on the system, there will be no
+difficulty in addressing it.
+One way of dealing with multiple synthesizers is to treat them as
+assignable devices in the same way that non-spooling peripherals
+are in many operating systems.
+Notice that the data rate to the synthesizer is quite low
+if the utterance is represented as text with prosodic markers,
+and can easily be handled by a low-speed asynchronous serial line.
+.pp
+The Votrax ML-I synthesizer which is discussed in the next chapter has an
+interface which interposes it between a visual display unit and the serial
+port that connects it to the computer.
+The VDU terminal can be used quite normally, except that a special sequence
+of two control characters will cause Votrax to intercept the following
+message up to another control character, and interpret it as speech.
+The fact that the characters which specify the spoken message do not appear
+on the VDU screen means that the operation is invisible to the user.
+However, this transparency can be inhibited by a switch on the synthesizer
+to allow visual checking of the sound-segment character sequence.
+.pp
+Votrax buffers up to 64 sound segments, which is sufficient to generate
+isolated spoken messages.
+For longer passages, it can be synchronized with the constant-rate
+serial output using the modem control lines of the serial interface,
+together with appropriate device-driving software.
+.pp
+This is a particularly convenient interfacing technique in cases when the
+synthesizer should always be associated with a certain terminal. 
+As an example of how it can be used,
+one can arrange files each of whose lines contain a printed message,
+together with its Votrax equivalent bracketed by the appropriate
+control characters.
+When such a file is listed, or examined with an editor program, the lines
+appear simultaneously in spoken and typed English.
+.pp
+If a phonetic representation is used for utterances, with real-time
+synthesis using a separate process (or processor), it is easy for
+the programmer to fiddle about with the interactive dialogue to get
+it feeling right.
+For him, each utterance is just a textual string which
+can be stored as a string constant within his program just as a VDU prompt
+would be.  He can edit it as part of his program, and "print" it to
+the speech synthesis device to hear it.
+There are no more technical problems to developing an interactive dialogue
+with speech output than there are for a conventional interactive program.
+Of course, there are more human problems, and the points discussed
+in the last section should always be borne in mind.
+.sh "10.3  Using the keypad"
+.pp
+One of the greatest advantages of speech output from computers is the
+ubiquity of the telephone network and the possibility of using it without
+the need for special equipment at the terminal.
+The requirement for input as well as output obviously presents something of a problem
+because of the restricted nature of the telephone keypad.
+.pp
+Figure 10.1 shows the layout of the keypad.
+.FC "Figure 10.1"
+Signalling is achieved by dual-frequency tones.
+For example, if key 7 is pressed, sinusoidal components at 852\ Hz and 1209\ Hz
+are transmitted down the line.
+During the process of dialling these are received by the telephone exchange
+equipment, which assembles the digits that form a number and attempts to route
+the call appropriately.
+Once a connection is made, either party is free to press keys if desired
+and the signals will be transmitted to the other end,
+where they can be decoded by simple electronic circuits.
+.pp
+Dial telephones signal with closely-spaced dial pulses.
+One pulse is generated for a "1", two for a "2", and so on.
+(Obviously, ten pulses are generated for a "0", rather than none!)  Unfortunately,
+once the connection is made it is difficult to signal with dial pulses.
+They cannot be decoded reliably at the other end because the telephone
+network is not designed to transmit such low frequencies.
+However, hand-held tone generators can be purchased for use with dial
+telephones.
+Although these are undeniably extra equipment, and one purpose of using speech
+output is to avoid this, they are very cheap and portable compared with other
+computer terminal equipment.
+.pp
+The small number of keys on the telephone pad makes it rather difficult
+to use for communicating with computers.
+Provision is made for 16 keys, but only 12 are implemented \(em the others
+may be used for some military purposes.
+Of course, if a separate tone generator is used then advantage can be taken
+of the extra keys, but this will introduce incompatibility with those
+who use unmodified touch-tone phones.
+More sophisticated terminals are available which extend the keypad \(em such
+as the Displayphone of Northern Telecommunications.
+However, they are designed as a complete communications terminal and
+contain their own visual display as well.
+.rh "Keying alphabetic data."
+Figure 10.2 shows the near-universal scheme for overlaying alphabetic letters
+on to the telephone keypad.
+.FC "Figure 10.2"
+Since more than one symbol occupies each key, it is obviously necessary
+to have multiple keystrokes per character if the input sequence is to be
+decodable as a string of letters.
+One way of doing this is to depress the appropriate button the number of
+times corresponding to the position of the letter on it.
+For example, to enter the letter "L" the user would key the "5" button
+three times in rapid succession.
+Keying rhythm must be used to distinguish the four entries "J\ J\ J",
+"J\ K", "K\ J", and "L", unless one of the bottom three buttons is used
+as a separator.
+A different method is to use "*", "0", and "#" as shift keys to indicate whether
+the first, second, or third letter on a key is intended.
+Then "#5" would represent "L".
+Alternatively, the shift could follow the key instead of preceding it,
+so that "5#" represented "L".
+.pp
+If numeric as well as alphabetic information may be entered, a mode-shift
+operation is commonly used to switch between numeric and alphabetic modes.
+.pp
+The relative merits of these three methods, multiple depressions, shift
+key prefix, and shift key suffix, have been investigated
+experimentally (Kramer, 1970).
+.[
+Kramer 1970
+.]
+The results were rather inconclusive.
+The first method seemed to be slightly inferior in terms of user accuracy.
+It seemed that preceding rather than following shifts gave higher accuracy,
+although this is perhaps rather counter-intuitive and may have been
+fortuitous.
+The most useful result from the experiments was that users exhibited
+significant learning behaviour, and a training period of at least two hours
+was recommended.
+Operators were found able to key at rates of at least three to four
+characters per second, and faster with practice.
+.pp
+If a greater range of characters must be represented then the coding problem
+becomes more complex.
+Figure 10.3 shows a keypad which can be used for entry of the full 64-character
+standard upper-case ASCII alphabet (Shew, 1975).
+.[
+Shew 1975
+.]
+.FC "Figure 10.3"
+The system is intended for remote vocabulary updating in a phonetically-based
+speech synthesis system.
+There are three modes of operation:  numeric, alphabetic, and symbolic.
+These are entered by "##", "**", and "*0" respectively.
+Two function modes, signalled by "#0" and "#*", allow some
+rudimentary line-editing and monitor facilities to be incorporated.
+Line-editing commands include character and line delete, and two kinds of
+read-back commands \(em one tries to pronounce the words in a line
+and the other spells out the characters.
+The monitor commands allow the user to repeat the effect of the last input line
+as though he had entered it again, to order the system to read back the
+last complete output line, and to query time and system status.
+.rh "Incomplete keying of alphanumeric data."
+It is obviously going to be rather difficult for the operator to key
+alphanumeric information unambiguously on a 12-key pad.
+In the description of the telephone enquiry service in Chapter 1,
+it was mentioned that single-key entry can be useful for alphanumeric data
+if the ambiguity can be resolved by the computer.
+If a multiple-character entry is known to refer to an item on a given
+list, the characters can be keyed directly according to the coding scheme
+of Figure 10.2.
+.pp
+Under most circumstances no ambiguity will arise.
+For example, Table 10.1 shows the keystrokes that would be entered for the
+first 50 5-letter words in an English dictionary.
+Only two clashes occur \(em between " adore" and "afore", and
+"agate" and "agave".
+.RF
+.nr x2 \w'abeam  'u
+.nr x3 \w'00000#    'u
+.nr x0 \n(x2u+\n(x3u+\n(x2u+\n(x3u+\n(x2u+\n(x3u+\n(x2u+\n(x3u+\n(x2u+\w'00000#'u
+.nr x1 (\n(.l-\n(x0)/2
+.in \n(x1u
+.ta \n(x2u +\n(x3u +\n(x2u +\n(x3u +\n(x2u +\n(x3u +\n(x2u +\n(x3u +\n(x2u
+\l'\n(x0u\(ul'
+.sp
+aback	22225#	abide	22433#	adage	23243#	adore	23673#	after	23837#
+abaft	22238#	abode	22633#	adapt	23278#	adorn	23676#	again	24246#
+abase	22273#	abort	22678#	adder	23337#	adult	23858#	agape	24273#
+abash	22274#	about	22688#	addle	23353#	adust	23878#	agate	24283#
+abate	22283#	above	22683#	adept	23378#	aeger	23437#	agave	24283#
+abbey	22239#	abuse	22873#	adieu	23438#	aegis	23447#	agent	24368#
+abbot	22268#	abyss	22977#	admit	23648#	aerie	23743#	agile	24453#
+abeam	22326#	acorn	22676#	admix	23649#	affix	23349#	aglet	24538#
+abele	22353#	acrid	22743#	adobe	23623#	afoot	23668#	agony	24669#
+abhor	22467#	actor	22867#	adopt	23678#	afore	23673#	agree	24733#
+\l'\n(x0u\(ul'
+.in 0
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+.FG "Table 10.1  Keying equivalents of some words"
+As a more extensive example, in a dictionary of 24,500 words, just under 2,000
+ambiguities (8% of words) were discovered.
+Such ambiguities would have to be resolved interactively by the system explaining
+its dilemma, and asking the user for a choice.
+Notice incidentally that although the keyed sequences do not have the same
+lexicographic order as the words,
+no extra cost will be associated with the table-searching
+operation if the dictionary is stored in inverted form, with each legal
+number pointing to its English equivalent or equivalents.
+.pp
+A command language syntax is also a powerful way of disambiguating
+keystrokes entered.
+Figure 10.4 shows the keypad layout for a telephone voice calculator
+(Newhouse and Sibley, 1969).
+.[
+Newhouse Sibley 1969
+.]
+.FC "Figure 10.4"
+This calculator provides the standard arithmetic operators,
+ten numeric registers, a range of pre-defined mathematical functions,
+and even the ability for a user to enter his own functions over the
+telephone.
+The number representation is fixed-point, with user control (through a system
+function) over the precision.
+Input of numbers is free format.
+.pp
+Despite the power of the calculator language, the dialogue is defined
+so that each keystroke is unique in context and never has to be disambiguated
+explicitly by the user.
+Table 10.2 summarizes the command language syntax in an informal and rather
+heterogeneous notation.
+.RF
+.nr x0 1.3i+1.7i+\w'some functions do not need the <value> part'u
+.nr x1 (\n(.l-\n(x0)/2
+.in \n(x1u
+.ta 1.3i +1.7i
+\l'\n(x0u\(ul'
+construct	definition	explanation
+\l'\n(x0u\(ul'
+.sp
+<calculation>		a sequence of <operation>s followed by a
+		call to the system function  \fIE  X  I  T\fR
+.sp
+<operation>	<add> OR <subtract> OR
+	<multiply> OR <divide> OR
+	<function> OR <clear> OR
+	<erase> OR <answer> OR
+	<display-last> OR <display> OR
+	<repeat> OR <cancel>
+.sp
+<add>	+  <value>  #  OR  +  #  <function>
+.sp
+<subtract>
+<multiply>		similar to <add>
+<divide>
+.sp
+<value>	<numeric-value>  OR  \fIregister\fR <single-digit>
+.sp
+<numeric-value>		a sequence of keystrokes like
+		1  .  2  3  4  or  1  2  3  .  4  or  1  2  3  4
+.sp
+<function>	\fIfunction\fR <name>  #  <value>  #
+		some functions do not need the <value> part
+.sp
+<name>		a sequence of keystrokes like
+		\fIS  I  N\fR  or  \fIE  X  I  T\fR  or  \fIM  Y  F  U  N  C\fR
+.sp
+<clear>	\fIclear register\fR <single-digit>  #
+		clears one of the 10 registers
+.sp
+<erase>	\fIerase\fR  #	undoes the effect of the last operation
+.sp
+<answer>	\fIanswer register\fR <single-digit>  #
+		reads the contents of a register
+.sp
+<display-last>
+<display>		these provide "repeat" facilities
+<repeat>
+.sp
+<cancel>		aborts the current utterance
+\l'\n(x0u\(ul'
+.in 0
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+.FG "Table 10.2  Syntax for a telephone calculator"
+A calculation is a sequence of operations followed by an EXIT function call.
+There are twelve different operations, one for each button on the keypad.
+Actually, two of them \(em
+.ul
+cancel
+and
+.ul
+function
+\(em share the same key so that "#" can be reserved for use as a
+separator; but the context ensures that they cannot be confused by the system.
+.pp
+Six of the operations give control over the dialogue.
+There are three different "repeat" commands; a command (called
+.ul
+erase\c
+)
+which undoes the effect of the last operation;
+one which reads out the value of a register;
+and one which aborts the current utterance.
+Four more commands provide the basic arithmetic operations of add,
+subtract, multiply, and divide.
+The operands of these may be keyed literal numbers, or register values,
+or function calls.
+A further command clears a register.
+.pp
+It is through functions that the extensibility of the language is achieved.
+A function has a name (like SIN, EXIT, MYFUNC) which is keyed with an
+appropriate single-key-per-character sequence (namely 746, 3948, 693862
+respectively).
+One function, DEFINE, allows new ones to be entered.
+Another, LOOP, repeats sequences of operations.
+TEST incorporates arithmetic testing.
+The details of these are not important:  what is interesting is the evident
+power of the calculator.
+.pp
+For example, the keying sequence
+.LB
+.NI
+5  #  1  1  2  3  #  2  1  .  2  #  9  #  6  #  2  1  .  4  #
+.LE
+would be decoded as
+.LB
+.NI
+.ul
+clear\c
+  +  123  \-  1.2  \c
+.ul
+display  erase\c
+  \-  1.4.
+.LE
+One of the difficulties with such a tight syntax is that almost any sequence
+will be intepreted as a valid calculation \(em syntax errors are nearly
+impossible.
+Thus a small mistake by the user can have a catastrophic effect on the
+calculation.
+Here, however, speech output gives an advantage over conventional
+character-by-character echoing
+on visual displays.
+It is quite adequate to echo syntactic units as they are decoded, instead
+of echoing keys as they are entered.
+It was suggested earlier in this chapter that confirmation of entry
+should be generated in the same way that the user would be likely to
+verbalize it himself.
+Thus the synthetic voice could respond to the above keying sequence as
+shown in the second line, except that the
+.ul
+display
+command would also state the result
+(and possibly summarize the calculation so far).
+Numbers could be verbalized as "one hundred and twenty-three"
+instead of as "one ... two ... three".
+(Note, however, that this will make it necessary to await the "#" terminator
+after numbers and function names before they can be echoed.)
+.sh "10.4  References"
+.LB "nnnn"
+.[
+$LIST$
+.]
+.LE "nnnn"
+.sh "10.5  Further reading"
+.pp
+There are no books which relate techniques of man-computer dialogue
+to speech interaction.
+The best I can do is to guide you to some of the standard works on
+interactive techniques.
+.LB "nn"
+.\"Gilb-1977-1
+.]-
+.ds [A Gilb, T.
+.as [A " and Weinberg, G.M.
+.ds [D 1977
+.ds [T Humanized input
+.ds [I Winthrop
+.ds [C Cambridge, Massachusetts
+.nr [T 0
+.nr [A 1
+.nr [O 0
+.][ 2 book
+.in+2n
+This book is subtitled "techniques for reliable keyed input",
+and considers most aspects of the problem of data entry by
+professional key operators.
+.in-2n
+.\"Martin-1973-2
+.]-
+.ds [A Martin, J.
+.ds [D 1973
+.ds [T Design of man-computer dialogues
+.ds [I Prentice-Hall
+.ds [C Englewood Cliffs, New Jersey
+.nr [T 0
+.nr [A 1
+.nr [O 0
+.][ 2 book
+.in+2n
+Martin concerns himself with all aspects of man-computer dialogue,
+and the book even contains a short chapter on  the use of
+voice response systems.
+.in-2n
+.\"Smith-1980-3
+.]-
+.ds [A Smith, H.T.
+.as [A " and Green, T.R.G.(Editors)
+.ds [D 1980
+.ds [T Human interaction with computers
+.ds [I Academic Press
+.ds [C London
+.nr [T 0
+.nr [A 0
+.nr [O 0
+.][ 2 book
+.in+2n
+A recent collection of contributions on man-computer systems and programming
+research.
+.in-2n
+.LE "nn"
+.EQ
+delim $$
+.EN
+.CH "11  COMMERCIAL SPEECH OUTPUT DEVICES"
+.ds RT "Commercial speech output devices
+.ds CX "Principles of computer speech
+.pp
+This chapter takes a look at four speech output peripherals that are
+available today.
+It is risky in a book of this nature to descend so close to the technology
+as to discuss particular examples of commercial products,
+for such information becomes dated very quickly.
+Nevertheless, having covered the principles of various types of speech
+synthesizer, and the methods of driving them from widely differing utterance
+representations, it seems worthwhile to see how these principles are
+embodied in a few products actually on the market.
+.pp
+Developments in electronic speech devices are moving so fast that it is
+hard to keep up with them, and the newest technology today will undoubtedly
+be superseded next year.
+Hence I have not tried to choose examples from the very latest technology.
+Instead, this chapter discusses synthesizers which exemplify rather different
+principles and architectures, in order to give an idea of the range of options
+which face the system designer.
+.pp
+Three of the devices are landmarks in the commercial adoption of speech
+technology, and have stood the test of time.
+Votrax was introduced in the early 1970's, and has been re-implemented
+several times since in an attempt to cover different market sectors.
+The Computalker appeared in 1976.
+It was aimed primarily at the burgeoning computer hobbies market.
+One of its most far-reaching effects was to stimulate the interest of
+hobbyists, always eager for new low-cost peripherals, in speech synthesis;
+and so provide a useful new source of experimentation and expertise
+which will undoubtedly help this heretofore rather esoteric discipline to
+mature.
+Computalker is certainly the longest-lived and probably still the most
+popular hobbyist's speech synthesizer.
+The Texas Instruments speech synthesis chip brought speech output technology to the
+consumer.
+It was the first single-chip speech synthesizer, and is still the biggest
+seller.
+It forms the heart of the "Speak 'n Spell" talking toy which appeared in
+toyshops in the summer of 1978.
+Although talking calculators had existed several years before, they were
+exotic gadgets rather than household toys.
+.sh "11.1  Formant synthesizer"
+.pp
+The Computalker is a straightforward implementation of a serial formant
+synthesizer.
+A block diagram of it is shown in Figure 11.1.
+.FC "Figure 11.1"
+In the centre is the main vocal tract path, with three formant filters
+whose resonant frequencies can be controlled individually.
+A separate nasal branch in parallel with the oral one is provided,
+with a nasal formant of fixed frequency.
+It is less important to allow for variation of the nasal formant
+frequency than it is for the oral ones, because the size and
+shape of the nasal tract is relatively fixed.
+However, it is essential to control the nasal amplitude, in particular to turn
+it off during non-nasal sounds.
+Computalker provides independent oral and nasal amplitude parameters.
+.pp
+Unvoiced excitation can be passed through the main vocal tract
+through the aspiration amplitude control AH.
+In practice, the voicing amplitudes AV and AN will probably always be zero when AH
+is non-zero, for physiological constraints prohibit simultaneous voicing
+and aspiration.
+A second unvoiced excitation path passes through a fricative formant filter
+whose resonant frequency can be varied, and has its amplitude independently
+controlled by AF.
+.rh "Control parameters."
+Table 11.1 summarizes the nine parameters which drive Computalker.
+.RF
+.nr x0 \w'address0'+\w'fundamental frequency of voicing00'+\w'0 bits0'+\w'logarithmic00'+\w'0000\-00000 Hz'
+.nr x1 (\n(.l-\n(x0)/2
+.in \n(x1u
+.ta \w'000'u \w'address0'u +\w'fundamental frequency of voicing00'u +\w'0 bits0'u +\w'logarithmic00'u
+address	meaning	width		\0\0\0range
+\l'\n(x0u\(ul'
+.sp
+\00	AV	amplitude of voicing	8 bits
+\01	AN	nasal amplitude	8 bits
+\02	AH	amplitude of aspiration	8 bits
+\03	AF	amplitude of frication	8 bits
+\04	FV	fundamental frequency of voicing	8 bits	logarithmic	\0\075\-\0\0470 Hz
+\05	F1	formant 1 resonant frequency	8 bits	logarithmic	\0170\-\01450 Hz
+\06	F2	formant 2 resonant frequency	8 bits	logarithmic	\0520\-\04400 Hz
+\07	F3	formant 3 resonant frequency	8 bits	logarithmic	1700\-\05500 Hz
+\08	FF	fricative resonant frequency	8 bits	logarithmic	1700\-14000 Hz
+\09		not used
+10		not used
+11		not used
+12		not used
+13		not used
+14		not used
+15	SW	audio on-off switch	1 bit
+\l'\n(x0u\(ul'
+.in 0
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+.FG "Table 11.1  Computalker control parameters"
+Four of them control amplitudes, while the others control frequencies.
+In the latter case the parameter value is logarithmically related to
+the actual frequency of the excitation (FV) or resonance (F1, F2, F3, FF).
+The ranges over which each frequency can be controlled is shown in the Table.
+An independent calibration of one particular Computalker has shown that
+the logarithmic specifications are met remarkably well.
+.pp
+Each parameter is specified to Computalker as an 8-bit number.
+Parameters are addressed by a 4-bit code, and so a total of 12 bits
+is transferred in parallel to Computalker from the computer
+for each parameter update.
+Parameters 9 to 14 are unassigned ("reserved for future expansion" is
+the official phrase), and the last parameter, SW, governs the position of
+an audio on-off switch.
+.pp
+Computalker does not contain a clock that is accessible to the user,
+and so the timing of parameter updates is entirely up to the host computer.
+Typically, a 10\ msec interval between frames is used,
+with interrupts generated by a separate timer.
+In fact the frame interval can be anywhere between 2\ msec and 50\ msec,
+and can be changed to alter the rate of speaking.
+However, it is rather naive to view fast speech as slow
+speech speeded up by a linear time compression, for in human
+speech production the rhythm changes and elisions occur in a rather
+more subtle way.
+Thus it is not particularly useful to be able to alter the frame rate.
+.pp
+At each interrupt, the host computer transfers values for all of the nine
+parameters to Computalker, a total of 108 data bits.
+In theory, perhaps, it is only necessary to transmit those parameters
+whose values have changed; but in practice all of them should be updated
+regardless.
+This is because the parameters are stored for the duration of the frame
+in analogue sample-and-hold devices.  Essentially, the parameter value
+is represented as the charge on a capacitor.
+In time \(em and it takes only a short time \(em the values drift.
+Although the drift over 10\ msec is insignificant, it becomes very
+noticeable over longer time periods.
+If parameters are not updated at all, the result is a
+"whooosh" sound up to maximum amplitude, in a period of a second or two.
+Hence it is essential that Computalker be serviced by the computer regularly,
+to update all its parameters.
+The audio on-off switch is provided so that the computer can turn off
+the sound directly if another program, which does not use the device,
+is to be run.
+.rh "Filter implementation."
+It is hard to get definite information on the implementation
+of Computalker.
+Because it is a commercial device, circuit diagrams are not published.
+It is certainly an analogue rather than a digital implementation.
+The designer suggests that a configuration like that of Figure 11.2 is used
+for the formant filters (Rice, 1976).
+.[
+Rice 1976 Byte
+.]
+.FC "Figure 11.2"
+Control is obtained over the resonant frequency by varying the resistance
+at the bottom in sympathy with the parameter value.
+The middle two operational amplifiers can be modelled by a resistance
+$-R/k$ in the forward path, where k is the digital control value.
+This gives the circuit in Figure 11.3, which can be analysed to obtain
+the transfer function
+.LB
+.EQ
+- ~ k over {R~R sub 1 C sub 2 C sub 3} ~ . ~ {R sub 2 C sub 2 ~s ~+~1} over
+{ s sup 2 ~+~~
+( 1 over {R sub 3 C sub 3} ~+~ {k R sub 2} over {R~R sub 1 C sub 3})~s ~~+~
+k over {R~R sub 1 C sub 2 C sub 3}} ~ .
+.EN
+.LE
+.FC "Figure 11.3"
+.pp
+This expression has a DC gain of \-1, and the denominator is similar to those
+of the analogue formant resonators discussed in Chapter 5.
+However, unlike them the transfer function has a numerator which creates
+a zero at
+.LB
+.EQ
+s~~=~~-~ 1 over {R sub 2 C sub 2} ~ .
+.EN
+.LE
+If  $R sub 2 C sub 2$  is sufficiently small, this zero will have
+negligible effect at audio frequencies, and the filter has
+the following parameters:
+.LB
+centre frequency:    $~ mark
+1 over {2 pi}~~( k over {R~R sub 1 C sub 2 C sub 3} ~ ) sup 1/2$  Hz
+.sp
+bandwidth:$lineup
+1 over {2 pi}~~( 1 over {R sub 3 C sub 3}~+~
+{k R sub 2} over {R~R sub 1 C sub 3} ~ )$  Hz.
+.LE
+.pp
+Note first that the centre frequency is proportional to the square root of
+the control value $k$.
+Hence a non-linear transformation must be implemented on the control
+signal, after D/A conversion, to achieve the required logarithmic relationship
+between parameter value and resonant frequency.
+The formant bandwidth is not constant, as it should be (see Chapter 5),
+but depends upon the control value $k$.
+This dependency can be minimized by selecting component values such that
+.LB
+.EQ
+{k R sub 2} over {R~R sub 1 C sub 3}~~<<~~1 over {R sub 3 C sub 3}
+.EN
+.LE
+for the largest value of $k$ which can occur.
+Then the bandwidth is solely determined by the time constant  $R sub 3 C sub 3$.
+.pp
+The existence of the zero can be exploited for the fricative resonance.
+This should have zero DC gain, and so the component values for the fricative
+filter should make the time-constant  $R sub 2 C sub 2$  large enough to place
+the zero sufficiently near the frequency origin.
+.rh "Market orientation."
+As mentioned above, Computalker is designed for the computer hobbies market.
+Figure 11.4 shows a photograph of the device.
+.FC "Figure 11.4"
+It plugs into the S\-100 bus which has been a
+.ul
+de facto
+standard for hobbyists for several years, and has recently been adopted
+as a standard by the Institute of Electrical and Electronic Engineers.
+This makes it immediately accessible to many microcomputer systems.
+.pp
+An inexpensive synthesis-by-rule program, which runs on
+the popular 8080 microprocessor, is available to drive Computalker.
+The input is coded in a machine-readable version of the standard phonetic
+alphabet, similar to that which was introduced in Chapter 2 (Table 2.1).
+Stress digits may appear in the transcription, and the program caters for
+five levels of stress.
+The punctuation mark at the end of an utterance has some effect on pitch.
+The program is perhaps remarkable in that it occupies only 6\ Kbyte of storage
+(including phoneme tables), and runs on an 8-bit microprocessor
+(but not in real time).
+It is, however,
+.ul
+un\c
+remarkable in that it produces rather poor speech.
+According to a demonstration cassette,
+"most people find the speech to be readily intelligible,
+especially after a little practice listening to it,"
+but this seems extremely optimistic.
+It also cunningly insinuates that if you don't understand it, you yourself
+may share the blame with the synthesizer \(em after all,
+.ul
+most
+people do!
+Nevertheless, Computalker has made synthetic speech accessible to a large
+number of home computer users.
+.sh "11.2  Sound-segment synthesizer"
+.pp
+Votrax was the first fully commercial speech synthesizer, and at the time of
+writing is still the only off-the-shelf speech output
+peripheral (as distinct from reading machine) which is aimed
+specifically at synthesis-by-rule rather than storage of parameter tracks
+extracted from natural utterances.
+Figure 11.5 shows a photograph of the Votrax ML-I.
+.FC "Figure 11.5"
+.pp
+Votrax accepts as input a string of codes representing sound segments,
+each with additional bits to control the duration and pitch of the segment.
+In the earlier versions (eg model VS-6) there are 63 sound segments, specified
+by a 6-bit code, and two further bits accompany each segment to provide a
+4-level control over pitch.
+Four pitch levels are quite inadequate to generate acceptable intonation
+contours for anything but isolated words spoken in citation form.
+However, a later model (ML-I) uses an 8-level pitch specification,
+as well as a 4-level duration qualifier,
+associated with each sound segment.
+It provides a vocabulary of 80 sound segments, together with an additional
+code which allows local amplitude modifications and extra duration alterations
+to following segments.
+A further, low-cost model (VS-K) is now available which plugs in to the S\-100
+bus, and
+is aimed primarily at
+computer hobbyists.
+It provides no pitch control at all and is therefore
+quite unsuited to serious voice response applications.
+The device has recently been packaged as an LSI circuit (model SC\-01),
+using analogue switched-capacitor filter technology.
+.pp
+One point where the ML-I scores favourably over other speech synthesis
+peripherals is the remarkably convenient engineering of its
+computer interface, which was outlined in the previous chapter.
+.pp
+The internal workings of Votrax are not divulged by the manufacturer.
+Figure 11.6 shows a block diagram at the level of detail that they supply.
+.FC "Figure 11.6"
+It seems to be essentially a formant synthesizer with analogue function
+generators and parameter smoothing circuits that provide transitions between
+sound segments.
+.rh "Sound segments."
+The 80 segments of the high-range ML-I model
+are summarized in Table 11.2.
+.FC "Table 11.2"
+They are divided into phoneme classes according to the
+classification discussed in Chapter 2.
+The segments break down into the following categories.
+(Numbers in parentheses are the corresponding figures for VS-6.)
+.LB "00 (00) "
+.NI "00 (00) "
+11 (11) vowel sounds which are representative of the phonological
+vowel classes for English
+.NI "00 (00) "
+\09 \0(7) vowel allophones, with slightly different sound qualities from the
+above
+.NI "00 (00) "
+20 (15) segments whose sound qualities are identical to the segments above, but with
+different durations
+.NI "00 (00) "
+22 (22) consonant sounds which are representative of the phonological
+consonant classes for English
+.NI "00 (00) "
+11 \0(6) consonant allophones
+.NI "00 (00) "
+\04 \0(0) segments to be used in conjunction with unvoiced plosives to increase
+their aspiration
+.NI "00 (00) "
+\02 \0(2) silent segments, with different pause durations
+.NI "00 (00) "
+\01 \0(0) very short silent segment (about 5\ msec).
+.LE "00 (00) "
+Somewhat under half of the 80 elements
+can be put into one-to-one correspondence with the phonemes of English;
+the rest are either allophonic variations or additional sounds which can
+sensibly be combined with certain phonemes in certain contexts.
+The Votrax literature, and consequently Votrax users, persists in calling
+all elements "phonemes", and this can cause considerable confusion.
+I prefer to use the term "sound segment" instead, reserving "phoneme" for its
+proper linguistic use.
+.pp
+The rules which Votrax uses for transitions between sound segments are not
+made public by the manufacturer, and are embedded in encapsulated circuits
+in the hardware.
+They are clearly very crude.
+The key to successful encoding of utterances is to use the many
+non-phonemic segments in an appropriate way as transitions between the main
+segments which represent phonetic classes.  This is a tricky process, and
+I have heard of one commercial establishment giving up in despair at the
+extreme difficulty of generating the utterances it wanted.
+It probably explains the proliferation of letter-to-sound rules for
+Votrax which have been developed in research laboratories
+(Colby
+.ul
+et al,
+1978; Elovitz
+.ul
+et al,
+1976; McIlroy, 1974; Sherwood, 1978).
+.[
+Colby Christinaz Graham 1978
+.]
+.[
+Elovitz 1976 IEEE Trans Acoustics Speech and Signal Processing
+.]
+.[
+McIlroy 1974
+.]
+.[
+Sherwood 1978
+.]
+Nevertheless, with luck, skill, and especially persistence,
+excellent results can be
+obtained.  The ML-I manual (Votrax, 1976) contains a list of about 625 words and short phrases,
+and they are usually clearly recognizable.
+.[
+Votrax 1976
+.]
+.rh "Duration and pitch qualifiers."
+Each sound segment has a different duration.
+Table 11.2 shows the measured duration of the segments, although no
+calibration data is given by Votrax.
+As mentioned earlier, a 2-bit number accompanies each segment to modify
+its duration, and
+this was set to 3 (least duration) for the measurements.
+The qualifier has a multiplicative effect, shown in Table 11.3.
+.RF
+.nr x1 (\w'rate qualifier'/2)
+.nr x2 (\w'in Table 11.2 by'/2)
+.nr x0 \n(x1+2i+\w'00'+\n(x2
+.nr x3 (\n(.l-\n(x0)/2
+.in \n(x3u
+.ta \n(x1u +2i
+\l'\n(x0u\(ul'
+.sp
+.nr x2 (\w'multiply duration'/2)
+rate qualifier		\0\0\h'-\n(x2u'multiply duration
+.nr x2 (\w'in Table 11.2 by'/2)
+		\0\0\h'-\n(x2u'in Table 11.2 by
+\l'\n(x0u\(ul'
+.sp
+	3	1.00
+	2	1.11
+	1	1.22
+	0	1.35
+\l'\n(x0u\(ul'
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+.in 0
+.FG "Table 11.3  Effect of the 2-bit per-segment rate qualifier"
+.pp
+As well as the 2-bit rate qualifier, each sound segment is accompanied by
+a 3-bit pitch specification.  This provides a linear control over fundamental
+frequency, and Table 11.4 shows the measured values.
+.RF
+.nr x1 (\w'pitch specifier'/2)
+.nr x2 (\w'pitch (Hz)'/2)
+.nr x0 \n(x1+1.5i+\n(x2
+.nr x3 (\n(.l-\n(x0)/2
+.in \n(x3u
+.ta \n(x1u +1.5i
+\l'\n(x0u\(ul'
+.sp
+pitch specifier	\h'-\n(x2u'pitch (Hz)
+\l'\n(x0u\(ul'
+.sp
+	0	\057.5
+	1	\064.1
+	2	\069.4
+	3	\075.8
+	4	\080.6
+	5	\087.7
+	6	\094.3
+	7	100.0
+\l'\n(x0u\(ul'
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+.in 0
+.FG "Table 11.4  Effect of the 3-bit per-segment pitch specifier"
+The quantization interval varies from
+one to two semitones.
+Votrax interpolates pitch from phoneme to phoneme in a highly satisfactory
+manner, and this permits surprisingly sophisticated intonation contours
+to be generated considering the crude 8-level quantization.
+.pp
+The notation in which the Votrax manual defines utterances
+gives duration qualifiers and pitch specifications as digits
+preceding the sound segment, and separated from it by a slash (/).
+Thus, for example,
+.LB
+14/THV
+.LE
+defines the sound segment THV with duration qualifier 1 (multiplies the
+70\ msec duration of Table 11.2 by 1.22 \(em from Table 11.3 \(em to give 85\ msec)
+and pitch specification 4 (81 Hz).
+This representation of a segment is transformed into two ASCII characters before transmission
+to the synthesizer.
+.rh "Converting a phonetic transcription to sound segments."
+It would be useful to have a computer procedure to produce a specification for
+an utterance in terms of Votrax sound segments from a standard phonetic
+transcription.
+This could remove much of the tedium from utterance preparation
+by incorporating the contextual rules given in the Votrax manual.
+Starting with a phonetic transcription, each phoneme should be converted
+to its default Votrax representative.
+The resulting "wide" Votrax transcription must be
+transformed into a "narrow" one by application of contextual rules.
+Separate rules are needed for
+.LB
+.NP
+vowel clusters (diphthongs)
+.NP
+vowel transitions (ie consonant-vowel and vowel-consonant,
+where the vowel segment is altered)
+.NP
+intervocalic consonants
+.NP
+consonant transitions (ie consonant-vowel and vowel-consonant,
+where the consonant segment is altered)
+.NP
+consonant clusters
+.NP
+stressed-syllable effects
+.NP
+utterance-final effects.
+.LE
+Stressed-syllable effects (which include
+extra aspiration for unvoiced stops beginning stressed syllables)
+can be applied only if stress markers are included in the phonetic
+transcription.
+.pp
+To specify a rule, it is necessary to give a
+.ul
+matching part
+and a
+.ul
+context,
+which define at what points in an utterance it is applicable, and a
+.ul
+replacement part
+which is used to replace the matching part.
+The context can be specified in mathematical set notation using curly brackets.
+For example,
+.LB
+{G SH W K} OO		IU OO
+.LE
+states that the matching part OO is replaced by IU OO, after a G, SH, W, or K.
+In fact, allophonic variations of each sound segment
+should also be accepted as valid context, so this rule will also replace OO
+after .G, CH, .W, .K, or .X1 (Table 11.2 gives allophones of each segment).
+.pp
+Table 11.5 gives some rules that have been used for this purpose.
+.FC "Table 11.5"
+They were derived from careful study of the hints given in the
+ML-I manual (Votrax, 1976).
+.[
+Votrax 1976
+.]
+Classes such as "voiced" and "stop-consonant" in the context specify sets
+of sound segments in the obvious way.
+The beginning of a stressed syllable is marked in the input by ".syll".
+Parentheses in the replacement part have a significance which is explained in
+the next section.
+.rh "Handling prosodic features."
+We know from Chapter 8 the vital importance of prosodic features
+in synthesizing lifelike speech.
+To allow them to be assigned to Votrax utterances, an intermediate
+output from a prosodic analysis program like ISP can be used.
+For example,
+.LB
+1  \c
+.ul
+dh i s  i z  /*d zh aa k s  /h aa u s;
+.LE
+which specifies "this is Jack's house" in a declarative intonation with
+emphasis on the "Jack's", can be intercepted in the following form:
+.LB
+\&.syll
+.ul
+dh\c
+\ 50\ (0\ 110)
+.ul
+i\c
+\ 60
+.ul
+s\c
+\ 90\ (0\ 99)
+.ul
+i\c
+\ 60
+.ul
+z\c
+\ 60\ (50\ 110)
+\&.syll
+.ul
+d\c
+\ 50\ (0\ 110)
+.ul
+zh\c
+\ 50
+.ul
+aa\c
+\ 90
+.ul
+k\c
+\ 120\ (10\ 90)
+.ul
+s\c
+\ 90
+\&.syll
+.ul
+h\c
+\ 60
+.ul
+aa\c
+\ 140
+.ul
+u\c
+\ 60
+.ul
+s\c
+\ 140
+^\ 50\ (40\ 70) .
+.LE
+Syllable boundaries, pitches, and durations have been assigned by the
+procedures given earlier (Chapter 8).
+A number always follows each phoneme to specify its duration
+(in msec).
+Pairs of numbers in parentheses define a pitch specification at some
+point during the preceding phoneme:  the first number of the pair defines
+the time offset of the specification from the beginning
+of the phoneme, while the second gives the pitch itself (in Hz).
+This form of utterance specification can then be passed to a Votrax
+conversion procedure.
+.pp
+The phonetic transcription is converted
+to Votrax sound segments using the method described above.  The "wide" Votrax
+transcription is
+.LB
+\&.syll THV I S I Z .syll D ZH AE K S .syll H AE OO S PA0 ;
+.LE
+which is transformed to the following "narrow" one according to the rules
+of Table 11.5:
+.LB
+\&.syll THV I S I Z .syll D J (AE EH3) K S .syll H1 (AH1 .UH2) (O U)
+S PA0 .
+.LE
+The duration and pitch specifications are preserved by the transformation
+in their original positions in the string, although they are not shown above.
+The next stage uses them to expand the transcription by adjusting
+the segments to have durations as close as possible to the specifications, and
+computing pitch numbers to be associated with each phoneme.
+.pp
+Correct duration-expansion can, in general, require a great amount of
+computation.
+Associated with each sound segment is a set of elements with the same sound quality
+but different durations, formed by attaching each of the four duration
+qualifiers of Table 11.3 to the segment and any others which are
+sound-equivalents to it.  For example, the segment Z has the duration-set
+.LB
+{3/Z   2/Z   1/Z   0/Z}
+.LE
+with durations
+.LB
+{ 70   78   85   95}
+.LE
+msec respectively, where the initial numerals denote the duration qualifier.
+The segment I has the much larger duration-set
+.LB
+{3/I2   2/I2   1/I2   0/I2   3/I1   2/I1   1/I1   0/I1   3/I   2/I   1/I   0/I}
+.LE
+with durations
+.LB
+{ 58   64   71   78   83   92   101   112   118   131   144   159},
+.LE
+because segments I1 and I2 are sound-equivalents to it.
+Duration assignment is a matter of selecting elements from the
+duration-set whose total duration is as close as possible to that desired
+for the segment.
+It happens that Votrax deals sensibly with concatenations of more than one
+identical plosive, suppressing the stop burst on all but the last.
+Although the general problem of approximating durations in
+this way is computationally demanding, a simple recursive exhaustive search
+works in a reasonable amount of time because the desired duration is usually
+not very much greater than the longest member of the duration-set, and so
+the search terminates quite quickly.
+.pp
+At this point, the role of the parentheses which appear on the right-hand side
+of Table 11.5 becomes apparent.  Because durations are only associated with
+the input phonemes, which may each be expanded into several Votrax
+segments, it is necessary to keep track of the segments which have descended
+from a single phoneme.
+Target durations are simply spread equally across any parenthesized groups
+to which they apply.
+.pp
+Having expanded durations, mapping pitches on to the sound segments is
+a simple matter.  The ISP system for formant synthesizers (Chapters 7 and 8)
+uses linear interpolation between pitch specifications, and the frequency which
+results for each sound segment needs to be converted to a Votrax specification
+using the information in Table 11.4.
+.pp
+After applying these procedures to the example utterance, it becomes
+.LB
+14/THV  14/I1  03/S  14/I1  04/Z  04/D  04/J  33/AE  33/EH3  \c
+02/K  02/K  02/S  02/H1  01/AH2  01/.UH2  31/O2  31/U1  01/S  \c
+10/S  30/PA0  30/PA0  .
+.LE
+In several places, shorter sound-equivalents have been substituted
+(I1 for I, AH2 for AH1, O2 for O, and U1 for U), while doubling-up also occurs
+(in the K, S, and PA0 segments).
+.pp
+The speech which results from the use of these procedures with the
+Votrax synthesizer sounds remarkably similar to that generated by the
+ISP system which uses
+parametrically-controlled synthesizers.  Formal evaluation experiments have
+not been undertaken, but it seems clear from careful listening that it would
+be rather difficult, and probably pointless, to evaluate the Votrax conversion
+algorithm, for the outcome would be completely dominated by the success of the
+original pitch and rhythm assignment procedures.
+.sh "11.3  Linear predictive synthesizer"
+.pp
+The first single-chip speech synthesizer was introduced by
+Texas Instruments (TI) in the summer of 1978 (Wiggins and Brantingham, 1978).
+.[
+Wiggins Brantingham 1978
+.]
+It was a remarkable development, combining recent advances in signal processing
+with the very latest in VLSI technology.
+Packaged in the Speak 'n Spell toy (Figure 11.7), it was a striking demonstration
+of imagination and prowess in integrated electronics.
+.FC "Figure 11.7"
+It gave TI a long lead over its competitors and surprised many experts
+in the speech field.
+.EQ
+delim @@
+.EN
+Overnight, it seemed, digital speech technology had descended from
+research laboratories with their expensive and specialized equipment into
+a $50.00 consumer item.
+.EQ
+delim $$
+.EN
+Naturally TI did not sell the chip separately but only as part of their
+mass-market product; nor would they make available information on how to
+drive it directly.
+Only recently when other similar devices appeared on the market did they
+unbundle the package and sell the chip.
+.rh "The Speak 'n Spell toy."
+The TI chip (TMC0280) uses the linear predictive method of synthesis,
+primarily because of the ease of the speech analysis procedure and the known
+high quality at low data rates.
+Speech researchers, incidentally, sometimes scoff at what they perceive to be
+the poor quality of the toy's speech; but considering the data rate
+used (which averages 1200 bits per second of speech) it is remarkably good.
+Anyway, I have never heard a child complain! \(em although it is not uncommon
+to misunderstand a word.
+Two 128\ Kbit read-only memories are used in the toy to hold data for about
+330 words and phrases \(em lasting between 3 and 4 minutes \(em of speech.
+At the time (mid-1978) these memories were the largest that were available
+in the industry.
+The data flow and user dialogue are handled by a microprocessor,
+which is the fourth LSI circuit in the photograph of Figure 11.8.
+.FC "Figure 11.8"
+.pp
+A schematic diagram of the toy is given in Figure 11.9.
+.FC "Figure 11.9"
+It has a small display which shows upper-case letters.
+(Some teachers of spelling hold that the lack of lower case destroys
+any educational value that the toy may have.)  It
+has a full 26-key alphanumeric keyboard with 14 additional control keys.
+(This is the toy's Achilles' heel, for the keys fall out after extended use.
+More recent toys from TI use an improved keyboard.)  The
+keyboard is laid out alphabetically instead of in QWERTY order; possibly
+missing an opportunity to teach kids to type as well as spell.
+An internal connector permits vocabulary expansion with up to 14 more
+read-only memory chips.
+Controlling the toy is a 4-bit microprocessor (a modified TMS1000).
+However, the synthesizer chip does not receive data from the processor.
+During speech, it accesses the memory directly and only returns control
+to the processor when an end-of-phrase marker is found in the data stream.
+Meanwhile the processor is idle, and cannot even be interrupted from the
+keyboard.
+Moreover, in one operational mode ("say-it") the toy embarks upon a long
+monologue and remains deaf to the keyboard \(em it cannot even be turned off.
+Any three-year-old will quickly discover that a sharp slap solves the problem!
+A useful feature is that the device switches itself off if unused for more
+than a few minutes.
+A fascinating account of the development of the toy from the point of view
+of product design and market assessment has been published
+(Frantz and Wiggins, 1981).
+.[
+Frantz Wiggins 1981
+.]
+.rh "Control parameters."
+The lattice filtering method of linear predictive synthesis (see Chapter 6)
+was selected because of its good stability properties and guaranteed
+performance with small word sizes.
+The lattice has 10 stages.
+All the control parameters are represented as 10-bit fixed-point numbers,
+and the lattice operates with an internal precision of 14 bits (including
+sign).
+.pp
+There are twelve parameters for the device:  ten reflection coefficients,
+energy, and pitch.
+These are updated every 20\ msec.
+However, if 10-bit values were stored for each, a data rate of 120 bits
+every 20\ msec, or 6\ Kbit/s, would be needed.
+This would reduce the capacity of the two read-only memory chips to well
+under a minute of speech \(em perhaps 65 words and phrases.
+But one of the desirable properties of the reflection coefficients
+which drive the lattice filter is that they are amenable to quantization.
+A non-linear quantization scheme is used, with the parameter data addressing
+an on-chip quantization table to yield a 10-bit coefficient.
+.pp
+Table 11.6 shows the number of bits devoted to each parameter.
+.RF
+.in+0.3i
+.ta \w'repeat flag00'u +1.3i +0.8i
+.nr x0 \w'repeat flag00'+1.3i+\w'00'+(\w'size (10-bit words)'/2)
+\l'\n(x0u\(ul'
+.nr x1 (\w'bits'/2)
+.nr x2 (\w'quantization table'/2)
+.nr x3 0.2m
+parameter	\0\h'-\n(x1u'bits	\0\0\h'-\n(x2u'quantization table
+.nr x2 (\w'size (10-bit words)'/2)
+		\0\0\h'-\n(x2u'size (10-bit words)
+\l'\n(x0u\(ul'
+.sp
+energy	\04	\016	\v'\n(x3u'_\v'-\n(x3u'\z4\v'\n(x3u'_\v'-\n(x3u'  energy=0 means 4-bit frame
+pitch	\05	\032
+repeat flag	\01	\0\(em	\z1\v'\n(x3u'_\v'-\n(x3u'\z0\v'\n(x3u'_\v'-\n(x3u'  repeat flag =1 means 10-bit frame
+k1	\05	\032
+k2	\05	\032
+k3	\04	\016
+k4	\04	\016	\z2\v'\n(x3u'_\v'-\n(x3u'\z8\v'\n(x3u'_\v'-\n(x3u'  pitch=0 (unvoiced) means 28-bit frame
+k5	\04	\016
+k6	\04	\016
+k7	\04	\016
+k8	\03	\0\08
+k9	\03	\0\08
+k10	\03	\0\08	\z4\v'\n(x3u'_\v'-\n(x3u'\z9\v'\n(x3u'_\v'-\n(x3u'  otherwise 49-bit frame
+	__	___
+.sp
+	49 bits	216 words
+\l'\n(x0u\(ul'
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+.in-0.3i
+.FG "Table 11.6  Bit allocation for Speak 'n Spell chip"
+There are 4 bits for energy, and 5 bits for pitch and the first two
+reflection coefficients.
+Thereafter the number of bits allocated to reflection coefficients decreases
+steadily, for higher coefficients are less important for intelligibility
+than lower ones.
+(Note that using a 10-stage filter is tantamount to allocating
+.ul
+no
+bits to coefficients higher than the tenth.)  With a
+1-bit "repeat" flag, whose role is discussed shortly, the frame size
+becomes 49 bits.
+Updated every 20\ msec, this gives a data rate of just under 2.5\ Kbit/s.
+.pp
+The parameters are expanded into 10-bit numbers by a separate quantization
+table for each one.
+For example, the five pitch bits address a 32-word look-up table which
+returns a 10-bit value.
+The transformation is logarithmic in this case, the lowest pitch being
+around 50 Hz and the highest 190 Hz.
+As shown in Table 11.6, a total of 216 10-bit words suffices to hold all
+twelve quantization tables; and they are implemented on the synthesizer
+chip.
+To provide further smoothing of the control parameters,
+they are interpolated linearly from one frame to the next at eight points
+within the frame.
+.pp
+The raw data rate of 2.5\ Kbit/s is reduced to an average of 1200\ bit/s
+by further coding techniques.
+Firstly, if the energy parameter is zero the frame is silent,
+and no more parameters are transmitted (4-bit frame).
+Secondly, if the "repeat" flag is 1 all reflection coefficients are held
+over from the previous frame, giving a constant filter but with the ability
+to vary amplitude and pitch (10-bit frame).
+Finally, if the frame is unvoiced (signalled by the pitch value being zero)
+only four reflection coefficients are transmitted, because the ear is
+relatively insensitive to spectral detail in unvoiced speech (28-bit frame).
+The end of the utterance is signalled by the energy bits all being 1.
+.rh "Chip organization."
+The configuration of the lattice filter is shown in Figure 11.10.
+.FC "Figure 11.10"
+The "two-multiplier" structure (Chapter 6) is used, so the 10-stage filter
+requires 19 multiplications and 19 additions
+per speech sample.
+(The last operation in the reverse path at the bottom is not needed.)  Since
+a 10\ kHz sample rate is used, just 100\ $mu$sec are available for each
+speech sample.
+A single 5\ $mu$sec adder and a pipelined multiplier are implemented on
+the chip, and multiplexed among the 19 operations.
+The latter begins a new multiplication every 5\ $mu$sec, and finishes it
+40\ $mu$sec later.
+These times are within the capability of p-channel MOS technology,
+allowing the chip to be produced at low cost.
+The time slot for the 20'th, unnecessary, filter multiplication is used
+for an overall gain adjustment.
+.pp
+The final analogue signal is produced by an 8-bit on-chip D/A converter
+which drives a 200 milliwatt speaker through an impedance-matching
+transformer.
+These constitute the necessary analogue low-pass desampling filter.
+.pp
+Figure 11.11 summarizes the organization of the synthesis chip.
+.FC "Figure 11.11"
+Serial data enters directly from the read-only memories, although a control
+signal from the processor begins synthesis and another signal is returned
+to it upon termination.
+The data is decoded into individual parameters, which are used to address
+the quantization tables to generate the full 10-bit parameter
+values.
+These are interpolated from one frame to the next.
+The lower part of the Figure shows the speech generation subsystem.
+An excitation waveform for voiced speech is stored in read-only
+memory and read out repeatedly at a rate determined by the pitch.
+The source for unvoiced sounds is hard-limited noise provided by a digital
+pseudo-random bit generator.
+The sound source that is used depends on whether the pitch value is zero
+or not:  notice that this precludes mixed excitation for voiced fricatives
+(and the sound is noticeably poor in words like "zee").
+A gain multiplication is performed before the signal is passed through the
+lattice synthesis filter, described earlier.
+.sh "11.4  Programmable signal processors"
+.pp
+The TI chip has a fixed architecture, and is destined forever
+to implement the same vocal tract model \(em a 10'th order lattice filter.
+A more recent device, the Programmable Digital Signal Processor
+(Caldwell, 1980) from Telesensory Systems allows more flexibility
+in the type of model.
+.[
+Caldwell 1980
+.]
+It can serve as a digital formant synthesizer or a linear predictive
+synthesizer, and the order of model (number of formants, in the former case)
+can be changed.
+.pp
+Before describing the PDSP, it is worth looking at an earlier microprocessor
+which was designed for digital signal processing.
+Some industry observers have said that this processor, the Intel 2920,
+is to the analogue design engineer what the first microprocessor was to
+the random logic engineer way back in the mists of time (early 1970's).
+.rh "The 'analogue microprocessor'."
+The 2920 is a digital microprocessor.
+However, it contains an on-chip D/A converter, which can be used in
+successive approximation fashion for A/D conversion under program control,
+and its architecture is designed to aid digital signal processing calculations.
+Although the precision of conversion is 9 bits, internal arithmetic is
+done with 25 bits to accomodate the accumulation of round-off errors in
+arithmetic operations.
+An on-chip programmable read-only memory holds a 192-instruction program,
+which is executed in sequence with no program jumps allowed.
+This ensures that each pass through the program takes the same time,
+so that the analogue waveform is regularly sampled and processed.
+.pp
+The device is implemented in n-channel MOS technology, which makes it
+slightly faster than the pMOS Speak 'n Spell chip.
+At its fastest operating speed each instruction takes 400 nsec.
+The 192-instruction program therefore executes in 78.6\ $mu$sec, corresponding
+to a sampling rate of almost 13\ kHz.
+Thus the processor can handle signals with a bandwidth of 6.5\ kHz \(em ample
+for high-quality speech.
+However, a special EOP (end of program) instruction is provided which
+causes an immediate jump back to the beginning.
+Hence if the program occupies less than 192 instructions, faster sampling
+rates can be used.
+For example, a single second-order formant resonance
+requires only 14 instructions and so can
+be executed at over 150\ kHz.
+.pp
+Despite this speed, the 2920 is only marginally capable of synthesizing
+speech.
+Table 11.7 gives approximate numbers of instructions needed to do some
+subtasks for speech generation (Hoff and Li, 1980).
+.[
+Hoff Li 1980 Software makes a big talker
+.]
+.RF
+.nr x0 \w'parameter entry and data distribution0000'+\w'00000'
+.nr x1 \w'instructions'
+.nr x2 (\n(.l-\n(x0)/2
+.in \n(x2u
+.ta \w'parameter entry and data distribution0000'u
+\l'\n(x0u\(ul'
+.sp
+task	\0\0\0\0\0\h'-\n(x1u'instructions
+\l'\n(x0u\(ul'
+.sp
+parameter entry and data distribution	35\-40
+glottal pulse generation	\0\0\0\08
+noise generation	\0\0\011
+lattice section	\0\0\020
+formant filter	\0\0\014
+\l'\n(x0u\(ul'
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+.in 0
+.FG "Table 11.7  2920 instruction counts for typical speech subsystems"
+The parameter entry and data distribution procedure
+collects 10 8-bit parameters from a serial input stream, at a frame rate of
+100 frames/s.
+The parameter data rate is 8\ Kbit/s, and the routine assumes that the
+2920 performs each complete cycle in 125\ $mu$sec to generate sampled speech
+at 8\ kHz.
+Therefore one bit of parameter data is accepted on every cycle.
+The glottal pulse program generates an asymmetrical triangular waveform
+(Chapter 5), while the noise generator uses a 17-bit pseudo-random feedback
+shift register.
+About 30% of the 192-instruction program memory is consumed by these
+essential tasks.
+A two-multiplier lattice section takes 20 instructions,
+and so only six sections can fit into the remaining program space.
+It may be possible to use two 2920's to implement a complete 10 or 12'th
+order lattice, but the results of the first stage must be passed to the
+second by transmitting analogue or digital data between each of the
+2920's analogue ports \(em not a terribly satisfactory method.
+.pp
+Since a formant filter occupies only 14 instructions, up to nine of them
+would fit in the program space left after the above-mentioned essential
+subsystems.
+Although other necessary house-keeping tasks may reduce this number
+substantially,
+it does seem possible to implement a formant synthesizer on a single 2920.
+.rh "The Programmable Digital Signal Processor."
+Whereas the 2920 is intended for general signal-processing jobs,
+Telesensory Systems' PDSP
+(Programmable Digital Signal Processor) is aimed specifically at speech
+synthesis.
+It comprises two separate chips, a control unit and an arithmetic unit.
+To build a synthesizer these must be augmented with external memory
+and a D/A converter, arranged in a configuration like that of Figure 11.12.
+.FC "Figure 11.12"
+.pp
+The control unit accepts parameter data from a host computer, one byte at a time.
+The data is temporarily held in buffer memory before being serialized and passed
+to the arithmetic unit.
+Notice that for the 2920 we assumed that parameters were presented
+to the chip already serialized and precisely timed:  the PDSP control unit
+effectively releases the host from this high-speed real-time operation.
+But it does more.
+It generates both a voiced and an unvoiced excitation source and passes them
+to the arithmetic unit, to relieve the latter of the general-purpose
+programming required for both these tasks and allow its instruction set
+to be highly specialized for digital filtering.
+.pp
+The arithmetic unit has rather a peculiar structure.
+It accomodates only 16 program steps and can execute the full 16-instruction
+program at a rate of 10\ kHz.
+The internal word-length is 18 bits, but coefficients and the digital output
+are only 10 bits.
+Each instruction can accomplish quite a lot of work.
+Figure 11.13 shows that there are four separate blocks of store in addition
+to the program memory.
+.FC "Figure 11.13"
+One location of each block is automatically associated with each program step.
+Thus on instruction 2, for example, two 18-bit scratchpad registers MA(2)
+and MB(2), and two 10-bit coefficient registers A1(2) and A2(2), are
+accessible.
+In addition five general registers, curiously numbered R1, R2, R5, R6, R7,
+are available to every program step.
+.pp
+Each instruction has five fields.
+A single instruction loads all the general registers and simultaneously
+performs two multiplications and up to three additions.
+The fields specify exactly which operands are involved in these operations.
+.pp
+The instructions of the PDSP arithmetic unit are really very powerful.
+For example, a second-order digital formant resonator requires only
+two program steps.
+A two-multiplier lattice stage needs only one step, and
+a complete 12-stage lattice filter can be implemented in the 16 steps available.
+An important feature of the architecture is that it
+is quite easy to incorporate more than one
+arithmetic unit into a system, with a single control unit.
+Intermediate data can be transferred digitally between arithmetic units
+since the D/A converter is off-chip.
+A four-multiplier normalized lattice (Chapter 6) with 12 stages can be implemented
+on two arithmetic units, as can a lattice filter which incorporates zeros
+as well as poles, and a complex series/parallel formant synthesizer
+with a total of 12 resonators whose centre frequencies and bandwidths
+can be controlled independently (Klatt, 1980).
+.[
+Klatt 1980
+.]
+.pp
+How this device will fare in actual commercial products is yet to be seen.
+It is certainly much more sophisticated than the TI Speak 'n Spell chip,
+and a complete system will necessitate a much higher chip count and consequently
+more expense.
+Telesensory Systems are committed to producing a text-to-speech
+system based upon it
+for use both in a reading machine for the blind and as a text-input
+speech-output computer peripheral.
+.sh "11.5  References"
+.LB "nnnn"
+.[
+$LIST$
+.]
+.LE "nnnn"
+.bp
+.ev2
+.ta \w'\fIsilence\fR 'u +\w'.EH100'u +\w'(used to change amplitude and duration)00'u +\w'00000000000test word'u
+.nr x0 \w'\fIsilence\fR '+\w'.EH100'+\w'(used to change amplitude and duration)00'+\w'00000000000test word'
+\l'\n(x0u\(ul'
+.sp
+.nr x1 (\w'Votrax'/2)
+.nr x2 (\w'duration (msec)'/2)
+.nr x3 \w'test word'
+	\h'-\n(x1u'Votrax		\0\h'-\n(x2u'duration (msec)	\h'-\n(x3u'test word
+\l'\n(x0u\(ul'
+.sp
+.nr x3 \w'hid'
+\fIi\fR	I		118	\h'-\n(x3u'hid
+	I1	(sound equivalent of I)	\083
+	I2	(sound equivalent of I)	\058
+	I3	(allophone of I)	\058
+	.I3	(sound equivalent of I3)	\083
+	AY	(allophone of I)	\065
+.nr x3 \w'head'
+\fIe\fR	EH		118	\h'-\n(x3u'head
+	EH1	(sound equivalent of EH)	\070
+	EH2	(sound equivalent of EH)	\060
+	EH3	(allophone of EH)	\060
+	.EH2	(sound equivalent of EH3)	\070
+	A1	(allophone of EH)	100
+	A2	(sound equivalent of A1)	\095
+.nr x3 \w'had'
+\fIaa\fR	AE		100	\h'-\n(x3u'had
+	AE1	(sound equivalent of AE)	100
+.nr x3 \w'hod'
+\fIo\fR	AW		235	\h'-\n(x3u'hod
+	AW2	(sound equivalent of AW)	\090
+	AW1	(allophone of AW)	143
+.nr x3 \w'hood'
+\fIu\fR	OO		178	\h'-\n(x3u'hood
+	OO1	(sound equivalent of OO)	103
+	IU	(allophone of OO)	\063
+.nr x3 \w'hud'
+\fIa\fR	UH		103	\h'-\n(x3u'hud
+	UH1	(sound equivalent of UH)	\095
+	UH2	(sound equivalent of UH)	\050
+	UH3	(allophone of UH)	\070
+	.UH3	(sound equivalent of UH3)	103
+	.UH2	(allophone of UH)	\060
+.nr x3 \w'hard'
+\fIar\fR	AH1		143	\h'-\n(x3u'hard
+	AH2	(sound equivalent of AH1)	\070
+.nr x3 \w'hawed'
+\fIaw\fR	O		178	\h'-\n(x3u'hawed
+	O1	(sound equivalent of O)	118
+	O2	(sound equivalent of O)	\083
+	.O	(allophone of O)	178
+	.O1	(sound equivalent of .O)	123
+	.O2	(sound equivalent of .O)	\090
+.nr x3 \w'who d'
+\fIuu\fR	U		178	\h'-\n(x3u'who'd
+	U1	(sound equivalent of U)	\090
+.nr x3 \w'heard'
+\fIer\fR	ER		143	\h'-\n(x3u'heard
+.nr x3 \w'heed'
+\fIee\fR	E		178	\h'-\n(x3u'heed
+	E1	(sound equivalent of E)	118
+\fIr\fR	R		\090
+	.R	(allophone of R)	\050
+\fIw\fR	W		\083
+	.W	(allophone of W)	\083
+\l'\n(x0u\(ul'
+.sp3
+.ce
+Table 11.2  Votrax sound segments and their durations
+.bp
+\l'\n(x0u\(ul'
+.sp
+.nr x1 (\w'Votrax'/2)
+.nr x2 (\w'duration (msec)'/2)
+.nr x3 \w'test word'
+	\h'-\n(1u'Votrax		\0\h'-\n(x2u'duration (msec)	\h'-\n(x3u'test word
+\l'\n(x0u\(ul'
+.sp
+\fIl\fR	L		105
+	L1	(allophone of L)	105
+\fIy\fR	Y		103
+	Y1	(allophone of Y)	\083
+\fIm\fR	M		105
+\fIb\fR	B		\070
+\fIp\fR	P		100
+	.PH	(aspiration burst for use with P)	\088
+\fIn\fR	N		\083
+\fId\fR	D		\050
+	.D	(allophone of D)	\053
+\fIt\fR	T		\090
+	DT	(allophone of T)	\050
+	.S	(aspiration burst for use with T)	\070
+\fIng\fR	NG		120
+\fIg\fR	G		\075
+	.G	(allophone of G)	\075
+\fIk\fR	K		\075
+	.K	(allophone of K)	\080
+	.X1	(aspiration burst for use with K)	\068
+\fIs\fR	S		\090
+\fIz\fR	Z		\070
+\fIsh\fR	SH		118
+	CH	(allophone of SH)	\055
+\fIzh\fR	ZH		\090
+	J	(allophone of ZH)	\050
+\fIf\fR	F		100
+\fIv\fR	V		\070
+\fIth\fR	TH		\070
+\fIdh\fR	THV		\070
+\fIh\fR	H		\070
+	H1	(allophone of H)	\070
+	.H1	(allophone of H)	\048
+\fIsilence\fR	PA0		\045
+	PA1		175
+	.PA1		\0\05
+
+	.PA2 (used to change amplitude and duration)	\0\0\-
+\l'\n(x0u\(ul'
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+.sp3
+.ce
+Table 11.2  (continued)
+.bp
+.ta 0.8i +2.6i +\w'(AH1 .UH2)  (O U)000'u
+.nr x0 0.8i+2.6i+\w'(AH1 .UH2)  (O U)000'+\w'; i uh  \- here'
+\l'\n(x0u\(ul'
+.sp
+vowel clusters
+	EH I	A1 AY	; e i  \- hey
+	UH OO	O U	; uh u  \- ho
+	AE I	(AH1 EH3) I	; aa i  \- hi
+	AE OO	(AH1 .UH2) (O U)	; aa u  \- how
+	AW I	(O UH) E	; o i  \- hoi
+	I UH	E I	; i uh  \- here
+	EH UH	(EH A1) EH	; e uh  \- hair
+	OO UH	OO UH	; u uh  \- poor
+	Y U	Y1 (IU U)
+.sp
+vowel transitions
+	{F M B P} O	(.O1 O)
+	{L R} EH	(EH3 EH)
+	{B K T D R} UH	(UH3 UH)
+	{T D} A1	(EH3 A1)
+	{T D} AW	(AH1 AW)
+	{W} I	(I3 I)
+	{G SH W K} OO	(IU OO)
+	AY {K G T D}	(AY Y)
+	E {M T}	(E Y)
+	I {M T}	(I Y)
+	E {L}	(I3 UH)
+	EH {R N S D T}	(EH EH3)
+	I {R T}	(I I3)
+	AE {S N}	(AE EH)
+	AE {K}	(AE EH3)
+	A1 {R}	(A1 EH1)
+	AH1 {R P K}	(AH1 UH)
+	AH1 {ZH}	(AH1 EH3)
+.sp
+intervocalics
+	{voiced} T {voiced}	DT
+.sp
+consonant transitions
+	L {EH}	L1
+	H {U OO IU}	H1
+\l'\n(x0u\(ul'
+.sp3
+.ce
+Table 11.5  Contextual rules for Votrax sound segments
+.bp
+\l'\n(x0u\(ul'
+.sp
+consonant clusters
+	B {stop-consonant}	(B PA0)
+	P {stop-consonant}	(P PA0)
+	D {stop-consonant}	(D PA0)
+	T {stop-consonant}	(T PA0)
+	DT {stop-consonant}	(T PA0)
+	G {stop-consonant}	(G PA0)
+	K {stop-consonant}	(K PA0)
+	{D T} R	(.X1 R)
+	K R	.K (.X1 R)
+	{consonant} R	.R
+	{consonant} L	L1
+	K W	.K .W
+	D ZH	D J
+	T SH	T CH
+.sp
+initial effects
+	{.syll} P {vowel}	(P .PH)
+	{.syll} K {vowel}	(K .H1)
+	{.syll} T {vowel}	(T .S)
+	{.syll} L	L1
+	{.syll} H {U OO O AW AH1}	H1
+.sp
+terminal effects
+	E {PA0}	(E Y)
+\l'\n(x0u\(ul'
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+.sp3
+.ce
+Table 11.5  (continued)
+.ev

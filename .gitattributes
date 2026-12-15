@@ -1,0 +1,5 @@
+# Preserve benchmark bytes exactly, including text corpus line endings.
+/data/benchmarks/archives/** -text -diff
+/data/benchmarks/originals/** -text -diff
+/data/benchmarks/project/** -text -diff
+/data/benchmarks/sample_size/** -text -diff

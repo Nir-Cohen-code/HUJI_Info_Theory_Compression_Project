@@ -1,0 +1,2016 @@
+ noise.  Hence if
+the speech is voiced, minimizing the mean-squared error
+will lead to an error signal which is as nearly impulsive
+as possible.  Provided the time-frame for minimizing is short enough,
+the impulse will correspond to a single excitation pulse.
+If the speech is unvoiced, minimization will lead to an error
+signal which is as nearly white noise as possible.
+.pp
+How does one choose the linear predictive coefficients to minimize
+the mean-squared error?  The total squared prediction error is
+.LB
+.EQ
+M~=~~sum from n ~e(n) sup 2~~=~~sum from n
+~[x(n)~-~ sum from k=1 to p ~a sub k x sub n-k ] sup 2 ,
+.EN
+.LE
+leaving the range of summation unspecified for the moment.
+To minimize $M$ by choice of the coefficients $a sub j$, differentiate
+with respect to each of them and set the resulting derivatives
+to zero.
+.LB
+.EQ
+dM over {da sub j} ~~=~~-2 sum from n ~x(n-j)[x(n)~-~~
+sum from k=1 to p ~a sub k x(n-k)]~~=~0~,
+.EN
+.LE
+so
+.LB
+.EQ
+sum from k=1 to p ~a sub k ~ sum from n ~x(n-j)x(n-k)~~=~~
+sum from n ~x(n)x(n-j)~~~~j~=~1,~2,~...,~p.
+.EN
+.LE
+.pp
+This is a set of $p$ linear equations for the $p$ unknowns $a sub 1$, ...,
+$a sub p$.
+Solving it is equivalent to inverting a $p times p$ matrix.
+This job must be repeated at the frame rate, and so if
+real-time operation is desired quite a lot of calculation is needed.
+.rh "The autocorrelation method."
+So far, the range of the $n$-summation has been left open.  The
+coefficients of the matrix equation have the form
+.LB
+.EQ
+sum from n ~x(n-j)x(n-k).
+.EN
+.LE
+If a doubly-infinite summation were made, with $x(n)$ being defined
+as zero whenever $n<0$, we could make use of the fact that
+.sp
+.ce
+.EQ
+sum from {n=- infinity} to infinity ~x(n-j)x(n-k)~=~~
+sum from {n=- infinity} to infinity ~x(n-j+1)x(n-k+1)~=~...~=~~
+sum from {n=- infinity} to infinity ~x(n)x(n+j-k)
+.EN
+.sp
+to simplify the matrix equation.  This just states that the
+autocorrelation of an infinite sequence depends only on the lag at which
+it is computed, and not on absolute time.
+.pp
+Defining $R(m)$ as the
+autocorrelation at lag $m$, that is,
+.LB
+.EQ
+R(m)~=~ sum from n ~x(n)x(n+m),
+.EN
+.LE
+the matrix equation becomes
+.LB
+.ne7
+.nf
+.EQ
+R(0)a sub 1 ~+~R(1)a sub 2 ~+~R(2)a sub 3 ~+~...~~=~R(1)
+.EN
+.EQ
+R(1)a sub 1 ~+~R(0)a sub 2 ~+~R(1)a sub 3 ~+~...~~=~R(2)
+.EN
+.EQ
+R(2)a sub 1 ~+~R(1)a sub 2 ~+~R(0)a sub 3 ~+~...~~=~R(3)
+.EN
+.EQ
+etc
+.EN
+.fi
+.LE
+An elegant method due to Durbin and Levinson exists for solving this
+special system of equations.  It requires much less computational
+effort than is generally needed for symmetric matrix equations.
+.pp
+Of course, an infinite range of summation can not be used in
+practice.  For one thing, the power spectrum is changing, and
+only the data from a short time-frame should be used for
+a realistic estimate of the optimum linear predictive coefficients.
+Hence a windowing procedure,
+.LB
+.EQ
+x(n) sup * ~=~w sub n x(n),
+.EN
+.LE
+is used to reduce the signal to zero outside a finite range of
+interest.  Windows were discussed in Chapter 4 from the
+point of view of Fourier analysis of speech signals, and the same
+sort of considerations apply to choosing a window for linear
+prediction.
+.pp
+This is known as the
+.ul
+autocorrelation method
+of computing prediction parameters.  Typically a window of
+100 to 250 samples is used for analysis of one frame of speech.
+.rh "Algorithm for the autocorrelation method."
+The algorithm for obtaining linear prediction coefficients
+by the autocorrelation method is quite simple.  It is
+straightforward to compute the matrix coefficients
+$R(m)$ from the speech samples and window coefficients.
+The Durbin-Levinson method of solving matrix equations operates
+directly on this $R$-vector to produce the coefficient vector $a sub k$.
+The complete procedure is given as Procedure 6.1, and is shown
+diagrammatically in Figure 6.5.
+.FC "Figure 6.5"
+.RF
+.fi
+.na
+.nh
+.ul
+const
+N=256; p=15;
+.ul
+type
+svec =
+.ul
+array
+[0..N\-1]
+.ul
+of
+real;
+cvec =
+.ul
+array
+[1..p]
+.ul
+of
+real;
+.sp
+.ul
+procedure
+autocorrelation(signal: vec; window: svec;
+.ul
+var
+coeff: cvec);
+.sp
+{computes linear prediction coefficients by autocorrelation method
+in coeff[1..p]}
+.sp
+.ul
+var
+R, temp:
+.ul
+array
+[0..p]
+.ul
+of
+real;
+n: [0..N\-1]; i,j: [0..p]; E: real;
+.sp
+.ul
+begin
+{window the signal}
+.in+6n
+.ul
+for
+n:=0
+.ul
+to
+N\-1
+.ul
+do
+signal[n] := signal[n]*window[n];
+.sp
+{compute autocorrelation vector}
+.br
+.ul
+for
+i:=0
+.ul
+to
+p
+.ul
+do begin
+.in+2n
+R[i] := 0;
+.br
+.ul
+for
+n:=0
+.ul
+to
+N\-1\-i
+.ul
+do
+R[i] := R[i] + signal[n]*signal[n+i]
+.in-2n
+.ul
+end;
+.sp
+{solve the matrix equation by the Durbin-Levinson method}
+.br
+E := R[0];
+.br
+coeff[1] := R[1]/E;
+.br
+.ul
+for
+i:=2
+.ul
+to
+p
+.ul
+do begin
+.in+2n
+E := (1\-coeff[i\-1]*coeff[i\-1])*E;
+.br
+coeff[i] := R[i];
+.br
+.ul
+for
+j:=1
+.ul
+to
+i\-1
+.ul
+do
+coeff[i] := coeff[i] \- R[i\-j]*coeff[j];
+.br
+coeff[i] := coeff[i]/E;
+.br
+.ul
+for
+j:=1
+.ul
+to
+i\-1
+.ul
+do
+temp[j] := coeff[j] \- coeff[i]*coeff[i\-j];
+.br
+.ul
+for
+j:=1
+.ul
+to
+i\-1
+.ul
+do
+coeff[j] := temp[j]
+.in-2n
+.ul
+end
+.in-6n
+.ul
+end.
+.nf
+.FG "Procedure 6.1  Pascal algorithm for the autocorrelation method"
+.pp
+This algorithm is not quite as efficient as it might be, for some
+multiplications are repeated during the calculation of the
+autocorrelation vector.  Blankinship (1974) shows how
+the number of multiplications can be reduced by about half.
+.[
+Blankinship 1974
+.]
+.pp
+If the algorithm is performed in fixed-point arithmetic
+(as it often is in practice because of speed considerations),
+some scaling must be done.  The maximum and minimum values of
+the windowed signal can be determined within the window
+calculation loop, and one extra pass over the vector will
+suffice to scale it to maximum significance.
+(Incidentally, if all sample values are the same the procedure
+cannot produce a solution because $E$ becomes zero, and this
+can easily be checked when scaling.)
+.pp
+The absolute value of the $R$-vector has no significance, and since
+$R(0)$ is always the greatest element, this can be set to the largest
+fixed-point number and the other $R$'s scaled down appropriately
+after they have been calculated.
+These scaling operations are shown as dashed boxes in Figure 6.5.
+$E$ decreases monotonically
+as the computation proceeds, so it is safe to initialize it to $R(0)$
+without extra scaling.  The remainder of the scaling is straightforward,
+with the linear prediction coefficients $a sub k$ appearing as fractions.
+.rh "The covariance method."
+One of the advantages of linear predictive methods that was
+promised earlier was that it allows us to escape from
+the problem of windowing.  To do this, we must abandon the
+requirement that the coefficients of the matrix equation have
+the symmetry property of autocorrelations.  Instead, suppose
+that the range of $n$-summation uses a fixed number of
+elements, say N, starting at $n=h$, to estimate the prediction
+coefficients between sample number $h$ and sample number $h+N$.
+.pp
+This leads to the matrix equation
+.LB
+.EQ
+sum from k=1 to p ~a sub k sum from n=h to h+N-1 ~x(n-j)x(n-k) ~~=~~
+sum from n=h to h+N-1 ~x(n)x(n-j)~~~~j~=~1,~2,~...,~p.
+.EN
+.LE
+Alternatively, we could write
+.LB
+.EQ
+sum from k=1 to p ~a sub k ~ Q sub jk sup h~~=~~Q sub 0j sup h
+~~~~j~=~1,~2,~...,~p;
+.EN
+.LE
+where
+.LB
+.EQ
+Q sub jk sup h~~=~~sum from n=h to h+N-1 ~x(n-j)x(n-k).
+.EN
+.LE
+Note that some values of $x(n)$ outside the range  $h ~ <= ~ n ~ < ~ h+N$  are
+required:  these are shown diagrammatically in Figure 6.6.
+.FC "Figure 6.6"
+.pp
+Now  $Q sub jk sup h ~=~ Q sub kj sup h$,  so the equation has
+a diagonally symmetric matrix; and in fact the matrix $Q sup h$ can
+be shown to be positive semidefinite \(em and is almost always positive
+definite in practice.  Advantage can be taken of these facts
+to provide a computationally efficient method for solving the
+equation.  According to a result called Cholesky's theorem, a
+positive definite symmetric matrix $Q$ can be factored into the form
+$Q ~ = ~ LL sup T$, where $L$ is a lower triangular matrix.
+This leads to an efficient
+solution algorithm.
+.pp
+This method of computing prediction coefficients has become known
+as the
+.ul
+covariance method.
+It does not use windowing of the speech signal, and can give accurate
+estimates of the prediction coefficients with a smaller analysis
+frame than the autocorrelation method.  Typically, 50 to 100 speech samples
+might be used to estimate the coefficients, and they are re-calculated
+every 100 to 250 samples.
+.rh "Algorithm for the covariance method."
+An algorithm for the covariance method is given in Procedure 6.2,
+.RF
+.fi
+.na
+.nh
+.ul
+const
+N=100; p=15;
+.ul
+type
+svec =
+.ul
+array
+[\-p..N\-1]
+.ul
+of
+real;
+cvec =
+.ul
+array
+[1..p]
+.ul
+of
+real;
+.sp
+.ul
+procedure
+covariance(signal: svec;
+.ul
+var
+coeff: cvec);
+.sp
+{computes linear prediction coefficients by covariance method
+in coeff[1..p]}
+.sp
+.ul
+var
+Q:
+.ul
+array
+[0..p,0..p]
+.ul
+of
+real;
+n: [0..N\-1]; i,j,r: [0..p]; X: real;
+.sp
+.ul
+begin
+{calculate upper-triangular covariance matrix in Q}
+.in+6n
+.ul
+for
+i:=0
+.ul
+to
+p
+.ul
+do
+.in+2n
+.ul
+for
+j:=i
+.ul
+to
+p
+.ul
+do begin
+.in+2n
+Q[i,j]:=0;
+.br
+.ul
+for
+n:=0
+.ul
+to
+N\-1
+.ul
+do
+.in+2n
+Q[i,j] := Q[i,j] + signal[n\-i]*signal[n\-j]
+.in-2n
+.in-2n
+.ul
+end;
+.in-2n
+.sp
+{calculate the square root of Q}
+.br
+.ul
+for
+r:=2
+.ul
+to
+p
+.ul
+do
+.in+2n
+.ul
+begin
+.in+2n
+.ul
+for
+i:=2
+.ul
+to
+r\-1
+.ul
+do
+.in+2n
+.ul
+for
+j:=1
+.ul
+to
+i\-1
+.ul
+do
+.in+2n
+Q[i,r] := Q[i,r] \- Q[j,i]*Q[j,r];
+.in-2n
+.ul
+for
+j:=1
+.ul
+to
+r\-1
+.ul
+do
+.in+2n
+.ul
+begin
+.in+2n
+X := Q[j,r];
+.br
+Q[j,r] := Q[j,r]/Q[j,i];
+.br
+Q[r,r] := Q[r,r] \- Q[j,r]*X
+.in-2n
+.ul
+end
+.in-2n
+.in-2n
+.in-2n
+.ul
+end;
+.in-2n
+.sp
+{calculate coeff[1..p]}
+.br
+.ul
+for
+r:=2
+.ul
+to
+p
+.ul
+do
+.in+2n
+.ul
+for
+i:=1
+.ul
+to
+r\-1
+.ul
+do
+Q[0,r] := Q[0,r] \- Q[i,r]*Q[0,i];
+.in-2n
+.ul
+for
+r:=1
+.ul
+to
+p
+.ul
+do
+Q[0,r] := Q[0,r]/Q[r,r];
+.br
+.ul
+for
+r:=p\-1
+.ul
+downto
+1
+.ul
+do
+.in+2n
+.ul
+for
+i:=r+1
+.ul
+to
+p
+.ul
+do
+Q[0,r] := Q[0,r] \- Q[r,i]*Q[0,i];
+.in-2n
+.ul
+for
+r:=1
+.ul
+to
+p
+.ul
+do
+coeff[r] := Q[0,r]
+.in-6n
+.ul
+end.
+.nf
+.FG "Procedure 6.2  Pascal algorithm for the covariance method"
+and is shown diagrammatically in Figure 6.7.
+.FC "Figure 6.7"
+The algorithm shown is not terribly efficient from a computation
+and storage point of view, although it is workable.  For one thing,
+it uses the obvious method for computing the covariance matrix
+by calculating
+.EQ
+Q sub 01 sup h ,
+.EN
+.EQ
+Q sub 02 sup h , ~ ...,
+.EN
+.EQ
+Q sub 0p sup h ,
+.EN
+.EQ
+Q sub 11 sup h , ...,
+.EN
+in turn, which repeats most of the multiplications $p$ times \(em not
+an efficient procedure.  A simple alternative is to precompute the necessary
+multiplications and store them in a  $(N+h) times (p+1)$ diagonally symmetric
+table, but even apart from the extra storage required for this, the number
+of additions which must be performed subsequently to give the $Q$'s is far
+larger than necessary.  It is possible, however, to write a procedure which is
+both time- and space-efficient (Witten, 1980).
+.[
+Witten 1980 Algorithms for linear prediction
+.]
+.pp
+The scaling problem is rather more tricky for the covariance
+method than for the autocorrelation method.  The $x$-vector
+should be scaled initially in the same way as before, but now there
+are $p+1$ diagonal elements of the covariance matrix, any of which could
+be the greatest element.  Of course,
+.LB
+.EQ
+Q sub jk ~~ <= ~~ Max ( Q sub 11 , Q sub 22 , ..., Q sub pp ),
+.EN
+.LE
+but despite the considerable communality in the summands of the diagonal
+elements, there are no
+.ul
+a priori
+bounds on the ratios between them.
+.pp
+The only way to scale the $Q$ matrix properly is to calculate each of its $p$
+diagonal elements and use the greatest as a scaling factor.
+Alternatively, the fact that
+.LB
+.EQ
+Q sub jk ~~ <= ~~ N times Max( x sub n sup 2 )
+.EN
+.LE
+can be used to give a bound for scaling purposes; however, this
+is usually a rather conservative bound, and as $N$ is often around 100, several
+bits of significance will be lost.
+.pp
+Scaling difficulties do not cease when $Q$ has been determined.  It is possible
+to show that the elements of the lower-triangular matrix $L$ which represents
+the square root of $Q$ are actually
+.ul
+unbounded.
+In fact there is a slightly different variant of the Cholesky decomposition
+algorithm which guarantees bounded coefficients but suffers from the
+disadvantage that it requires square roots to be taken (Martin
+.ul
+et al,
+1965).
+.[
+Martin Peters Wilkinson 1965
+.]
+However, experience with the method indicates that it is rare for the elements
+of $L$ to exceed 16 times the maximum element of $Q$, and the possibility of
+occasional failure to adjust the coefficients may be tolerable in a practical
+linear prediction system.
+.rh "Comparison of autocorrelation and covariance analysis."
+There are various factors which should be taken into account when
+deciding whether to use the autocorrelation or covariance method for linear
+predictive analysis.  Furthermore, there is a rather different technique,
+called the "lattice method", which will be discussed shortly.
+The autocorrelation method involves windowing, which means that in
+practice a rather longer stretch of speech should be used
+for analysis.  We have illustrated this by setting $N$=256 in the
+autocorrelation algorithm and 100 in the covariance one.
+Offsetting the extra calculation that this entails is the
+fact that the Durbin-Levinson method of inverting a matrix is much more
+efficient than Cholesky decomposition.  In practice, this means
+that similar amounts of computation are needed for each method \(em a
+detailed comparison is made in Witten (1980).
+.[
+Witten 1980 Algorithms for linear prediction
+.]
+.pp
+A factor which weighs against the covariance method is the
+difficulty of scaling intermediate quantities within the algorithm.
+The autocorrelation method can be implemented quite satisfactorily
+in fixed-point arithmetic, and this makes it more suitable for
+hardware implementation.  Furthermore, serious instabilities sometimes
+arise with the covariance method, whereas it can be shown that
+the autocorrelation one is always stable.  Nevertheless, the approximations
+inherent in the windowing operation, and the smearing effect of taking a
+larger number of sample points, mean that covariance-method coefficients
+tend to represent the speech more accurately, if they can be obtained.
+.pp
+One way of using the covariance method which has proved to be rather
+satisfactory in practice is to synchronize the analysis frame with
+the beginning of a pitch period, when the excitation is strongest.
+Pitch synchronous techniques were discussed in Chapter 4 in the context
+of discrete Fourier transformation of speech.  The snag, of course, is that
+pitch peaks do not occur uniformly in time, and furthermore it is difficult
+to estimate their locations precisely.
+.sh "6.2  Linear predictive synthesis"
+.pp
+If the linear predictive coefficients and the error signal are available,
+it is easy to regenerate the original speech by
+.LB
+.EQ
+x(n)~=~~e(n)~+~~ sum from k=1 to p ~a sub k x(n-k) .
+.EN
+.LE
+If the error signal is parametrized into the sound source type
+(voiced or unvoiced), amplitude, and pitch (if voiced), it can be
+regenerated by an impulse repeated at the appropriate pitch
+frequency (if voiced), or white noise (if unvoiced).
+.pp
+However, it may be that the filter represented by the coefficients $a sub k$ is
+unstable, causing the output speech signal to oscillate wildly.
+In fact, it is only possible for the covariance method to produce an
+unstable filter, and not the autocorrelation method \(em although even
+with the latter, truncation of the $a sub k$'s for transmission may turn
+a stable filter into an unstable one.  Furthermore, the coefficients
+$a sub k$ are not suitable candidates for quantization, because small
+changes in them can have a dramatic effect on the characteristics of
+the synthesis filter.
+.pp
+Both of these problems can be solved by using a different set of numbers,
+called
+.ul
+reflection coefficients,
+for quantization and transmission.  Thus, for example, in Figures 6.1
+and 6.3 these reflection coefficients could be derived at the
+transmitter, quantized, and used by the receiver to reproduce
+the speech waveform.  They can be related to reflection and transmission
+parameters at the junctions of an acoustic tube model of the vocal tract;
+hence the name.  Procedure 6.3 shows an algorithm for calculating the
+reflection coefficients from the filter coefficients $a sub k$.
+.RF
+.fi
+.na
+.nh
+.ul
+const
+p=15;
+.ul
+type
+cvec =
+.ul
+array
+[1..p]
+.ul
+of
+real;
+.sp
+.ul
+procedure
+reflection(coeff: cvec;
+.ul
+var
+refl: cvec);
+.sp
+{computes reflection coefficients in refl[1..p] corresponding
+to linear prediction coefficients in coeff[1..p]}
+.sp
+.ul
+var
+temp: cvec;  i, m: 1..p;
+.sp
+.ul
+begin
+.in+6n
+.ul
+for
+m:=p
+.ul
+downto
+1
+.ul
+do begin
+.in+2n
+refl[m] := coeff[m];
+.br
+.ul
+for
+i:=1
+.ul
+to
+m\-1
+.ul
+do
+temp[i] := coeff[i];
+.br
+.ul
+for
+i:=1
+.ul
+to
+m\-1
+.ul
+do
+.ti+2n
+coeff[i] :=
+.ti+4n
+(coeff[i] + refl[m]*temp[m\-i]) / (1 \- refl[m]*refl[m]);
+.in-2n
+.ul
+end
+.in-6n
+.ul
+end.
+.nf
+.MT 2
+Procedure 6.3  Pascal algorithm for producing reflection coefficients
+from filter coefficients
+.TE
+.pp
+Although we will not go into the theoretical details here,
+reflection coefficients are bounded by $+-$1 for stable filters,
+and hence form a useful test for stability.  Having a limited
+range makes them easy to quantize for transmission, and in fact
+they behave better under quantization than do the filter coefficients.
+One could resynthesize speech from reflection coefficients by first
+converting them to filter coefficients and using the synthesis
+method described above.  However, it is natural to seek a single-stage
+procedure which can regenerate speech directly from reflection
+coefficients.
+.pp
+Such a procedure does exist, and is called a
+.ul
+lattice filter.
+Figure 6.8 shows one form of lattice for speech synthesis.
+.FC "Figure 6.8"
+The error signal (whether transmitted or synthesized)
+enters at the upper left-hand corner, passes along the top forward
+signal path, being modified on the way, to give the output signal
+at the right-hand side.
+Then it passes back through a chain of delays along the bottom,
+backward, path, and is used to modify subsequent forward signals.
+Finally it is discarded at the lower left-hand corner.
+.pp
+There are $p$ stages in the lattice structure of Figure 6.8, where $p$ is the
+order of the linear predictive filter.
+Each stage involves two multiplications by the appropriate
+reflection coefficients, one by the backward signal \(em the
+result of which is added into the forward path \(em and the other by
+the forward signal \(em the result of which is subtracted from the
+backward path.  Thus the number of multiplications is twice
+the order of the filter, and hence twice as many as for the
+realization using coefficients $a sub k$.  If the labour necessary
+to turn the reflection coefficients into $a sub k$'s is included,
+the computational load becomes the same.  Moreover, since the
+reflection coefficients need fewer quantization bits than the $a sub k$'s
+(for a given speech quality), the word lengths are smaller in the
+lattice realization.
+.pp
+The advantages of the lattice method of synthesis over direct evaluation
+of the prediction using filter coefficients $a sub k$, then, are:
+.LB
+.NP
+the reflection coefficients are used directly
+.NP
+the stability of the filter is obvious from the reflection coefficient
+values
+.NP
+the system is more tolerant to quantization errors in fixed-point
+implementations.
+.LE
+Although it may seem unlikely that an unstable filter would be produced
+by linear predictive analysis, instability is in fact a real problem
+in non-lattice implementations.  For example,
+coefficients are often interpolated at the receiver, to allow longer
+frame times and smooth over sudden transitions, and it is quite likely that
+an unstable configuration is obtained when interpolating filter coefficients
+between two stable configurations.
+This cannot happen with reflection coefficients, however, because a
+necessary and sufficient condition for stability is that all
+coefficients lie in the interval $(-1,+1)$.
+.sh "6.3  Lattice filtering"
+.pp
+Lattice filters are an important new method of linear predictive
+.ul
+analysis
+as well as synthesis, and so
+it is worth considering the theory behind them a little further.
+.rh "Theory of the lattice synthesis filter."
+Figure 6.9 shows a single stage of the synthesis lattice given earlier.
+.FC "Figure 6.9"
+There are two signals at each side of the lattice, and the $z$-transforms
+of these have been labelled $X sup +$ and $X sup -$ at the left-hand side
+and $Y sup +$ and $Y sup -$ at the right-hand side.
+The direction of signal flow is forwards along the upper ("positive") path
+and backwards along the lower ("negative") one.
+.pp
+The signal flows show that the following two relationships hold:
+.LB
+.EQ
+Y sup + ~=~~ X sup + ~+~ k z sup -1 Y sup - ~~~~~~
+.EN
+for the forward (upper) path
+.br
+.EQ
+X sup - ~ =~ -kY sup + ~+~ z sup -1 Y sup - ~~~~~~~
+.EN
+\h'-\w'\-'u'for the backward (lower) path.
+.LE
+Re-arranging the first equation yields
+.LB
+.EQ
+X sup + ~ =~~ Y sup + ~-~ k z sup -1 Y sup - ,
+.EN
+.LE
+and so we can describe the function of the lattice by a single matrix
+equation:
+.LB
+.ne4
+.EQ
+left [ matrix {ccol {X sup + above X sup -}} right ] ~~=~~
+left [ matrix {ccol {1 above -k} ccol {-kz sup -1 above z sup -1}} right ]
+~ left [ matrix {ccol {Y sup + above Y sup -}} right ] ~ .
+.EN
+.LE
+It would be nice to be able to
+call this an input-output equation, but it is not;
+for the input signals to the lattice stage are $X sup +$ and $Y sup -$,
+and the outputs are $X sup -$ and $Y sup +$.
+We have written it in this form because it allows a multi-stage lattice to
+be described by cascading these matrix equations.
+.pp
+A single-stage lattice filter has $Y sup +$ and $Y sup -$ connected together,
+forming its output (call this $X sub output$), while the input is $X sup +$
+($X sub input$).
+Hence the input is related to the output by
+.LB
+.EQ
+left [ matrix {ccol {X sub input above \(sq }} right ] ~~ =
+~~ left [ matrix {ccol {1 above -k} ccol {-k z sup -1
+above z sup -1}} right ]
+~ left [ matrix {ccol {X sub output above X sub output}} right ] ~ ,
+.EN
+.LE
+so
+.LB
+.EQ
+X sub input ~ = ~~ (1~-~ k z sup -1 )~X sub output ,
+.EN
+.LE
+or
+.LB
+.EQ
+{X sub output} over {X sub input} ~~=~~ 1 over {1~-~ k sub 1 z sup -1} ~ .
+.EN
+.LE
+(The symbol \(sq is used here and elsewhere
+to indicate an unimportant element of a vector
+or matrix.)  This certainly has the form of a linear predictive
+synthesis filter, which is
+.LB
+.EQ
+X(z) over E(z) ~~=~~ 1 over {1~-~~ sum from k=1 to p ~a sub k
+z sup -k}~~=~~ 1 over {1~-~a sub 1 z sup -1 } ~~~~~~
+.EN
+when $p=1$.
+.LE
+.pp
+The behaviour of a second-order lattice filter, shown in Figure 6.10,
+can be described by
+.LB
+.ne4
+.EQ
+left [ matrix {ccol {X sub 3 sup + above X sub 3 sup -}} right ] ~~ =
+~~ left [ matrix {ccol {1 above -k sub 2 } ccol {-k sub 2 z sup -1
+above z sup -1}} right ]
+~ left [ matrix {ccol {X sub 2 sup + above X sub 2 sup -}} right ]
+.EN
+.sp
+.ne4
+.EQ
+left [ matrix {ccol {X sub 2 sup + above X sub 2 sup -}} right ] ~~ =
+~~ left [ matrix {ccol {1 above -k sub 1 } ccol {-k sub 1 z sup -1
+above z sup -1}} right ]
+~ left [ matrix {ccol {X sub 1 sup + above X sub 1 sup -}} right ]
+.EN
+.LE
+with
+.LB
+.ne3
+.EQ
+X sub 3 sup + ~=~X sub input
+.EN
+.br
+.EQ
+X sub 1 sup + ~=~ X sub 1 sup - ~=~ X sub output .
+.EN
+.LE
+.FC "Figure 6.10"
+$X sub 2 sup +$ and $X sub 2 sup -$ can be eliminated by substituting the
+second equation into the first, which yields
+.LB
+.EQ
+left [ matrix {ccol {X sub input above \(sq }} right ] ~~ mark =
+~~ left [ matrix {ccol {1 above -k sub 2 } ccol {-k sub 2 z sup -1
+above z sup -1}} right ]
+~ left [ matrix {ccol {1 above -k sub 1 } ccol {-k sub 1 z sup -1
+above z sup -1}} right ]
+~ left [ matrix {ccol {X sub output above X sub output}} right ]
+.EN
+.sp
+.sp
+.EQ
+lineup = ~~ left [ matrix {ccol {1+k sub 1 k sub 2 z sup -1 above \(sq }
+ccol { -k sub 1 z sup -1 -k sub 2 z sup -2 above \(sq }} right ]
+~ left [ matrix {ccol {X sub output above X sub output}} right ] ~ .
+.EN
+.LE
+This leads to an input-output relationship
+.LB
+.EQ
+{X sub output} over {X sub input} ~~ = ~~
+1 over {1~+~k sub 1 (k sub 2 -1)z sup -1 ~-~k sub 2 z sup -2} ~ ,
+.EN
+.LE
+which has the required form, namely
+.LB
+.EQ
+1 over {1~-~~ sum from k=1 to p ~a sub k z sup -k } ~~~~~~ (p=2)
+.EN
+.LE
+when
+.LB
+.EQ
+a sub 1 ~=~-k sub 1 (k sub 2 -1)
+.EN
+.br
+.EQ
+a sub 2 ~=~k sub 2.
+.EN
+.LE
+.pp
+A third-order filter is described by
+.LB
+.EQ
+left [ matrix {ccol {X sub input above \(sq }} right ] ~~ =
+~~ left [ matrix {ccol {1 above -k sub 3 } ccol {-k sub 3 z sup -1
+above z sup -1}} right ]
+~ left [ matrix {ccol {1 above -k sub 2 } ccol {-k sub 2 z sup -1
+above z sup -1}} right ]
+~ left [ matrix {ccol {1 above -k sub 1 } ccol {-k sub 1 z sup -1
+above z sup -1}} right ]
+~ left [ matrix {ccol {X sub output above X sub output}} right ] ~ ,
+.EN
+.LE
+and brave souls can verify that this gives an input-output
+relationship
+.LB
+.EQ
+{X sub output} over {X sub input} ~~ = ~~ 
+1 over {1~+~[k sub 2 k sub 3 + k sub 1 (1-k sub 2 )] z sup -1 ~+~
+[k sub 1 k sub 3 (1-k sub 2 ) -k sub 2 ] z sup -2 ~-~ k sub 3 z sup -3 } ~ .
+.EN
+.LE
+It is fairly obvious that a $p$'th order lattice filter will give the
+required all-pole $p$'th order synthesis form,
+.LB
+.EQ
+1 over { 1~-~~ sum from k=1 to p ~a sub k z sup -k } ~ .
+.EN
+.LE
+.pp
+We have not shown that the algorithm given in Procedure 6.3 for producing
+reflection coefficients from filter coefficients gives those values
+for $k sub i$ which are necessary to make the lattice filter equivalent
+to the ordinary synthesis filter.  However, this is the case, and it is
+easy to verify by hand for the first, second, and third-order cases.
+.rh "Different lattice configurations."
+The lattice filters of Figures 6.8, 6.9, and 6.10 have two multipliers
+per section.
+This is called a "two-multiplier" configuration.
+However, there are other configurations which achieve
+the same effect, but require different numbers of multiplies.
+Figure 6.11 shows one-multiplier and four-multiplier configurations,
+along with the familiar two-multiplier one.
+.FC "Figure 6.11"
+It is easy to verify that the three configurations can be modelled in
+matrix terms by
+.LB
+.ne4
+$
+left [ matrix {ccol {X sup + above X sup -}} right ] ~~ = ~~
+left [ matrix {ccol {1 above -k} ccol {-kz sup -1 above z sup -1}} right ]
+~ left [ matrix {ccol {Y sup + above Y sup -}} right ]
+$		two-multiplier configuration
+.sp
+.sp
+.ne4
+$
+left [ matrix {ccol {X sup + above X sup -}} right ] ~~ = ~~
+left [ {1-k over 1+k} right ] sup 1/2 ~
+left [ matrix {ccol {1 above -k} ccol {-kz sup -1 above z sup -1}} right ]
+~ left [ matrix {ccol {Y sup + above Y sup -}} right ]
+$	one-multiplier configuration
+.sp
+.sp
+.ne4
+$
+left [ matrix {ccol {X sup + above X sup -}} right ] ~~ = ~~
+1 over {(1-k sup 2) sup 1/2} ~
+left [ matrix {ccol {1 above -k} ccol {-kz sup -1 above z sup -1}} right ]
+~ left [ matrix {ccol {Y sup + above Y sup -}} right ]
+$	four-multiplier configuration.
+.LE
+Each of the three has the same frequency-domain response, although
+a different constant factor is involved in each case.
+The effect of this can be annulled by performing a single multiply
+operation on the output of a complete lattice chain.
+The multiplier has the form
+.LB
+.EQ
+left [ {1 - k sub p} over {1 + k sub p} ~.~
+{1 - k sub p-1} over {1 + k sub p-1} ~.~...~.~
+{1 - k sub 1} over {1 + k sub 1} right ] sup 1/2
+.EN
+.sp
+.LE
+for single-multiplier lattices, and
+.LB
+.EQ
+left [ 1 over {1 - k sub p sup 2} ~.~
+1 over {1 - k sub p-1 sup 2} ~.~...~.~
+1 over {1 - k sub 1 sup 2} right ] sup 1/2
+.EN
+.LE
+for four-multiplier lattices, where the reflection coefficients
+in the lattice are $k sub p$, $k sub p-1$, ..., $k sub 1$.
+.pp
+There are important differences between these three configurations.
+If multiplication is time-consuming, the one-multiplier model has obvious
+computational advantages over the other two methods.
+However, the four-multiplier structure behaves substantially better
+in finite word-length implementations.  It is easy to show that, with this
+configuration,
+.LB
+.EQ
+(X sup - ) sup 2 ~+~ (Y sup + ) sup 2 ~~ = ~~
+(X sup + ) sup 2 ~+~ (z sup -1 Y sup - ) sup 2 ,
+.EN
+.LE
+\(em a relationship which suggests that the "energy" in the
+the input signals, namely  $X sup +$ and $Y sup -$,  is preserved in the output
+signals,  $X sup -$ and $Y sup +$.
+Notice that care must be taken with the $z$-transforms, since squaring is a
+non-linear operation.  $(z sup -1 Y sup - ) sup 2$  means the square of
+the previous value of  $Y sup -$,  which is not the same
+as  $z sup -2 (Y sup - ) sup 2$.
+.pp
+It has been shown (Gray and Markel, 1975) that the four-multiplier
+configuration has some stability properties which are not shared by other
+digital filter structures.
+.[
+Gray Markel 1975 Normalized digital filter structure
+.]
+When a linear predictive filter is used for synthesis, the parameters
+of the filter \(em the $k$-parameters in the case of lattice filters,
+and the $a$-parameters in the case of direct ones \(em change with time.
+It is usually rather difficult to guarantee stability in the case of
+time-varying filter parameters, but some guarantees can be made for a
+chain of four-multiplier lattices.  Furthermore, if the input is a
+discrete delta function, the cumulative energies at each stage of the
+lattice are the same, and so maximum dynamic range will be achieved
+for the whole filter if each section is implemented with the same
+word size.
+.rh "Lattice analysis."
+It is quite easy to construct a filter which is inverse to
+a single-stage lattice.
+The structure of Figure 6.12(a) does the job.
+(Ignore for a moment
+the dashed lines connecting Figure 6.12(a) and (b).)  Its matrix transfer
+function is
+.FC "Figure 6.12"
+.LB
+.ne4
+$
+left [ matrix {ccol {Y sup + above Y sup -}} right ] ~~=~~
+left [ matrix {ccol {1 above -k} ccol {-kz sup -1 above z sup -1}} right ]
+~ left [ matrix {ccol {X sup + above X sup -}} right ]
+$	analysis lattice (Figure 6.12(a)).
+.LE
+Notice that this is exactly the same as the transfer function of the
+synthesis lattice of Figure 6.9, which is reproduced
+in Figure 6.12(b), except that the $X$'s and $Y$'s are reversed:
+.LB
+.ne4
+$
+left [ matrix {ccol {X sup + above X sup -}} right ] ~~=~~
+left [ matrix {ccol {1 above -k} ccol {-kz sup -1 above z sup -1}} right ]
+~ left [ matrix {ccol {Y sup + above Y sup -}} right ]
+$	synthesis lattice (Figure 6.12(b)),
+.LE
+or, in other words,
+.LB
+.ne4
+$
+left [ matrix {ccol {Y sup + above Y sup -}} right ] ~~ = ~~
+left [ matrix {ccol {1 above -k} ccol {-kz sup -1 above z sup -1}}
+right ] sup -1
+~ left [ matrix {ccol {X sup + above X sup -}} right ]
+$	synthesis lattice (Figure 6.12(b)).
+.LE
+Hence if the filters of Figures 6.12(a) and (b) were connected together
+as shown by the dashed lines, they
+would cancel each other out, and the overall transfer would be unity:
+.LB
+.ne4
+.EQ
+left [ matrix {ccol {1 above -k} ccol {-kz sup -1 above z sup -1}}
+right ] ~
+left [ matrix {ccol {1 above -k} ccol {-kz sup -1 above z sup -1}}
+right ] sup -1 ~~ = ~~
+left [ matrix {ccol {1 above 0} ccol {0 above 1}} right ] ~ .
+.EN
+.LE
+Actually, such a connection is not possible in physical terms,
+for although the upper paths can be joined together the lower ones can not.
+The right-hand lower point of Figure 6.12(a) is an
+.ul
+output
+terminal, and so is the left-hand lower one of Figure 6.12(b)!  However,
+there is no need to envisage a physical connection of the lower paths.
+It is sufficient for cancellation just to assume that the signals at both
+of the points turn out to be the same.
+.pp
+And they do.
+The general case of a $p$-stage analysis lattice
+connected to a $p$-stage synthesis
+lattice is shown in Figure 6.13.
+.FC "Figure 6.13"
+Notice that the forward and backward paths are connected together at both
+of the extreme ends of the system.
+It is not difficult to show that under these
+conditions the signal at the lower righthand
+terminal of the analysis chain will equal that at the lower lefthand
+terminal of the synthesis chain, even though they are not connected,
+provided the upper terminals are connected together as shown by the dashed
+line.
+Of course, the reflection coefficients  $k sub 1$, $k sub 2$, ...,
+$k sub p$  in the analysis lattice must equal those in the synthesis
+lattice, and as Figure 6.13 shows the order is reversed in the synthesis
+lattice.
+Successive analysis and synthesis sections pair off, working from
+the middle outwards.  At each stage the sections cancel each other out,
+giving a unit transfer function as demonstrated above.
+.rh "Estimating reflection coefficients."
+As stated earlier in this chapter, the key problem in linear prediction is to
+determine the values of the predictive coefficients \(em in this case, the
+reflection coefficients.
+If this is done correctly, we have shown using Procedure 6.3 that
+the the synthesis part of Figure 6.13 performs the same calculation that
+a conventional direct-form linear predictive synthesizer would, and hence
+the signal that excites it \(em that is, the signal represented by the
+dashed line \(em must be the prediction residual, or error signal, discussed
+earlier.  The system is effectively the same as the high-order adaptive
+differential pulse code modulation one of Figure 6.1.
+.pp
+One of the most interesting features of the lattice structure for
+analysis filters is that calculation of suitable values for the
+reflection coefficients can be done locally at each stage of the lattice.
+For example, consider the $i$'th section of the analysis lattice in
+Figure 6.13.  It is possible to determine a suitable value of $k sub i$
+simply by performing a calculation on the inputs to the $i$'th
+section (ie $X sup +$ and $X sup -$ in Figure 6.12).
+No longer need the complicated global optimization technique of matrix
+inversion be used, as in the autocorrelation and covariance methods discussed
+earlier.
+.pp
+A suitable value for $k$ in the single lattice section of Figure 6.12 is
+.LB
+.EQ
+k~ = ~~ {E[ x sup + (n) x sup - (n-1)]} over
+{( E[ x sup + (n) sup 2 ] E[ x sup - (n-1) sup 2 ] ) sup 1/2} ~~ ;
+.EN
+.LE
+that is, the statistical correlation between $x sup + (n)$ and
+$x sup - (n-1)$.
+Here, $x sup + (n)$ and $x sup - (n)$ represent the input signals to the
+upper and lower paths (recall that $X sup +$ and $X sup -$
+are their $z$-transforms).
+$x sup - (n-1)$ is just $x sup - (n)$ delayed by one time unit, that is,
+the output of the $z sup -1$ box in the Figure.
+.pp
+The criterion of optimality for the autocorrelation and covariance methods
+was that the prediction error, that is, the signal which emerges from
+the right-hand end of the upper path of a lattice analysis filter,
+should be minimized in a mean-square sense.
+The reflection coefficients obtained from the above formula do not necessarily
+satisfy any such global minimization criterion.
+Nevertheless, they do keep the error signal small, and have been used with
+success in speech analysis systems.
+.pp
+It is easy to minimize the output from either the upper or the lower path
+of the lattice filter at each stage.  For example, the $z$-transform of the
+upper output is given by
+.LB
+.EQ
+Y sup + ~~=~~ X sup + ~-~ k z sup -1 X sup - ,
+.EN
+.LE
+or
+.LB
+.EQ
+y sup + (n) ~~=~~ x sup + (n) ~-~ k x sup - (n-1) .
+.EN
+.LE
+Hence
+.LB
+.EQ
+E[y sup + (n) sup 2 ] ~~ = ~~ E[x sup + (n) sup 2 ] ~-~
+2kE[x sup + (n) x sup - (n-1) ] ~+~ k sup 2 E [x sup - (n-1) sup 2 ] ,
+.EN
+.LE
+where $E$ stands for expected value, and this reaches a minimum when the
+derivative with respect to $k$ becomes zero:
+.LB
+.EQ
+-2E[x sup + (n) x sup - (n-1) ] ~+~ 2kE[x sup - (n-1) sup 2 ] ~~=~0 ,
+.EN
+.LE
+that is, when
+.LB
+.EQ
+k~ = ~~ {E[x sup + (n) x sup - (n-1) ]} over {E[x sup - (n-1) sup 2 ]
+} ~ .
+.EN
+.LE
+A similar calculation shows that the output of the lower path is minimized
+when
+.LB
+.EQ
+k~ = ~~ {E[x sup + (n) x sup - (n-1) ]} over {E[x sup + (n-1) sup 2 ]
+} ~ .
+.EN
+.LE
+Unfortunately, either of these expressions can exceed 1, leading to an
+unstable filter.
+The value of $k$ cited earlier is the geometric mean of these two
+expressions, and since it is a correlation coefficient, must be less than 1.
+.pp
+Another possibility is to minimize the expected value of the sum of the
+squares of the upper and lower outputs:
+.LB
+.EQ
+y sup + (n) sup 2 ~+~ y sup - (n) sup 2 ~~ = ~~
+(1+k sup 2 )x sup + (n) sup 2 ~-~ 2kx sup + (n) x sup - (n-1) ~+~
+(1+k sup 2 )x sup - (n) sup 2 .
+.EN
+.LE
+Taking expected values and setting the derivative with respect to k to zero
+leads to
+.LB
+.EQ
+k~ = ~~ {E[x sup + (n) x sup - (n-1) ]} over
+{ half ~ E[x sup + (n) sup 2 ~+~ x sup - (n-1) sup 2 ]} ~.
+.EN
+.LE
+This also is guaranteed to be less than 1, and has given good results
+in speech analysis systems.
+.pp
+Figure 6.14 shows the implementation of a single section of an analysis
+lattice.
+.FC "Figure 6.14"
+The signals $x sup + (n)$ and $x sup - (n-1)$ are fed to a
+correlator, which produces a suitable value for $k$.
+This value is used to calculate the output of the lattice section,
+and hence the input to the next lattice section.
+The reflection coefficient needs to be low-pass filtered, because it will
+only be transmitted to the synthesizer occasionally (say every 20\ msec) and so a
+short-term average is required.
+.pp
+One implementation of the correlator is shown in Figure 6.15 (Kang, 1974).
+.[
+Kang 1974
+.]
+.FC "Figure 6.15"
+This calculates the value of $k$ given by the last equation above, and does it
+by summing and differencing the two
+signals $x sup + (n)$ and $x sup - (n-1)$, squaring the results to give
+.LB
+.EQ
+x sup + (n) sup 2 + 2x sup + (n mark ) x sup - (n-1) +x sup - (n-1) sup 2
+~~~~~~~~ x sup + (n) sup 2 - 2x sup + (n) x sup - (n-1) +x sup - (n-1) sup 2
+~ ,
+.EN
+.LE
+and summing and differencing these, to yield
+.LB
+.EQ
+lineup 2x sup + (n) sup 2 + 2x sup - (n-1) sup 2 ~~~~~~~~
+4x sup + (n) x sup - (n-1) ~ .
+.EN
+.LE
+.sp
+Before these are divided to give the final coefficient $k$, they are
+individually low-pass filtered.
+While some rather complex schemes have been proposed,
+based upon Kalman filter theory (eg Matsui
+.ul
+et al,
+1972),
+.[
+Matsui Nakajima Suzuki Omura 1972
+.]
+a simple exponential weighted past average has been found to be
+satisfactory.  This has $z$-transform
+.LB
+.EQ
+1 over {64 - 63 z sup -1} ~ ,
+.EN
+.LE
+that is, in the time domain,
+.LB
+.EQ
+y(n)~ = ~~ 63 over 64 ~ y(n-1) ~+~ 1 over 64 ~ y(n) ~ .
+.EN
+.LE
+This filter exponentially averages past sample values
+with a time-constant of 64 sampling intervals
+\(em that is, 8\ msec at an 8\ kHz sampling rate.
+.sh "6.4  Pitch estimation"
+.pp
+It is sometimes useful to think of linear prediction as a kind of
+curve-fitting technique.
+Figure 6.16 illustrates how four samples of a speech signal can predict
+the next one.
+.FC "Figure 6.16"
+In essence, a curve is drawn through four points
+to predict the position of the fifth, and only the prediction error
+is actually transmitted.  Now if the order of linear prediction
+is high enough (at least 10), and if the coefficients are chosen
+correctly, the prediction will closely model the resonances of the
+vocal tract.  Thus the error will actually be zero, except at pitch
+pulses.
+.pp
+Figure 6.17 shows a segment of voiced speech together with the prediction
+error (often called the prediction residual).
+.FC "Figure 6.17"
+It is apparent that the
+error is indeed small, except at pitch pulses.
+This suggests that a good way to determine the pitch period is to examine
+the error signal, perhaps by looking at its autocorrelation function.
+As with all pitch detection methods, one must be
+careful:  spurious peaks can occur, especially in nasal sounds when
+the all-pole model provided by linear prediction fails.  Continuity
+constraints, which use previous values of pitch period when determining
+which peak to accept as a new pitch impulse, can eliminate many of these
+spurious peaks.  Unvoiced speech should produce an error signal with no
+prominent peaks, and this needs to be detected.
+Voiced fricatives are a difficult case:  peaks should be present
+but the general noise level of the error signal will be greater than
+it is in
+purely voiced speech.
+Such considerations have been taken into account in a practical pitch
+estimation system based upon this technique (Markel, 1972).
+.[
+Markel 1972 SIFT
+.]
+.pp
+This method of pitch detection highlights another advantage of the lattice
+analysis technique.  When using autocorrelation or covariance analysis to
+determine the filter (or reflection) coefficients, the error signal is not
+normally produced.  It can, of course, be found by taking the speech samples
+which constitute the current frame and running them through an analysis
+filter whose parameters are those determined by the analysis, but this
+is a computationally demanding exercise, for the filter must run at the
+speech sampling rate (say 8\ kHz) instead of at the frame rate (say 50\ Hz).
+Usually, pitch is estimated by other methods, like those discussed in
+Chapter 4, when using autocorrelation or covariance linear prediction.
+However, we have seen above that with the lattice method, the error
+signal is produced as a byproduct:  it appears at the right-hand end
+of the  upper path of the lattice chain.  Thus it is already available
+for use in determining pitch periods.
+.sh "6.5  Parameter coding for linear predictive storage or transmission"
+.pp
+In this section, the coding requirements of linear predictive parameters
+will be examined.  The parameters that need to be stored or transmitted
+are:
+.LB
+.NP
+pitch
+.NP
+voiced-unvoiced flag
+.NP
+overall amplitude level
+.NP
+filter coefficients or reflection coefficients.
+.LE
+The first three are parameters of the excitation source.
+They can be derived directly from the error signal as indicated above, if
+it is generated (as it is in lattice implementations); or by other
+methods if no error signal is calculated.
+The filter or reflection coefficients are, of course, the main product
+of linear predictive analysis.
+.pp
+It is generally agreed that around 60 levels, logarithmically spaced,
+are needed to represent pitch for telephone quality speech.
+The voiced-unvoiced indication requires one bit, but since pitch is
+irrelevant in unvoiced speech it can be coded as one of the pitch
+levels.  For example, with 6-bit coding of pitch, the value 0 can be
+reserved to indicate unvoiced speech, with values 1\-63 indicating the
+pitch of voiced speech.
+The overall gain has not been discussed above:  it is simply the average
+amplitude of the error signal.  Five bits on a logarithmic scale
+are sufficient to represent it.
+.pp
+Filter coefficients are not very amenable to quantization.  At least
+8\-10\ bits are required for each one.  However, reflection coefficients
+are better behaved, and 5\-6\ bits each seems adequate.  The number of
+coefficients that must be stored or transmitted is the same as the
+order of the linear prediction:  10 is commonly used for low-quality
+speech, with as many as 15 for higher qualities.
+.pp
+These figures give around 100\ bits/frame for a 10'th order system using
+filter coefficients, and around 65\ bits/frame for a 10'th order system
+using reflection coefficients.  Frame lengths vary between 10\ msec
+and 25\ msec, depending on the quality desired.  Thus for 20\ msec frames,
+the data rates work out at around 5000\ bit/s using filter coefficients,
+and 3250\ bit/s using reflection coefficients.
+.pp
+Substantially lower data rates can be achieved by more careful
+coding of parameters.  In 1976, the US Government defined a standard
+coding scheme for 10-pole linear prediction with a data rate of
+2400\ bit/s \(em conveniently chosen as one of the
+commonly-used rates for serial data transmission.
+This standard, called LPC-10, tackles the difficult problem of
+protection against transmission errors (Fussell
+.ul
+et al,
+1978).
+.[
+Fussell Boudra Abzug Cowing 1978
+.]
+.pp
+Whenever data rates are reduced, redundancy inherent in the signal is
+necessarily lost and so the effect of transmission errors becomes
+greatly magnified.
+For example, a single corrupted sample in PCM transmission of speech
+will probably not be noticed, and even a short burst of errors will be
+perceived as a click which can readily be distinguished from the speech.
+However, any error in LPC transmission will last for one entire
+frame \(em say 20\ msec \(em and worse still, it will be integrated into the
+speech signal and not easily discriminated from it by the listener's brain.
+A single corruption may, for example, change a voiced frame into an
+unvoiced one, or vice versa.  Even if it affects only 
+a reflection coefficient it will change the resonance characteristics
+of that frame, and change them in a way that does not simply sound like
+superimposed noise.
+.pp
+Table 6.1 shows the LPC-10 coding scheme.
+.RF
+.in+0.1i
+.ta 2.0i +1.8i +0.6i
+.nr x1 (\w'voiced sounds'/2)
+.nr x2 (\w'unvoiced sounds'/2)
+.ul
+	\h'-\n(x1u'voiced sounds	\h'-\n(x2u'unvoiced sounds
+.sp
+pitch/voicing	7	7	60 pitch levels, Hamming
+			\h'\w'00 'u'and Gray coded
+energy	5	5	logarithmically coded
+$k sub 1$	5	5	coded by table lookup
+$k sub 2$	5	5	coded by table lookup
+$k sub 3$	5	5
+$k sub 4$	5	5
+$k sub 5$	4	\-
+$k sub 6$	4	\-
+$k sub 7$	4	\-
+$k sub 8$	4	\-
+$k sub 9$	3	\-
+$k sub 10$	2	\-
+synchronization	1	1	alternating 1,0 pattern
+error detection/	\-	\h'-\w'0'u'21
+correction
+	\h'-\w'__'u+\w'0'u'__	\h'-\w'__'u+\w'0'u'__
+.sp
+	\h'-\w'0'u'54	\h'-\w'0'u'54
+.sp
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+	frame rate: 44.4\ Hz (22.5\ msec frames)
+.in 0
+.FG "Table 6.1  Bit requirements for each parameter in LPC-10 coding scheme"
+Different coding is used for voiced and unvoiced frames.
+Only four reflection coefficients are transmitted for unvoiced frames,
+because it has been determined that no perceptible increase in speech quality
+occurs when more are used.
+The bits saved are more fruitfully employed to provide error detection
+and correction for the other parameters.
+Seven bits are used for pitch and the voiced-unvoiced flag, and they are
+redundant in that only 60 possible pitch values are
+allowed.
+Most transmission errors in this field will be detected by the receiver;
+which can then use an estimate of pitch based on previous values and
+discard the erroneous one.  Pitch values are also Gray coded so that
+even if errors are not detected, there is a good chance that an adjacent
+pitch value is read instead.
+Different numbers of bits are allocated to the various reflection
+coefficients:  experience shows that the lower-numbered ones contribute
+most highly to intelligibility and so these are quantized most finely.
+In addition, a table lookup operation is performed on the code
+generated for the first two, providing a non-linear quantization which is
+chosen to minimize the error on a statistical basis.
+.pp
+With 54\ bits/frame and 22.5\ msec frames, LPC-10 requires a 2400\ bit/s
+data rate.  Even lower rates have been used successfully for lower-quality
+speech.  The Speak 'n Spell toy, described in Chapter 11, has an
+average data rate of 1200\ bit/s.  Rates as low as 600\ bit/s have
+been achieved (Kang and Coulter, 1976) by pattern recognition techniques operating
+on the reflection coefficients:  however, the speech quality is not good.
+.[
+Kang Coulter 1976
+.]
+.sh "6.6  References"
+.LB "nnnn"
+.[
+$LIST$
+.]
+.LE "nnnn"
+.sh "6.7  Further reading"
+.pp
+Most recent books on digital signal processing contain some information
+on linear prediction (see Oppenheim and Schafer, 1975; Rabiner and Gold, 1975;
+and Rabiner and Schafer, 1978; all referenced at the end of Chapter 4).
+.LB "nn"
+.\"Atal-1971-1
+.]-
+.ds [A Atal, B.S.
+.as [A " and Hanauer, S.L.
+.ds [D 1971
+.ds [T Speech analysis and synthesis by linear prediction of the acoustic wave
+.ds [J JASA
+.ds [V 50
+.ds [P 637-655
+.nr [P 1
+.ds [O August
+.nr [T 0
+.nr [A 1
+.nr [O 0
+.][ 1 journal-article
+.in+2n
+This paper is of historical importance because it introduced the idea
+of linear prediction to the speech processing community.
+.in-2n
+.\"Makhoul-1975-2
+.]-
+.ds [A Makhoul, J.I.
+.ds [D 1975
+.ds [K *
+.ds [T Linear prediction: a tutorial review
+.ds [J Proc IEEE
+.ds [V 63
+.ds [N 4
+.ds [P 561-580
+.nr [P 1
+.ds [O April
+.nr [T 0
+.nr [A 1
+.nr [O 0
+.][ 1 journal-article
+.in+2n
+An interesting, informative, and readable survey of linear prediction.
+.in-2n
+.\"Markel-1976-3
+.]-
+.ds [A Markel, J.D.
+.as [A " and Gray, A.H.
+.ds [D 1976
+.ds [T Linear prediction of speech
+.ds [I Springer Verlag
+.ds [C Berlin
+.nr [T 0
+.nr [A 1
+.nr [O 0
+.][ 2 book
+.in+2n
+This is the only book which is entirely devoted to linear prediction of speech.
+It is an essential reference work for those interested in the subject.
+.in-2n
+.\"Wiener-1947-4
+.]-
+.ds [A Wiener, N.
+.ds [D 1947
+.ds [T Extrapolation, interpolation and smoothing of stationary time series
+.ds [I MIT Press
+.ds [C Cambridge, Massachusetts
+.nr [T 0
+.nr [A 1
+.nr [O 0
+.][ 2 book
+.in+2n
+Linear prediction is often thought of as a relatively new technique,
+but it is only its application to speech processing that is novel.
+Wiener develops all of the basic mathematics used in linear prediction
+of speech, except the lattice filter structure.
+.in-2n
+.LE "nn"
+.EQ
+delim $$
+.EN
+.CH "7  JOINING SEGMENTS OF SPEECH"
+.ds RT "Joining segments of speech
+.ds CX "Principles of computer speech
+.pp
+The obvious way to provide speech output from computers
+is to select the basic acoustic units to be used; record them;
+and generate utterances by concatenating together appropriate segments
+from this pre-stored inventory.
+The crucial question then becomes, what are the basic units?
+Should they be whole sentences, words, syllables, or phonemes?
+.pp
+There are several trade-offs to be considered here.
+The larger the units, the more utterances have to be stored.
+It is not so much the length of individual utterances that is of concern,
+but rather their variety, which tends to increase exponentially instead
+of linearly with the size of the basic unit.  Numbers provide an
+easy example:  there are $10 sup 7$ 7-digit telephone numbers, and it is
+certainly infeasible to record each one individually.
+Note that as storage technology improves the limitation is becoming
+more and more one of recording the utterances in the first place rather
+than finding somewhere to store them.
+At a PCM data rate of 50\ Kbit/s, a 100\ Mbyte disk can hold over 4\ hours
+of continuous speech.
+With linear predictive coding at 1\ Kbit/s it holds 0.8 of a
+megasecond \(em well over a week.  And this is a 24-hour 7-day week,
+which corresponds to a working month; and continuous speech \(em without
+pauses \(em which probably requires another factor of five for
+production by a person.
+Setting up a recording session to fill the disk would be a formidable
+task indeed!
+Furthermore, the use of videodisks \(em which will be common domestic items
+by the end of the decade \(em could increase these figures by a factor of 50.
+.pp
+The word seems to be a sensibly-sized basic unit.
+Many applications use a rather limited vocabulary \(em 190 words
+for the airline reservation system described in Chapter 1.
+Even at PCM data rates, this will consume less than 0.5\ Mbyte of
+storage.
+Unfortunately, coarticulation and prosodic factors now come into play.
+.pp
+Real speech is connected \(em there are few gaps between words.
+Coarticulation, where sounds are affected by those on either side,
+naturally operates across word boundaries.
+And the time constants of coarticulation are associated with the
+mechanics of the vocal tract and hence measure tens or hundreds
+of msec.  Thus the effects straddle several pitch periods (100\ Hz pitch
+has 10\ msec period) and cannot be simulated by simple interpolation of the
+speech waveform.
+.pp
+Prosodic features \(em notably pitch and rhythm \(em span much longer
+stretches of speech than single words.  As far as most speech output
+applications are concerned, they operate at the utterance level of
+a single, sentence-sized, information unit.  They cannot be
+accomodated if speech waveforms of individual words of
+the utterance are stored,
+for it is rarely feasible to alter the fundamental
+frequency or duration of a time waveform without changing all the formant
+resonances as well.
+However, both word-to-word coarticulation and the essential features
+of rhythm and intonation can be incorporated if the stored words are
+coded in source-filter form.
+.pp
+For more general applications of speech output, the limitations of
+word storage soon become apparent.  Although people's daily
+vocabularies are not large, most words have a variety
+of inflected forms which need to be treated separately if a strict
+policy is adopted of word storage.  For instance, in this book
+there are 84,000 words, and 6,500 (8%) different ones (counting
+inflected forms).
+In Chapter 1 alone, there are 6,800 words and 1,700 (25%) different ones.
+.pp
+It seems crazy to treat a simple inflection like "$-s$" or its voiced
+counterpart, "$-z$" (as in "inflection\c
+.ul
+s\c
+"),
+as a totally different word from the base form.
+But once you consider storing roots and endings separately,
+it becomes apparent
+that there is a vast number of different endings, and it is difficult to know
+where to draw the line.  It is natural to think instead of simply
+using the syllable as the basic unit.
+.pp
+A generous estimate of the number of different syllables in English is 10,000.
+At three a second, only about an
+hour's storage is required for them all.  But waveform storage
+will certainly not do.
+Although coarticulation effects between words are needed to make
+speech sound fluent, coarticulation between syllables is necessary
+for it even to be
+.ul
+comprehensible.
+Adopting a source-filter form of representation is essential, as is
+some scheme of interpolation between syllables which simulates
+coarticulation.
+Unfortunately, a great deal of acoustic action occurs at syllable
+boundaries \(em stops are exploded, the sound source changes
+between voicing and frication, and so on.  It may be more appropriate
+to consider inverse syllables, comprising a vowel-consonant-vowel sequence
+instead of consonant-vowel-consonant.
+(These have jokingly been dubbed "lisibles"!)
+.pp
+There is again some considerable practical difficulty in creating
+an inventory of syllables, or lisibles.
+Now it is not so much the recording that is impractical, but
+the editing needed to ensure that the cuts between syllables are made
+at exactly the right point.  As units get smaller, the exact
+placement of the boundaries becomes ever more critical; and several thousand
+sensitive editing jobs is no easy task.
+.pp
+Since quite general effects of coarticulation must be accomodated
+with syllable synthesis, there will not necessarily be significant
+deterioration if smaller, demisyllable, units are employed.
+This reduces the segment inventory to an estimated 1000\-2000 entries,
+and the tedious job of editing each one individually becomes at
+least feasible, if not enviable.
+Alternatively, the segment inventory could be created by artificial
+means involving cut-and-try experiments with resonance parameters.
+.pp
+The ultimate in economy of inventory size, of course, is to use
+phonemes as the basic unit.  This makes the most critical
+part of the task interpolation between units, rather than their
+construction or recording.  With only about 40 phonemes
+in English, each one can be examined in many different contexts to
+ascertain the best data to store.
+There is no need to record them directly from a human voice \(em it
+would be difficult anyway for most cannot be produced in isolation.
+In fact, a phoneme is an abstract unit, not a particular sound
+(recall the discussion of phonology in Chapter 2), and so it is
+most appropriate that data be abstracted from several different
+realizations rather than an exact record made of any one.
+.pp
+If information is stored about phonological units of
+speech \(em phonemes \(em the difficult task of phonological-to-phonetic
+conversion must necessarily be performed automatically.
+Allophones are created by altering the transitions between units,
+and to a lesser extent by modifying the central parts of the units
+themselves.
+The rules for making transitions will have a big effect on the
+quality of the resulting speech.
+Instead of trying to perform this task automatically by a computer
+program, the allophones themselves could be stored.  This will
+ease the job of generating transitions between segments, but
+will certainly not eliminate it.
+The total number of allophones will depend on the narrowness of the
+transcription system:  60\-80 is typical, and it is unlikely to exceed
+one or two hundred.  In any case there will not be a storage problem.
+However, now the burden of producing an allophonic transcription
+has been transferred to the person who codes the utterance prior
+to synthesizing it.  If he is skilful and patient, he should
+be able to coax the system into producing fairly understandable
+speech, but the effort required for this on a per-utterance basis
+should not be underestimated.
+.RF
+.nr x0 \w'sentences  '
+.nr x1 \w'  '
+.nr x2 \w'depends on  '
+.nr x3 \w'generalized or  '
+.nr x4 \w'natural speech  '
+.nr x5 \w'author of segment'
+.nr x6 \n(x0u+\n(x1u+\n(x2u+\n(x3u+\n(x4u+\n(x5u
+.nr x7 (\n(.l-\n(x6)/2
+.in \n(x7u
+.ta \n(x0u +\n(x1u +\n(x2u +\n(x3u +\n(x4u
+	|	size of	storage	source of	principal
+	|	utterance	method	utterance	burden is
+	|	inventory		inventory	placed on
+	|\h'-1.0i'\l'\n(x6u\(ul'
+	|
+sentences	|	depends on	waveform or	natural speech	recording artist,
+	|	application	source-filter		storage medium
+	|		parameters
+	|
+words	|	depends on	source-filter	natural speech	recording artist
+	|	application	parameters		and editor,
+	|				storage medium
+	|
+syllables/	|	\0\0\010000	source-filter	natural speech	recording editor
+  lisibles	|		parameters
+	|
+demi-	|	\0\0\0\01000	source-filter	natural speech	recording editor
+  syllables	|		parameters	or artificially	or inventory
+	|			generated	compiler
+	|
+phonemes	|	\0\0\0\0\0\040	generalized	artificially	author of segment
+	|		parameters	generated	concatenation
+	|				program
+	|
+allophones	|	\0\050\-100	generalized or	artificially	coder of
+	|		source-filter	generated or	synthesized
+	|		parameters	natural speech	utterances
+	|\h'-1.0i'\l'\n(x6u\(ul'
+.in 0
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+.FG "Table 7.1  Some issues relevant to choice of basic unit"
+.pp
+Table 7.1 summarizes in broad brush-strokes the issues which relate to the
+choice of basic unit for concatenation.
+The sections which follow provide more detail about the different
+methods of joining segments of speech together.
+Only segmental aspects are considered, for the important problems of
+prosody will be treated in the next chapter.
+All of the methods rely to some extent on the acoustic properties of speech,
+and as smaller basic units are considered the role of speech acoustics
+becomes more important.
+It is impossible in a book like this to give a detailed account of acoustic
+phonetics, for it would take several volumes!
+What I aim to do in the following pages is to highlight some salient features
+which are relevant to segment concatenation, without attempting to be
+complete.
+.sh "7.1  Word concatenation"
+.pp
+For general speech output, word concatenation is an inherently limited
+technique because of the large number of phonetically different words.
+Despite this fact, it is at present the most widely-used synthesis
+method, and is likely to remain so for several years.
+We have seen that the primary problems are word-to-word
+coarticulation and prosody; and both can be overcome, at least to a useful
+approximation, by coding the words in source-filter form.
+.rh "Time-domain techniques."
+Nevertheless, a surprising number of applications simply store
+the time waveform, coded, usually, by one of the techniques described in
+Chapter 3.
+From an implementation point of view there are many advantages to this.
+Speech quality can easily be controlled by selecting a suitable sampling
+rate and coding scheme.
+A natural-sounding voice is guaranteed; male or female as desired.
+The equipment required is minimal \(em a digital-to-analogue
+converter and post-sampling filter will do for synthesis if
+PCM coding is used, and
+DPCM, ADPCM, and delta modulation decoders are not much more complicated.
+.pp
+From a speech point of view, the resulting utterances can never be made
+convincingly fluent.
+We discussed the early experiments of Stowe and Hampton (1961)
+at the beginning of Chapter 3.
+.[
+Stowe Hampton 1961
+.]
+A major drawback to word concatenation in the
+analogue domain is the introduction of clicks and other interference
+between words:  it is difficult to prevent the time waveform transitions
+from adding extraneous sounds.
+This poses no problem with digital storage, however, for the waveforms
+can be edited accurately prior to storage so that they start
+and finish at an exactly
+zero level.
+Rather, the lack of fluency stems from the absence of proper control
+of coarticulation and prosody.
+.pp
+But this is not necessarily a serious drawback if the application is
+a sufficiently limited one.  Complete, invariant utterances can be
+stored as one unit.  Often they must contain data-dependent
+slot-fillers, as in
+.LB
+This flight makes \(em stops
+.LE
+and
+.LB
+Flight number \(em leaves \(em at \(em , arrives in \(em at \(em
+.LE
+(taken from the airline reservation system of Chapter 1
+(Levinson and Shipley, 1980)).
+.[
+Levinson Shipley 1980
+.]
+Then, each slot-filling word is recorded in an intonation consistent
+both with its position in the template utterance and with the
+intonation of that utterance.
+This could be done by embedding the word in the utterance
+for recording, and excising it by digital editing before storage.
+It would be dangerous to try to take into account coarticulation effects,
+for the coarticulation could not be made consistent with both the
+several slot-fillers and the single template.
+This could be overcome if several versions of the template were stored,
+but then the scheme becomes subject to combinatorial explosion
+if there is more than one slot in a single utterance.
+But it is not really necessary, for the lack of fluency will probably
+be interpreted by a benevolent listener as an attempt to convey the
+information as clearly as possible.
+.pp
+Difficulties will occur if the same slot-filler is used in different
+contexts.  For instance, the first gap in each of the sentences above
+contains a number; yet the intonation of that number is different.
+Many systems simply ignore this problem.
+Then one does notice anomalies, if one is attentive:  the words come,
+as it were, from different mouths, without fluency.
+However, the problem is not necessarily acute.  If it is, two or more
+versions of each slot-filler can be recorded, one for each context.
+.pp
+As an example, consider the synthesis of 7-digit telephone numbers,
+like 289\-5371.  If one version only of each digit is stored,
+it should be recorded in a level tone of voice.  A pause should be
+inserted after the third digit of the synthetic number, to accord
+with common elocution.  The result will certainly be unnatural, although
+it should be clear and intelligible.
+Any pitch errors in the recordings will make certain numbers
+audibly anomalous.
+At the other extreme, 70 single digits could be stored, one version of
+each digit for each position in the number.  The recording will be
+tedious and error-prone, and the synthetic utterances will still not
+be fluent \(em for coarticulation is ignored \(em but instead
+unnaturally clearly enunciated.  A compromise is to record only
+three versions of each digit, one for any of the
+five positions
+.nr x1 \w'\(ul'
+.nr x2 (8*\n(x1)
+.nr x3 0.2m
+\zx\h'\n(x1u'\zx\h'\n(x1u'\h'\n(x1u'\z\-\h'\n(x1u'\zx\h'\n(x1u'\zx\h'\n(x1u'\c
+\zx\h'\n(x1u'\h'\n(x1u'\v'\n(x3u'\l'-\n(x2u\(ul'\v'-\n(x3u' ,
+another one for the third position
+\h'\n(x1u'\h'\n(x1u'\zx\h'\n(x1u'\z\-\h'\n(x1u'\h'\n(x1u'\c
+\h'\n(x1u'\h'\n(x1u'\h'\n(x1u'\v'\n(x3u'\l'-\n(x2u\(ul'\v'-\n(x3u' ,
+and the last for the final position
+\h'\n(x1u'\h'\n(x1u'\h'\n(x1u'\z\-\h'\n(x1u'\h'\n(x1u'\c
+\h'\n(x1u'\h'\n(x1u'\zx\h'\n(x1u'\v'\n(x3u'\l'-\n(x2u\(ul'\v'-\n(x3u' .
+The first version will be in a level voice, the second an
+incomplete, rising tone; and the third a final, dropping pitch.
+.rh "Joining formant-coded words."
+The limitations of the time-domain method are lack of
+fluency caused by unnatural transitions between words, and the
+combinatorial explosion created by recording slot-fillers several times
+in different contexts.
+Both of these problems can be alleviated by storing formant tracks,
+concatenating them with suitable interpolation, and applying a complete
+pitch contour suitable for the whole utterance.
+But one can still not generate conversational speech, for natural speech
+rhythms cause non-linear warpings of the time axis which cannot reasonably
+be imitated by this method.
+.pp
+Solving problems often creates others.
+As we saw in Chapter 4, it is not easy to obtain reliable formant tracks
+automatically.  Yet hand-editing of formant parameters adds a whole new
+dimension to the problem of vocabulary construction, for it is
+an exceedingly tiresome and time-consuming task.
+Even after such tweaking, resynthesized utterances will be degraded
+considerably from the original, for the source-filter model is by no means
+a perfect one.
+A hardware or real-time software formant synthesizer must be added
+to the system, presenting design problems and creating extra cost.
+Should a serial or parallel synthesizer be used? \(em the latter offers
+potentially better speech (especially in nasal sounds), but requires
+additional parameters, namely formant amplitudes, to be estimated.
+Finally, as we will see in the next chapter, it is not an easy matter to
+generate a suitable pitch contour a

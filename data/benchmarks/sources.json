@@ -1,0 +1,393 @@
+{
+  "retrieved_on": "2026-12-14",
+  "project_max_bytes": 1048576,
+  "course_sample_bytes": 65728,
+  "rights_note": "Publicly downloadable benchmark data, with differing original-source rights. No common corpus-wide license was stated on the inspected landing pages; this catalog grants no additional rights. Preserve attribution and source terms when redistributing.",
+  "checksum_note": "Archive SHA-256 pins identify the downloaded archives. Per-file MD5 values, where present, are published upstream reference checksums. Local SHA-256 hashes for all extracted files and derivatives are in manifest.csv.",
+  "corpora": [
+    {
+      "id": "canterbury",
+      "name": "Canterbury",
+      "archive": "archives/cantrbry.zip",
+      "download_url": "https://corpus.canterbury.ac.nz/resources/cantrbry.zip",
+      "source_page": "https://corpus.canterbury.ac.nz/descriptions/",
+      "archive_sha256": "c44b686dfc137e74aba4db0540e5d6568cb09e270ba8f8411d2f9df24f39a1a6",
+      "expected_files": 11,
+      "expected_total_bytes": 2810784,
+      "notes": "The standard 11-file corpus; preserve the original bytes when comparing published results.",
+      "files": [
+        {
+          "path": "alice29.txt",
+          "bytes": 152089
+        },
+        {
+          "path": "asyoulik.txt",
+          "bytes": 125179
+        },
+        {
+          "path": "cp.html",
+          "bytes": 24603
+        },
+        {
+          "path": "fields.c",
+          "bytes": 11150
+        },
+        {
+          "path": "grammar.lsp",
+          "bytes": 3721
+        },
+        {
+          "path": "kennedy.xls",
+          "bytes": 1029744
+        },
+        {
+          "path": "lcet10.txt",
+          "bytes": 426754
+        },
+        {
+          "path": "plrabn12.txt",
+          "bytes": 481861
+        },
+        {
+          "path": "ptt5",
+          "bytes": 513216
+        },
+        {
+          "path": "sum",
+          "bytes": 38240
+        },
+        {
+          "path": "xargs.1",
+          "bytes": 4227
+        }
+      ],
+      "archive_bytes": 733976
+    },
+    {
+      "id": "calgary",
+      "name": "Calgary (18-file archive)",
+      "archive": "archives/calgary.zip",
+      "download_url": "https://corpus.canterbury.ac.nz/resources/calgary.zip",
+      "source_page": "https://corpus.canterbury.ac.nz/descriptions/",
+      "archive_sha256": "8193c81d3130a475fb3757aa0a141019e02171a9cc4ef936094dc2be6b2ecc5e",
+      "expected_files": 18,
+      "expected_total_bytes": 3251493,
+      "notes": "Downloaded ZIP includes paper3, paper4, paper5, paper6; exclude those four for the standard 14-file corpus. Canterbury/ptt5 and Calgary/pic are duplicate content.",
+      "files": [
+        {
+          "path": "bib",
+          "bytes": 111261
+        },
+        {
+          "path": "book1",
+          "bytes": 768771
+        },
+        {
+          "path": "book2",
+          "bytes": 610856
+        },
+        {
+          "path": "geo",
+          "bytes": 102400
+        },
+        {
+          "path": "news",
+          "bytes": 377109
+        },
+        {
+          "path": "obj1",
+          "bytes": 21504
+        },
+        {
+          "path": "obj2",
+          "bytes": 246814
+        },
+        {
+          "path": "paper1",
+          "bytes": 53161
+        },
+        {
+          "path": "paper2",
+          "bytes": 82199
+        },
+        {
+          "path": "paper3",
+          "bytes": 46526
+        },
+        {
+          "path": "paper4",
+          "bytes": 13286
+        },
+        {
+          "path": "paper5",
+          "bytes": 11954
+        },
+        {
+          "path": "paper6",
+          "bytes": 38105
+        },
+        {
+          "path": "pic",
+          "bytes": 513216
+        },
+        {
+          "path": "progc",
+          "bytes": 39611
+        },
+        {
+          "path": "progl",
+          "bytes": 71646
+        },
+        {
+          "path": "progp",
+          "bytes": 49379
+        },
+        {
+          "path": "trans",
+          "bytes": 93695
+        }
+      ],
+      "archive_bytes": 1066978
+    },
+    {
+      "id": "artificial",
+      "name": "Canterbury Artificial",
+      "archive": "archives/artificl.zip",
+      "download_url": "https://corpus.canterbury.ac.nz/resources/artificl.zip",
+      "source_page": "https://corpus.canterbury.ac.nz/descriptions/",
+      "archive_sha256": "6d02ab02183a4cdbc39afb812b9fd038b44c97a2276b6d7afa79516ee69645f3",
+      "expected_files": 4,
+      "expected_total_bytes": 300001,
+      "notes": "Edge cases and highly repetitive/random text. Report individual files, not a corpus-wide average.",
+      "files": [
+        {
+          "path": "a.txt",
+          "bytes": 1
+        },
+        {
+          "path": "aaa.txt",
+          "bytes": 100000
+        },
+        {
+          "path": "alphabet.txt",
+          "bytes": 100000
+        },
+        {
+          "path": "random.txt",
+          "bytes": 100000
+        }
+      ],
+      "archive_bytes": 76454
+    },
+    {
+      "id": "large",
+      "name": "Canterbury Large",
+      "archive": "archives/large.zip",
+      "download_url": "https://corpus.canterbury.ac.nz/resources/large.zip",
+      "source_page": "https://corpus.canterbury.ac.nz/descriptions/",
+      "archive_sha256": "767f3e07004af0dee6dda14b9653609b621fad051e7a80367fcdc4514ec1fc29",
+      "expected_files": 3,
+      "expected_total_bytes": 11159482,
+      "notes": "DNA and larger text files. Report individual files or explicitly identify this subset.",
+      "files": [
+        {
+          "path": "E.coli",
+          "bytes": 4638690
+        },
+        {
+          "path": "bible.txt",
+          "bytes": 4047392
+        },
+        {
+          "path": "world192.txt",
+          "bytes": 2473400
+        }
+      ],
+      "archive_bytes": 3256280
+    },
+    {
+      "id": "misc",
+      "name": "Canterbury Miscellaneous",
+      "archive": "archives/misc.zip",
+      "download_url": "https://corpus.canterbury.ac.nz/resources/misc.zip",
+      "source_page": "https://corpus.canterbury.ac.nz/descriptions/",
+      "archive_sha256": "31a4086aadec431aa67ce8bfb6cf328019237802f37375a84a7278b9d50cb852",
+      "expected_files": 1,
+      "expected_total_bytes": 1000000,
+      "notes": "One million digits of pi.",
+      "files": [
+        {
+          "path": "pi.txt",
+          "bytes": 1000000
+        }
+      ],
+      "archive_bytes": 470524
+    },
+    {
+      "id": "silesia",
+      "name": "Silesia",
+      "archive": "archives/silesia.zip",
+      "download_url": "https://sun.aei.polsl.pl/~sdeor/corpus/silesia.zip",
+      "source_page": "https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia",
+      "archive_sha256": "0626e25f45c0ffb5dc801f13b7c82a3b75743ba07e3a71835a41e3d9f63c77af",
+      "expected_files": 12,
+      "expected_total_bytes": 211938580,
+      "notes": "Standard 12 files; published sizes and MD5 checksums from the source page.",
+      "files": [
+        {
+          "path": "dickens",
+          "bytes": 10192446,
+          "md5": "88334708559f6db57d79096bc0aca07e"
+        },
+        {
+          "path": "mozilla",
+          "bytes": 51220480,
+          "md5": "c7789a2097f1ff944b0c737430a339b3"
+        },
+        {
+          "path": "mr",
+          "bytes": 9970564,
+          "md5": "38e623e3093b7bf2003ca4b1bbc19927"
+        },
+        {
+          "path": "nci",
+          "bytes": 33553445,
+          "md5": "31f85bc8706f3c921104e7c169e2e2e1"
+        },
+        {
+          "path": "ooffice",
+          "bytes": 6152192,
+          "md5": "573c4ae915e36631d8f2dcffb9b9b66d"
+        },
+        {
+          "path": "osdb",
+          "bytes": 10085684,
+          "md5": "e734b0c48e6a982adfb5802da3032ecd"
+        },
+        {
+          "path": "reymont",
+          "bytes": 6627202,
+          "md5": "d8f54d78105079775f32d76dc55fc671"
+        },
+        {
+          "path": "samba",
+          "bytes": 21606400,
+          "md5": "154eaea7ea70e89f6339ff0abf4112ca"
+        },
+        {
+          "path": "sao",
+          "bytes": 7251944,
+          "md5": "79e95a22e18cd82b7e42bf91b380d30b"
+        },
+        {
+          "path": "webster",
+          "bytes": 41458703,
+          "md5": "474931ad907ac27bf962c75ded46c069"
+        },
+        {
+          "path": "xml",
+          "bytes": 5345280,
+          "md5": "9b09c0c80104adb8aae910b7d7db003e"
+        },
+        {
+          "path": "x-ray",
+          "bytes": 8474240,
+          "md5": "9baec32ad14ec3eff487d254382cb91c"
+        }
+      ],
+      "archive_bytes": 68182744
+    },
+    {
+      "id": "enwik8",
+      "name": "enwik8",
+      "archive": "archives/enwik8.zip",
+      "download_url": "https://mattmahoney.net/dc/enwik8.zip",
+      "source_page": "https://www.mattmahoney.net/dc/textdata.html",
+      "archive_sha256": "547994d9980ebed1288380d652999f38a14fe291a6247c157c3d33d4932534bc",
+      "expected_files": 1,
+      "expected_total_bytes": 100000000,
+      "notes": "First 100,000,000 bytes of the March 2006 English Wikipedia XML dump.",
+      "files": [
+        {
+          "path": "enwik8",
+          "bytes": 100000000,
+          "md5": "a1fa5ffddb56f4953e226637dabbb36a"
+        }
+      ],
+      "archive_bytes": 36445475
+    },
+    {
+      "id": "text8",
+      "name": "text8",
+      "archive": "archives/text8.zip",
+      "download_url": "https://mattmahoney.net/dc/text8.zip",
+      "source_page": "https://www.mattmahoney.net/dc/textdata.html",
+      "archive_sha256": "a6640522afe85d1963ad56c05b0ede0a0c000dddc9671758a6cc09b7a38e5232",
+      "expected_files": 1,
+      "expected_total_bytes": 100000000,
+      "notes": "100,000,000-byte normalized Wikipedia text with lowercase letters and spaces; distributed benchmark file, not a local normalization.",
+      "files": [
+        {
+          "path": "text8",
+          "bytes": 100000000,
+          "md5": "3bea1919949baf155f99411df5fada7e"
+        }
+      ],
+      "archive_bytes": 31344016
+    },
+    {
+      "id": "pizzachili_pitches",
+      "name": "Pizza & Chili MIDI pitches (50 MiB)",
+      "archive": "archives/pitches.50MB.gz",
+      "download_url": "https://pizzachili.dcc.uchile.cl/texts/music/pitches.50MB.gz",
+      "source_page": "https://pizzachili.dcc.uchile.cl/texts/music/",
+      "archive_sha256": "a999bf820ce0791f7b40c435808c24797f0aebf088c12d7d1c88b3c815ddcb4a",
+      "expected_files": 1,
+      "expected_total_bytes": 52428800,
+      "notes": "The distributor-provided 50 MiB prefix of concatenated MIDI pitch bytes.",
+      "files": [
+        {
+          "path": "pitches.50MB",
+          "bytes": 52428800
+        }
+      ],
+      "archive_bytes": 16040370
+    },
+    {
+      "id": "pizzachili_proteins",
+      "name": "Pizza & Chili proteins (50 MiB)",
+      "archive": "archives/proteins.50MB.gz",
+      "download_url": "https://pizzachili.dcc.uchile.cl/texts/protein/proteins.50MB.gz",
+      "source_page": "https://pizzachili.dcc.uchile.cl/texts/protein/",
+      "archive_sha256": "a32874098c4da4022aef7237b3a292bb10c7f104e10231418293579879c25d52",
+      "expected_files": 1,
+      "expected_total_bytes": 52428800,
+      "notes": "The distributor-provided 50 MiB prefix of Swissprot protein sequences (current set, not .old).",
+      "files": [
+        {
+          "path": "proteins.50MB",
+          "bytes": 52428800
+        }
+      ],
+      "archive_bytes": 24845083
+    },
+    {
+      "id": "pizzachili_world_leaders",
+      "name": "Pizza & Chili World Leaders",
+      "archive": "archives/world_leaders.gz",
+      "download_url": "https://pizzachili.dcc.uchile.cl/repcorpus/real/world_leaders.gz",
+      "source_page": "https://pizzachili.dcc.uchile.cl/real-stats.html",
+      "archive_sha256": "9bb5e541067e1c63387dc600458f676efcb509452800c7fc45a3369fe7979052",
+      "expected_files": 1,
+      "expected_total_bytes": 46968181,
+      "notes": "Repetitive historical documents from the real repetitive corpus.",
+      "files": [
+        {
+          "path": "world_leaders",
+          "bytes": 46968181
+        }
+      ],
+      "archive_bytes": 8287665
+    }
+  ]
+}

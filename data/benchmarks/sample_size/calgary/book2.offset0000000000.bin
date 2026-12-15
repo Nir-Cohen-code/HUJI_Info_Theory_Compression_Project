@@ -1,0 +1,1525 @@
+.EQ
+delim $$
+.EN
+.CH "1  WHY SPEECH OUTPUT?"
+.ds RT "Why speech output?
+.ds CX "Principles of computer speech
+.pp
+Speech is our everyday, informal, communication medium.  But although we use
+it a lot, we probably don't assimilate as much information through our
+ears as we do through our eyes, by reading or looking at pictures and diagrams.
+You go to a technical lecture to get the feel of a subject \(em the overall
+arrangement of ideas and the motivation behind them \(em and fill in the details,
+if you still want to know them, from a book.  You probably find out more about
+the news from ten minutes with a newspaper than from a ten-minute news broadcast.
+So it should be emphasized from the start that speech output from computers is
+not a panacea.  It doesn't solve the problems of communicating with computers;
+it simply enriches the possibilities for communication.
+.pp
+What, then, are the advantages of speech output?  One good reason for listening
+to a radio news broadcast instead of spending the time with a newspaper
+is that you can listen while shaving, doing the housework, or driving the car.
+Speech leaves hands and eyes free for other tasks.
+Moreover, it is omnidirectional, and does not require a free line of sight.
+Related to this is the
+use of speech as a secondary medium for status reports and warning messages.
+Occasional interruptions by voice do not interfere with other activities,
+unless they demand unusual concentration, and people can assimilate spoken messages
+and queue them for later action quite easily and naturally.
+.pp
+The second key feature of speech communication stems from the telephone.
+It is the universality of the telephone receiver itself that is important
+here, rather than the existence of a world-wide distribution network;
+for with special equipment (a modem and a VDU) one does not need speech to take advantage of
+the telephone network for information transfer.
+But speech needs no tools other than the telephone, and this gives
+it a substantial advantage.  You can go into a phone booth anywhere in the world,
+carrying no special equipment, and have access to your computer within seconds.
+The problem of data input is still there:  perhaps your computer
+system has a limited word recognizer, or you use the touchtone telephone
+keypad (or a portable calculator-sized tone generator).  Easy remote access
+without special equipment is a great, and unique, asset to speech communication.
+.pp
+The third big advantage of speech output is that it is potentially very cheap.
+Being all-electronic, except for the loudspeaker, speech systems are well
+suited to high-volume, low-cost, LSI manufacture.  Other computer output
+devices are at present tied either to mechanical moving parts or to the CRT.
+This was realized quickly by the computer hobbies market, where speech output
+peripherals have been selling like hot cakes since the mid 1970's.
+.pp
+A further point in favour of speech is that it is natural-seeming and
+somehow cuddly when compared with printers or VDU's.  It would have been much
+more difficult to make this point before the advent of talking toys like
+Texas Instruments' "Speak 'n Spell" in 1978, but now it is an accepted fact that friendly
+computer-based gadgets can speak \(em there are talking pocket-watches
+that really do "tell" the time, talking microwave ovens, talking pinball machines, and,
+of course, talking calculators.
+It is, however, difficult to assess whether the appeal stems from
+mechanical speech's novelty \(em it
+is still a gimmick \(em and also to what extent it is tied up with
+economic factors.
+After all, most of the population don't use high-quality VDU's, and their major
+experience of real-time interactive computing is through the very limited displays
+and keypads provided on video games and teletext systems.
+.pp
+Articles on speech communication with computers often list many more advantages of voice output
+(see Hill 1971, Turn 1974, Lea 1980).
+.[
+Hill 1971 Man-machine interaction using speech
+.]
+.[
+Lea 1980
+.]
+.[
+Turn 1974 Speech as a man-computer communication channel
+.]
+For example, speech
+.LB
+.NP
+can be used in the dark
+.NP
+can be varied from a (confidential) whisper to a (loud) shout
+.NP
+requires very little energy
+.NP
+is not appreciably affected by weightlessness or vibration.
+.LE
+However, these either derive from the three advantages we have discussed above,
+or relate
+mainly to exotic applications in space modules and divers' helmets.
+.pp
+Useful as it is at present, speech output would be even more attractive if it could
+be coupled with speech input.  In many ways, speech input is its "big brother".
+Many of the benefits of speech output are even more striking for speech input.
+Although people can assimilate information faster through the eyes than the
+ears, the majority of us can generate information faster with the mouth than
+with the hands.  Rapid typing is a relatively uncommon skill, and even high
+typing rates are much slower than speaking rates (although whether we can
+originate ideas quickly enough to keep up with fast speech is another matter!)  To
+take full advantage of the telephone for interaction with machines, machine
+recognition of speech is obviously necessary.  A microwave oven, calculator,
+pinball machine, or alarm clock that responds to spoken commands is certainly
+more attractive than one that just generates spoken status messages.  A book
+that told you how to recognize speech by machine would undoubtedly be more
+useful than one like this that just discusses how to synthesize it!  But the
+technology of speech recognition is nowhere near as advanced as that of
+synthesis \(em it's a much more difficult problem.  However, because speech input
+is obviously complementary to speech output, and even very limited input
+capabilities will greatly enhance many speech output systems, it is worth
+summarizing the present state of the art of speech recognition.
+.pp
+Commercial speech recognizers do exist.  Almost invariably, they accept
+words spoken in isolation, with gaps of silence between them, rather than
+connected utterances.
+It is not difficult to discriminate with high accuracy up to a hundred
+different words spoken by the same speaker, especially if the vocabulary
+is carefully selected to avoid words which sound similar.  If several
+different speakers are to be comprehended, performance can be greatly improved
+if the machine is given an opportunity to calibrate their voices in a training
+session, and is informed at recognition time which one is to speak.
+With a large population of unknown speakers, accurate recognition is difficult
+for vocabularies of more than a few carefully-chosen words.
+.pp
+A half-way house between isolated word discrimination and recognition of connected
+speech is the problem of spotting known words in continuous speech.  This
+allows much more natural input, if the dialogue is structured as keywords
+which may be
+interspersed by unimportant "noise words".  To speak in truly isolated
+words requires a great deal of self-discipline and concentration \(em it is
+surprising how much of ordinary speech is accounted for by vague sounds
+like um's and aah's, and false starts.  Word spotting disregards these and so
+permits a more relaxed style of speech.  Some progress has been made on it in
+research laboratories, but the vocabularies that can be accomodated are still
+very small.
+.pp
+The difficulty of recognizing connected speech depends crucially on what is
+known in advance about the dialogue:  its pragmatic, semantic, and syntactic
+constraints.  Highly structured dialogues constrain very heavily the choice of
+the next word.  Recognizers which can deal with vocabularies of over 1000 words
+have been built in research laboratories, but the structure of the input has
+been such that the average "branching factor" \(em the size of the set out of
+which the next word must be selected \(em is only around 10 (Lea, 1980).
+.[
+Lea 1980
+.]
+Whether such
+highly constrained languages would be acceptable in many practical applications
+is a moot point.  One commercial recognizer, developed in 1978, can cope with
+up to five words spoken continuously from a basic 120-word vocabulary.
+.pp
+There has been much debate about whether it will ever be possible for a speech
+recognizer to step outside rigid constraints imposed on the utterances it can
+understand, and act, say, as an automatic dictation machine.  Certainly the most
+advanced recognizers to date depend very strongly on a tight context being
+available.  Informed opinion seems to accept that in ten years' time,
+voice data entry in the office will be an important and economically feasible
+prospect, but that it would be rash to predict the appearance of unconstrained
+automatic dictation by then.
+.pp
+Let's return now to speech output and take a look at some systems which use it,
+to illustrate the advantages and disadvantages of speech in practical
+applications.
+.sh "1.1  Talking calculator"
+.pp
+Figure 1.1 shows a calculator that speaks.
+.FC "Figure 1.1"
+Whenever a key is pressed,
+the device confirms the action by saying the key's name.
+The result of any computation is also spoken aloud.
+For most people, the addition of speech output to a calculator is simply a
+gimmick.
+(Note incidentally that speech
+.ul
+input
+is a different matter altogether.  The ability to dictate lists of numbers and
+commands to a calculator, without lifting one's eyes from the page, would have
+very great advantages over keypad input.)  Used-car
+salesmen find that speech output sometimes helps to clinch a deal:  they key in
+the basic car price and their bargain-basement deductions, and the customer is so
+bemused by the resulting price being spoken aloud to him by a machine that he
+signs the cheque without thinking!  More seriously, there may be some small
+advantage to be gained when keying a list of figures by touch from having their
+values read back for confirmation.  For blind people, however, such devices
+are a boon \(em and there are many other applications, like talking elevators
+and talking clocks, which benefit from even very restricted voice output.
+Much more sophisticated is a typewriter with audio feedback, designed by
+IBM for the blind.  Although blind typists can remember where the keys on a
+typewriter are without difficulty, they rely on sighted proof-readers to help
+check
+their work.  This device could make them more useful as office typists and
+secretaries.  As well as verbalizing the material (including punctuation)
+that has been typed, either by attempting to pronounce the words or by spelling
+them out as individual letters, it prompts the user through the more complex action sequences
+that are possible on the typewriter.
+.pp
+The vocabulary of the talking calculator comprises the 24 words of Table 1.1.
+.RF
+.nr x1 2.0i+\w'percent'u
+.nr x1 (\n(.l-\n(x1)/2
+.in \n(x1u
+.ta 2.0i
+zero	percent
+one	low
+two	over
+three	root
+four	em (m)
+five	times
+six	point
+seven	overflow
+eight	minus
+nine	plus
+times-minus	clear
+equals	swap
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+.in 0
+.FG "Table 1.1  Vocabulary of a talking calculator"
+This represents a total of about 13 seconds of speech.  It is stored
+electronically in read-only memory (ROM), and Figure 1.2 shows the circuitry
+of the speech module inside the calculator.
+.FC "Figure 1.2"
+There are three large integrated circuits.
+Two of them are ROMs, and the other is a special synthesis chip which decodes the
+highly compressed stored data into an audio waveform.
+Although the mechanisms used for storing speech by commercial devices are
+not widely advertised by the manufacturers, the talking calculator almost
+certainly uses linear predictive coding \(em a technique that we will examine
+in Chapter 6.
+The speech quality is very poor because of the highly compressed storage, and
+words are spoken in a grating monotone.
+However, because of the very small vocabulary, the quality is certainly good
+enough for reliable identification.
+.sh "1.2  Computer-generated wiring instructions"
+.pp
+I mentioned earlier that one big advantage of speech over visual output is that
+it leaves the eyes free for other tasks.
+When wiring telephone equipment during manufacture, the operator needs to use
+his hands as well as eyes to keep his place in the task.
+For some time tape-recorded instructions have been used for this in certain
+manufacturing plants.  For example, the instruction
+.LB
+.NI
+Red 2.5    11A terminal strip    7A tube socket
+.LE
+directs the operator to cut 2.5" of red wire, attach one end to a specified point
+on the terminal strip, and attach the other to a pin of the tube socket.  The
+tape recorder is fitted with a pedal switch to allow a sequence of such instructions
+to be executed by the operator at his own pace.
+.pp
+The usual way of recording the instruction tape is to have a human reader
+dictate them from a printed list.
+The tape is then checked against the list by another listener to ensure that
+the instructions are correct.  Since wiring lists are usually stored and
+maintained in machine-readable form, it is natural to consider whether speech
+synthesis techniques could be used to generate the acoustic tape directly by
+a computer (Flanagan
+.ul
+et al,
+1972).
+.[
+Flanagan Rabiner Schafer Denman 1972
+.]
+.pp
+Table 1.2 shows the vocabulary needed for this application.
+.RF
+.nr x1 2.0i+2.0i+\w'tube socket'u
+.nr x1 (\n(.l-\n(x1)/2
+.in \n(x1u
+.ta 2.0i +2.0i
+A	green	seventeen
+black	left	six
+bottom	lower	sixteen
+break	make	strip
+C	nine	ten
+capacitor	nineteen	terminal
+eight	one	thirteen
+eighteen	P	thirty
+eleven	point	three
+fifteen	R	top
+fifty	red	tube socket
+five	repeat coil	twelve
+forty	resistor	twenty
+four	right	two
+fourteen	seven	upper
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+.in 0
+.FG "Table 1.2  Vocabulary needed for computer-generated wiring instructions"
+It is rather larger
+than that of the talking calculator \(em about 25 seconds of speech \(em but well
+within the limits of single-chip storage in ROM, compressed by the linear
+predictive technique.  However, at the time that the scheme was investigated
+(1970\-71) the method of linear predictive coding had not been fully developed,
+and the technology for low-cost microcircuit implementation was not available.
+But this is not important for this particular application, for there is
+no need to perform the synthesis on a miniature low-cost computer system,
+nor need it
+be accomplished in real time.  In fact a technique of concatenating
+spectrally-encoded words was used (described in Chapter 7), and it was
+implemented on a minicomputer.  Operating much slower than real-time, the system
+calculated the speech waveform and wrote it to disk storage.  A subsequent phase
+read the pre-computed messages and recorded them on a computer-controlled analogue
+tape recorder.
+.pp
+Informal evaluation showed the scheme to be quite successful.  Indeed, the
+synthetic speech, whose quality was not high, was actually preferred to
+natural speech in the noisy environment of the production line, for each
+instruction was spoken in the same format, with the same programmed pause
+between the items.
+A list of 58 instructions of the form shown above was recorded and used
+to wire several pieces of apparatus without errors.
+.sh "1.3  Telephone enquiry service"
+.pp
+The computer-generated wiring scheme illustrates how speech can be used to give
+instructions without diverting visual attention from the task at hand.
+The next system we examine shows how speech output can make the telephone
+receiver into a remote computer terminal for a variety of purposes
+(Witten and Madams, 1977).
+.[
+Witten Madams 1977 Telephone Enquiry Service
+.]
+The caller employs the touch-tone keypad shown in Figure 1.3 for input, and the
+computer generates
+a synthetic voice response.
+.FC "Figure 1.3"
+Table 1.3 shows the process of making
+contact with the system.
+.RF
+.fi
+.nh
+.na
+.in 0.3i
+.nr x0 \w'COMPUTER:  '
+.nr x1 \w'CALLER:  '
+.in+\n(x0u
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  Dials the service.
+.ti-\n(x0u
+COMPUTER:  Answers telephone.
+"Hello, Telephone Enquiry Service.  Please
+enter your user number".
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  Enters user number.
+.ti-\n(x0u
+COMPUTER:  "Please enter your password".
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  Enters password.
+.ti-\n(x0u
+COMPUTER:  Checks validity of password.
+If invalid, the user is asked to re-enter
+his user number.
+Otherwise,
+"Which service do you require?"
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  Enters service number.
+.in 0
+.nf
+.FG "Table 1.3  Making contact with the telephone enquiry system"
+.pp
+Advantage is taken of the disparate speeds of input (keyboard) and
+output (speech) to hasten the dialogue by imposing a question-answer structure
+on it, with the computer taking the initiative.  The machine can
+afford to be slightly verbose if by so doing it makes the caller's
+response easier, and therefore more rapid.  Moreover, operators who
+are experienced enough with the system to anticipate questions can
+easily forestall them just by typing ahead, for the computer is programmed
+to examine its input buffer before issuing prompts and to suppress them if
+input has already been provided.
+.pp
+An important aim of the system is to allow application programmers with no
+special knowledge of speech to write independent services for it.
+Table 1.4 shows an example of the use of one such application program,
+.RF
+.fi
+.nh
+.na
+.in 0.3i
+.nr x0 \w'COMPUTER:  '
+.nr x1 \w'CALLER:  '
+.in+\n(x0u
+.ti-\n(x0u
+COMPUTER:  "Stores Information Service.  Please enter
+component name".
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  Enters "SN7406#".
+.ti-\n(x0u
+COMPUTER:  "The component name is SN7406.  Is this correct?"
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  Enters "*1#" (system convention for "yes").
+.ti-\n(x0u
+COMPUTER:  "This component is in stores".
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  Enters "*7#" (command for "price").
+.ti-\n(x0u
+COMPUTER:  "The component price is 35 pence".
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  Enters "*8#" (command for "minimum number").
+.ti-\n(x0u
+COMPUTER:  "The minimum number of this component kept
+in stores is 10".
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  Enters "SN7417#".
+.ti-\n(x0u
+COMPUTER:  "The component name is SN7417.  Is this correct?"
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  Enters "*1#".
+.ti-\n(x0u
+COMPUTER:  "This component is not in stores".
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  Enters "*9#" (command for "delivery time").
+.ti-\n(x0u
+COMPUTER:  "The expected delivery time is 14 days".
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  Enters "*0#".
+.ti-\n(x0u
+COMPUTER:  "Which service do you require?"
+.in 0
+.nf
+.FG "Table 1.4  The Stores Information Service"
+the
+Stores Information Service, which permits enquiries to be made of a database
+holding information on electronic components kept in stock.
+This subsystem is driven by
+.ul
+alphanumeric
+data entered on the touch-tone keypad.  Two or three letters are associated
+with each digit, in a manner which is fairly standard in touch-tone telephone
+applications.  These are printed on a card overlay
+that fits the keypad (see Figure 1.3).  Although true alphanumeric data entry
+would require a multiple key press for each character,
+the ambiguity inherent in
+a single-key-per-character convention can usually be resolved by the computer,
+if it has a list of permissible entries.  For example, the component names
+SN7406 and ZTX300 are read by the machine as "767406" and "189300", respectively.
+Confusion rarely occurs if the machine is expecting a valid component code.
+The same holds true of people's names, and file names \(em although with these
+one must take care not to identify a series of files by similar names, like
+TX38A, TX38B, TX38C.  It is easy for the machine to detect the rare cases
+where ambiguity occurs, and respond by requesting further information:  "The
+component name is SN7406.  Is this correct?"  (In fact, the Stores Information
+Service illustrated in Table 1.4 is defective in that it
+.ul
+always
+requests confirmation of an entry, even when no ambiguity exists.)  The
+use of a telephone keypad for data entry will be taken up again in Chapter 10.
+.pp
+A distinction is drawn throughout the system between data entries and
+commands, the latter being prefixed by a "*".  In this example, the
+programmer chose to define a command for each possible question about a
+component, so that a new component name can be entered at any time
+without ambiguity.  The price paid for the resulting brevity of dialogue
+is the burden of memorizing the meaning of the commands.  This is an
+inherent disadvantage of a one-dimensional auditory display over the
+more conventional graphical output:   presenting menus by speech is tedious and
+long-winded.  In practice, however, for a simple task such as the
+Stores Information Service it is quite convenient for the caller to
+search for the appropriate command by trying out all possibilities \(em there
+are only a few.
+.pp
+The problem of memorizing commands is alleviated by establishing some
+system-wide conventions.  Each input is terminated by a "#", and
+the meaning of standard commands is given in Table 1.5.
+.RF
+.fi
+.nh
+.na
+.in 0.3i
+.nr x0 \w'# alone  '
+.nr x1 \w'\(em  '
+.ta \n(x0u +\n(x1u
+.nr x2 \n(x0+\n(x1
+.in+\n(x2u
+.ti-\n(x2u
+*#	\(em	Erase this input line, regardless of what has
+been typed before the "*".
+.ti-\n(x2u
+*0#	\(em	Stop.  Used to exit from any service.
+.ti-\n(x2u
+*1#	\(em	Yes.
+.ti-\n(x2u
+*2#	\(em	No.
+.ti-\n(x2u
+*3#	\(em	Repeat question or summarize state of current
+transaction.
+.ti-\n(x2u
+# alone	\(em	Short form of repeat.  Repeats or summarizes
+in an abbreviated fashion.
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+.in 0
+.nf
+.FG "Table 1.5  System-wide conventions for the service"
+.pp
+A summary of services available on the system is given in
+Table 1.6.
+.RF
+.fi
+.na
+.in 0.3i
+.nr x0 \w'000  '
+.nr x1 \w'\(em  '
+.nr x2 \n(x0+\n(x1
+.in+\n(x2u
+.ta \n(x0u +\n(x1u
+.ti-\n(x2u
+\0\01	\(em	tells the time
+.ti-\n(x2u
+\0\02	\(em	Biffo (a game of NIM)
+.ti-\n(x2u
+\0\03	\(em	MOO (a game similar to that marketed under the name "Mastermind")
+.ti-\n(x2u
+\0\04	\(em	error demonstration
+.ti-\n(x2u
+\0\05	\(em	speak a file in phonetic format
+.ti-\n(x2u
+\0\06	\(em	listening test
+.ti-\n(x2u
+\0\07	\(em	music (allows you to enter a tune and play it)
+.ti-\n(x2u
+\0\08	\(em	gives the date
+.sp
+.ti-\n(x2u
+100	\(em	squash ladder
+.ti-\n(x2u
+101	\(em	stores information service
+.ti-\n(x2u
+102	\(em	computes means and standard deviations
+.ti-\n(x2u
+103	\(em	telephone directory
+.sp
+.ti-\n(x2u
+411	\(em	user information
+.ti-\n(x2u
+412	\(em	change password
+.ti-\n(x2u
+413	\(em	gripe (permits feedback on services from caller)
+.sp
+.ti-\n(x2u
+600	\(em	first year laboratory marks entering service
+.sp
+.ti-\n(x2u
+910	\(em	repeat utterance (allows testing of system)
+.ti-\n(x2u
+911	\(em	speak utterance (allows testing of system)
+.ti-\n(x2u
+912	\(em	enable/disable user 100 (a no-password guest user number)
+.ti-\n(x2u
+913	\(em	mount a magnetic tape on the computer
+.ti-\n(x2u
+914	\(em	set/reset demonstration mode (prohibits access by low-priority users)
+.ti-\n(x2u
+915	\(em	inhibit games
+.ti-\n(x2u
+916	\(em	inhibit the MOO game
+.ti-\n(x2u
+917	\(em	disable password checking when users log in
+.ta 0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i +0.8i
+.in 0
+.nf
+.FG "Table 1.6  Summary of services on a telephone enquiry system"
+They range from simple games and demonstrations, through serious database
+services, to system maintenance facilities.
+A priority structure is imposed upon them, with higher
+service numbers being available only to higher priority users.
+Services in the lowest range (1\-99) can be obtained by all, while
+those in the highest range (900\-999) are maintenance services,
+available only to the system designers.  Access to the lower-numbered
+"games" services can be inhibited by a priority user \(em this was
+found necessary to prevent over-use of the system!  Another advantage
+of telephone access to an information retrieval system is that some
+day-to-day maintenance can be done remotely, from the office telephone.
+.pp
+This telephone enquiry service, which was built in 1974, demonstrated that
+speech synthesis had moved from a specialist phonetic discipline into the
+province of engineering practicability.  The speech was generated "by rule"
+from a phonetic input (the method is covered in Chapters 7 and 8), which
+has very low data storage requirements of around 75\ bit/s of speech.
+Thus an enormous vocabulary and range of services could be accomodated on a
+small computer system.
+Despite the fairly low quality of the speech, the response from callers was
+most encouraging.  Admittedly the user population was a self-selected body of
+University staff, which one might suppose to have high tolerance to new ideas,
+and a system designed for the general public would require more effort to be
+spent on developing speech of greater intelligibility.  Although it was
+observed that some callers failed to understand parts of the responses, even
+after repetition, communication was largely unhindered in most cases; users
+being driven by a high motivation to help the system help them.
+.pp
+The use of speech output in conjunction with a simple input device requires
+careful thought for interaction to be successful and comfortable.  It is
+necessary that the computer direct the conversation as much as possible,
+without seeming to be taking charge.  Provision for eliminating prompts
+which are unwanted by sophisticated users is essential to avoid frustration.
+We will return to the topic of programming techniques for speech interaction
+in Chapter 10.
+.pp
+Making a computer system available over the telephone results in a sudden
+vast increase in the user population.  Although people's reaction to a new
+computer terminal in every office was overwhelmingly favourable, careful
+resource allocation was essential to prevent the service being hogged by a
+persistent few.  As with all multi-access computer systems, it is particularly
+important that error recovery is effected automatically and gracefully.
+.sh "1.4  Speech output in the telephone exchange"
+.pp
+The telephone enquiry service was an experimental vehicle for research on speech
+interaction, and was developed in 1974.
+Since then, speech has begun to be used in real commercial applications.
+One example is System\ X, the British Post Office's computer-controlled
+telephone exchange.  This incorporates many features
+not found in conventional telephone exchanges.
+For example, if a number is found to be busy, the call can be attempted
+again by a "repeat last call" command, without having to re-dial the full number.
+Alternatively, the last number can be stored for future re-dialling, freeing
+the phone for other calls.
+"Short code
+dialling" allows a customer to associate short codes with commonly-dialled
+numbers.
+Alarm calls can be booked at specified times, and are made automatically
+without human intervention.
+Incoming calls can be barred, as can outgoing ones.  A diversion service
+allows all incoming calls to be diverted to another telephone, either
+immediately, or if a call to the original number remains unanswered for
+a specified period of time, or if the original number is busy.
+Three-party calls can be set up automatically, without involving the
+operator.
+.pp
+Making use of these facilities presents the caller with something of a problem.
+With conventional telephone exchanges, feedback is provided on what is happening
+to a call by the use of four tones \(em the dial tone, the busy tone,
+the ringing tone, and the number unavailable tone.
+For the more sophisticated interaction which is expected on the advanced
+exchange, a much greater variety of status signals is required.
+The obvious solution is to use
+computer-generated spoken
+messages to inform the caller when these services are invoked, and to guide him
+through the sequences of actions needed to set up facilities like call
+re-direction.  For example, the messages used by the exchange when a user
+accesses the alarm call
+service are
+.LB
+.NI
+Alarm call service.
+Dial the time of your alarm call followed by square\u\(dg\d.
+.FN 1
+\(dg\d"Square" is the term used for the "#" key on the touch-tone telephone.\u
+.EF
+.NI
+You have booked an alarm call for seven thirty hours.
+.NI
+Alarm call operator.  At the third stroke it will be seven thirty.
+.LE
+.pp
+Because of the rather small vocabulary, the number of messages that can be
+stored in their entirety rather than being formed by concatenation of
+smaller units, and the short time which was available for development,
+System\ X stores speech as a time waveform, slightly compressed by a time-domain
+encoding operation (such techniques are described in Chapter 3).
+Utterances which contain variable parts, like the time of alarm in the messages
+above, are formed by inserting separately-recorded digits in a fixed 
+"carrier" message.  No attempt is made to apply uniform intonation
+contours to the synthetic utterances.  The resulting speech is of excellent
+quality (being a slightly compressed recording of a human voice), but sometimes
+exhibits somewhat anomalous pitch contours.
+For example, the digits comprising numbers often sound rather jerky and
+out-of-context \(em which indeed they are.
+.pp
+Even more advanced facilities can be expected on telephone exchanges in
+the future.  A message storage capability is one example.  Although
+automatic call recording machines have been available for years, a centralized
+facility could time and date a message, collect the caller's identity
+(using the telephone keypad), and allow the recipient to select messages left
+for him through an interactive dialogue so that he could control the order
+in which he listens to them.  He could choose to leave certain messages to be
+dealt with later, or re-route them to a colleague.  He may even wish to leave
+reminders for himself, to be dialled automatically at specified times (like
+alarm calls with user-defined information attached).  The sender of a message
+could be informed automatically by the system when it is delivered.  None of
+this requires speech recognition, but it does need economical speech
+.ul
+storage,
+and also speech
+.ul
+synthesis
+(for time and date tags).
+.sh "1.5  Travel consultant"
+.pp
+Some current research in speech communication with computers is aimed at
+embedding the dialogue in a task environment which provides it with an overall
+contextual framework.
+This in fact was the motivation for the experimental telephone enquiry service
+described above, and it was observed that people are able to tolerate rather
+low quality speech if they feel that the interaction is worthwhile.  One step
+further is the use of speech
+.ul
+input
+as well as output, and here the context of the conversation which is provided
+by the task environment can be used to improve recognition accuracy
+significantly.
+A system set up at Bell Telephone Laboratories indicates what we can expect
+to find operating commercially in the future (Levinson and Shipley, 1980).
+.[
+Levinson Shipley 1980
+.]
+It provides timetable information about airline flights, and allows the user
+to make reservations.
+.pp
+An example dialogue is given in Table 1.7.
+.RF
+.fi
+.nh
+.na
+.in 0.3i
+.nr x0 \w'COMPUTER:  '
+.nr x1 \w'CALLER:  '
+.in+\n(x0u
+.ti-\n(x0u
+COMPUTER:  This is the Bell Laboratories flight information system.  May I help you?
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  I would like to go to Chicago.
+.ti-\n(x0u
+COMPUTER:  Please specify the day of your departure.
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  I want to leave at four p.m..
+.ti-\n(x0u
+COMPUTER:  Please specify the day of your departure.
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  I want to depart on the two five May.
+.ti-\n(x0u
+COMPUTER:  Flight number nine two leaves New York at four p.m. arrives in Chicago at five twenty five p.m..
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  What plane is on the flight?
+.ti-\n(x0u
+COMPUTER:  The aircraft is a Boeing seven twenty seven.
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  How much is the fare?
+.ti-\n(x0u
+COMPUTER:  The round trip coach fare is one hundred forty two dollars.
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  I want a first class seat.
+.ti-\n(x0u
+COMPUTER:  One seat thank you.
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  What is the fare?
+.ti-\n(x0u
+COMPUTER:  The round trip first class fare is one hundred eighty four dollars.
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  Please repeat the arrival time.
+.ti-\n(x0u
+COMPUTER:  The arrival time is five twenty five p.m..
+.ti-\n(x0u
+CALLER:\h'\n(x0u-\n(x1u'  I will take the flight.
+.ti-\n(x0u
+COMPUTER:  Your reservation on flight number nine two to Chicago on Friday is confirmed.  Thank you.
+.in 0
+.nf
+.MT 2
+Table 1.7  A conversation with an airline flight information service
+(from Levinson and Shipley, 1980)
+.TE
+.[
+Levinson Shipley 1980
+.]
+The user dials the system from an
+ordinary telephone.  The recognition side must be trained by each user, and
+accepts isolated words spoken with brief pauses between them.
+The voice response unit has a vocabulary of around 200 words, and
+synthesizes its answers by slotting words into "templates" evoked by the speech
+understanding part in response to a query.  For example,
+.LB
+.NI
+This flight makes \(em stops
+.NI
+Flight number \(em leaves \(em at \(em , arrives in \(em at \(em
+.LE
+are templates which when called with specific slot fillers could produce the
+utterances
+.LB
+.NI
+This flight makes three stops
+.NI
+Flight number nine two leaves New York at four p.m.,
+arrives in Chicago at five twenty-five p.m.
+.LE
+The chief research interest of the system is in its speech understanding
+capabilities, and the method used for speech output is relatively
+straightforward.  The templates and words are recorded, digitized, compressed
+slightly, and stored on disk files (totalling a few hundred thousand bytes of
+storage), using techniques similar to those of System\ X.
+Again, no independent manipulation of pitch is possible, and so the utterances
+sound intelligible but the transition between templates and slot fillers is not
+completely fluent.  However, the overall context of the interaction means that
+the communication is not seriously disrupted even if the machine occasionally
+misunderstands the man or vice versa.  The user's attention is drawn away from
+recognition accuracy and focussed on the exchange of information with the machine.
+The authors conclude that progress in speech recognition can best be made by
+studying it in the context of communication rather than in a vacuum or as part
+of a one-way channel, and the same is undoubtedly true of speech synthesis as
+well.
+.sh "1.6  Reading machine for the blind"
+.pp
+Perhaps the most advanced attempt to provide speech output from a computer
+is the Kurzweil reading machine for the blind, first marketed in the late
+1970's (Figure 1.4).
+.FC "Figure 1.4"
+This device reads an ordinary book aloud.  Users adjust the reading
+speed according to the content of the material and their familiarity with
+it, and the maximum rate has recently been improved to around 225 words per
+minute \(em perhaps half as fast again as normal human speech rates.
+.pp
+As well as generating speech from text, the machine has to scan the document
+being read and identify the characters presented to it.  A scanning camera
+is used, controlled by a program which searches for and tracks the lines of
+text.  The output of the camera is digitized, and the image is enhanced
+using signal-processing techniques.  Next each individual letter must be
+isolated, and its geometric features identified and compared with a pre-stored
+table of letter shapes.  Isolation of letters is not at all trivial, for
+many type fonts have "ligatures" which are combinations of characters joined
+together (for example, the letters "fi" are often run together.)  The
+machine must cope with many printed type fonts, as well as typewritten ones.
+The text-recognition side of the Kurzweil reading machine is in fact one of
+its most advanced features.
+.pp
+We will discuss the problem of speech generation from text in Chapter 9.
+It has many facets.  First there is pronunciation, the
+translation of letters to sounds.  It is important to take into account
+the morphological structure of words, dividing them into "root" and "endings".
+Many words have concatenated suffixes (like "like-li-ness").  These are
+important to detect, because a final "e" which appears on a root word
+is not pronounced itself but affects the pronunciation of the previous
+vowel.  Then there is the difficulty that some words look the same
+but are pronounced differently, depending on their meaning or on the syntactic
+part that they play in the sentence.
+Appropriate intonation is extremely difficult to generate from a plain textual
+representation, for it depends on the meaning of the text and the way in which
+emphasis is given to it by the reader.  Similarly the rhythmic structure is
+important, partly for correct pronunciation and partly for purposes of
+emphasis.
+Finally the sounds that have been deduced from the text need to be synthesized
+into acoustic form, taking due account of the many and varied contextual effects
+that occur in natural speech.  This by itself is a challenging problem.
+.pp
+The performance of the Kurzweil reading machine is not good.  While it seems
+to be true that some blind people can make use of it, it is far from
+comprehensible to an untrained listener.  For example,
+it will miss out words and even whole phrases, hesitate in a
+stuttering manner, blatantly mis-pronounce many words, fail to detect
+"e"s which should be silent, and give completely wrong rhythms
+to words, making them impossible to understand.
+Its intonation is decidedly unnatural, monotonous, and often downright
+misleading.  When it reads completely new text to people unfamiliar with its
+quirks,
+they invariably fail to understand more than an odd word here and there,
+and do not improve significantly when the text is repeated more than once.
+Naturally performance improves if the material is familiar or expected
+in some way.
+One useful feature is the machine's ability to spell out difficult words
+on command from the user.
+.pp
+While not wishing to denigrate the Kurzweil machine, which is a remarkable
+achievement in that it integrates together many different advanced
+technologies, there is no doubt that the state of the art in speech synthesis
+directly from unadorned text is extremely primitive, at present.
+It is vital not to overemphasize the potential usefulness of abysmal speech,
+which takes a great deal of training on the part of the user before
+it becomes at all intelligible.  To make a rather extreme analogy,
+Morse code could be used as
+audio output, requiring a great deal of training, but capable of being understood
+at quite high rates by an expert.
+It could be generated very cheaply.
+But clearly the man in the street would find it quite unacceptable as
+an audio output medium, because of the excessive effort required to learn to use
+it.  In many applications, very bad synthetic speech is just as useless.
+However, the issue is complicated by the fact that for people who use
+synthesizers regularly, synthetic speech becomes quite easily comprehensible.
+We will return to the problem of evaluating the quality of artificial speech
+later in the book (Chapter 8).
+.sh "1.7  System considerations for speech output"
+.pp
+Fortunately, very many of the applications of speech output from computers
+do not need to read unadorned text.
+In all the example systems described above (except the reading machine),
+it is enough to be able to store utterances in some representation which can
+include pre-programmed cues for pronunciation, rhythm, and intonation in
+a much more explicit way than ordinary text does.
+.pp
+Of course, techniques
+for storing audio information have been in use for decades.
+For example, a domestic cassette tape recorder stores speech at much better
+than telephone quality at very low cost.  The method of direct
+recording of an analogue waveform is currently used for announcements in
+the telephone network to provide information such as the time, weather
+forecasts, and even bedtime stories.
+However, it is difficult to provide rapid access to messages stored in
+analogue form, and although some computer peripherals which use analogue
+recordings for voice-response applications have been marketed \(em they are
+discussed briefly at the beginning of Chapter 3 \(em they have been
+superseded by digital storage techniques.
+.pp
+Although direct storage of a digitized audio waveform is used in some
+voice-response systems, the approach has certain limitations.  The most
+obvious one is the large storage requirement:  suitable coding can reduce
+the data-rate of speech to as little as one hundredth of that needed by
+direct digitization, and textual representations reduce it by another factor
+of ten or twenty.  (Of course, the speech quality is inevitably compromised
+somewhat by data-compression techniques.)  However, the cost of storage is
+dropping so fast that this is not necessarily an overriding factor.
+A more fundamental limitation is that utterances stored directly cannot sensibly
+be modified in any way to take account of differing contexts.
+.pp
+If the results of certain kinds of analyses
+of utterances are stored, instead of simply the digitized waveform,
+a great deal more flexibility can be gained.
+It is possible to separate out the features of intonation and amplitude from
+the articulation of the speech, and this raises the attractive possibility
+of regenerating utterances with pitch contours different from those with which they were
+recorded.
+The primary analysis technique used for this purpose is
+.ul
+linear prediction
+of speech, and this is treated in some detail in Chapter 6.  It also reduces drastically the
+data-rate of speech, by a factor of around 50.
+It is likely that many voice-response systems in the short- and medium-term
+future will use linear predictive representations for utterance storage.
+.pp
+For maximum flexibility, however, it is preferable to store a textual
+representation of the utterance.
+There is an important distinction between speech
+.ul
+storage,
+where an actual human utterance is recorded, perhaps processed to lower
+the data-rate, and stored for subsequent regeneration when required,
+and speech
+.ul
+synthesis,
+where the machine produces its own individual utterances which are not based
+on recordings of a person saying the same thing.  The difference is summarized
+in Figure 1.5.
+.FC "Figure 1.5"
+In both cases something is stored:  for the first it is
+a direct representation of an actual human utterance, while for the second
+it is a typed
+.ul
+description
+of the utterance in terms of the sounds, or phonemes, which constitute it.
+The accent and tone of voice of the human speaker will be apparent in
+the stored speech output, while for synthetic speech the accent is the
+machine's and the tone of voice is determined by the synthesis program.
+.pp
+Probably the most attractive representation of utterances in man-machine
+systems is ordinary English text, as used by the Kurzweil reading machine.
+But, as noted above, this poses extraordinarily difficult problems for the
+synthesis procedure, and these inevitably result in severely degraded speech.
+Although in the very long term these problems may indeed be solved,
+most speech output systems can adopt as their representation of an utterance
+a description of it which explicitly conveys the difficult features of
+intonation, rhythm, and even pronunciation.
+In the kind of applications described above (barring the reading machine),
+input will be prepared by a
+programmer as he builds the software system which supports the interactive
+dialogue.
+Although it is important that the method of specifying utterances be easily
+learned, it is not necessary that plain English
+is used.  It should be simple for the programmer to enter new
+utterances and modify them on-line in cut-and-try attempts to render the
+man-machine dialogue as natural as possible.  A phonetic input
+can be quite adequate for this, especially if the system allows the
+programmer to hear immediately the synthesized version of the message
+he types.  Furthermore, markers which indicate rhythm and intonation can
+be added to the message so that the system does not have to deduce these features
+by attempting to "understand" the plain text.
+.pp
+This brings us to another disadvantage of speech storage as compared with
+speech synthesis.  To provide utterances for a voice response system using
+stored human speech, one must assemble together special input hardware,
+a quiet room, and (probably) a dedicated computer.  If the speech is to be
+heavily encoded, either expensive special hardware is required or the encoding
+process, if performed by software on a general-purpose computer, will take
+a considerable length of time (perhaps hundreds of times real-time).  In
+either case, time-consuming editing of the speech will be necessary, with
+follow-up recordings to clarify sections of speech which turn out to be
+unsuitable or badly recorded.  If at a later date the voice response
+system needs modification, it will be necessary to recall the same speaker,
+or re-record the entire utterance set.  This discourages the application
+programmer from adjusting his dialogue in the light of experience.
+Synthesizing from a textual representation, on the other hand, allows him
+to change a speech prompt as simply as he could a VDU one, and evaluate
+its effect immediately.
+.pp
+We will return to methods of digitizing and compacting speech in Chapters 3
+and 4, and carry on to consider speech synthesis in subsequent chapters.
+Firstly, however, it is necessary to take a look at what speech is and how
+people produce it.
+.sh "1.8  References"
+.LB "nnnn"
+.[
+$LIST$
+.]
+.LE "nnnn"
+.sh "1.9  Further reading"
+.pp
+There are remarkably few general books on speech output, although a
+substantial specialist literature exists for the subject.
+In addition to the references listed above, I suggest that you look
+at the following.
+.LB "nn"
+.\"Ainsworth-1976-1
+.]-
+.ds [A Ainsworth, W.A.
+.ds [D 1976
+.ds [T Mechanisms of speech recognition
+.ds [I Pergamon
+.nr [T 0
+.nr [A 1
+.nr [O 0
+.][ 2 book
+.in+2n
+A nice, easy-going introduction to speech recognition, this book covers
+the acoustic structure of the speech signal in a way which makes
+it useful as background reading for speech synthesis as well.
+It complements Lea, 1980, cited above; which presents more recent results
+in greater depth.
+.in-2n
+.\"Flanagan-1973-2
+.]-
+.ds [A Flanagan, J.L.
+.as [A " and Rabiner, L.R. (Editors)
+.ds [D 1973
+.ds [T Speech synthesis
+.ds [I Wiley
+.nr [T 0
+.nr [A 0
+.nr [O 0
+.][ 2 book
+.in+2n
+This is a collection of previously-published research papers on speech
+synthesis, rather than a unified book.
+It contains many of the classic papers on the subject from 1940\ -\ 1972,
+and is a very useful reference work.
+.in-2n
+.\"LeBoss-1980-3
+.]-
+.ds [A LeBoss, B.
+.ds [D 1980
+.ds [K *
+.ds [T Speech I/O is making itself heard
+.ds [J Electronics
+.ds [O May\ 22
+.ds [P 95-105
+.nr [P 1
+.nr [T 0
+.nr [A 1
+.nr [O 0
+.][ 1 journal-article
+.in+2n
+The magazine
+.ul
+Electronics
+is an excellent source of up-to-the-minute news, product announcements,
+titbits, and rumours in the commercial speech technology world.
+This particular article discusses the projected size of the voice
+output market and gives a brief synopsis of the activities of several
+interested companies.
+.in-2n
+.\"Witten-1980-5
+.]-
+.ds [A Witten, I.H.
+.ds [D 1980
+.ds [T Communicating with microcomputers
+.ds [I Academic Press
+.ds [C London
+.nr [T 0
+.nr [A 1
+.nr [O 0
+.][ 2 book
+.in+2n
+A recent book on microcomputer technology, this is unusual in that
+it contains a major section on speech communication
+with computers (as well as ones
+on computer buses, interfaces, and graphics).
+.in-2n
+.LE "nn"
+.EQ
+delim $$
+.EN
+.CH "2  WHAT IS SPEECH?"
+.ds RT "What is speech?
+.ds CX "Principles of computer speech
+.pp
+People speak by using their vocal cords as a sound source, and making rapid
+gestures of the articulatory organs (tongue, lips, jaw, and so on).
+The resulting changes in shape of the vocal tract allow production
+of the different sounds that we know as the vowels and consonants of
+ordinary language.
+.pp
+What is it necessary to learn about this process for the purposes of
+speech output from computers?
+That depends crucially upon how speech is represented in the system.
+If utterances are stored as time waveforms \(em and this is what we will be
+discussing in the next chapter \(em the structure of speech is not important.
+If frequency-related parameters of particular natural utterances are
+stored, then it is advantageous to take into account some of the
+acoustic properties of the speech waveform.
+.pp
+This point can be brought into focus by contrasting the transmission
+(or storage) of speech with that of real-life television pictures,
+as has been proposed for a videophone service.
+Massive data reductions, of the order of 50:1, can be achieved for speech,
+using techniques that are described in later chapters.  For pictures,
+data reduction is still an important issue \(em even more so for the
+videophone than for the telephone, because of the vastly higher
+information rates involved.
+Unfortunately, the potential for data reduction is much
+smaller \(em nothing like the 50:1 figure quoted above.
+This is because speech sounds have definite characteristics, imparted
+by the fact that they are produced by a human vocal tract, which
+can be exploited for data reduction.
+Television pictures have no equivalent generative structure, for
+they show just those things that the camera points at.
+.pp
+Moving up from frequency-related parameters of
+.ul
+particular
+utterances, it
+is possible to store such parameters in a
+.ul
+general
+form which characterizes the sound segments that appear in spoken language.
+This immediately raises the issue of
+.ul
+classification
+of sound segments, to form a basis for storing generalized acoustic
+information and for retrieval of the information needed to synthesize
+any particular utterance.
+Speech is by nature continuous, and any synthesis system based upon
+discrete classification must come to terms with this by tackling
+the problems of transition from one segment to another,
+and local modification of sound segments as a function of their context.
+.pp
+This brings us to another level of representation.
+So far we have talked of the
+.ul
+acoustic
+nature of speech, but when we have to cope with transitions between
+discrete sound segments it may be fruitful to consider
+.ul
+articulatory
+properties as well.
+Any model of the speech production process
+is in effect a model of the articulatory process that generates the speech.
+Some speech research is concerned with
+modelling
+the vocal tract directly, rather than modelling the acoustic output from it.
+One might specify, for example, position of tongue and posture of jaw and lips
+for a vowel, instead of giving frequency-related
+characteristics of it.  This is a potent
+tool in linguistic research, for it brings one closer to human production of
+speech \(em in particular to the connection between brain and articulators.
+.pp
+Articulatory
+synthesis holds a promise of high-quality speech, for the transitional
+effects caused by tongue and jaw inertia can be modelled directly.
+However, this potential has
+not yet been realized.
+Speech from current articulatory models is of much poorer quality than
+that from acoustically-based synthesis methods.
+The major problem is in gaining data about articulatory
+behaviour during running speech \(em it is much easier to perform acoustic
+analysis on the resulting sound than it is to examine the vocal organs in
+action.  Because of this, the subject is not treated in this book.
+We will only look at articulatory properties insofar as they help us
+to understand, in a qualitative way, the acoustic nature of speech.
+.pp
+Speech, however, is much more than mere articulation.
+Consider \(em admittedly a rather extreme and chauvinistic example \(em the
+number of ways a girl can say "yes".
+Breathy voice, slow tempo, low pitch \(em these are all characteristics which
+affect the utterance as a whole, rather than being classifiable into
+individual sound segments.  Linguists call them "prosodic" or
+"suprasegmental" features, for they relate to overall aspects of the
+utterance, and distinguish them from "segmental" ones which concern
+the articulation of individual segments of syllables.
+The most important prosodic features are pitch, or fundamental frequency
+of the voice, and rhythm.
+.pp
+This chapter provides a brief introduction to the nature of the speech
+signal.  Depending upon what speech output techniques we use, it may be
+necessary to understand something of the acoustic nature of the speech
+signal; the system that generates it (the vocal tract); commonly-used
+classifications of sound segments; and the prosodic aspects of speech.
+This material is little used in the early chapters of the book, but
+becomes increasingly important as the story unfolds.
+Hence you may skip the remainder of this chapter if you wish, but
+should return to it later to pick up more background whenever it
+becomes necessary.
+.sh "2.1  The anatomy of speech"
+.pp
+The so-called "voiced" sounds of speech \(em like the sound you make when
+you say "aaah" \(em are produced by passing air up from the lungs through
+the larynx or voicebox, which is situated just behind the Adam's apple.
+The vocal tract from the larynx to the lips acts as a resonant cavity,
+amplifying certain frequencies and attenuating others.
+.pp
+The waveform generated by the larynx, however, is not simply sinusoidal.
+(If it were, the vocal tract resonances would merely
+give a sine wave of the same frequency but amplified or
+attenuated according to how close it was to the nearest resonance.)  The
+larynx contains two folds of skin \(em the vocal cords \(em which blow apart and flap
+together again in each cycle of the pitch period.
+The pitch of a male voice in speech varies from as low as 50\ Hz
+(cycles per second) to perhaps
+250\ Hz, with a typical median value of 100\ Hz.
+For a female voice the range is higher, up to about 500\ Hz in speech.
+Singing can go much higher:  a top C sung by a soprano has a frequency
+of just over 1000\ Hz, and some opera singers can reach
+substantially higher than this.
+.pp
+The flapping action of the vocal cords
+gives a waveform which can be approximated by a
+triangular pulse (this and other approximations will be discussed in
+Chapter 5).
+It has a rich spectrum of harmonics,
+decaying at around 12\ dB/octave, and each harmonic is affected
+by the vocal tract resonances.
+.rh "Vocal tract resonances."
+A simple model of the vocal tract is an organ-pipe-like cylindrical tube
+(Figure 2.1),
+with a sound source at one end (the larynx) and open at the other (the lips).
+.FC "Figure 2.1"
+This has resonances at wavelengths $4L$, $4L/3$, $4L/5$, ..., where $L$
+is the length of the tube;
+and these correspond to frequencies $c/4L$, $3c/4L$, $5c/4L$, ...\ Hz, $c$
+being the speed of
+sound in air.
+Calculating these frequencies, using a typical figure for the
+distance between larynx and lips of 17\ cm,
+and $c = 340$\ m/s for the speed of sound, leads to resonances at
+approximately 500\ Hz, 1500\ Hz, 2500\ Hz, ... .
+.pp
+When excited by the harmonic-rich waveform of the larynx,
+the vocal tract resonances produce
+peaks known as
+.ul
+formants
+in the energy spectrum of the speech wave (Figure 2.2).
+.FC "Figure 2.2"
+The lowest formant, called formant one, varies from around 200\ Hz
+to 1000\ Hz during speech, the exact range depending on the size
+of the vocal tract.
+Formant two varies from around 500 to 2500\ Hz, and formant three
+from around 1500 to 3500\ Hz.
+.pp
+You can easily hear the lowest formant by whispering the vowels in
+the words "heed", "hid", "head", "had", "hod", "hawed", and "who'd".
+They appear to have a steadily descending pitch, yet since you are
+whispering there is no fundamental frequency.
+What you hear is the lowest resonance of the vocal tract \(em formant one.
+Some masochistic people can play simple tunes with this formant by putting
+their mouth in successive vowel shapes and knocking the top of their head
+with their knuckles \(em hard!
+.pp
+A difficulty occurs when trying to identify the lower formants for speakers
+with high-pitched voices.
+When a formant frequency falls below the fundamental excitation frequency
+of the voice, its effect is diminished \(em although it is still present.
+The vibrato used by opera singers provides a very low-frequency excitation
+(at the vibrato rate) which helps to illuminate the lower formants even
+when the pitch of the voice is very high.
+.pp
+Of course, speech is not a static phenomenon.
+The organ-pipe model describes the speech spectrum during a continuously
+held vowel with the mouth in a neutral position such as for "aaah".
+But in real speech the tongue and lips are in continuous motion,
+altering the shape of the vocal tract and hence the positions of the resonances.
+It is as if the organ-pipe were being squeezed and expanded in
+different places all the time.
+Say
+.ul
+ee
+as in "heed" and feel how close your tongue is to the roof of your mouth,
+causing a constriction near the front of the vocal cavity.
+.pp
+Linguists and speech engineers use a special frequency analyser called a
+"sound spectrograph" to make a three-dimensional plot of the variation
+of the speech energy spectrum with time.
+Figure 2.3 shows a spectrogram of the
+utterance "go away".
+.FC "Figure 2.3"
+Frequency is given on the vertical axis,
+and bands are shown at the beginning to indicate the scale.
+Time is plotted horizontally,
+and energy is given by the darkness of any particular area.
+The lower few formants can be seen as dark bands extending horizontally,
+and they are in continuous motion.
+In the neutral first vowel of "away", the formant frequencies
+pass through
+approximately the 500\ Hz, 1500\ Hz, and 2500\ Hz that we calculated earlier.
+(In fact, formants two and three are somewhat lower than these values.)
+.pp
+The
+fine vertical striations in the spectrogram correspond to single openings of the vocal cords.
+Pitch changes continuously throughout an utterance,
+and this can be seen on the spectrogram by the differences in spacing
+of the striations.
+Pitch change, or
+.ul
+intonation,
+is singularly important in
+lending naturalness to speech.
+.pp
+On a spectrogram, a continuously held vowel shows up as a static energy spectrum.
+But beware \(em what we call a vowel in everyday language is not the same thing as a
+"vowel" in phonetic terms.
+Say "I" and feel how the tongue moves continuously while you're speaking.
+Technically, this is a
+.ul
+diphthong
+or slide between two vowel positions,
+and not a single vowel.
+If you say
+.ul
+ar
+as in "hard",
+and change slowly to
+.ul
+ee
+as in "heed", you will obtain a diphthong not unlike that in "I".
+And there are many more phonetically different vowel sounds
+than the a, e, i, o, and u that we normally think of.
+The words "hood" and "mood" have different vowels, for example, as do "head" and "mead".
+The principal acoustic difference between the various vowel sounds
+is in the frequencies of the first two formants.
+.pp
+A further complication is introduced by the nasal tract.  This is
+a large cavity which is coupled to the oral tract by a passage at the
+back of the mouth.
+The passage is guarded by a flap of skin called the "velum".
+You know about this because inadvertent opening of the velum while
+swallowing causes food or drink to go up your nose.
+The nasal cavity is switched in and out of the vocal tract
+by the velum during speech.
+It is used for consonants
+.ul
+m,
+.ul
+n,
+and the
+.ul
+ng
+sound in the word
+"singing".
+Vowels are frequently nasalized too.
+A very effective demonstration of the amount of nasalization in ordinary
+speech can be obtained by cutting a nose-shaped hole in a large
+baffle which divides a room, speaking normally with one's nose in the hole,
+and having someone listen on the other side.
+The frequency of occurrence of
+nasal sounds, and the volume of sound that is emitted
+through the nose, are both surprisingly large.
+Interestingly enough, when we say in conversation that someone sounds
+"nasal", we usually mean "non-nasal".  When the nasal passages are
+blocked by a cold, nasal sounds are missing \(em
+.ul
+n\c
+\&'s turn into
+.ul
+d\c
+\&'s,
+and
+.ul
+m\c
+\&'s to
+.ul
+b\c
+\&'s.
+.pp
+When the nasal cavity is switched in to the vocal tract, it introduces
+formant resonances, just as the oral cavity does.
+Although we cannot
+alter the shape of the nasal tract significantly, the nasal formant
+pattern is not fixed, because the oral tract does play a part in nasal
+resonances.
+If you say
+.ul
+m,
+.ul
+n,
+and
+.ul
+ng
+continuously, you can hear the difference and feel how it is produced by
+altering the combined nasal/oral tract resonances with your tongue position.
+The nasal cavity operates in parallel with
+the oral one:  this causes the two resonance patterns to be summed
+together, with resulting complications which will be discussed in Chapter 5.
+.rh "Sound sources."
+Speech involves sounds other than those caused by regular vibration of
+the larynx.
+When you whisper, the folds of the larynx are held slightly
+apart so that the air passing between them becomes turbulent, causing a noisy excitation
+of the resonant cavity.
+The formant peaks are still present, superimposed on the noise.  Such
+"aspirated" sounds occur in the
+.ul
+h
+of "hello", and for a very short time
+after the lips are opened at the beginning of "pit".
+.pp
+Constrictions made in the mouth produce hissy noises such as
+.ul
+ss,
+.ul
+sh,
+and
+.ul
+f.
+For example, in
+.ul
+ss
+the tip of the tongue is high up,
+very close to the roof of the mouth.
+Turbulent air passing through this constriction causes a
+random noise excitation, known as "frication".
+Actually, the roof of the mouth is quite a complicated object.
+You can feel with your tongue a bony hump or ridge just behind the front
+teeth, and it is this that forms a constriction with the tongue for
+.ul
+s.
+In
+.ul
+sh,
+the tongue is flattened close to the roof of the mouth slightly farther back,
+in a position rather similar to that for
+.ul
+ee
+but with a narrower
+constriction,
+while
+.ul
+f
+is produced with the upper teeth and lower lip.
+Because they are made near the front of the mouth,
+the resonances of the vocal tract have little effect on these fricative
+sounds.
+.pp
+To distinguish them from aspiration and frication, the ordinary speech
+sounds (like "aaah") which have their source in larynx vibration are
+known technically as "voiced".  Aspirated and fricative sounds are called
+"unvoiced".  Thus the three different sound types can be classified as
+.LB
+.NP
+voiced
+.NP
+unvoiced (fricative)
+.NP
+unvoiced (aspirated).
+.LE
+Can any of these three types occur together?
+It would seem that voicing and aspiration can not, for the former requires
+the larynx to be vibrating regularly, but for the latter it must be
+generating turbulent noise.
+However, there is a condition known technically as "breathy voice"
+which occurs when the vocal cords are slightly apart, still vibrating,
+but with a large volume of air passing between to create turbulence.
+Voicing can easily occur in conjunction with frication.
+Corresponding to
+.ul
+s,
+.ul
+sh,
+and
+.ul
+f
+we get the
+.ul
+voiced
+fricatives
+.ul
+z,
+the sound in the middle of words like "vision" which I will call
+.ul
+zh,
+and
+.ul
+v.
+A simple illustration of voicing is to say "ffffvvvvffff\ ...".
+During the voiced part you can feel the larynx vibrations with a finger
+on your Adam's apple, and it can be heard quite clearly if you stop up
+your ears.
+Technically, there is nothing to prevent frication and aspiration
+from occurring together \(em they do, for example, when a voiced fricative
+is whispered \(em but the combination is not an important one.
+.pp
+The complicated acoustic effects of noisy excitations in speech can be
+seen in the spectrogram in Figure 2.4 of
+"high altitude jets whizz past screaming".
+.FC "Figure 2.4"
+.rh "The source-filter model of speech production."
+We have been talking in terms of a sound source (be it voiced or unvoiced)
+exciting the resonances of the oral (and possible the nasal) tract.
+This model, which is used extensively in speech analysis and synthesis,
+is known as
+the source-filter model of speech production.  The reason for its success
+is that the effect of the resonances can be modelled as a frequency-selective
+filter, operating on an input which is the source excitation.
+Thus the frequency spectrum of the source is modified by multiplying it
+by the frequency characteristic of the filter (or adding it, if amplitudes
+are expressed logarithmically).
+This can be seen in Figure 2.5, which shows a source
+spectrum and filter characteristic which combine to give the overall
+spectrum of Figure 2.2.
+.FC "Figure 2.5"
+.pp
+Although, as mentioned above, the various fricatives are not subjected
+to the resonances of the vocal tract to the same extent
+that voiced and aspirated
+sounds are, they can still be modelled as a noise source followed by
+a filter to give them their different sound qualities.
+.pp
+The source-filter model is an oversimplification of the actual speech
+production system.  There is inevitably some coupling between the vocal
+tract and the lungs, through the glottis, during the period when
+it is open.  This effectively makes the filter characteristics
+change during each individual cycle of the excitation.
+However, although the effect is of interest to speech researchers,
+it is probably not of great significance for practical speech output.
+.pp
+One very interesting implication of the
+source-filter model is that the prosodic features of
+pitch and ampli
