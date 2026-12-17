@@ -1,0 +1,58 @@
+{
+  "schema_version": 1,
+  "id": "sagy-extra",
+  "purpose": "Check whether the course-file ranking holds on 50 public inputs: 22 cut to match each course sample type (wiki, sensor16, geotiff, gray) and 28 corpus prefixes, all in the course .mat wrapper.",
+  "interpretation": "Development data: the course-analog sets were used while tuning collab/sagy, and the corpus prefixes come from sources master already used (their splits are copied from experiments/competition/datasets.csv). Not fresh validation.",
+  "datasets": [
+    "benchmarks/datasets/sagy-extra.csv"
+  ],
+  "codecs": [
+    "baseline.best-size",
+    "baseline.five-stage",
+    "sagy.ac-o1",
+    "sagy.universal",
+    "sagy.ppm-o5-all",
+    "sagy.cm-orders",
+    "sagy.cm-all"
+  ],
+  "repeats": 1,
+  "pairs": [
+    {
+      "parent": "baseline.best-size",
+      "candidate": "sagy.cm-all",
+      "reason": "Does Sagy's context mixer beat the shared best-size selector?"
+    },
+    {
+      "parent": "baseline.best-size",
+      "candidate": "sagy.ppm-o5-all",
+      "reason": "Does Sagy's PPM beat the shared best-size selector?"
+    },
+    {
+      "parent": "baseline.best-size",
+      "candidate": "sagy.universal",
+      "reason": "Sagy's earlier submission candidate vs the shared baseline"
+    },
+    {
+      "parent": "sagy.ppm-o5-all",
+      "candidate": "sagy.cm-all",
+      "reason": "Bitwise context mixing vs PPM, all features on"
+    },
+    {
+      "parent": "sagy.ac-o1",
+      "candidate": "sagy.universal",
+      "reason": "Add image predictors to order-1 arithmetic coding"
+    },
+    {
+      "parent": "sagy.cm-orders",
+      "candidate": "sagy.cm-all",
+      "reason": "Text contexts, transform and priming together"
+    }
+  ],
+  "limits": {
+    "cell_timeout_seconds": 180,
+    "budget_seconds": 5400,
+    "timing_gate_ms": 5000,
+    "timing_gate_input_bytes": 70000,
+    "timing_gate_mode": "combined"
+  }
+}

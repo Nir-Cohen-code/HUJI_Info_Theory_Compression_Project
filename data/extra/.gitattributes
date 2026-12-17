@@ -1,0 +1,3 @@
+# Preserve benchmark bytes exactly.
+** -text -diff
+*.md text diff

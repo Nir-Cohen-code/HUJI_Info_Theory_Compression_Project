@@ -1,0 +1,360 @@
+{
+  "schema_version": 1,
+  "codecs": [
+    {
+      "id": "sagy.huffman",
+      "encode": "schemes.huffman:encode",
+      "decode": "schemes.huffman:decode",
+      "parameters": {},
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "huffman"
+      ],
+      "description": "Static order-0 canonical Huffman; 256 x 5-bit lengths transmitted",
+      "complexity": "Low; one pass, fixed 160-byte table",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lz77",
+      "encode": "schemes.lz77:encode",
+      "decode": "schemes.lz77:decode",
+      "parameters": {},
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "lz_greedy_parser"
+      ],
+      "description": "Plain LZ77 triples (distance, length, next byte), Elias-delta coded, hash chains of 256",
+      "complexity": "Low; no entropy coder",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.ac-o0",
+      "encode": "schemes.ac:encode",
+      "decode": "schemes.ac:decode",
+      "parameters": {
+        "order": 0
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context"
+      ],
+      "description": "Adaptive order-0 byte-context arithmetic coding (Fenwick counts); 1-byte order header",
+      "complexity": "Low; one adaptive model",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.ac-o1",
+      "encode": "schemes.ac:encode",
+      "decode": "schemes.ac:decode",
+      "parameters": {
+        "order": 1
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context"
+      ],
+      "description": "Adaptive order-1 byte-context arithmetic coding (Fenwick counts); 1-byte order header",
+      "complexity": "Low; one adaptive model",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.ac-o2",
+      "encode": "schemes.ac:encode",
+      "decode": "schemes.ac:decode",
+      "parameters": {
+        "order": 2
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context"
+      ],
+      "description": "Adaptive order-2 byte-context arithmetic coding (Fenwick counts); 1-byte order header",
+      "complexity": "Low; one adaptive model",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.ppm-o5",
+      "encode": "schemes.ppm:encode",
+      "decode": "schemes.ppm:decode",
+      "parameters": {
+        "order": 5,
+        "see": false,
+        "inherit": false,
+        "match": false,
+        "prep": false,
+        "prime": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "exclusion"
+      ],
+      "description": "PPMd-style order-5 with exclusion and PPMD escapes; settings in the flag byte",
+      "complexity": "Medium to high; dictionary contexts",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.ppm-o5-see",
+      "encode": "schemes.ppm:encode",
+      "decode": "schemes.ppm:decode",
+      "parameters": {
+        "order": 5,
+        "see": true,
+        "inherit": false,
+        "match": false,
+        "prep": false,
+        "prime": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "exclusion",
+        "secondary_escape_estimation"
+      ],
+      "description": "PPMd-style order-5 with exclusion and PPMD escapes, plus see; settings in the flag byte",
+      "complexity": "Medium to high; dictionary contexts, 1 optional features",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.ppm-o5-see-inh",
+      "encode": "schemes.ppm:encode",
+      "decode": "schemes.ppm:decode",
+      "parameters": {
+        "order": 5,
+        "see": true,
+        "inherit": true,
+        "match": false,
+        "prep": false,
+        "prime": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "exclusion",
+        "secondary_escape_estimation",
+        "information_inheritance"
+      ],
+      "description": "PPMd-style order-5 with exclusion and PPMD escapes, plus see, inherit; settings in the flag byte",
+      "complexity": "Medium to high; dictionary contexts, 2 optional features",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.ppm-o5-match",
+      "encode": "schemes.ppm:encode",
+      "decode": "schemes.ppm:decode",
+      "parameters": {
+        "order": 5,
+        "see": true,
+        "inherit": true,
+        "match": true,
+        "prep": false,
+        "prime": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "exclusion",
+        "secondary_escape_estimation",
+        "information_inheritance",
+        "match_model"
+      ],
+      "description": "PPMd-style order-5 with exclusion and PPMD escapes, plus see, inherit, match; settings in the flag byte",
+      "complexity": "Medium to high; dictionary contexts, 3 optional features",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.ppm-o5-prep",
+      "encode": "schemes.ppm:encode",
+      "decode": "schemes.ppm:decode",
+      "parameters": {
+        "order": 5,
+        "see": true,
+        "inherit": true,
+        "match": true,
+        "prep": true,
+        "prime": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "exclusion",
+        "secondary_escape_estimation",
+        "information_inheritance",
+        "match_model",
+        "text_transform"
+      ],
+      "description": "PPMd-style order-5 with exclusion and PPMD escapes, plus see, inherit, match, prep; settings in the flag byte",
+      "complexity": "Medium to high; dictionary contexts, 4 optional features",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.ppm-o5-all",
+      "encode": "schemes.ppm:encode",
+      "decode": "schemes.ppm:decode",
+      "parameters": {
+        "order": 5,
+        "see": true,
+        "inherit": true,
+        "match": true,
+        "prep": true,
+        "prime": true
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "exclusion",
+        "secondary_escape_estimation",
+        "information_inheritance",
+        "match_model",
+        "text_transform",
+        "priming"
+      ],
+      "description": "PPMd-style order-5 with exclusion and PPMD escapes, plus see, inherit, match, prep, prime; settings in the flag byte",
+      "complexity": "Medium to high; dictionary contexts, 5 optional features",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.ppm-o4-all",
+      "encode": "schemes.ppm:encode",
+      "decode": "schemes.ppm:decode",
+      "parameters": {
+        "order": 4,
+        "see": true,
+        "inherit": true,
+        "match": true,
+        "prep": true,
+        "prime": true
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "exclusion",
+        "secondary_escape_estimation",
+        "information_inheritance",
+        "match_model",
+        "text_transform",
+        "priming"
+      ],
+      "description": "PPMd-style order-4 with exclusion and PPMD escapes, plus see, inherit, match, prep, prime; settings in the flag byte",
+      "complexity": "Medium to high; dictionary contexts, 5 optional features",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.ppm-o6-all",
+      "encode": "schemes.ppm:encode",
+      "decode": "schemes.ppm:decode",
+      "parameters": {
+        "order": 6,
+        "see": true,
+        "inherit": true,
+        "match": true,
+        "prep": true,
+        "prime": true
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "exclusion",
+        "secondary_escape_estimation",
+        "information_inheritance",
+        "match_model",
+        "text_transform",
+        "priming"
+      ],
+      "description": "PPMd-style order-6 with exclusion and PPMD escapes, plus see, inherit, match, prep, prime; settings in the flag byte",
+      "complexity": "Medium to high; dictionary contexts, 5 optional features",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.cm-orders",
+      "encode": "schemes.cm:encode",
+      "decode": "schemes.cm:decode",
+      "parameters": {
+        "text_ctx": false,
+        "prep": false,
+        "prime": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm"
+      ],
+      "description": "Bitwise context mixing (orders 1-6, logistic mixer, match model, APM); settings in the flag byte",
+      "complexity": "High; 7-10 hashed models mixed per bit, 2**23-slot table",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.cm-text",
+      "encode": "schemes.cm:encode",
+      "decode": "schemes.cm:decode",
+      "parameters": {
+        "text_ctx": true,
+        "prep": false,
+        "prime": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context"
+      ],
+      "description": "Bitwise context mixing (orders 1-6, logistic mixer, match model, APM) with word_context; settings in the flag byte",
+      "complexity": "High; 7-10 hashed models mixed per bit, 2**23-slot table",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.cm-all",
+      "encode": "schemes.cm:encode",
+      "decode": "schemes.cm:decode",
+      "parameters": {
+        "text_ctx": true,
+        "prep": true,
+        "prime": true
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "Bitwise context mixing (orders 1-6, logistic mixer, match model, APM) with word_context, text_transform, priming; settings in the flag byte",
+      "complexity": "High; 7-10 hashed models mixed per bit, 2**23-slot table",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.universal",
+      "encode": "schemes.universal:encode",
+      "decode": "schemes.universal:decode",
+      "parameters": {},
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "image_predictor",
+        "selection"
+      ],
+      "description": "Earlier submission candidate: order-1 arithmetic or LOCO-style MED/GAP image coding, 1-byte method tag, shortest kept",
+      "complexity": "Medium; three alternatives, image layout search",
+      "max_input_bytes": 1048576
+    }
+  ]
+}

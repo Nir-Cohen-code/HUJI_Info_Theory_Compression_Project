@@ -1,0 +1,126 @@
+{
+  "schema_version": 1,
+  "id": "sagy-course",
+  "purpose": "Measure every collab/sagy scheme variant against the three shared baselines on the four course files, with feature-ladder removal comparisons.",
+  "interpretation": "Reused course optimization targets (the schemes were tuned on them); not fresh validation.",
+  "datasets": [
+    "experiments/algorithm_matrix/datasets.csv"
+  ],
+  "where": {
+    "split": [
+      "target"
+    ]
+  },
+  "codecs": [
+    "baseline.best-size",
+    "baseline.simple",
+    "baseline.five-stage",
+    "sagy.huffman",
+    "sagy.lz77",
+    "sagy.ac-o0",
+    "sagy.ac-o1",
+    "sagy.ac-o2",
+    "sagy.ppm-o5",
+    "sagy.ppm-o5-see",
+    "sagy.ppm-o5-see-inh",
+    "sagy.ppm-o5-match",
+    "sagy.ppm-o5-prep",
+    "sagy.ppm-o5-all",
+    "sagy.ppm-o4-all",
+    "sagy.ppm-o6-all",
+    "sagy.cm-orders",
+    "sagy.cm-text",
+    "sagy.cm-all",
+    "sagy.universal"
+  ],
+  "repeats": 1,
+  "pairs": [
+    {
+      "parent": "baseline.best-size",
+      "candidate": "sagy.cm-all",
+      "reason": "Does Sagy's context mixer beat the shared best-size selector?"
+    },
+    {
+      "parent": "baseline.best-size",
+      "candidate": "sagy.ppm-o5-all",
+      "reason": "Does Sagy's PPM beat the shared best-size selector?"
+    },
+    {
+      "parent": "baseline.best-size",
+      "candidate": "sagy.universal",
+      "reason": "Sagy's earlier submission candidate vs the shared baseline"
+    },
+    {
+      "parent": "sagy.ac-o0",
+      "candidate": "sagy.ac-o1",
+      "reason": "Add one byte of context"
+    },
+    {
+      "parent": "sagy.ac-o1",
+      "candidate": "sagy.ac-o2",
+      "reason": "Add a second byte of context"
+    },
+    {
+      "parent": "sagy.ppm-o5",
+      "candidate": "sagy.ppm-o5-see",
+      "reason": "Add SEE escape estimation"
+    },
+    {
+      "parent": "sagy.ppm-o5-see",
+      "candidate": "sagy.ppm-o5-see-inh",
+      "reason": "Add information inheritance"
+    },
+    {
+      "parent": "sagy.ppm-o5-see-inh",
+      "candidate": "sagy.ppm-o5-match",
+      "reason": "Add the match model"
+    },
+    {
+      "parent": "sagy.ppm-o5-match",
+      "candidate": "sagy.ppm-o5-prep",
+      "reason": "Add the reversible text transform"
+    },
+    {
+      "parent": "sagy.ppm-o5-prep",
+      "candidate": "sagy.ppm-o5-all",
+      "reason": "Add priming"
+    },
+    {
+      "parent": "sagy.ppm-o5-all",
+      "candidate": "sagy.ppm-o4-all",
+      "reason": "Lower the maximum order to 4"
+    },
+    {
+      "parent": "sagy.ppm-o5-all",
+      "candidate": "sagy.ppm-o6-all",
+      "reason": "Raise the maximum order to 6"
+    },
+    {
+      "parent": "sagy.cm-orders",
+      "candidate": "sagy.cm-text",
+      "reason": "Add word/text contexts"
+    },
+    {
+      "parent": "sagy.cm-text",
+      "candidate": "sagy.cm-all",
+      "reason": "Add text transform and priming"
+    },
+    {
+      "parent": "sagy.ppm-o5-all",
+      "candidate": "sagy.cm-all",
+      "reason": "Bitwise context mixing vs PPM, all features on"
+    },
+    {
+      "parent": "sagy.ac-o1",
+      "candidate": "sagy.universal",
+      "reason": "Add image predictors to order-1 arithmetic coding"
+    }
+  ],
+  "limits": {
+    "cell_timeout_seconds": 180,
+    "budget_seconds": 2400,
+    "timing_gate_ms": 5000,
+    "timing_gate_input_bytes": 70000,
+    "timing_gate_mode": "combined"
+  }
+}
