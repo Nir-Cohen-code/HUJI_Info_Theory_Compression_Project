@@ -2,7 +2,7 @@
 
 Usage::
 
-    python bench.py           # all schemes x all files in data/samples/
+    python bench.py           # all schemes x all files in the course samples
     python bench.py ac lz     # only schemes whose name contains ac or lz
     python bench.py --fresh   # ignore cached results, re-measure all
 
@@ -29,7 +29,7 @@ from pathlib import Path
 from typing import Any, NamedTuple, TypedDict
 
 ROOT = Path(__file__).resolve().parent
-SAMPLES = ROOT / "data" / "samples"
+SAMPLES = ROOT / "data" / "Sample files for publish"
 RESULTS = ROOT / "results"
 CACHE = RESULTS / "cache.json"
 # Course rule: a 66 KB file must encode and decode in < 5 s each.
@@ -113,7 +113,7 @@ def discover(filters: list[str]) -> Iterator[Scheme]:
             yield Scheme(
                 name=name,
                 encode=partial(mod.encode, **kw),
-                decode=partial(mod.decode, **kw),
+                decode=mod.decode,  # decoders read parameters from the stream
                 reference=bool(getattr(mod, "REFERENCE", False)),
                 key=sha(src, lib_hash, params),
             )

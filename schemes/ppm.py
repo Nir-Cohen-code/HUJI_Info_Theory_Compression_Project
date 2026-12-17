@@ -358,20 +358,28 @@ def encode(data: bytes, order: int = 5, see: bool = True,
     is_text = textprep.is_text(data)
     t = textprep.choose(data) if prep else textprep.IDENTITY
     body = textprep.forward(t, data)
+    if not 0 <= order <= 7:
+        raise ValueError("order must fit in 3 bits")
     m = _model(is_text, t, order, see, inherit, match, prime)
     e = Encoder()
     for x in body:
         m.encode(e, x)
-    return (put_varint(len(body)) + bytes([is_text]) + textprep.write(t)
+    # One flag byte: is_text, see, inherit, match, prime (bits 0-4) and
+    # the order (bits 5-7), so decode needs nothing but the stream.
+    flags = (is_text | see << 1 | inherit << 2 | match << 3 | prime << 4
+             | order << 5)
+    return (put_varint(len(body)) + bytes([flags]) + textprep.write(t)
             + e.finish())
 
 
-def decode(blob: bytes, order: int = 5, see: bool = True,
-           inherit: bool = True, match: bool = True, prep: bool = True,
-           prime: bool = True) -> bytes:
-    """Decompress the output of encode with the same parameters."""
+def decode(blob: bytes) -> bytes:
+    """Decompress the output of encode, whatever its parameters."""
     n, pos = get_varint(blob)
-    is_text = bool(blob[pos])
+    flags = blob[pos]
+    is_text = bool(flags & 1)
+    see, inherit = bool(flags & 2), bool(flags & 4)
+    match, prime = bool(flags & 8), bool(flags & 16)
+    order = flags >> 5
     t, pos = textprep.read(blob, pos + 1)
     m = _model(is_text, t, order, see, inherit, match, prime)
     d = Decoder(blob, pos)

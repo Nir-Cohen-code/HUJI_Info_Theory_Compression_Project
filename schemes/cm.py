@@ -208,22 +208,30 @@ def _ctxs(is_text: bool, text_ctx: bool) -> tuple[int, ...]:
 
 def encode(data: bytes, text_ctx: bool = True, prep: bool = True,
            prime: bool = True) -> bytes:
-    """Compress data."""
+    """Compress data.
+
+    The flag byte carries is_text (bit 0), text_ctx (bit 1) and prime
+    (bit 2), so decode needs nothing but the stream. prep needs no
+    flag: the textprep table is always written.
+    """
     is_text = textprep.is_text(data)
     t = textprep.choose(data) if prep else textprep.IDENTITY
     body = textprep.forward(t, data)
     e = BinEncoder()
     _run(body, len(body), _primer(is_text, t, prime),
          _ctxs(is_text, text_ctx), e, None)
-    return (put_varint(len(body)) + bytes([is_text]) + textprep.write(t)
+    flags = is_text | text_ctx << 1 | prime << 2
+    return (put_varint(len(body)) + bytes([flags]) + textprep.write(t)
             + e.finish())
 
 
-def decode(blob: bytes, text_ctx: bool = True, prep: bool = True,
-           prime: bool = True) -> bytes:
-    """Decompress the output of encode with the same parameters."""
+def decode(blob: bytes) -> bytes:
+    """Decompress the output of encode, whatever its parameters."""
     n, pos = get_varint(blob)
-    is_text = bool(blob[pos])
+    flags = blob[pos]
+    is_text = bool(flags & 1)
+    text_ctx = bool(flags & 2)
+    prime = bool(flags & 4)
     t, pos = textprep.read(blob, pos + 1)
     d = BinDecoder(blob, pos)
     body = _run(b"", n, _primer(is_text, t, prime),

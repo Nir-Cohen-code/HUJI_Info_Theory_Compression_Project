@@ -12,15 +12,21 @@ VARIANTS = {"o0": {"order": 0}, "o1": {"order": 1}, "o2": {"order": 2}}
 
 
 def encode(data: bytes, order: int = 1) -> bytes:
-    """Compress data with an order-`order` context model."""
+    """Compress data with an order-`order` context model.
+
+    Output: order byte, varint length, AC body.
+    """
+    if not 0 <= order <= 255:
+        raise ValueError("order must fit in one byte")
     e, model = Encoder(), OrderK(order)
     for x in data:
         model.encode(e, x)
-    return put_varint(len(data)) + e.finish()
+    return bytes([order]) + put_varint(len(data)) + e.finish()
 
 
-def decode(blob: bytes, order: int = 1) -> bytes:
-    """Decompress the output of encode with the same order."""
-    n, pos = get_varint(blob)
+def decode(blob: bytes) -> bytes:
+    """Decompress the output of encode, whatever its order."""
+    order = blob[0]
+    n, pos = get_varint(blob, 1)
     d, model = Decoder(blob, pos), OrderK(order)
     return bytes(model.decode(d) for _ in range(n))
