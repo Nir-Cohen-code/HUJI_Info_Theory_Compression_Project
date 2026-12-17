@@ -1,0 +1,123 @@
+{
+  "selected_orders": [
+    1,
+    3
+  ],
+  "incremental_target_bytes": 890,
+  "minimum_gain": "max(64 bytes, 0.25% of reference course sum)",
+  "selection": "All 8 replacement combinations evaluated from recorded component sizes and costs; no additional encodes for these estimates",
+  "native_deterministic_checks": 15,
+  "pilot_cells": 12,
+  "combinations": [
+    {
+      "orders": [],
+      "bytes": [
+        19717,
+        24188,
+        62984,
+        37970
+      ],
+      "total_bytes": 144859,
+      "projected_worst_combined_ms": 2338.440311003069
+    },
+    {
+      "orders": [
+        1
+      ],
+      "bytes": [
+        19717,
+        24188,
+        62984,
+        37691
+      ],
+      "total_bytes": 144580,
+      "projected_worst_combined_ms": 2385.039050008345
+    },
+    {
+      "orders": [
+        3
+      ],
+      "bytes": [
+        19717,
+        23577,
+        62984,
+        37970
+      ],
+      "total_bytes": 144248,
+      "projected_worst_combined_ms": 2419.690118993458
+    },
+    {
+      "orders": [
+        1,
+        3
+      ],
+      "bytes": [
+        19717,
+        23577,
+        62984,
+        37691
+      ],
+      "total_bytes": 143969,
+      "projected_worst_combined_ms": 2504.2931100033456
+    },
+    {
+      "orders": [
+        5
+      ],
+      "bytes": [
+        20147,
+        24188,
+        62984,
+        37970
+      ],
+      "total_bytes": 145289,
+      "projected_worst_combined_ms": 2385.383209999418
+    },
+    {
+      "orders": [
+        1,
+        5
+      ],
+      "bytes": [
+        20147,
+        24188,
+        62984,
+        37691
+      ],
+      "total_bytes": 145010,
+      "projected_worst_combined_ms": 2288.763740005379
+    },
+    {
+      "orders": [
+        3,
+        5
+      ],
+      "bytes": [
+        20147,
+        23577,
+        62984,
+        37970
+      ],
+      "total_bytes": 144678,
+      "projected_worst_combined_ms": 2433.692651000456
+    },
+    {
+      "orders": [
+        1,
+        3,
+        5
+      ],
+      "bytes": [
+        20147,
+        23577,
+        62984,
+        37691
+      ],
+      "total_bytes": 144399,
+      "projected_worst_combined_ms": 2408.01780000038
+    }
+  ],
+  "malformed_rejections": 30,
+  "source_sha256": "275bd1347996e8ad64aef656d5afa039681a16e048b642b6b10aba334d8d68e2",
+  "elapsed_seconds": 40.853051196994784
+}

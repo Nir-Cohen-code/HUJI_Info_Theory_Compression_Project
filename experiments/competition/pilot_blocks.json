@@ -1,0 +1,226 @@
+[
+  {
+    "input": "Samp1.bin",
+    "variant": "P00",
+    "bytes": 58457,
+    "encode_ms": 69.9234069979866,
+    "decode_ms": 77.52866300143069,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp1.bin",
+    "variant": "P01",
+    "bytes": 50722,
+    "encode_ms": 928.7708360061515,
+    "decode_ms": 1009.6141819958575,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp1.bin",
+    "variant": "W00",
+    "bytes": 20955,
+    "encode_ms": 184.74456900003133,
+    "decode_ms": 37.662622999050654,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp1.bin",
+    "variant": "W01",
+    "bytes": 21736,
+    "encode_ms": 445.6997750021401,
+    "decode_ms": 319.88988899684045,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp1.bin",
+    "variant": "W02",
+    "bytes": 27121,
+    "encode_ms": 630.3272820005077,
+    "decode_ms": 622.9592930030776,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp1.bin",
+    "variant": "W03",
+    "bytes": 24464,
+    "encode_ms": 542.4573169948417,
+    "decode_ms": 398.0986060050782,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp1.bin",
+    "variant": "W04",
+    "bytes": 23043,
+    "encode_ms": 512.2988959992654,
+    "decode_ms": 393.8390339972102,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp2.bin",
+    "variant": "P00",
+    "bytes": 32923,
+    "encode_ms": 68.12780800100882,
+    "decode_ms": 80.18634100153577,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp2.bin",
+    "variant": "P01",
+    "bytes": 32220,
+    "encode_ms": 335.90068999910727,
+    "decode_ms": 379.10032799845794,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp2.bin",
+    "variant": "W00",
+    "bytes": 26122,
+    "encode_ms": 143.8594089995604,
+    "decode_ms": 37.715261001721956,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp2.bin",
+    "variant": "W01",
+    "bytes": 26387,
+    "encode_ms": 486.048134000157,
+    "decode_ms": 393.81866800249554,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp2.bin",
+    "variant": "W02",
+    "bytes": 32441,
+    "encode_ms": 693.3245220061508,
+    "decode_ms": 693.5740799963241,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp2.bin",
+    "variant": "W03",
+    "bytes": 29750,
+    "encode_ms": 676.7279609994148,
+    "decode_ms": 582.7051579981344,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp2.bin",
+    "variant": "W04",
+    "bytes": 26671,
+    "encode_ms": 468.2670709953527,
+    "decode_ms": 406.0815350021585,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp3.bin",
+    "variant": "P00",
+    "bytes": 64856,
+    "encode_ms": 70.09039100375958,
+    "decode_ms": 84.12478399986867,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp3.bin",
+    "variant": "P01",
+    "bytes": 64742,
+    "encode_ms": 1346.7897739974433,
+    "decode_ms": 1503.4448229998816,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp3.bin",
+    "variant": "W00",
+    "bytes": 62984,
+    "encode_ms": 219.75559800193878,
+    "decode_ms": 54.640715003188234,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp3.bin",
+    "variant": "W01",
+    "bytes": 64110,
+    "encode_ms": 1494.4486960012,
+    "decode_ms": 1670.9303479947266,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp3.bin",
+    "variant": "W02",
+    "bytes": 64961,
+    "encode_ms": 1559.0488239977276,
+    "decode_ms": 1523.6399960049312,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp3.bin",
+    "variant": "W03",
+    "bytes": 64500,
+    "encode_ms": 1505.462783999974,
+    "decode_ms": 1582.5957099950756,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp3.bin",
+    "variant": "W04",
+    "bytes": 64137,
+    "encode_ms": 1631.9168069967418,
+    "decode_ms": 1673.6467689988785,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp4.bin",
+    "variant": "P00",
+    "bytes": 53456,
+    "encode_ms": 79.0830320038367,
+    "decode_ms": 87.49330900172936,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp4.bin",
+    "variant": "P01",
+    "bytes": 49747,
+    "encode_ms": 1157.8354040029808,
+    "decode_ms": 1302.0476029996644,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp4.bin",
+    "variant": "W00",
+    "bytes": 40250,
+    "encode_ms": 199.73497500177473,
+    "decode_ms": 67.75218899565516,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp4.bin",
+    "variant": "W01",
+    "bytes": 39068,
+    "encode_ms": 595.6308909953805,
+    "decode_ms": 522.9975640031626,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp4.bin",
+    "variant": "W02",
+    "bytes": 38922,
+    "encode_ms": 652.57406100136,
+    "decode_ms": 499.7653030004585,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp4.bin",
+    "variant": "W03",
+    "bytes": 39746,
+    "encode_ms": 605.1563689979957,
+    "decode_ms": 501.09969400364207,
+    "roundtrip": true
+  },
+  {
+    "input": "Samp4.bin",
+    "variant": "W04",
+    "bytes": 39299,
+    "encode_ms": 529.2944780012476,
+    "decode_ms": 470.5610799937858,
+    "roundtrip": true
+  }
+]

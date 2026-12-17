@@ -1,0 +1,13 @@
+path,order,bytes,native_bytes,header_matches_baseline,encode_ms,decode_ms,combined_ms,roundtrip,native_roundtrip,fresh_process,baseline_bytes
+data/Sample files for publish/Samp1.bin,1,30642,30642,True,431.2287499997183,452.8971539984923,884.1259039982106,True,True,True,31073
+data/Sample files for publish/Samp1.bin,3,20794,20794,True,322.2006559954025,357.6409759989474,679.8416319943499,True,True,True,20537
+data/Sample files for publish/Samp1.bin,5,20147,20147,True,395.281867000449,464.7537970013218,860.0356640017708,True,True,True,19717
+data/Sample files for publish/Samp2.bin,1,24800,24800,True,638.9739260048373,694.7125459992094,1333.6864720040467,True,True,True,26373
+data/Sample files for publish/Samp2.bin,3,23577,23577,True,475.77204999834066,514.9964109950815,990.7684609934222,True,True,True,24188
+data/Sample files for publish/Samp2.bin,5,25118,25118,True,498.923309998645,537.2638080007164,1036.1871179993614,True,True,True,25482
+data/Sample files for publish/Samp3.bin,1,64102,64102,True,1342.051999999967,1494.2975119993207,2836.3495119992876,True,True,True,63463
+data/Sample files for publish/Samp3.bin,3,65729,66122,True,1514.5417970052222,0.06375799421221018,1514.6055549994344,True,True,True,65339
+data/Sample files for publish/Samp3.bin,5,65729,66127,True,1547.1008749955217,0.008898001397028565,1547.1097729969188,True,True,True,65338
+data/Sample files for publish/Samp4.bin,1,37691,37691,True,420.60093699546997,466.78053500363603,887.381471999106,True,True,True,37970
+data/Sample files for publish/Samp4.bin,3,40051,40051,True,545.4585420011426,569.2838670001947,1114.7424090013374,True,True,True,39723
+data/Sample files for publish/Samp4.bin,5,41025,41025,True,592.9138979990967,668.5298650045297,1261.4437630036264,True,True,True,40654

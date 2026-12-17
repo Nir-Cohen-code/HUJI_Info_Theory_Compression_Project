@@ -1,0 +1,22 @@
+{
+  "reason": "Reserve remaining confirmed benchmark budget for full-selector checks and removals",
+  "checkpoint_seconds": 5400.0,
+  "actual_elapsed_seconds": 5585.132439,
+  "utc": "2026-12-17T12:08:19.925136+00:00",
+  "interrupted_descendants": [
+    {
+      "pid": 125134,
+      "arguments": [
+        "/usr/bin/python3",
+        "-m",
+        "experiments.competition.worker",
+        "W04",
+        "experiments/competition/inputs/music_3s.wav",
+        "--repeat",
+        "1"
+      ]
+    }
+  ],
+  "discarded_uncommitted_journal_bytes": 0,
+  "completed_records_preserved": 2337
+}

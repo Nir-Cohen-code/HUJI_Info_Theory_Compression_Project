@@ -1,0 +1,42 @@
+{
+  "status": "completed",
+  "version": 2,
+  "cells": 155,
+  "planned_cells": 155,
+  "successful": 155,
+  "elapsed_seconds": 510.0384127189973,
+  "total_benchmark_seconds": 6770.235973937996,
+  "total_budget_seconds": 7200,
+  "budget_remaining_seconds": 429.7640260620037,
+  "prior_selector_cells": 244,
+  "additional_profile_probe_cells": 34,
+  "target_lengths": {
+    "Samp1.bin": 19717,
+    "Samp2.bin": 21435,
+    "Samp3.bin": 62905,
+    "Samp4.bin": 36501
+  },
+  "target_repeat_determinism": {
+    "data/Sample files for publish/Samp1.bin": {
+      "repeats": 3,
+      "identical": true
+    },
+    "data/Sample files for publish/Samp2.bin": {
+      "repeats": 3,
+      "identical": true
+    },
+    "data/Sample files for publish/Samp3.bin": {
+      "repeats": 3,
+      "identical": true
+    },
+    "data/Sample files for publish/Samp4.bin": {
+      "repeats": 3,
+      "identical": true
+    }
+  },
+  "sample_gate_failures": [],
+  "shared_media_checks": 34,
+  "media_removal_evidence": "selector_v1/selector_trials.jsonl: same complete outputs and attempted media candidates verified in this revision; matched timing pairs remain from v1",
+  "baseline_completion_cells": 33,
+  "baseline_completion_seconds": 15.925876625995443
+}

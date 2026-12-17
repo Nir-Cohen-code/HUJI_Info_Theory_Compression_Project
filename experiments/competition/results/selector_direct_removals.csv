@@ -1,0 +1,140 @@
+path,split,family,synthetic,removed,selected_bytes,without_bytes,cost_of_removal_bytes,selected_combined_ms,without_combined_ms,difference_ms,evidence_version,shared_media_evidence
+data/Sample files for publish/Samp1.bin,target,course,False,lz,19717,19717,0,2781.0495419980725,2258.385584995267,-522.6639570028055,2,False
+data/Sample files for publish/Samp2.bin,target,course,False,lz,21435,21435,0,3076.9214410029235,2320.5287370001315,-756.392704002792,2,False
+data/Sample files for publish/Samp3.bin,target,course,False,lz,62905,62905,0,3127.183119999245,2312.382399002672,-814.8007209965726,2,False
+data/Sample files for publish/Samp4.bin,target,course,False,lz,36501,36501,0,3004.526780998276,2518.688662996283,-485.8381180019933,2,False
+data/Sample files for publish/Samp1.bin,target,course,False,bwt,19717,19717,0,2781.0495419980725,1976.6864919947693,-804.3630500033032,2,False
+data/Sample files for publish/Samp2.bin,target,course,False,bwt,21435,21435,0,3076.9214410029235,2241.288326003996,-835.6331149989273,2,False
+data/Sample files for publish/Samp3.bin,target,course,False,bwt,62905,62905,0,3127.183119999245,2061.8841989999055,-1065.2989209993393,2,False
+data/Sample files for publish/Samp4.bin,target,course,False,bwt,36501,36501,0,3004.526780998276,2406.3623750043917,-598.1644059938844,2,False
+data/Sample files for publish/Samp1.bin,target,course,False,context5,19717,20955,1238,2781.0495419980725,1389.5670560013968,-1391.4824859966757,2,False
+data/Sample files for publish/Samp2.bin,target,course,False,context5,21435,21435,0,3076.9214410029235,1901.0831709965714,-1175.838270006352,2,False
+data/Sample files for publish/Samp3.bin,target,course,False,context5,62905,62905,0,3127.183119999245,2365.8648609998636,-761.3182589993812,2,False
+data/Sample files for publish/Samp4.bin,target,course,False,context5,36501,36501,0,3004.526780998276,2136.7728109980817,-867.7539700001944,2,False
+data/Sample files for publish/Samp1.bin,target,course,False,binary16x2,19717,19717,0,2781.0495419980725,1633.0240749957738,-1148.0254670022987,2,False
+data/Sample files for publish/Samp2.bin,target,course,False,binary16x2,21435,22901,1466,3076.9214410029235,1911.2404099942069,-1165.6810310087167,2,False
+data/Sample files for publish/Samp3.bin,target,course,False,binary16x2,62905,62905,0,3127.183119999245,1697.5857979996363,-1429.5973219996085,2,False
+data/Sample files for publish/Samp4.bin,target,course,False,binary16x2,36501,36501,0,3004.526780998276,2044.5504100061953,-959.9763709920808,2,False
+data/Sample files for publish/Samp1.bin,target,course,False,binary256x1,19717,19717,0,2781.0495419980725,1549.4587299981504,-1231.5908119999222,2,False
+data/Sample files for publish/Samp2.bin,target,course,False,binary256x1,21435,21435,0,3076.9214410029235,1928.39174499386,-1148.5296960090636,2,False
+data/Sample files for publish/Samp3.bin,target,course,False,binary256x1,62905,62984,79,3127.183119999245,1087.6930910017109,-2039.490028997534,2,False
+data/Sample files for publish/Samp4.bin,target,course,False,binary256x1,36501,37542,1041,3004.526780998276,2223.9753209942137,-780.5514600040624,2,False
+data/Sample files for publish/Samp1.bin,target,course,False,binary,19717,19717,0,2781.0495419980725,1159.3423759986763,-1621.7071659993962,2,False
+data/Sample files for publish/Samp2.bin,target,course,False,binary,21435,25482,4047,3076.9214410029235,1464.6855679966393,-1612.2358730062842,2,False
+data/Sample files for publish/Samp3.bin,target,course,False,binary,62905,62984,79,3127.183119999245,406.1345390000497,-2721.048580999195,2,False
+data/Sample files for publish/Samp4.bin,target,course,False,binary,36501,40250,3749,3004.526780998276,982.0125350015587,-2022.5142459967174,2,False
+data/Sample files for publish/Samp1.bin,target,course,False,entropy_gate,19717,19717,0,2781.0495419980725,2438.017207001394,-343.0323349966784,2,False
+data/Sample files for publish/Samp2.bin,target,course,False,entropy_gate,21435,21435,0,3076.9214410029235,2770.0474730008864,-306.87396800203715,2,False
+data/Sample files for publish/Samp3.bin,target,course,False,entropy_gate,62905,62905,0,3127.183119999245,4705.175068003882,1577.9919480046374,2,False
+data/Sample files for publish/Samp4.bin,target,course,False,entropy_gate,36501,36501,0,3004.526780998276,3758.3554869997897,753.8287060015136,2,False
+experiments/competition/inputs/akiyo.y4m,dev,video,False,format_gate,22475,22475,0,1616.047064999293,4798.970577001455,3182.923512002162,2,False
+experiments/competition/inputs/crop_akiyo.y4m,dev,video,False,format_gate,5291,5291,0,839.0148199978285,2803.5326239987626,1964.5178040009341,2,False
+experiments/competition/inputs/akiyo.y4m.pgm,dev,image,False,format_gate,11289,11289,0,401.51352300017606,1475.3623830038123,1073.8488600036362,2,False
+experiments/competition/inputs/foreman.y4m,dev,video,False,format_gate,35926,35926,0,1398.9882210007636,4571.235964001971,3172.2477430012077,2,False
+experiments/competition/inputs/crop_foreman.y4m,dev,video,False,format_gate,24427,24427,0,1262.3693860005005,3591.8264980064123,2329.4571120059118,2,False
+experiments/competition/inputs/foreman.y4m.pgm,dev,image,False,format_gate,14498,14498,0,505.5855359969428,1746.796697996615,1241.2111619996722,2,False
+experiments/competition/inputs/hopper.ppm,dev,image,False,format_gate,25607,25607,0,762.0144230022561,2918.696296001144,2156.681872998888,2,False
+experiments/competition/inputs/0_jackson_0.wav,dev,audio,False,format_gate,9295,9227,-68,344.14752600423526,877.1285529946908,532.9810269904556,2,False
+experiments/competition/inputs/0_nicolas_0.wav,dev,audio,False,format_gate,1854,1854,0,83.99842500512023,222.03849200013792,138.0400669950177,2,False
+experiments/competition/inputs/music_3s.wav,dev,audio,False,format_gate,224958,224958,0,12892.132254004537,28946.153460005007,16054.02120600047,2,False
+experiments/competition/inputs/excerpt_music_3s.wav,dev,audio,False,format_gate,25840,25840,0,2757.6982859973214,2118.8563010000507,-638.8419849972706,2,False
+experiments/competition/inputs/excerpt_music_6s.wav,dev,audio,False,format_gate,27016,27016,0,2266.2863199948333,3176.9409509943216,910.6546309994883,2,False
+experiments/competition/inputs/tone_8_1.wav,dev,audio,True,format_gate,7367,7367,0,683.5603350045858,1126.3884030049667,442.8280680003809,2,False
+experiments/competition/inputs/tone_8_2.wav,dev,audio,True,format_gate,14205,14205,0,603.6982090008678,1231.5028059965698,627.804596995702,2,False
+experiments/competition/inputs/tone_16_1.wav,dev,audio,True,format_gate,9779,9779,0,699.5823809993453,1244.2162119987188,544.6338309993735,2,False
+experiments/competition/inputs/tone_16_2.wav,dev,audio,True,format_gate,10285,10285,0,784.6918099967297,1269.8418100044364,485.1500000077067,2,False
+experiments/competition/inputs/tone_24_1.wav,dev,audio,True,format_gate,16119,16119,0,1043.7490030017216,1447.1827420056798,403.4337390039582,2,False
+experiments/competition/inputs/tone_24_2.wav,dev,audio,True,format_gate,16042,16042,0,1443.4701399950427,1436.0926730005303,-7.3774669945123605,2,False
+experiments/competition/inputs/tone_32_1.wav,dev,audio,True,format_gate,21427,21427,0,1449.2960119969212,1407.633470997098,-41.66254099982325,2,False
+experiments/competition/inputs/tone_32_2.wav,dev,audio,True,format_gate,21350,21350,0,1166.0413659992628,1425.6503639990115,259.6089979997487,2,False
+experiments/competition/inputs/graphics.ppm,dev,image,True,format_gate,756,756,0,592.4696100046276,1307.0490030004294,714.5793929958018,2,False
+experiments/competition/inputs/text_grid.ppm,dev,image,True,format_gate,83,83,0,502.37700999423396,1147.0167549996404,644.6397450054064,2,False
+experiments/competition/inputs/noise.ppm,dev,image,True,format_gate,49168,49168,0,1536.2069999973755,2279.705159002333,743.4981590049574,2,False
+experiments/competition/inputs/static.y4m,dev,video,True,format_gate,296,296,0,486.91276199679123,1201.7751250023139,714.8623630055226,2,False
+experiments/competition/inputs/pan.y4m,dev,video,True,format_gate,720,720,0,384.0457760015852,1153.0546330031939,769.0088570016087,2,False
+experiments/competition/inputs/cut.y4m,dev,video,True,format_gate,1258,1258,0,542.2657710005296,1177.445927001827,635.1801560012973,2,False
+experiments/competition/inputs/0_jackson_0.wav,dev,audio,False,audio,9295,10341,1046,243.03581000276608,39.90457699546823,-203.13123300729785,1,True
+experiments/competition/inputs/0_nicolas_0.wav,dev,audio,False,audio,1854,1854,0,67.54990100307623,28.607494998141192,-38.94240600493504,1,True
+experiments/competition/inputs/music_3s.wav,dev,audio,False,audio,224958,368675,143717,8466.969530003553,2426.3121350013535,-6040.657395002199,1,True
+experiments/competition/inputs/excerpt_music_3s.wav,dev,audio,False,audio,25840,51217,25377,1028.1696209931397,306.94653300452046,-721.2230879886192,1,True
+experiments/competition/inputs/excerpt_music_6s.wav,dev,audio,False,audio,27016,51712,24696,1024.8416009999346,300.84756900032517,-723.9940319996094,1,True
+experiments/competition/inputs/tone_8_1.wav,dev,audio,True,audio,7367,7367,0,531.0925569938263,136.2937049998436,-394.7988519939827,1,True
+experiments/competition/inputs/tone_8_2.wav,dev,audio,True,audio,14205,14205,0,514.2191339982674,147.94485000311397,-366.2742839951534,1,True
+experiments/competition/inputs/tone_16_1.wav,dev,audio,True,audio,9779,31927,22148,724.4408449987532,151.476906001335,-572.9639389974182,1,True
+experiments/competition/inputs/tone_16_2.wav,dev,audio,True,audio,10285,32040,21755,749.4299650061294,152.6128589975997,-596.8171060085297,1,True
+experiments/competition/inputs/tone_24_1.wav,dev,audio,True,audio,16119,32043,15924,967.82162800082,126.48842699854868,-841.3332010022714,1,True
+experiments/competition/inputs/tone_24_2.wav,dev,audio,True,audio,16042,32043,16001,1036.6936490027,128.7425499976962,-907.9510990050039,1,True
+experiments/competition/inputs/tone_32_1.wav,dev,audio,True,audio,21427,32045,10618,939.2437159986002,126.54660300177056,-812.6971129968297,1,True
+experiments/competition/inputs/tone_32_2.wav,dev,audio,True,audio,21350,32045,10695,935.592556001211,138.33564000378828,-797.2569159974228,1,True
+experiments/competition/inputs/akiyo.y4m.pgm,dev,image,False,image,11289,16054,4765,610.0863110041246,123.02347099466715,-487.06284000945743,1,True
+experiments/competition/inputs/foreman.y4m.pgm,dev,image,False,image,14498,17692,3194,619.0888100027223,127.7924099995289,-491.2964000031934,1,True
+experiments/competition/inputs/hopper.ppm,dev,image,False,image,25607,39188,13581,811.7880810023053,279.6555270033423,-532.132553998963,1,True
+experiments/competition/inputs/graphics.ppm,dev,image,True,image,756,814,58,485.8943189974525,192.8934810057399,-293.0008379917126,1,True
+experiments/competition/inputs/text_grid.ppm,dev,image,True,image,83,83,0,445.01574899913976,240.9618870005943,-204.05386199854547,1,True
+experiments/competition/inputs/noise.ppm,dev,image,True,image,49168,49168,0,1622.4410110007739,208.92633400217164,-1413.5146769986022,1,True
+experiments/competition/inputs/akiyo.y4m,dev,video,False,video,22475,40283,17808,2108.843932997843,490.13784999988275,-1618.70608299796,1,True
+experiments/competition/inputs/crop_akiyo.y4m,dev,video,False,video,5291,6050,759,1246.2573849988985,251.44665999687277,-994.8107250020257,1,True
+experiments/competition/inputs/foreman.y4m,dev,video,False,video,35926,45883,9957,1824.9140520056244,372.5062520024949,-1452.4078000031295,1,True
+experiments/competition/inputs/crop_foreman.y4m,dev,video,False,video,24427,34889,10462,1636.2361790015711,326.15570799680427,-1310.0804710047669,1,True
+experiments/competition/inputs/static.y4m,dev,video,True,video,296,555,259,603.9212600007886,171.95114700007252,-431.9701130007161,1,True
+experiments/competition/inputs/pan.y4m,dev,video,True,video,720,866,146,461.03459900041344,111.04953599715373,-349.9850630032597,1,True
+experiments/competition/inputs/cut.y4m,dev,video,True,video,1258,1406,148,613.6535469995579,158.63726299721748,-455.0162840023404,1,True
+experiments/competition/inputs/0_jackson_0.wav,dev,audio,False,P01,9295,9295,0,243.03581000276608,57.79546499979915,-185.24034500296693,1,True
+experiments/competition/inputs/0_nicolas_0.wav,dev,audio,False,P01,1854,1854,0,67.54990100307623,34.3079169979319,-33.24198400514433,1,True
+experiments/competition/inputs/music_3s.wav,dev,audio,False,P01,224958,368675,143717,8466.969530003553,3309.94965100399,-5157.019878999563,1,True
+experiments/competition/inputs/excerpt_music_3s.wav,dev,audio,False,P01,25840,51217,25377,1028.1696209931397,413.15028999815695,-615.0193309949827,1,True
+experiments/competition/inputs/excerpt_music_6s.wav,dev,audio,False,P01,27016,51712,24696,1024.8416009999346,391.7119910038309,-633.1296099961037,1,True
+experiments/competition/inputs/tone_8_1.wav,dev,audio,True,P01,7367,7367,0,531.0925569938263,203.84816500154557,-327.2443919922807,1,True
+experiments/competition/inputs/tone_8_2.wav,dev,audio,True,P01,14205,14205,0,514.2191339982674,219.93188300257316,-294.2872509956942,1,True
+experiments/competition/inputs/tone_16_1.wav,dev,audio,True,P01,9779,9779,0,724.4408449987532,205.01483800035203,-519.4260069984011,1,True
+experiments/competition/inputs/tone_16_2.wav,dev,audio,True,P01,10285,10285,0,749.4299650061294,205.77500500075985,-543.6549600053695,1,True
+experiments/competition/inputs/tone_24_1.wav,dev,audio,True,P01,16119,16119,0,967.82162800082,208.93824800441507,-758.883379996405,1,True
+experiments/competition/inputs/tone_24_2.wav,dev,audio,True,P01,16042,16042,0,1036.6936490027,203.4344509957009,-833.2591980069992,1,True
+experiments/competition/inputs/tone_32_1.wav,dev,audio,True,P01,21427,21427,0,939.2437159986002,198.671092002769,-740.5726239958312,1,True
+experiments/competition/inputs/tone_32_2.wav,dev,audio,True,P01,21350,21350,0,935.592556001211,206.00802799890516,-729.5845280023059,1,True
+experiments/competition/inputs/0_jackson_0.wav,dev,audio,False,A04,9295,10163,868,243.03581000276608,501.4054919956834,258.3696819929173,1,True
+experiments/competition/inputs/0_nicolas_0.wav,dev,audio,False,A04,1854,1854,0,67.54990100307623,66.57665399688995,-0.9732470061862841,1,True
+experiments/competition/inputs/music_3s.wav,dev,audio,False,A04,224958,224958,0,8466.969530003553,8807.737233000807,340.7677029972547,1,True
+experiments/competition/inputs/excerpt_music_3s.wav,dev,audio,False,A04,25840,25840,0,1028.1696209931397,1053.262724999513,25.093104006373324,1,True
+experiments/competition/inputs/excerpt_music_6s.wav,dev,audio,False,A04,27016,27016,0,1024.8416009999346,1076.1219009946217,51.280299994687084,1,True
+experiments/competition/inputs/tone_8_1.wav,dev,audio,True,A04,7367,7367,0,531.0925569938263,659.4752649980364,128.38270800421014,1,True
+experiments/competition/inputs/tone_8_2.wav,dev,audio,True,A04,14205,14205,0,514.2191339982674,628.9803899999242,114.76125600165688,1,True
+experiments/competition/inputs/tone_16_1.wav,dev,audio,True,A04,9779,28297,18518,724.4408449987532,1322.3709710000549,597.9301260013017,1,True
+experiments/competition/inputs/tone_16_2.wav,dev,audio,True,A04,10285,28271,17986,749.4299650061294,1276.5021800005343,527.0722149944049,1,True
+experiments/competition/inputs/tone_24_1.wav,dev,audio,True,A04,16119,32043,15924,967.82162800082,843.9610700006597,-123.86055800016038,1,True
+experiments/competition/inputs/tone_24_2.wav,dev,audio,True,A04,16042,32043,16001,1036.6936490027,1060.2897830030997,23.596134000399616,1,True
+experiments/competition/inputs/tone_32_1.wav,dev,audio,True,A04,21427,32045,10618,939.2437159986002,1163.2738780026557,224.03016200405546,1,True
+experiments/competition/inputs/tone_32_2.wav,dev,audio,True,A04,21350,32045,10695,935.592556001211,1087.6950489982846,152.10249299707357,1,True
+experiments/competition/inputs/akiyo.y4m.pgm,dev,image,False,I20,11289,16054,4765,610.0863110041246,153.86587999819312,-456.22043100593146,1,True
+experiments/competition/inputs/foreman.y4m.pgm,dev,image,False,I20,14498,17692,3194,619.0888100027223,153.4711070053163,-465.617702997406,1,True
+experiments/competition/inputs/hopper.ppm,dev,image,False,I20,25607,25607,0,811.7880810023053,424.35262400249485,-387.4354569998104,1,True
+experiments/competition/inputs/graphics.ppm,dev,image,True,I20,756,814,58,485.8943189974525,325.52830500208074,-160.36601399537176,1,True
+experiments/competition/inputs/text_grid.ppm,dev,image,True,I20,83,83,0,445.01574899913976,399.6588559966767,-45.35689300246304,1,True
+experiments/competition/inputs/noise.ppm,dev,image,True,I20,49168,49168,0,1622.4410110007739,374.7301420007716,-1247.7108690000023,1,True
+experiments/competition/inputs/akiyo.y4m.pgm,dev,image,False,I11,11289,11289,0,610.0863110041246,584.1255560007994,-25.960755003325175,1,True
+experiments/competition/inputs/foreman.y4m.pgm,dev,image,False,I11,14498,14498,0,619.0888100027223,712.1667390019866,93.07792899926426,1,True
+experiments/competition/inputs/hopper.ppm,dev,image,False,I11,25607,28756,3149,811.7880810023053,1404.0162809978938,592.2281999955885,1,True
+experiments/competition/inputs/graphics.ppm,dev,image,True,I11,756,756,0,485.8943189974525,433.27724400296574,-52.61707499448676,1,True
+experiments/competition/inputs/text_grid.ppm,dev,image,True,I11,83,83,0,445.01574899913976,351.29630099982023,-93.71944799931953,1,True
+experiments/competition/inputs/noise.ppm,dev,image,True,I11,49168,49168,0,1622.4410110007739,1437.1132609958295,-185.3277500049444,1,True
+experiments/competition/inputs/akiyo.y4m,dev,video,False,V03,22475,22475,0,2108.843932997843,1657.4045539964573,-451.43937900138553,1,True
+experiments/competition/inputs/crop_akiyo.y4m,dev,video,False,V03,5291,5291,0,1246.2573849988985,884.1899480030406,-362.06743699585786,1,True
+experiments/competition/inputs/foreman.y4m,dev,video,False,V03,35926,37588,1662,1824.9140520056244,1454.837643999781,-370.0764080058434,1,True
+experiments/competition/inputs/crop_foreman.y4m,dev,video,False,V03,24427,24427,0,1636.2361790015711,1360.7227350003086,-275.51344400126254,1,True
+experiments/competition/inputs/static.y4m,dev,video,True,V03,296,296,0,603.9212600007886,532.0933659968432,-71.8278940039454,1,True
+experiments/competition/inputs/pan.y4m,dev,video,True,V03,720,720,0,461.03459900041344,340.46969799965154,-120.56490100076189,1,True
+experiments/competition/inputs/cut.y4m,dev,video,True,V03,1258,1258,0,613.6535469995579,570.3014780010562,-43.352068998501636,1,True
+experiments/competition/inputs/akiyo.y4m,dev,video,False,V01,22475,23310,835,2108.843932997843,2215.3078810006264,106.46394800278358,1,True
+experiments/competition/inputs/crop_akiyo.y4m,dev,video,False,V01,5291,5291,0,1246.2573849988985,945.9030220023124,-300.35436299658613,1,True
+experiments/competition/inputs/foreman.y4m,dev,video,False,V01,35926,35926,0,1824.9140520056244,1525.1967490039533,-299.7173030016711,1,True
+experiments/competition/inputs/crop_foreman.y4m,dev,video,False,V01,24427,25037,610,1636.2361790015711,1221.8873090023408,-414.3488699992304,1,True
+experiments/competition/inputs/static.y4m,dev,video,True,V01,296,296,0,603.9212600007886,461.1334040018846,-142.78785599890398,1,True
+experiments/competition/inputs/pan.y4m,dev,video,True,V01,720,720,0,461.03459900041344,365.5819199993857,-95.45267900102772,1,True
+experiments/competition/inputs/cut.y4m,dev,video,True,V01,1258,1258,0,613.6535469995579,488.5007150005549,-125.15283199900296,1,True
+experiments/competition/inputs/akiyo.y4m,dev,video,False,W01,22475,22475,0,2108.843932997843,714.9985739961267,-1393.8453590017161,1,True
+experiments/competition/inputs/crop_akiyo.y4m,dev,video,False,W01,5291,6050,759,1246.2573849988985,466.7200039984891,-779.5373810004094,1,True
+experiments/competition/inputs/foreman.y4m,dev,video,False,W01,35926,35926,0,1824.9140520056244,663.4467399999266,-1161.4673120056977,1,True
+experiments/competition/inputs/crop_foreman.y4m,dev,video,False,W01,24427,24427,0,1636.2361790015711,628.1504639991908,-1008.0857150023803,1,True
+experiments/competition/inputs/static.y4m,dev,video,True,W01,296,555,259,603.9212600007886,370.43833899952006,-233.48292100126855,1,True
+experiments/competition/inputs/pan.y4m,dev,video,True,W01,720,866,146,461.03459900041344,278.17109799798345,-182.86350100242998,1,True
+experiments/competition/inputs/cut.y4m,dev,video,True,W01,1258,1406,148,613.6535469995579,324.51921200117795,-289.1343349983799,1,True

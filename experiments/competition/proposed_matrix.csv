@@ -1,0 +1,15 @@
+ids,parent,family,change,hypothesis,inputs,planned_variants
+B00,existing H07,Frozen handwritten baseline,None,Establish comparable sizes and timings on every new file family,All,1
+L01–L03,B00,Lazy LZ search,Chain 32→128; window 32→128 KiB; both,Prior deeper/window tests were greedy; test the missing lazy interaction,Text/general,3
+C01–C04,C01 (global),Byte-context prediction,"Global arithmetic baseline; context backoff through orders 1, 2 and 3",Predict bytes directly; test whether extra context pays for its runtime/model cost,Text/general,4
+A01–A05,A01 (order 0),PCM predictor,"Orders 0, 1, 2, 3, 4; same residual coder",Correlated waveform samples may yield smaller residuals than byte matching,Integer PCM/WAV,5
+A06–A07,Best independent-channel PCM,Stereo transform,Independent channels vs reversible left/side vs mid/side,Measure cross-channel redundancy separately from temporal prediction,Stereo PCM/WAV,2 additional
+A08–A09,Best PCM settings,Residual coding,Block Rice vs handwritten Huffman vs arithmetic; metadata counted,Choose coding matched to measured residual distribution,PCM/WAV,2 additional
+I01–I04,I01 (none),Raster prediction,None vs left vs above vs reversible 2-D predictor,Compare spatial prediction with identical residual coding,Supported raw BMP/PGM/PPM,4
+I05–I06,Selected I01–I04 predictor,Reversible color transform,Identity vs green-difference vs reversible integer lifting; same predictor/coder,Test whether channel redundancy repays transform flags without changing pixels,Supported RGB BMP/PPM,2 additional
+V01–V02,V01 independent frames,Temporal prediction,Independent spatially coded frames vs residuals against the previous frame at the same position,Measure temporal redundancy using the same sequence and residual coder; count the first frame,Raw video/Y4M,2
+V03,V02,Spatial/temporal mode choice,Fixed temporal prediction vs per-frame choice between independent spatial and temporal coding,Adapt to changing correlation; charge mode flags and every candidate attempt,Raw video/Y4M,1 additional
+V04,V02,Bounded block motion,Same-position reference vs 8×8 block motion search within ±4 pixels,Test whether motion vectors save more residual bytes than they cost; pilot must fit runtime,Raw video/Y4M with motion,1 additional
+V05,V04,Independent-frame reset,Motion prediction only vs optional independently coded frame,"Test scene changes; count reset flags, full reference frames and selection time",Raw video/Y4M including scene changes,1 additional
+S01–S04,B00,Bounded selection,General winner only; +PCM branch; +image branch; +video branch,Charge every candidate attempt and branch header; determine incremental benefit,All,4
+Kxx,Frozen selected candidate,Direct feature and branch removals,One feature/branch off at a time; matched parent and input,Quantify which parts earned their complete-size/runtime cost,All and intended family,Depends on retained features

@@ -1,0 +1,805 @@
+{
+  "reason": "Two development inputs exceeded 5 seconds. Context order 1 saved only 1 development byte; order 3 had no target benefit. Discounted weights lost bytes jointly after bit-model selection.",
+  "primary_incremental_bytes": 1120,
+  "binary_profiles": {
+    "binary16x2": [
+      16,
+      2
+    ],
+    "binary256x1": [
+      256,
+      1
+    ]
+  },
+  "removed_generic_orders": [
+    1,
+    3
+  ],
+  "discounted_weights_retained": false,
+  "probability_effects": [
+    {
+      "path": "data/Sample files for publish/Samp1.bin",
+      "split": "target",
+      "synthetic": "False",
+      "with_discount": 19717,
+      "with_original_weights": 19717,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/Sample files for publish/Samp2.bin",
+      "split": "target",
+      "synthetic": "False",
+      "with_discount": 21435,
+      "with_original_weights": 21435,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/Sample files for publish/Samp3.bin",
+      "split": "target",
+      "synthetic": "False",
+      "with_discount": 62984,
+      "with_original_weights": 62984,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/Sample files for publish/Samp4.bin",
+      "split": "target",
+      "synthetic": "False",
+      "with_discount": 37542,
+      "with_original_weights": 37542,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/sample_size/artificial/aaa.txt.offset0000017136.bin",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 30,
+      "with_original_weights": 30,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/sample_size/artificial/alphabet.txt.offset0000017136.bin",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 156,
+      "with_original_weights": 174,
+      "discount_saved_bytes": 18
+    },
+    {
+      "path": "data/benchmarks/sample_size/artificial/random.txt.offset0000017136.bin",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 49530,
+      "with_original_weights": 49530,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/text_general/inputs/uniform_65728.bin",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 65729,
+      "with_original_weights": 65729,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/originals/artificial/a.txt",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 2,
+      "with_original_weights": 2,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/text_general/inputs/all_bytes.bin",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 257,
+      "with_original_weights": 257,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/text_general/inputs/empty.bin",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 1,
+      "with_original_weights": 1,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/kennedy.xls.offset0000482008.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 9741,
+      "with_original_weights": 9980,
+      "discount_saved_bytes": 239
+    },
+    {
+      "path": "data/benchmarks/sample_size/large/E.coli.offset0002286481.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 16261,
+      "with_original_weights": 16372,
+      "discount_saved_bytes": 111
+    },
+    {
+      "path": "data/benchmarks/sample_size/pizzachili_pitches/pitches.50MB.offset0026181536.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 18184,
+      "with_original_weights": 18184,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/sample_size/pizzachili_proteins/proteins.50MB.offset0026181536.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 34440,
+      "with_original_weights": 34440,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/ooffice.offset0003043232.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 35781,
+      "with_original_weights": 35533,
+      "discount_saved_bytes": -248
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/osdb.offset0005009978.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 27396,
+      "with_original_weights": 27368,
+      "discount_saved_bytes": -28
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/sao.offset0003593108.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 50515,
+      "with_original_weights": 49878,
+      "discount_saved_bytes": -637
+    },
+    {
+      "path": "data/benchmarks/originals/canterbury/sum",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 13407,
+      "with_original_weights": 13407,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 19616,
+      "with_original_weights": 19616,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 19209,
+      "with_original_weights": 19209,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/sample_size/enwik8/enwik8.offset0049967136.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 23158,
+      "with_original_weights": 23158,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/sample_size/large/bible.txt.offset0001990832.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 17956,
+      "with_original_weights": 17956,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/sample_size/large/world192.txt.offset0001203836.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 19927,
+      "with_original_weights": 19927,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/nci.offset0016743858.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 6107,
+      "with_original_weights": 6107,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/samba.offset0010770336.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 9489,
+      "with_original_weights": 9489,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/sample_size/text8/text8.offset0049967136.bin",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 19811,
+      "with_original_weights": 19811,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/originals/canterbury/cp.html",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 7535,
+      "with_original_weights": 7535,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/originals/canterbury/fields.c",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 3037,
+      "with_original_weights": 3037,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/originals/canterbury/grammar.lsp",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 1207,
+      "with_original_weights": 1207,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "data/benchmarks/originals/canterbury/xargs.1",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 1634,
+      "with_original_weights": 1632,
+      "discount_saved_bytes": -2
+    },
+    {
+      "path": "experiments/competition/inputs/akiyo.y4m",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 22475,
+      "with_original_weights": 22475,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/crop_akiyo.y4m",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 5291,
+      "with_original_weights": 5291,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/akiyo.y4m.pgm",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 11289,
+      "with_original_weights": 11289,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/foreman.y4m",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 35926,
+      "with_original_weights": 35926,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/crop_foreman.y4m",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 24427,
+      "with_original_weights": 24427,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/foreman.y4m.pgm",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 14498,
+      "with_original_weights": 14498,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/hopper.ppm",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 25607,
+      "with_original_weights": 25607,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/hopper.png",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 30606,
+      "with_original_weights": 30606,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/hopper.jpg",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 6413,
+      "with_original_weights": 6413,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/hopper.webp",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 3283,
+      "with_original_weights": 3283,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/0_jackson_0.wav",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 9295,
+      "with_original_weights": 9295,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/0_nicolas_0.wav",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 1854,
+      "with_original_weights": 1854,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/music_3s.wav",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 224958,
+      "with_original_weights": 224958,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/excerpt_music_3s.wav",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 25840,
+      "with_original_weights": 25840,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/excerpt_music_6s.wav",
+      "split": "dev",
+      "synthetic": "False",
+      "with_discount": 27016,
+      "with_original_weights": 27016,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/tone_8_1.wav",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 7367,
+      "with_original_weights": 7367,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/tone_8_2.wav",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 14205,
+      "with_original_weights": 14205,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/tone_16_1.wav",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 9779,
+      "with_original_weights": 9779,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/tone_16_2.wav",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 10285,
+      "with_original_weights": 10285,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/tone_24_1.wav",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 16119,
+      "with_original_weights": 16119,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/tone_24_2.wav",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 16042,
+      "with_original_weights": 16042,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/tone_32_1.wav",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 21427,
+      "with_original_weights": 21427,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/tone_32_2.wav",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 21350,
+      "with_original_weights": 21350,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/graphics.ppm",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 756,
+      "with_original_weights": 756,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/text_grid.ppm",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 83,
+      "with_original_weights": 83,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/noise.ppm",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 49168,
+      "with_original_weights": 49168,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/static.y4m",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 296,
+      "with_original_weights": 296,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/pan.y4m",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 720,
+      "with_original_weights": 720,
+      "discount_saved_bytes": 0
+    },
+    {
+      "path": "experiments/competition/inputs/cut.y4m",
+      "split": "dev",
+      "synthetic": "True",
+      "with_discount": 1258,
+      "with_original_weights": 1258,
+      "discount_saved_bytes": 0
+    }
+  ],
+  "gate_candidates": [
+    {
+      "threshold": 5.5,
+      "target_bytes": [
+        19717,
+        21435,
+        62905,
+        36501
+      ],
+      "target_sum": 140558,
+      "dev_sum": 513212,
+      "projected_worst_combined_ms": 3460.711554653244,
+      "projected_cases": {
+        "data/Sample files for publish/Samp1.bin": 2425.4663334344514,
+        "data/Sample files for publish/Samp2.bin": 3460.711554653244,
+        "data/Sample files for publish/Samp3.bin": 2617.1111984498566,
+        "data/Sample files for publish/Samp4.bin": 3013.5901984453085,
+        "data/benchmarks/sample_size/artificial/aaa.txt.offset0000017136.bin": 1750.0658974517137,
+        "data/benchmarks/sample_size/artificial/alphabet.txt.offset0000017136.bin": 1842.842688440578,
+        "data/benchmarks/sample_size/artificial/random.txt.offset0000017136.bin": 3036.3360716510215,
+        "experiments/text_general/inputs/uniform_65728.bin": 1915.1759384461911,
+        "data/benchmarks/originals/artificial/a.txt": 0.5983164547638629,
+        "experiments/text_general/inputs/all_bytes.bin": 8.328924568796142,
+        "experiments/text_general/inputs/empty.bin": 0.3700150045915507,
+        "data/benchmarks/sample_size/canterbury/kennedy.xls.offset0000482008.bin": 2925.2856004517525,
+        "data/benchmarks/sample_size/large/E.coli.offset0002286481.bin": 2714.7788434434915,
+        "data/benchmarks/sample_size/pizzachili_pitches/pitches.50MB.offset0026181536.bin": 2234.3726294406224,
+        "data/benchmarks/sample_size/pizzachili_proteins/proteins.50MB.offset0026181536.bin": 3413.3884944443707,
+        "data/benchmarks/sample_size/silesia/ooffice.offset0003043232.bin": 2051.205558453512,
+        "data/benchmarks/sample_size/silesia/osdb.offset0005009978.bin": 1963.3294094513985,
+        "data/benchmarks/sample_size/silesia/sao.offset0003593108.bin": 2720.285628447891,
+        "data/benchmarks/originals/canterbury/sum": 1502.0511417703092,
+        "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin": 2885.850531447795,
+        "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin": 2799.241930441349,
+        "data/benchmarks/sample_size/enwik8/enwik8.offset0049967136.bin": 2945.292899449123,
+        "data/benchmarks/sample_size/large/bible.txt.offset0001990832.bin": 2767.5220584409544,
+        "data/benchmarks/sample_size/large/world192.txt.offset0001203836.bin": 2851.9222764429287,
+        "data/benchmarks/sample_size/silesia/nci.offset0016743858.bin": 2084.7571734469966,
+        "data/benchmarks/sample_size/silesia/samba.offset0010770336.bin": 2202.749413443962,
+        "data/benchmarks/sample_size/text8/text8.offset0049967136.bin": 3011.985362440464,
+        "data/benchmarks/originals/canterbury/cp.html": 1085.662461224987,
+        "data/benchmarks/originals/canterbury/fields.c": 469.0959007582666,
+        "data/benchmarks/originals/canterbury/grammar.lsp": 174.84275286615357,
+        "data/benchmarks/originals/canterbury/xargs.1": 192.03132431958426,
+        "experiments/competition/inputs/hopper.png": 1398.637902874244,
+        "experiments/competition/inputs/hopper.jpg": 220.30641974356064,
+        "experiments/competition/inputs/hopper.webp": 104.71068868961869
+      }
+    },
+    {
+      "threshold": 6.0,
+      "target_bytes": [
+        19717,
+        21435,
+        62905,
+        36501
+      ],
+      "target_sum": 140558,
+      "dev_sum": 513212,
+      "projected_worst_combined_ms": 3941.6242466541007,
+      "projected_cases": {
+        "data/Sample files for publish/Samp1.bin": 2425.4663334344514,
+        "data/Sample files for publish/Samp2.bin": 3460.711554653244,
+        "data/Sample files for publish/Samp3.bin": 2617.1111984498566,
+        "data/Sample files for publish/Samp4.bin": 3013.5901984453085,
+        "data/benchmarks/sample_size/artificial/aaa.txt.offset0000017136.bin": 1750.0658974517137,
+        "data/benchmarks/sample_size/artificial/alphabet.txt.offset0000017136.bin": 1842.842688440578,
+        "data/benchmarks/sample_size/artificial/random.txt.offset0000017136.bin": 3941.6242466541007,
+        "experiments/text_general/inputs/uniform_65728.bin": 1915.1759384461911,
+        "data/benchmarks/originals/artificial/a.txt": 0.5983164547638629,
+        "experiments/text_general/inputs/all_bytes.bin": 8.328924568796142,
+        "experiments/text_general/inputs/empty.bin": 0.3700150045915507,
+        "data/benchmarks/sample_size/canterbury/kennedy.xls.offset0000482008.bin": 2925.2856004517525,
+        "data/benchmarks/sample_size/large/E.coli.offset0002286481.bin": 2714.7788434434915,
+        "data/benchmarks/sample_size/pizzachili_pitches/pitches.50MB.offset0026181536.bin": 2234.3726294406224,
+        "data/benchmarks/sample_size/pizzachili_proteins/proteins.50MB.offset0026181536.bin": 3413.3884944443707,
+        "data/benchmarks/sample_size/silesia/ooffice.offset0003043232.bin": 2051.205558453512,
+        "data/benchmarks/sample_size/silesia/osdb.offset0005009978.bin": 1963.3294094513985,
+        "data/benchmarks/sample_size/silesia/sao.offset0003593108.bin": 2720.285628447891,
+        "data/benchmarks/originals/canterbury/sum": 1502.0511417703092,
+        "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin": 2885.850531447795,
+        "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin": 2799.241930441349,
+        "data/benchmarks/sample_size/enwik8/enwik8.offset0049967136.bin": 2945.292899449123,
+        "data/benchmarks/sample_size/large/bible.txt.offset0001990832.bin": 2767.5220584409544,
+        "data/benchmarks/sample_size/large/world192.txt.offset0001203836.bin": 2851.9222764429287,
+        "data/benchmarks/sample_size/silesia/nci.offset0016743858.bin": 2084.7571734469966,
+        "data/benchmarks/sample_size/silesia/samba.offset0010770336.bin": 2202.749413443962,
+        "data/benchmarks/sample_size/text8/text8.offset0049967136.bin": 3011.985362440464,
+        "data/benchmarks/originals/canterbury/cp.html": 1085.662461224987,
+        "data/benchmarks/originals/canterbury/fields.c": 469.0959007582666,
+        "data/benchmarks/originals/canterbury/grammar.lsp": 174.84275286615357,
+        "data/benchmarks/originals/canterbury/xargs.1": 192.03132431958426,
+        "experiments/competition/inputs/hopper.png": 1398.637902874244,
+        "experiments/competition/inputs/hopper.jpg": 220.30641974356064,
+        "experiments/competition/inputs/hopper.webp": 104.71068868961869
+      }
+    },
+    {
+      "threshold": 6.5,
+      "target_bytes": [
+        19717,
+        21435,
+        62905,
+        36501
+      ],
+      "target_sum": 140558,
+      "dev_sum": 512127,
+      "projected_worst_combined_ms": 3941.6242466541007,
+      "projected_cases": {
+        "data/Sample files for publish/Samp1.bin": 2425.4663334344514,
+        "data/Sample files for publish/Samp2.bin": 3460.711554653244,
+        "data/Sample files for publish/Samp3.bin": 2617.1111984498566,
+        "data/Sample files for publish/Samp4.bin": 3013.5901984453085,
+        "data/benchmarks/sample_size/artificial/aaa.txt.offset0000017136.bin": 1750.0658974517137,
+        "data/benchmarks/sample_size/artificial/alphabet.txt.offset0000017136.bin": 1842.842688440578,
+        "data/benchmarks/sample_size/artificial/random.txt.offset0000017136.bin": 3941.6242466541007,
+        "experiments/text_general/inputs/uniform_65728.bin": 1915.1759384461911,
+        "data/benchmarks/originals/artificial/a.txt": 0.5983164547638629,
+        "experiments/text_general/inputs/all_bytes.bin": 8.328924568796142,
+        "experiments/text_general/inputs/empty.bin": 0.3700150045915507,
+        "data/benchmarks/sample_size/canterbury/kennedy.xls.offset0000482008.bin": 2925.2856004517525,
+        "data/benchmarks/sample_size/large/E.coli.offset0002286481.bin": 2714.7788434434915,
+        "data/benchmarks/sample_size/pizzachili_pitches/pitches.50MB.offset0026181536.bin": 2234.3726294406224,
+        "data/benchmarks/sample_size/pizzachili_proteins/proteins.50MB.offset0026181536.bin": 3413.3884944443707,
+        "data/benchmarks/sample_size/silesia/ooffice.offset0003043232.bin": 3588.0486394511536,
+        "data/benchmarks/sample_size/silesia/osdb.offset0005009978.bin": 1963.3294094513985,
+        "data/benchmarks/sample_size/silesia/sao.offset0003593108.bin": 2720.285628447891,
+        "data/benchmarks/originals/canterbury/sum": 1502.0511417703092,
+        "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin": 2885.850531447795,
+        "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin": 2799.241930441349,
+        "data/benchmarks/sample_size/enwik8/enwik8.offset0049967136.bin": 2945.292899449123,
+        "data/benchmarks/sample_size/large/bible.txt.offset0001990832.bin": 2767.5220584409544,
+        "data/benchmarks/sample_size/large/world192.txt.offset0001203836.bin": 2851.9222764429287,
+        "data/benchmarks/sample_size/silesia/nci.offset0016743858.bin": 2084.7571734469966,
+        "data/benchmarks/sample_size/silesia/samba.offset0010770336.bin": 2202.749413443962,
+        "data/benchmarks/sample_size/text8/text8.offset0049967136.bin": 3011.985362440464,
+        "data/benchmarks/originals/canterbury/cp.html": 1085.662461224987,
+        "data/benchmarks/originals/canterbury/fields.c": 469.0959007582666,
+        "data/benchmarks/originals/canterbury/grammar.lsp": 174.84275286615357,
+        "data/benchmarks/originals/canterbury/xargs.1": 192.03132431958426,
+        "experiments/competition/inputs/hopper.png": 1398.637902874244,
+        "experiments/competition/inputs/hopper.jpg": 220.30641974356064,
+        "experiments/competition/inputs/hopper.webp": 104.71068868961869
+      }
+    },
+    {
+      "threshold": 7.0,
+      "target_bytes": [
+        19717,
+        21435,
+        62905,
+        36501
+      ],
+      "target_sum": 140558,
+      "dev_sum": 510909,
+      "projected_worst_combined_ms": 3941.6242466541007,
+      "projected_cases": {
+        "data/Sample files for publish/Samp1.bin": 2425.4663334344514,
+        "data/Sample files for publish/Samp2.bin": 3460.711554653244,
+        "data/Sample files for publish/Samp3.bin": 2617.1111984498566,
+        "data/Sample files for publish/Samp4.bin": 3013.5901984453085,
+        "data/benchmarks/sample_size/artificial/aaa.txt.offset0000017136.bin": 1750.0658974517137,
+        "data/benchmarks/sample_size/artificial/alphabet.txt.offset0000017136.bin": 1842.842688440578,
+        "data/benchmarks/sample_size/artificial/random.txt.offset0000017136.bin": 3941.6242466541007,
+        "experiments/text_general/inputs/uniform_65728.bin": 1915.1759384461911,
+        "data/benchmarks/originals/artificial/a.txt": 0.5983164547638629,
+        "experiments/text_general/inputs/all_bytes.bin": 8.328924568796142,
+        "experiments/text_general/inputs/empty.bin": 0.3700150045915507,
+        "data/benchmarks/sample_size/canterbury/kennedy.xls.offset0000482008.bin": 2925.2856004517525,
+        "data/benchmarks/sample_size/large/E.coli.offset0002286481.bin": 2714.7788434434915,
+        "data/benchmarks/sample_size/pizzachili_pitches/pitches.50MB.offset0026181536.bin": 2234.3726294406224,
+        "data/benchmarks/sample_size/pizzachili_proteins/proteins.50MB.offset0026181536.bin": 3413.3884944443707,
+        "data/benchmarks/sample_size/silesia/ooffice.offset0003043232.bin": 3588.0486394511536,
+        "data/benchmarks/sample_size/silesia/osdb.offset0005009978.bin": 3338.6798774576164,
+        "data/benchmarks/sample_size/silesia/sao.offset0003593108.bin": 2720.285628447891,
+        "data/benchmarks/originals/canterbury/sum": 1502.0511417703092,
+        "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin": 2885.850531447795,
+        "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin": 2799.241930441349,
+        "data/benchmarks/sample_size/enwik8/enwik8.offset0049967136.bin": 2945.292899449123,
+        "data/benchmarks/sample_size/large/bible.txt.offset0001990832.bin": 2767.5220584409544,
+        "data/benchmarks/sample_size/large/world192.txt.offset0001203836.bin": 2851.9222764429287,
+        "data/benchmarks/sample_size/silesia/nci.offset0016743858.bin": 2084.7571734469966,
+        "data/benchmarks/sample_size/silesia/samba.offset0010770336.bin": 2202.749413443962,
+        "data/benchmarks/sample_size/text8/text8.offset0049967136.bin": 3011.985362440464,
+        "data/benchmarks/originals/canterbury/cp.html": 1085.662461224987,
+        "data/benchmarks/originals/canterbury/fields.c": 469.0959007582666,
+        "data/benchmarks/originals/canterbury/grammar.lsp": 174.84275286615357,
+        "data/benchmarks/originals/canterbury/xargs.1": 192.03132431958426,
+        "experiments/competition/inputs/hopper.png": 1398.637902874244,
+        "experiments/competition/inputs/hopper.jpg": 220.30641974356064,
+        "experiments/competition/inputs/hopper.webp": 104.71068868961869
+      }
+    },
+    {
+      "threshold": 7.5,
+      "target_bytes": [
+        19717,
+        21435,
+        62905,
+        36501
+      ],
+      "target_sum": 140558,
+      "dev_sum": 510909,
+      "projected_worst_combined_ms": 4227.544468447741,
+      "projected_cases": {
+        "data/Sample files for publish/Samp1.bin": 2425.4663334344514,
+        "data/Sample files for publish/Samp2.bin": 3460.711554653244,
+        "data/Sample files for publish/Samp3.bin": 2617.1111984498566,
+        "data/Sample files for publish/Samp4.bin": 3013.5901984453085,
+        "data/benchmarks/sample_size/artificial/aaa.txt.offset0000017136.bin": 1750.0658974517137,
+        "data/benchmarks/sample_size/artificial/alphabet.txt.offset0000017136.bin": 1842.842688440578,
+        "data/benchmarks/sample_size/artificial/random.txt.offset0000017136.bin": 3941.6242466541007,
+        "experiments/text_general/inputs/uniform_65728.bin": 1915.1759384461911,
+        "data/benchmarks/originals/artificial/a.txt": 0.5983164547638629,
+        "experiments/text_general/inputs/all_bytes.bin": 8.328924568796142,
+        "experiments/text_general/inputs/empty.bin": 0.3700150045915507,
+        "data/benchmarks/sample_size/canterbury/kennedy.xls.offset0000482008.bin": 2925.2856004517525,
+        "data/benchmarks/sample_size/large/E.coli.offset0002286481.bin": 2714.7788434434915,
+        "data/benchmarks/sample_size/pizzachili_pitches/pitches.50MB.offset0026181536.bin": 2234.3726294406224,
+        "data/benchmarks/sample_size/pizzachili_proteins/proteins.50MB.offset0026181536.bin": 3413.3884944443707,
+        "data/benchmarks/sample_size/silesia/ooffice.offset0003043232.bin": 3588.0486394511536,
+        "data/benchmarks/sample_size/silesia/osdb.offset0005009978.bin": 3338.6798774576164,
+        "data/benchmarks/sample_size/silesia/sao.offset0003593108.bin": 4227.544468447741,
+        "data/benchmarks/originals/canterbury/sum": 1502.0511417703092,
+        "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin": 2885.850531447795,
+        "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin": 2799.241930441349,
+        "data/benchmarks/sample_size/enwik8/enwik8.offset0049967136.bin": 2945.292899449123,
+        "data/benchmarks/sample_size/large/bible.txt.offset0001990832.bin": 2767.5220584409544,
+        "data/benchmarks/sample_size/large/world192.txt.offset0001203836.bin": 2851.9222764429287,
+        "data/benchmarks/sample_size/silesia/nci.offset0016743858.bin": 2084.7571734469966,
+        "data/benchmarks/sample_size/silesia/samba.offset0010770336.bin": 2202.749413443962,
+        "data/benchmarks/sample_size/text8/text8.offset0049967136.bin": 3011.985362440464,
+        "data/benchmarks/originals/canterbury/cp.html": 1085.662461224987,
+        "data/benchmarks/originals/canterbury/fields.c": 469.0959007582666,
+        "data/benchmarks/originals/canterbury/grammar.lsp": 174.84275286615357,
+        "data/benchmarks/originals/canterbury/xargs.1": 192.03132431958426,
+        "experiments/competition/inputs/hopper.png": 1398.637902874244,
+        "experiments/competition/inputs/hopper.jpg": 220.30641974356064,
+        "experiments/competition/inputs/hopper.webp": 104.71068868961869
+      }
+    }
+  ],
+  "chosen_gate": {
+    "threshold": 7.5,
+    "target_bytes": [
+      19717,
+      21435,
+      62905,
+      36501
+    ],
+    "target_sum": 140558,
+    "dev_sum": 510909,
+    "projected_worst_combined_ms": 4227.544468447741,
+    "projected_cases": {
+      "data/Sample files for publish/Samp1.bin": 2425.4663334344514,
+      "data/Sample files for publish/Samp2.bin": 3460.711554653244,
+      "data/Sample files for publish/Samp3.bin": 2617.1111984498566,
+      "data/Sample files for publish/Samp4.bin": 3013.5901984453085,
+      "data/benchmarks/sample_size/artificial/aaa.txt.offset0000017136.bin": 1750.0658974517137,
+      "data/benchmarks/sample_size/artificial/alphabet.txt.offset0000017136.bin": 1842.842688440578,
+      "data/benchmarks/sample_size/artificial/random.txt.offset0000017136.bin": 3941.6242466541007,
+      "experiments/text_general/inputs/uniform_65728.bin": 1915.1759384461911,
+      "data/benchmarks/originals/artificial/a.txt": 0.5983164547638629,
+      "experiments/text_general/inputs/all_bytes.bin": 8.328924568796142,
+      "experiments/text_general/inputs/empty.bin": 0.3700150045915507,
+      "data/benchmarks/sample_size/canterbury/kennedy.xls.offset0000482008.bin": 2925.2856004517525,
+      "data/benchmarks/sample_size/large/E.coli.offset0002286481.bin": 2714.7788434434915,
+      "data/benchmarks/sample_size/pizzachili_pitches/pitches.50MB.offset0026181536.bin": 2234.3726294406224,
+      "data/benchmarks/sample_size/pizzachili_proteins/proteins.50MB.offset0026181536.bin": 3413.3884944443707,
+      "data/benchmarks/sample_size/silesia/ooffice.offset0003043232.bin": 3588.0486394511536,
+      "data/benchmarks/sample_size/silesia/osdb.offset0005009978.bin": 3338.6798774576164,
+      "data/benchmarks/sample_size/silesia/sao.offset0003593108.bin": 4227.544468447741,
+      "data/benchmarks/originals/canterbury/sum": 1502.0511417703092,
+      "data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin": 2885.850531447795,
+      "data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin": 2799.241930441349,
+      "data/benchmarks/sample_size/enwik8/enwik8.offset0049967136.bin": 2945.292899449123,
+      "data/benchmarks/sample_size/large/bible.txt.offset0001990832.bin": 2767.5220584409544,
+      "data/benchmarks/sample_size/large/world192.txt.offset0001203836.bin": 2851.9222764429287,
+      "data/benchmarks/sample_size/silesia/nci.offset0016743858.bin": 2084.7571734469966,
+      "data/benchmarks/sample_size/silesia/samba.offset0010770336.bin": 2202.749413443962,
+      "data/benchmarks/sample_size/text8/text8.offset0049967136.bin": 3011.985362440464,
+      "data/benchmarks/originals/canterbury/cp.html": 1085.662461224987,
+      "data/benchmarks/originals/canterbury/fields.c": 469.0959007582666,
+      "data/benchmarks/originals/canterbury/grammar.lsp": 174.84275286615357,
+      "data/benchmarks/originals/canterbury/xargs.1": 192.03132431958426,
+      "experiments/competition/inputs/hopper.png": 1398.637902874244,
+      "experiments/competition/inputs/hopper.jpg": 220.30641974356064,
+      "experiments/competition/inputs/hopper.webp": 104.71068868961869
+    }
+  },
+  "selection_data": "Course targets and development only; no validation compression scores used",
+  "earlier_gate_failures": [
+    {
+      "path": "data/benchmarks/sample_size/silesia/ooffice.offset0003043232.bin",
+      "remove": "",
+      "combined_ms": 5334.886996999558
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/sao.offset0003593108.bin",
+      "remove": "",
+      "combined_ms": 8019.482429001073
+    }
+  ],
+  "projection_note": "First-stage unchanged component timings and measured new bit model; old bit-model rate conservatively scaled. Complete encoder times are measured below."
+}

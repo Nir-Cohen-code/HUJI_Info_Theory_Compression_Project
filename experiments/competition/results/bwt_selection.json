@@ -1,0 +1,69 @@
+{
+  "selected": {
+    "variant": "with_mtf_and_runs",
+    "spec": {
+      "family": "bwt",
+      "coder": "huff"
+    },
+    "estimated_menu_bytes": [
+      19717,
+      24188,
+      62984,
+      37970
+    ],
+    "total_bytes": 144859,
+    "retained_transform_steps": 3
+  },
+  "choices": [
+    {
+      "variant": "with_mtf_and_runs",
+      "spec": {
+        "family": "bwt",
+        "coder": "huff"
+      },
+      "estimated_menu_bytes": [
+        19717,
+        24188,
+        62984,
+        37970
+      ],
+      "total_bytes": 144859,
+      "retained_transform_steps": 3
+    },
+    {
+      "variant": "without_runs",
+      "spec": {
+        "family": "bwt",
+        "coder": "huff",
+        "rle": false
+      },
+      "estimated_menu_bytes": [
+        19717,
+        24188,
+        64349,
+        37970
+      ],
+      "total_bytes": 146224,
+      "retained_transform_steps": 2
+    },
+    {
+      "variant": "without_mtf_and_runs",
+      "spec": {
+        "family": "bwt",
+        "coder": "huff",
+        "mtf": false,
+        "rle": false
+      },
+      "estimated_menu_bytes": [
+        19717,
+        24188,
+        64582,
+        37970
+      ],
+      "total_bytes": 146457,
+      "retained_transform_steps": 1
+    }
+  ],
+  "selection": "Measured complete outputs; compare the course menu total, then fewer BWT steps on ties",
+  "cells": 12
+}

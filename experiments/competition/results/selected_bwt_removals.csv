@@ -1,0 +1,13 @@
+path,variant,spec,bytes,native_bytes,encode_ms,decode_ms,combined_ms,roundtrip,native_roundtrip,fresh_process
+data/Sample files for publish/Samp1.bin,with_mtf_and_runs,"{""coder"": ""huff"", ""family"": ""bwt""}",20955,20955,208.51313300227048,44.14793400064809,252.66106700291857,True,True,True
+data/Sample files for publish/Samp1.bin,without_runs,"{""coder"": ""huff"", ""family"": ""bwt"", ""rle"": false}",22444,22444,202.60312699974747,50.892203995317686,253.49533099506516,True,True,True
+data/Sample files for publish/Samp1.bin,without_mtf_and_runs,"{""coder"": ""huff"", ""family"": ""bwt"", ""mtf"": false, ""rle"": false}",43635,43635,193.67092500033323,43.35615900345147,237.0270840037847,True,True,True
+data/Sample files for publish/Samp2.bin,with_mtf_and_runs,"{""coder"": ""huff"", ""family"": ""bwt""}",26122,26122,144.54844099964248,39.73716699692886,184.28560799657134,True,True,True
+data/Sample files for publish/Samp2.bin,without_runs,"{""coder"": ""huff"", ""family"": ""bwt"", ""rle"": false}",31126,31126,154.23308400204405,52.176760997099336,206.4098449991434,True,True,True
+data/Sample files for publish/Samp2.bin,without_mtf_and_runs,"{""coder"": ""huff"", ""family"": ""bwt"", ""mtf"": false, ""rle"": false}",27585,27585,142.4592390030739,46.96551999950316,189.42475900257705,True,True,True
+data/Sample files for publish/Samp3.bin,with_mtf_and_runs,"{""coder"": ""huff"", ""family"": ""bwt""}",62984,62984,210.62172000529245,55.68665100145154,266.308371006744,True,True,True
+data/Sample files for publish/Samp3.bin,without_runs,"{""coder"": ""huff"", ""family"": ""bwt"", ""rle"": false}",64349,64349,215.29443799954606,50.93541200039908,266.22984999994515,True,True,True
+data/Sample files for publish/Samp3.bin,without_mtf_and_runs,"{""coder"": ""huff"", ""family"": ""bwt"", ""mtf"": false, ""rle"": false}",64582,64582,172.83555899484782,47.29499200038845,220.13055099523626,True,True,True
+data/Sample files for publish/Samp4.bin,with_mtf_and_runs,"{""coder"": ""huff"", ""family"": ""bwt""}",40250,40250,162.76839000056498,58.067507001396734,220.8358970019617,True,True,True
+data/Sample files for publish/Samp4.bin,without_runs,"{""coder"": ""huff"", ""family"": ""bwt"", ""rle"": false}",38869,38869,158.75881299871253,51.291476003825665,210.0502890025382,True,True,True
+data/Sample files for publish/Samp4.bin,without_mtf_and_runs,"{""coder"": ""huff"", ""family"": ""bwt"", ""mtf"": false, ""rle"": false}",43799,43799,152.1361449995311,48.92754899628926,201.06369399582036,True,True,True

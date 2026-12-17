@@ -1,0 +1,10 @@
+{
+  "completed": 2337,
+  "planned": 3570,
+  "elapsed_seconds": 5436.803435285998,
+  "current": "W03",
+  "input": "experiments/competition/inputs/music_3s.wav",
+  "status_counts": {
+    "ok": 2337
+  }
+}

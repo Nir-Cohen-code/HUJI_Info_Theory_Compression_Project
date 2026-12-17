@@ -1,0 +1,15 @@
+{
+  "count": 93,
+  "families": {
+    "audio": 15,
+    "compressed": 4,
+    "course": 4,
+    "edge": 7,
+    "general": 16,
+    "image": 8,
+    "text": 28,
+    "video": 11
+  },
+  "new_source_groups_disjoint": true,
+  "all_inputs_at_most_1mib": true
+}

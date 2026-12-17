@@ -1,0 +1,104 @@
+{
+  "status": "PROPOSED_AWAITING_USER_CONFIRMATION",
+  "branch": "experiments/competition-codec",
+  "parent_branch": "experiments/text-general-tests",
+  "objective_proposal": "Minimize the four reported course sample lengths subject to losslessness, explainability and the runtime gate. Report each length; use their sum only as a working objective, since the guidelines do not specify an aggregation formula. Broader file-type cohorts diagnose generalization.",
+  "budget_proposal": "Two hours of recorded benchmark execution after implementation, fixture preparation and correctness checks. Pilot costs determine how many matrix cells fit; partial cells and exclusions are explicit. No claim that total implementation time is two hours.",
+  "implementation": "Handwritten Python compression and decompression only. No zlib, bz2, lzma, Brotli, FLAC or other compression backend, directly or through a subprocess. Ordinary non-compression standard-library utilities permitted. Historical library measurements remain external reference data only.",
+  "prior_evidence": [
+    {
+      "source": "experiments/homegrown/results/hour_run/selection.json",
+      "finding": "Lazy LZ plus global Huffman won. Removing each of six retained features worsened development text by more than 1%. Larger windows/deeper search were not fully crossed with lazy parsing.",
+      "action": "Use the frozen candidate as control; test search interactions at lazy settings."
+    },
+    {
+      "source": "experiments/stream_coding/results/main/selection.json",
+      "finding": "Best adaptive literal variant saved 830 bytes (0.470%) versus legacy on development text; no new stream feature passed the previous simplicity policy.",
+      "action": "Prioritize new prediction/matching over repeating broad coder/layout sweeps. Reuse the verified handwritten entropy primitives."
+    },
+    {
+      "source": "experiments/text_general/results/ablations.csv",
+      "finding": "Byte delta preprocessing harmed text.",
+      "action": "Do not apply delta globally; test sample-aware prediction only on appropriate numeric/audio representations."
+    }
+  ],
+  "constraints": {
+    "max_input_bytes": 1048576,
+    "sample_runtime_gate_ms": 5000,
+    "timing": "Conservative combined encode+decode gate on approximately 66 KB inputs; every attempted candidate included. Report encode and decode separately, medians and maxima. No CPU-isolation claim.",
+    "losslessness": "Fresh-process decode uses only the complete encoded bytes. Every header, mode, predictor coefficient, model, state and padding byte counts.",
+    "fallback": "Complete raw representation is always available. Preserve all WAV/image/video container bytes, metadata, padding and trailing chunks. Never discard headers or use filenames/sample hashes to select reconstruction.",
+    "submission": "Self-contained encode.py, decode.py and lengths.txt, plus helper modules as needed; final project.zip."
+  },
+  "data_plan": {
+    "families": [
+      "Text, source code, HTML/XML/JSON and arbitrary UTF-8 bytes",
+      "General binary, executables and structured/numeric data",
+      "Real WAV PCM recordings: speech, music and percussion; mono/stereo; 8/16/24/32-bit integer fixtures where supported",
+      "Real uncompressed BMP/PGM/PPM images: photos, screenshots/text, flat graphics and grayscale; raw raster controls",
+      "Raw video/Y4M short sequences: static scenes, camera motion, moving objects and scene changes; real clips plus separately labeled synthetic fixtures",
+      "Opaque already-compressed PNG/JPEG/WebP images, MP4/WebM video, MP3/FLAC audio and archives: compress original file bytes directly",
+      "Empty/tiny, constant/periodic, random, malformed-format and maximum-size edge cases"
+    ],
+    "sizes": "Small inputs, approximately 65,728-byte cases and up-to-1-MiB stress cases; valid format-preserving excerpts and arbitrary byte slices labeled separately.",
+    "provenance": "Record upstream URL, source terms, source/derived SHA-256, offsets and preparation. Keep all crops, excerpts and frames from one source image, document, recording or video in the same split; synthetic fixtures are separate from real evidence.",
+    "splits": "New development and source-disjoint validation sources where obtainable; retain old matrices as reused regression evidence. If course targets guide decisions, explicitly label them optimization targets, never untouched validation.",
+    "media_scope": {
+      "images": "Spatial and reversible color transforms operate only on explicitly supported uncompressed layouts. Preserve headers, palettes, row padding and trailing bytes exactly; unsupported variants use the general codec/raw fallback.",
+      "videos": "Start with supported raw 8-bit planar video/Y4M. Use complete short sequences within 1 MiB; record dimensions, planes, frame count and exact excerpt provenance. Do not label truncated MP4 fragments as complete video files.",
+      "compressed_controls": "PNG/JPEG/WebP/MP4/WebM are opaque byte inputs, with no library decoding/transcoding. Their task is exact recovery of the original compressed file, not equivalent pixels or audio.",
+      "accounting": "Include format descriptors, first/reference frames, mode flags, motion vectors, residuals, resets, model bytes and padding in total size. No external reference frame or source media may be needed by the decoder.",
+      "matching": "Compare predictors with identical residual coding. Compare color transforms at the same predictor settings. Compare temporal/motion methods with the same frames and frame coding. Time all attempted modes.",
+      "readiness": "Image/video scope requested and included. Dataset acquisition, implementation and experiments remain planned; main objective and run budget still await confirmation."
+    }
+  },
+  "experiment_order": [
+    "Correctness and import/backend audit before timing",
+    "Baseline and development-only cost pilot",
+    "Small controlled screens for matching, byte-context prediction, PCM, image spatial/color prediction and video temporal prediction; pilot-gate motion estimation by runtime",
+    "Only promising mechanisms receive matched interaction tests",
+    "Freeze candidate and bounded selector; remove each retained feature and each specialist branch in turn",
+    "Frozen validation, all four targets, stress/adversarial cases, clean-environment submission check"
+  ],
+  "record_schema": [
+    "experiment_id",
+    "parent_id",
+    "feature_changed",
+    "hypothesis",
+    "dataset_path",
+    "source_group",
+    "split",
+    "media_family",
+    "format",
+    "width",
+    "height",
+    "frame_count",
+    "sample_bits",
+    "channels",
+    "sha256",
+    "input_bytes",
+    "native_header_bytes",
+    "native_payload_bytes",
+    "returned_bytes",
+    "encode_ms",
+    "decode_ms",
+    "roundtrip",
+    "fresh_process_roundtrip",
+    "native_roundtrip",
+    "status",
+    "decision",
+    "reason"
+  ],
+  "selection": "A feature earns its place through measured complete-byte savings on its intended data, acceptable full-selector time, and a clear explanation. Report absolute/relative savings and time/memory cost. The old 1% simplicity band is not automatically imposed on this competition objective. Freeze any revised threshold before the main sweep.",
+  "confirmation_needed": [
+    "Course-sample-first versus balanced general-purpose objective",
+    "Benchmark execution budget: one, two or four hours"
+  ],
+  "scope_updates": [
+    {
+      "date": "2026-12-17",
+      "request": "Add images and videos to experiments",
+      "action": "Explicit image/color controls, temporal/motion video controls, original-byte compressed-media controls and source-group splitting added."
+    }
+  ]
+}

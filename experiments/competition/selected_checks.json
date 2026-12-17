@@ -1,0 +1,423 @@
+{
+  "status": "passed",
+  "archive": "experiments/competition/submission/project.zip",
+  "verification_script_sha256": "7fa5af3d68c331a29adf62e68d603159abc4098656a1891f79061486bb303b5a",
+  "archive_sha256": "97e384ab15aa29f62e4119f4a443babb4618130ef752344c208623ad6ca4c88a",
+  "storage": "ZIP_STORED; no library compression",
+  "sample_lengths": [
+    19717,
+    21435,
+    62905,
+    36501
+  ],
+  "independent_roundtrips": 44,
+  "repeated_target_encodings": 4,
+  "malformed_stream_rejections": 5,
+  "maximum_size_checks": 3,
+  "runtime_imports": [
+    "",
+    "array",
+    "codec",
+    "collections",
+    "configs",
+    "context",
+    "dataclasses",
+    "entropy",
+    "heapq",
+    "lz77",
+    "math",
+    "re",
+    "struct",
+    "vendor",
+    "vendor.configs",
+    "vendor.entropy"
+  ],
+  "runtime_sha256": {
+    "codec.py": "56c61a8e47f5119aaf2f63ffc35c9f11e3247c698b4a1f3ab36aeb538d45f8d3",
+    "context.py": "eb511a75480dcaa2e5a8eadcf2b4870b011dc3041ee7ddb9966172f058d68524",
+    "transforms.py": "b501cf4c880b1ac6095fb6a547131cf8fc4b79d09ab5a7abd2fb22006e91f03c",
+    "coding.py": "18f8c10bf46ab591faf3d437d9c97a2e9d64e1da4aa73f730df8d7eb2b8de771",
+    "blocksort.py": "0e1cb298b2883be799ceeb316b59ab1966168d999c9b0fe863d1474475b2dffb",
+    "selector.py": "ac6901fe0f7196ab289fdf2ea9e55a1d835a9018e27f79351d6e200268a919d8",
+    "binary_context.py": "cb5b0a13b055d7423b677b7970552ce85c76ff18367217560c6b8c902d7b8c2e",
+    "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "vendor/codec.py": "cfc7e5a13f7dacf9885cdf8dc5c565632f9f2adea123430242b1d62dd5993fcb",
+    "vendor/configs.py": "c980c42b142354ce4f04b6f5efe1061c22feb2d7a3f6e1e6151e4626fe4ada30",
+    "vendor/entropy.py": "36eff6d09deac19cc3062413c47a085c60d48db053642756d4f2b025f1f209f2",
+    "vendor/lz77.py": "6f40a3fef7eeeb2180884ef3a959642b1a3248ab30a6d5072c824688ab530e0e"
+  },
+  "archive_members_sha256": {
+    "encode.py": "aa55826c0c3c276689abf4fbfced3bd33207e689d943be6ed8ff1f2790d84e8f",
+    "decode.py": "6bc0228a588d8c42ae9a88ec39c5ee242107fc3aeb8071cdc07f6d87f6cb98a5",
+    "lengths.txt": "27120483c2ee88d49292831ed6f4744ac3907f142fbdc7df942417f32181e28c",
+    "codec_core/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "codec_core/codec.py": "56c61a8e47f5119aaf2f63ffc35c9f11e3247c698b4a1f3ab36aeb538d45f8d3",
+    "codec_core/context.py": "eb511a75480dcaa2e5a8eadcf2b4870b011dc3041ee7ddb9966172f058d68524",
+    "codec_core/transforms.py": "b501cf4c880b1ac6095fb6a547131cf8fc4b79d09ab5a7abd2fb22006e91f03c",
+    "codec_core/coding.py": "18f8c10bf46ab591faf3d437d9c97a2e9d64e1da4aa73f730df8d7eb2b8de771",
+    "codec_core/blocksort.py": "0e1cb298b2883be799ceeb316b59ab1966168d999c9b0fe863d1474475b2dffb",
+    "codec_core/selector.py": "ac6901fe0f7196ab289fdf2ea9e55a1d835a9018e27f79351d6e200268a919d8",
+    "codec_core/binary_context.py": "cb5b0a13b055d7423b677b7970552ce85c76ff18367217560c6b8c902d7b8c2e",
+    "codec_core/vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "codec_core/vendor/codec.py": "cfc7e5a13f7dacf9885cdf8dc5c565632f9f2adea123430242b1d62dd5993fcb",
+    "codec_core/vendor/configs.py": "c980c42b142354ce4f04b6f5efe1061c22feb2d7a3f6e1e6151e4626fe4ada30",
+    "codec_core/vendor/entropy.py": "36eff6d09deac19cc3062413c47a085c60d48db053642756d4f2b025f1f209f2",
+    "codec_core/vendor/lz77.py": "6f40a3fef7eeeb2180884ef3a959642b1a3248ab30a6d5072c824688ab530e0e"
+  },
+  "elapsed_seconds": 82.44458323400613,
+  "checks": [
+    {
+      "case": "Samp1.bin",
+      "input_bytes": 65728,
+      "encoded_bytes": 19717,
+      "sha256": "a28fb28cc9761bc3fab7d207464eb72a86a51f9b35ab9daac3acdb3d6d613fb7",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "Samp2.bin",
+      "input_bytes": 65728,
+      "encoded_bytes": 21435,
+      "sha256": "19312b885f5548a415ed0c9827949778cff3dd174535d5f0da8912824debebfa",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "Samp3.bin",
+      "input_bytes": 65728,
+      "encoded_bytes": 62905,
+      "sha256": "7a39cf7210097a53b157cc297f9d7de2601894c7785922d2c41d0399843eea95",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "Samp4.bin",
+      "input_bytes": 65728,
+      "encoded_bytes": 36501,
+      "sha256": "6f5a47aa28119791d47dc88a255b45994459e137af6e16b205af0126ce3c6878",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "empty",
+      "input_bytes": 0,
+      "encoded_bytes": 1,
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "zero",
+      "input_bytes": 1,
+      "encoded_bytes": 2,
+      "sha256": "96a296d224f285c67bee93c30f8a309157f0daa35dc5b87e410b78630a09cfc7",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "ff",
+      "input_bytes": 1,
+      "encoded_bytes": 2,
+      "sha256": "06eb7d6a69ee19e5fbdf749018d3d2abfa04bcbd1365db312eb86dc7169389b8",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "all_bytes",
+      "input_bytes": 256,
+      "encoded_bytes": 257,
+      "sha256": "cba728a54258ebaac600cd894c22e668445f1f28571e15ccc0fda977ab15c43c",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "periodic",
+      "input_bytes": 8192,
+      "encoded_bytes": 30,
+      "sha256": "ba7d3ed4a3b42a78009abe9a7cfbb36375a6a1c34e4c0b783058c3858ae7c249",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "random_2",
+      "input_bytes": 2,
+      "encoded_bytes": 3,
+      "sha256": "99f3b5361e3c77036a68687fa8145f1bbf5a13a19482345e82e90d0bad9c7c8e",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "random_3",
+      "input_bytes": 3,
+      "encoded_bytes": 4,
+      "sha256": "6f0a3f08b130d1def2b91ba5942a2726c09c1e118737a4c3481f254c79ff1a2d",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "random_7",
+      "input_bytes": 7,
+      "encoded_bytes": 8,
+      "sha256": "0640305d530cdbee9632dd0c3d33ce460bb4d6c284c3bfd1b41aaa4503ab73c5",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "random_31",
+      "input_bytes": 31,
+      "encoded_bytes": 32,
+      "sha256": "625ab5f9a56027ad358865bf79c5bc5ee2d476af8c65f5b41a4be609c70a6536",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "random_127",
+      "input_bytes": 127,
+      "encoded_bytes": 128,
+      "sha256": "7b95f943920135bfd5a011dd7759a8fcf3e92d2894079caecedde5b0d512fc30",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "random_255",
+      "input_bytes": 255,
+      "encoded_bytes": 256,
+      "sha256": "df01497f401271544f775019e50e0455179951e0394489af174e8383e38b77da",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "random_256",
+      "input_bytes": 256,
+      "encoded_bytes": 257,
+      "sha256": "d13740253ef02132aa3c573f7ce53d4b8c733c6b25bbbc7d81966cf2b20cf9a0",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "random_257",
+      "input_bytes": 257,
+      "encoded_bytes": 258,
+      "sha256": "8a8f0b9897be07c35b320b960bbfd818707d76b2005baf57d67190d061079ffb",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "random_1023",
+      "input_bytes": 1023,
+      "encoded_bytes": 1024,
+      "sha256": "a888d798555d6cc0cadbc5433197c2265423a2503fa2c5870949f7b2060f16f7",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "random_4095",
+      "input_bytes": 4095,
+      "encoded_bytes": 4096,
+      "sha256": "b4e3b60abaeb1e0144245369bfbe619aab4d5d68af5d53d6b67369eae4430d27",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "random_65536",
+      "input_bytes": 65536,
+      "encoded_bytes": 65537,
+      "sha256": "0ad889e9862e77ae3c82ba0949a1a37d94a6523cf29a1d5d00966b0237045aad",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "pcm_8_1",
+      "input_bytes": 92,
+      "encoded_bytes": 93,
+      "sha256": "0ac1ba2fbe1b1ac7ff3042ee072d9b84768f659d4fe5b02b43809efd8e53818e",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "pcm_8_2",
+      "input_bytes": 140,
+      "encoded_bytes": 141,
+      "sha256": "2045a868ebc5c68a702c6fb3c0cd8c22f052911462a412a5258fbd997176dc49",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "pcm_16_1",
+      "input_bytes": 140,
+      "encoded_bytes": 141,
+      "sha256": "99aaab1dd4def8a0f972254661f479d3d8686e36dd72b55215eb8eb6fffdd44a",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "pcm_16_2",
+      "input_bytes": 236,
+      "encoded_bytes": 237,
+      "sha256": "05786db00ecdfcb327c880f265bd2ecb1f3ce84e49ee154d665895fbfe999d6f",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "pcm_24_1",
+      "input_bytes": 188,
+      "encoded_bytes": 189,
+      "sha256": "94ae37cffd5744db5cb89774f08c1b7a3f955a1c767b0e20823048e6363a8331",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "pcm_24_2",
+      "input_bytes": 332,
+      "encoded_bytes": 333,
+      "sha256": "6651f1276ecda73757124ef4accb9231cbcf106c5c9525b5ed0a0ea711c8014f",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "pcm_32_1",
+      "input_bytes": 236,
+      "encoded_bytes": 237,
+      "sha256": "430c0702eb2b9d7087bfd5ae2e6b0259e47d919fa11c99c830cd4877ebee9fdc",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "pcm_32_2",
+      "input_bytes": 428,
+      "encoded_bytes": 429,
+      "sha256": "2c840db91f79dc86d1500a989192dd9caee14067e24777a4670f44327af4a2f7",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "pnm_gray",
+      "input_bytes": 73,
+      "encoded_bytes": 74,
+      "sha256": "4f34800011092d4ff702c06da615b613236a176402835c642bc7a497c1c3b3c1",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "pnm_color",
+      "input_bytes": 143,
+      "encoded_bytes": 144,
+      "sha256": "63d05f5850b33206ff211e8c4be7d8af4839c3e51c7ca533defd02870af761bc",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "bmp_8",
+      "input_bytes": 1094,
+      "encoded_bytes": 383,
+      "sha256": "82253b653c1cc5f6e3503d5a5b5c2bb86575d079ea223caff83c50cd10c61dd1",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "bmp_24",
+      "input_bytes": 102,
+      "encoded_bytes": 93,
+      "sha256": "7dd102783cc63adfe2238be436464230c3d9d645544cfea5c7752441c6756129",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "bmp_32",
+      "input_bytes": 102,
+      "encoded_bytes": 93,
+      "sha256": "2e67d6e3ed84dba5205954ec95d901693477ff5d0f921763229041fcd798c3e0",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "y4m_mono",
+      "input_bytes": 184,
+      "encoded_bytes": 153,
+      "sha256": "40285c63968e5a87b9bdb095852f420a211f2a2be9d17d5d85e2213b70ac8e71",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "y4m_420jpeg",
+      "input_bytes": 251,
+      "encoded_bytes": 187,
+      "sha256": "dd27daccd58696fa379d91845def5fceb2f383db92a18de1e2f1fe74495e3f01",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "y4m_444",
+      "input_bytes": 439,
+      "encoded_bytes": 279,
+      "sha256": "527d00cf5e50a69fa97da750ca0a1de560f87cd6b734a2fd00c1b9c1e0c24ca9",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "bad_pnm_comment",
+      "input_bytes": 15,
+      "encoded_bytes": 16,
+      "sha256": "202993abc89d5bde4acf38bd590d4c5c272cf50d798b7258ee752271345add8e",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "bad_pnm_dimensions",
+      "input_bytes": 28,
+      "encoded_bytes": 22,
+      "sha256": "cc75eb802726495ada9f5ad4516691f7a7b2fc0a2614da063c7cadadc92095bc",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "bad_wav",
+      "input_bytes": 16,
+      "encoded_bytes": 17,
+      "sha256": "f43db63831a8c61204b4b75c30f54d018eeabd7d170f2ef082e13d379b5e301e",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "bad_bmp",
+      "input_bytes": 55,
+      "encoded_bytes": 15,
+      "sha256": "407e24c161f100f331fb03b2696a95c71db4be7ac7329901098276f7dd6827bb",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "bad_y4m",
+      "input_bytes": 36,
+      "encoded_bytes": 37,
+      "sha256": "67c0766b831415917556b135e37d71b080e65edfca4cbba93f48fb157ebb838a",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "max_zero",
+      "input_bytes": 1048576,
+      "encoded_bytes": 47,
+      "sha256": "48f13d7a7cac32d5b5506d0de0e5f1ab0302efccd29b04ce440fdbf7b1635dd9",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "max_periodic",
+      "input_bytes": 1048576,
+      "encoded_bytes": 5674,
+      "sha256": "9e3694ce68cafb3653c768c056625d24ecc4e3f0ff3fd20bd9f0144f7bfe504a",
+      "roundtrip": true,
+      "independent_process": true
+    },
+    {
+      "case": "max_random",
+      "input_bytes": 1048576,
+      "encoded_bytes": 1048577,
+      "sha256": "3bd6a76d6010881c6eadc624baba3fa77f498b1a68d5467912ccea90dfc2ec2b",
+      "roundtrip": true,
+      "independent_process": true
+    }
+  ],
+  "scope": "Packaging correctness, excluded from benchmark timing and budget"
+}

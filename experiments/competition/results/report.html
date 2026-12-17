@@ -1,0 +1,78 @@
+<!doctype html><html><meta charset="utf-8"><title>Handwritten compression experiments</title><style>body{font:16px system-ui;margin:40px;max-width:1200px;color:#172033}table{border-collapse:collapse;width:100%;font-size:14px}th,td{padding:9px;text-align:left;border-bottom:1px solid #ddd}th{background:#eef2fa}h1,h2{color:#293e8b}.note{background:#f1f4f8;padding:16px}a{color:#174aa0}</style>
+<h1>Handwritten compression experiment matrix</h1>
+<p class="note">Status: stopped_for_selector_reserve. 2,370 successful cells; 0 other recorded cells. All values are complete output bytes. A per-file best is an oracle, not a measured selector.</p>
+<p><a href="matrix_bytes.csv">Full size matrix</a> · <a href="paired_effects.csv">Matched feature effects</a> · <a href="trials.csv">Timing and correctness records</a> · <a href="configs.json">Exact settings</a> · <a href="../README.md">Methods and limitations</a></p>
+<h2>Four course targets</h2><table><tr><th>Configuration</th><th>Samp1.bin</th><th>Samp2.bin</th><th>Samp3.bin</th><th>Samp4.bin</th><th>Sum</th><th>Worst encode + decode (ms)</th></tr>
+<tr><td>C03</td><td>20,537</td><td>24,188</td><td>65,339</td><td>39,723</td><td>149,787</td><td>2932.5</td></tr>
+<tr><td>W00</td><td>20,955</td><td>26,122</td><td>62,984</td><td>40,250</td><td>150,311</td><td>286.5</td></tr>
+<tr><td>C04</td><td>19,790</td><td>24,800</td><td>65,337</td><td>40,470</td><td>150,397</td><td>2843.4</td></tr>
+<tr><td>C05</td><td>19,717</td><td>25,482</td><td>65,338</td><td>40,654</td><td>151,191</td><td>3131.3</td></tr>
+<tr><td>W01</td><td>21,736</td><td>26,387</td><td>64,110</td><td>39,068</td><td>151,301</td><td>2787.4</td></tr>
+<tr><td>C02</td><td>23,816</td><td>24,695</td><td>65,424</td><td>37,984</td><td>151,919</td><td>2754.8</td></tr>
+<tr><td>C06</td><td>19,759</td><td>26,184</td><td>65,339</td><td>40,716</td><td>151,998</td><td>3096.3</td></tr>
+<tr><td>W04</td><td>23,043</td><td>26,671</td><td>64,137</td><td>39,299</td><td>153,150</td><td>3296.8</td></tr>
+<tr><td>W03</td><td>24,464</td><td>29,750</td><td>64,500</td><td>39,746</td><td>158,460</td><td>3178.2</td></tr>
+<tr><td>C01</td><td>31,073</td><td>26,373</td><td>63,463</td><td>37,970</td><td>158,879</td><td>2440.1</td></tr>
+<tr><td>D01</td><td>26,769</td><td>25,851</td><td>65,729</td><td>41,524</td><td>159,873</td><td>1472.9</td></tr>
+<tr><td>L01</td><td>21,654</td><td>29,510</td><td>65,729</td><td>44,302</td><td>161,195</td><td>274.5</td></tr>
+<tr><td>C14</td><td>21,771</td><td>28,206</td><td>65,729</td><td>45,529</td><td>161,235</td><td>1655.1</td></tr>
+<tr><td>L03</td><td>21,431</td><td>29,593</td><td>65,729</td><td>44,641</td><td>161,394</td><td>274.9</td></tr>
+<tr><td>B00</td><td>21,730</td><td>29,715</td><td>65,729</td><td>44,374</td><td>161,548</td><td>162.5</td></tr>
+<tr><td>L02</td><td>21,536</td><td>29,778</td><td>65,729</td><td>44,706</td><td>161,749</td><td>177.5</td></tr>
+<tr><td>K_history</td><td>22,472</td><td>29,883</td><td>65,729</td><td>43,984</td><td>162,068</td><td>184.5</td></tr>
+<tr><td>K_header</td><td>21,896</td><td>29,941</td><td>65,729</td><td>44,700</td><td>162,266</td><td>184.1</td></tr>
+<tr><td>K_lazy</td><td>22,341</td><td>29,726</td><td>65,729</td><td>44,604</td><td>162,400</td><td>129.9</td></tr>
+<tr><td>K_search</td><td>22,059</td><td>29,994</td><td>65,729</td><td>44,627</td><td>162,409</td><td>145.1</td></tr>
+<tr><td>U02</td><td>30,549</td><td>24,254</td><td>65,105</td><td>43,212</td><td>163,120</td><td>2890.9</td></tr>
+<tr><td>W02</td><td>27,121</td><td>32,441</td><td>64,961</td><td>38,922</td><td>163,445</td><td>2862.2</td></tr>
+<tr><td>C16</td><td>21,953</td><td>30,462</td><td>65,729</td><td>45,837</td><td>163,981</td><td>1546.5</td></tr>
+<tr><td>U04</td><td>35,941</td><td>26,705</td><td>64,632</td><td>43,762</td><td>171,040</td><td>3145.6</td></tr>
+<tr><td>D11</td><td>31,984</td><td>28,877</td><td>65,729</td><td>48,562</td><td>175,152</td><td>1593.6</td></tr>
+<tr><td>D02</td><td>32,270</td><td>32,055</td><td>65,729</td><td>47,928</td><td>177,982</td><td>1597.9</td></tr>
+<tr><td>K_matches</td><td>43,592</td><td>27,554</td><td>64,555</td><td>43,757</td><td>179,458</td><td>88.1</td></tr>
+<tr><td>D21</td><td>39,679</td><td>31,331</td><td>64,463</td><td>51,026</td><td>186,499</td><td>3322.9</td></tr>
+<tr><td>C00</td><td>43,611</td><td>37,990</td><td>63,073</td><td>44,105</td><td>188,779</td><td>2514.4</td></tr>
+<tr><td>P01</td><td>50,722</td><td>32,220</td><td>64,742</td><td>49,747</td><td>197,431</td><td>2634.9</td></tr>
+<tr><td>K_entropy</td><td>28,048</td><td>41,861</td><td>65,729</td><td>63,347</td><td>198,985</td><td>177.8</td></tr>
+<tr><td>D12</td><td>41,405</td><td>34,407</td><td>65,729</td><td>58,850</td><td>200,391</td><td>1942.2</td></tr>
+<tr><td>D31</td><td>57,743</td><td>31,737</td><td>65,729</td><td>54,375</td><td>209,584</td><td>2100.3</td></tr>
+<tr><td>P00</td><td>58,457</td><td>32,923</td><td>64,856</td><td>53,456</td><td>209,692</td><td>178.8</td></tr>
+<tr><td>D22</td><td>49,238</td><td>36,320</td><td>65,061</td><td>60,280</td><td>210,899</td><td>3606.0</td></tr>
+<tr><td>D32</td><td>65,729</td><td>36,543</td><td>65,729</td><td>64,186</td><td>232,187</td><td>2139.5</td></tr>
+</table><h2>Matched changes on the course targets</h2><table><tr><th>Change</th><th>Parent</th><th>Cases</th><th>Bytes saved</th><th>Percent saved</th></tr>
+<tr><td>L01: Deeper search with lazy parsing</td><td>B00</td><td>4</td><td>353</td><td>0.22%</td></tr>
+<tr><td>L02: Larger history with lazy parsing</td><td>B00</td><td>4</td><td>-201</td><td>-0.12%</td></tr>
+<tr><td>L03: Larger history with deeper lazy search</td><td>L01</td><td>4</td><td>-199</td><td>-0.12%</td></tr>
+<tr><td>C00: Increment byte context order, with escape and exclusion</td><td>B00</td><td>4</td><td>-27,231</td><td>-16.86%</td></tr>
+<tr><td>C01: Increment byte context order, with escape and exclusion</td><td>C00</td><td>4</td><td>29,900</td><td>15.84%</td></tr>
+<tr><td>C02: Increment byte context order, with escape and exclusion</td><td>C01</td><td>4</td><td>6,960</td><td>4.38%</td></tr>
+<tr><td>C03: Increment byte context order, with escape and exclusion</td><td>C02</td><td>4</td><td>2,132</td><td>1.40%</td></tr>
+<tr><td>C04: Increment byte context order, with escape and exclusion</td><td>C03</td><td>4</td><td>-610</td><td>-0.41%</td></tr>
+<tr><td>D01: Byte predictor before identical order-2 context coding</td><td>C02</td><td>4</td><td>-7,954</td><td>-5.24%</td></tr>
+<tr><td>D02: Byte predictor before identical order-2 context coding</td><td>C02</td><td>4</td><td>-26,063</td><td>-17.16%</td></tr>
+<tr><td>D11: Byte predictor before identical order-2 context coding</td><td>C02</td><td>4</td><td>-23,233</td><td>-15.29%</td></tr>
+<tr><td>D12: Byte predictor before identical order-2 context coding</td><td>C02</td><td>4</td><td>-48,472</td><td>-31.91%</td></tr>
+<tr><td>D21: Byte predictor before identical order-2 context coding</td><td>C02</td><td>4</td><td>-34,580</td><td>-22.76%</td></tr>
+<tr><td>D22: Byte predictor before identical order-2 context coding</td><td>C02</td><td>4</td><td>-58,980</td><td>-38.82%</td></tr>
+<tr><td>D31: Byte predictor before identical order-2 context coding</td><td>C02</td><td>4</td><td>-57,665</td><td>-37.96%</td></tr>
+<tr><td>D32: Byte predictor before identical order-2 context coding</td><td>C02</td><td>4</td><td>-80,268</td><td>-52.84%</td></tr>
+<tr><td>U02: Group byte lanes before identical context coding</td><td>C02</td><td>4</td><td>-11,201</td><td>-7.37%</td></tr>
+<tr><td>U04: Group byte lanes before identical context coding</td><td>C02</td><td>4</td><td>-19,121</td><td>-12.59%</td></tr>
+<tr><td>K_lazy: Remove a retained baseline feature</td><td>B00</td><td>4</td><td>-852</td><td>-0.53%</td></tr>
+<tr><td>K_search: Remove a retained baseline feature</td><td>B00</td><td>4</td><td>-861</td><td>-0.53%</td></tr>
+<tr><td>K_history: Remove a retained baseline feature</td><td>B00</td><td>4</td><td>-520</td><td>-0.32%</td></tr>
+<tr><td>K_header: Remove a retained baseline feature</td><td>B00</td><td>4</td><td>-718</td><td>-0.44%</td></tr>
+<tr><td>K_entropy: Remove a retained baseline feature</td><td>B00</td><td>4</td><td>-37,437</td><td>-23.17%</td></tr>
+<tr><td>K_matches: Remove a retained baseline feature</td><td>B00</td><td>4</td><td>-17,910</td><td>-11.09%</td></tr>
+<tr><td>C05: Longer byte context, order 5</td><td>C04</td><td>4</td><td>-794</td><td>-0.53%</td></tr>
+<tr><td>C06: Longer byte context, order 6</td><td>C05</td><td>4</td><td>-807</td><td>-0.53%</td></tr>
+<tr><td>C14: Escape frequency one versus distinct-symbol count</td><td>C04</td><td>4</td><td>-10,838</td><td>-7.21%</td></tr>
+<tr><td>C16: Escape frequency one at order 6</td><td>C06</td><td>4</td><td>-11,983</td><td>-7.88%</td></tr>
+<tr><td>P01: Bit-plane grouping before same order-1 coder</td><td>C01</td><td>4</td><td>-38,552</td><td>-24.27%</td></tr>
+<tr><td>P00: Bit-plane grouping before same Huffman coder</td><td>K_matches</td><td>4</td><td>-30,234</td><td>-16.85%</td></tr>
+<tr><td>W00: Block sorting + MTF + zero runs before Huffman</td><td>K_matches</td><td>4</td><td>29,147</td><td>16.24%</td></tr>
+<tr><td>W01: Context coding of identical block-sorted symbols</td><td>W00</td><td>4</td><td>-990</td><td>-0.66%</td></tr>
+<tr><td>W02: Remove zero-run representation</td><td>W01</td><td>4</td><td>-12,144</td><td>-8.03%</td></tr>
+<tr><td>W03: Remove move-to-front representation</td><td>W02</td><td>4</td><td>4,985</td><td>3.05%</td></tr>
+<tr><td>W04: Half-size block</td><td>W01</td><td>4</td><td>-1,849</td><td>-1.22%</td></tr>
+</table><p>Course targets were used for optimization. Existing corpus validation was reused. Real and synthetic media are labeled in datasets.csv; frames and crops share source groups. A finite test suite does not prove correctness for all byte strings.</p></html>

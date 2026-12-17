@@ -1,0 +1,12 @@
+{
+  "status": "completed",
+  "cells": 33,
+  "elapsed_seconds": 15.925876625995443,
+  "total_benchmark_seconds": 6770.235973937996,
+  "total_budget_seconds": 7200,
+  "status_counts": {
+    "ok": 33
+  },
+  "source_sha256": "fcdb1bb8d15c8c80ee700977bea395685a84aff819f24522135f06c198a2df6a",
+  "role": "Fresh native/returned/fresh-process baseline checks; every size matches the final selector LZ attempt"
+}

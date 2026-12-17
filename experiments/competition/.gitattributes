@@ -1,0 +1,11 @@
+# Preserve recorded input and output hashes across Git platforms.
+*.py text eol=lf
+*.json text eol=lf
+*.jsonl -text
+*.csv -text whitespace=blank-at-eol,blank-at-eof,space-before-tab,cr-at-eol
+*.md text eol=lf
+*.html text eol=lf
+inputs/** -text -diff
+media_sources/** -text -diff
+submission/*.zip -text -diff
+submission/*.encoded -text -diff

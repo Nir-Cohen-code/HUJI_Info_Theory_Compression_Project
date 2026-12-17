@@ -1,0 +1,505 @@
+{
+  "B00": {
+    "parent": null,
+    "question": "Frozen lazy LZ + Huffman baseline",
+    "spec": {
+      "family": "lz"
+    }
+  },
+  "L01": {
+    "parent": "B00",
+    "question": "Deeper search with lazy parsing",
+    "spec": {
+      "family": "lz",
+      "chain": 128
+    }
+  },
+  "L02": {
+    "parent": "B00",
+    "question": "Larger history with lazy parsing",
+    "spec": {
+      "family": "lz",
+      "window": 131072
+    }
+  },
+  "L03": {
+    "parent": "L01",
+    "question": "Larger history with deeper lazy search",
+    "spec": {
+      "family": "lz",
+      "chain": 128,
+      "window": 131072
+    }
+  },
+  "C00": {
+    "parent": "B00",
+    "question": "Increment byte context order, with escape and exclusion",
+    "spec": {
+      "family": "context",
+      "coder": "ppm0"
+    }
+  },
+  "C01": {
+    "parent": "C00",
+    "question": "Increment byte context order, with escape and exclusion",
+    "spec": {
+      "family": "context",
+      "coder": "ppm1"
+    }
+  },
+  "C02": {
+    "parent": "C01",
+    "question": "Increment byte context order, with escape and exclusion",
+    "spec": {
+      "family": "context",
+      "coder": "ppm2"
+    }
+  },
+  "C03": {
+    "parent": "C02",
+    "question": "Increment byte context order, with escape and exclusion",
+    "spec": {
+      "family": "context",
+      "coder": "ppm3"
+    }
+  },
+  "C04": {
+    "parent": "C03",
+    "question": "Increment byte context order, with escape and exclusion",
+    "spec": {
+      "family": "context",
+      "coder": "ppm4"
+    }
+  },
+  "D01": {
+    "parent": "C02",
+    "question": "Byte predictor before identical order-2 context coding",
+    "spec": {
+      "family": "delta",
+      "stride": 1,
+      "order": 1,
+      "coder": "ppm2"
+    }
+  },
+  "D02": {
+    "parent": "C02",
+    "question": "Byte predictor before identical order-2 context coding",
+    "spec": {
+      "family": "delta",
+      "stride": 1,
+      "order": 2,
+      "coder": "ppm2"
+    }
+  },
+  "D11": {
+    "parent": "C02",
+    "question": "Byte predictor before identical order-2 context coding",
+    "spec": {
+      "family": "delta",
+      "stride": 2,
+      "order": 1,
+      "coder": "ppm2"
+    }
+  },
+  "D12": {
+    "parent": "C02",
+    "question": "Byte predictor before identical order-2 context coding",
+    "spec": {
+      "family": "delta",
+      "stride": 2,
+      "order": 2,
+      "coder": "ppm2"
+    }
+  },
+  "D21": {
+    "parent": "C02",
+    "question": "Byte predictor before identical order-2 context coding",
+    "spec": {
+      "family": "delta",
+      "stride": 4,
+      "order": 1,
+      "coder": "ppm2"
+    }
+  },
+  "D22": {
+    "parent": "C02",
+    "question": "Byte predictor before identical order-2 context coding",
+    "spec": {
+      "family": "delta",
+      "stride": 4,
+      "order": 2,
+      "coder": "ppm2"
+    }
+  },
+  "D31": {
+    "parent": "C02",
+    "question": "Byte predictor before identical order-2 context coding",
+    "spec": {
+      "family": "delta",
+      "stride": 256,
+      "order": 1,
+      "coder": "ppm2"
+    }
+  },
+  "D32": {
+    "parent": "C02",
+    "question": "Byte predictor before identical order-2 context coding",
+    "spec": {
+      "family": "delta",
+      "stride": 256,
+      "order": 2,
+      "coder": "ppm2"
+    }
+  },
+  "U02": {
+    "parent": "C02",
+    "question": "Group byte lanes before identical context coding",
+    "spec": {
+      "family": "shuffle",
+      "unit": 2,
+      "coder": "ppm2"
+    }
+  },
+  "U04": {
+    "parent": "C02",
+    "question": "Group byte lanes before identical context coding",
+    "spec": {
+      "family": "shuffle",
+      "unit": 4,
+      "coder": "ppm2"
+    }
+  },
+  "A00": {
+    "parent": "B00",
+    "question": "PCM finite-difference order with fixed Huffman residual coder",
+    "spec": {
+      "family": "pcm",
+      "order": 0,
+      "coder": "huff"
+    }
+  },
+  "A01": {
+    "parent": "A00",
+    "question": "PCM finite-difference order with fixed Huffman residual coder",
+    "spec": {
+      "family": "pcm",
+      "order": 1,
+      "coder": "huff"
+    }
+  },
+  "A02": {
+    "parent": "A00",
+    "question": "PCM finite-difference order with fixed Huffman residual coder",
+    "spec": {
+      "family": "pcm",
+      "order": 2,
+      "coder": "huff"
+    }
+  },
+  "A03": {
+    "parent": "A00",
+    "question": "PCM finite-difference order with fixed Huffman residual coder",
+    "spec": {
+      "family": "pcm",
+      "order": 3,
+      "coder": "huff"
+    }
+  },
+  "A04": {
+    "parent": "A00",
+    "question": "PCM finite-difference order with fixed Huffman residual coder",
+    "spec": {
+      "family": "pcm",
+      "order": 4,
+      "coder": "huff"
+    }
+  },
+  "A11": {
+    "parent": "A02",
+    "question": "Stereo decorrelation at predictor order 2",
+    "spec": {
+      "family": "pcm",
+      "order": 2,
+      "stereo": 1,
+      "coder": "huff"
+    }
+  },
+  "A12": {
+    "parent": "A02",
+    "question": "Stereo decorrelation at predictor order 2",
+    "spec": {
+      "family": "pcm",
+      "order": 2,
+      "stereo": 2,
+      "coder": "huff"
+    }
+  },
+  "A20": {
+    "parent": "A02",
+    "question": "Residual coding at same PCM order 2",
+    "spec": {
+      "family": "pcm",
+      "order": 2,
+      "coder": "rice"
+    }
+  },
+  "A21": {
+    "parent": "A02",
+    "question": "Residual coding at same PCM order 2",
+    "spec": {
+      "family": "pcm",
+      "order": 2,
+      "coder": "ppm1"
+    }
+  },
+  "I00": {
+    "parent": "B00",
+    "question": "Spatial predictor with identical residual coding",
+    "spec": {
+      "family": "image",
+      "predictor": 0,
+      "coder": "huff"
+    }
+  },
+  "I01": {
+    "parent": "I00",
+    "question": "Spatial predictor with identical residual coding",
+    "spec": {
+      "family": "image",
+      "predictor": 1,
+      "coder": "huff"
+    }
+  },
+  "I02": {
+    "parent": "I00",
+    "question": "Spatial predictor with identical residual coding",
+    "spec": {
+      "family": "image",
+      "predictor": 2,
+      "coder": "huff"
+    }
+  },
+  "I03": {
+    "parent": "I00",
+    "question": "Spatial predictor with identical residual coding",
+    "spec": {
+      "family": "image",
+      "predictor": 3,
+      "coder": "huff"
+    }
+  },
+  "I11": {
+    "parent": "I03",
+    "question": "Reversible color change at same spatial predictor",
+    "spec": {
+      "family": "image",
+      "predictor": 3,
+      "color": 1,
+      "coder": "huff"
+    }
+  },
+  "I12": {
+    "parent": "I03",
+    "question": "Reversible color change at same spatial predictor",
+    "spec": {
+      "family": "image",
+      "predictor": 3,
+      "color": 2,
+      "coder": "huff"
+    }
+  },
+  "I20": {
+    "parent": "I03",
+    "question": "Adaptive context coding of same spatial residuals",
+    "spec": {
+      "family": "image",
+      "predictor": 3,
+      "coder": "ppm1"
+    }
+  },
+  "V00": {
+    "parent": "B00",
+    "question": "Spatial/temporal choice, bounded motion, or frame reset; same residual coder",
+    "spec": {
+      "family": "video",
+      "mode": 0,
+      "coder": "huff"
+    }
+  },
+  "V01": {
+    "parent": "V00",
+    "question": "Spatial/temporal choice, bounded motion, or frame reset; same residual coder",
+    "spec": {
+      "family": "video",
+      "mode": 1,
+      "coder": "huff"
+    }
+  },
+  "V02": {
+    "parent": "V01",
+    "question": "Spatial/temporal choice, bounded motion, or frame reset; same residual coder",
+    "spec": {
+      "family": "video",
+      "mode": 2,
+      "coder": "huff"
+    }
+  },
+  "V03": {
+    "parent": "V01",
+    "question": "Spatial/temporal choice, bounded motion, or frame reset; same residual coder",
+    "spec": {
+      "family": "video",
+      "mode": 3,
+      "coder": "huff"
+    }
+  },
+  "V04": {
+    "parent": "V03",
+    "question": "Spatial/temporal choice, bounded motion, or frame reset; same residual coder",
+    "spec": {
+      "family": "video",
+      "mode": 4,
+      "coder": "huff"
+    }
+  },
+  "K_lazy": {
+    "parent": "B00",
+    "question": "Remove a retained baseline feature",
+    "spec": {
+      "family": "lz",
+      "lazy": false
+    }
+  },
+  "K_search": {
+    "parent": "B00",
+    "question": "Remove a retained baseline feature",
+    "spec": {
+      "family": "lz",
+      "chain": 8
+    }
+  },
+  "K_history": {
+    "parent": "B00",
+    "question": "Remove a retained baseline feature",
+    "spec": {
+      "family": "lz",
+      "window": 8192
+    }
+  },
+  "K_header": {
+    "parent": "B00",
+    "question": "Remove a retained baseline feature",
+    "spec": {
+      "family": "lz",
+      "compact": false
+    }
+  },
+  "K_entropy": {
+    "parent": "B00",
+    "question": "Remove a retained baseline feature",
+    "spec": {
+      "family": "lz",
+      "entropy": false
+    }
+  },
+  "K_matches": {
+    "parent": "B00",
+    "question": "Remove a retained baseline feature",
+    "spec": {
+      "family": "lz",
+      "lz": false
+    }
+  },
+  "C05": {
+    "parent": "C04",
+    "question": "Longer byte context, order 5",
+    "spec": {
+      "family": "context",
+      "coder": "ppm5"
+    }
+  },
+  "C06": {
+    "parent": "C05",
+    "question": "Longer byte context, order 6",
+    "spec": {
+      "family": "context",
+      "coder": "ppm6"
+    }
+  },
+  "C14": {
+    "parent": "C04",
+    "question": "Escape frequency one versus distinct-symbol count",
+    "spec": {
+      "family": "context",
+      "coder": "ppm4e"
+    }
+  },
+  "C16": {
+    "parent": "C06",
+    "question": "Escape frequency one at order 6",
+    "spec": {
+      "family": "context",
+      "coder": "ppm6e"
+    }
+  },
+  "P01": {
+    "parent": "C01",
+    "question": "Bit-plane grouping before same order-1 coder",
+    "spec": {
+      "family": "bitplanes",
+      "coder": "ppm1"
+    }
+  },
+  "P00": {
+    "parent": "K_matches",
+    "question": "Bit-plane grouping before same Huffman coder",
+    "spec": {
+      "family": "bitplanes",
+      "coder": "huff"
+    }
+  },
+  "W00": {
+    "parent": "K_matches",
+    "question": "Block sorting + MTF + zero runs before Huffman",
+    "spec": {
+      "family": "bwt",
+      "coder": "huff"
+    }
+  },
+  "W01": {
+    "parent": "W00",
+    "question": "Context coding of identical block-sorted symbols",
+    "spec": {
+      "family": "bwt",
+      "coder": "ppm1"
+    }
+  },
+  "W02": {
+    "parent": "W01",
+    "question": "Remove zero-run representation",
+    "spec": {
+      "family": "bwt",
+      "coder": "ppm1",
+      "rle": false
+    }
+  },
+  "W03": {
+    "parent": "W02",
+    "question": "Remove move-to-front representation",
+    "spec": {
+      "family": "bwt",
+      "coder": "ppm1",
+      "rle": false,
+      "mtf": false
+    }
+  },
+  "W04": {
+    "parent": "W01",
+    "question": "Half-size block",
+    "spec": {
+      "family": "bwt",
+      "coder": "ppm1",
+      "block": 32768
+    }
+  }
+}

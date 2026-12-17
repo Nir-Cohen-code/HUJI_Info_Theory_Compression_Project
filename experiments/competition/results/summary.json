@@ -1,0 +1,455 @@
+{
+  "status": "stopped_for_selector_reserve",
+  "recorded_successes": 2370,
+  "recorded_non_successes": 0,
+  "planned_cells": 3570,
+  "committed_prefix_bytes": 1804704,
+  "committed_prefix_sha256": "fefdd3c244eb404afce1bcc9216128d5a07403807aa57debe2180be28cd6ecaf",
+  "targets": [
+    {
+      "variant": "C03",
+      "bytes": [
+        20537,
+        24188,
+        65339,
+        39723
+      ],
+      "total": 149787,
+      "worst_combined_ms": 2932.4728959982167
+    },
+    {
+      "variant": "W00",
+      "bytes": [
+        20955,
+        26122,
+        62984,
+        40250
+      ],
+      "total": 150311,
+      "worst_combined_ms": 286.51802399690496
+    },
+    {
+      "variant": "C04",
+      "bytes": [
+        19790,
+        24800,
+        65337,
+        40470
+      ],
+      "total": 150397,
+      "worst_combined_ms": 2843.4077429992612
+    },
+    {
+      "variant": "C05",
+      "bytes": [
+        19717,
+        25482,
+        65338,
+        40654
+      ],
+      "total": 151191,
+      "worst_combined_ms": 3131.2990749938763
+    },
+    {
+      "variant": "W01",
+      "bytes": [
+        21736,
+        26387,
+        64110,
+        39068
+      ],
+      "total": 151301,
+      "worst_combined_ms": 2787.435849000758
+    },
+    {
+      "variant": "C02",
+      "bytes": [
+        23816,
+        24695,
+        65424,
+        37984
+      ],
+      "total": 151919,
+      "worst_combined_ms": 2754.7505179973086
+    },
+    {
+      "variant": "C06",
+      "bytes": [
+        19759,
+        26184,
+        65339,
+        40716
+      ],
+      "total": 151998,
+      "worst_combined_ms": 3096.2693609981216
+    },
+    {
+      "variant": "W04",
+      "bytes": [
+        23043,
+        26671,
+        64137,
+        39299
+      ],
+      "total": 153150,
+      "worst_combined_ms": 3296.826762998535
+    },
+    {
+      "variant": "W03",
+      "bytes": [
+        24464,
+        29750,
+        64500,
+        39746
+      ],
+      "total": 158460,
+      "worst_combined_ms": 3178.183637006441
+    },
+    {
+      "variant": "C01",
+      "bytes": [
+        31073,
+        26373,
+        63463,
+        37970
+      ],
+      "total": 158879,
+      "worst_combined_ms": 2440.130033995956
+    },
+    {
+      "variant": "D01",
+      "bytes": [
+        26769,
+        25851,
+        65729,
+        41524
+      ],
+      "total": 159873,
+      "worst_combined_ms": 1472.94138000143
+    },
+    {
+      "variant": "L01",
+      "bytes": [
+        21654,
+        29510,
+        65729,
+        44302
+      ],
+      "total": 161195,
+      "worst_combined_ms": 274.48595000169007
+    },
+    {
+      "variant": "C14",
+      "bytes": [
+        21771,
+        28206,
+        65729,
+        45529
+      ],
+      "total": 161235,
+      "worst_combined_ms": 1655.0962590044946
+    },
+    {
+      "variant": "L03",
+      "bytes": [
+        21431,
+        29593,
+        65729,
+        44641
+      ],
+      "total": 161394,
+      "worst_combined_ms": 274.9407999945106
+    },
+    {
+      "variant": "B00",
+      "bytes": [
+        21730,
+        29715,
+        65729,
+        44374
+      ],
+      "total": 161548,
+      "worst_combined_ms": 162.49536899704253
+    },
+    {
+      "variant": "L02",
+      "bytes": [
+        21536,
+        29778,
+        65729,
+        44706
+      ],
+      "total": 161749,
+      "worst_combined_ms": 177.45409200142603
+    },
+    {
+      "variant": "K_history",
+      "bytes": [
+        22472,
+        29883,
+        65729,
+        43984
+      ],
+      "total": 162068,
+      "worst_combined_ms": 184.4966740027303
+    },
+    {
+      "variant": "K_header",
+      "bytes": [
+        21896,
+        29941,
+        65729,
+        44700
+      ],
+      "total": 162266,
+      "worst_combined_ms": 184.07310199836502
+    },
+    {
+      "variant": "K_lazy",
+      "bytes": [
+        22341,
+        29726,
+        65729,
+        44604
+      ],
+      "total": 162400,
+      "worst_combined_ms": 129.85594100609887
+    },
+    {
+      "variant": "K_search",
+      "bytes": [
+        22059,
+        29994,
+        65729,
+        44627
+      ],
+      "total": 162409,
+      "worst_combined_ms": 145.0530729998718
+    },
+    {
+      "variant": "U02",
+      "bytes": [
+        30549,
+        24254,
+        65105,
+        43212
+      ],
+      "total": 163120,
+      "worst_combined_ms": 2890.9388769970974
+    },
+    {
+      "variant": "W02",
+      "bytes": [
+        27121,
+        32441,
+        64961,
+        38922
+      ],
+      "total": 163445,
+      "worst_combined_ms": 2862.214471002517
+    },
+    {
+      "variant": "C16",
+      "bytes": [
+        21953,
+        30462,
+        65729,
+        45837
+      ],
+      "total": 163981,
+      "worst_combined_ms": 1546.4589529947261
+    },
+    {
+      "variant": "U04",
+      "bytes": [
+        35941,
+        26705,
+        64632,
+        43762
+      ],
+      "total": 171040,
+      "worst_combined_ms": 3145.611979998648
+    },
+    {
+      "variant": "D11",
+      "bytes": [
+        31984,
+        28877,
+        65729,
+        48562
+      ],
+      "total": 175152,
+      "worst_combined_ms": 1593.5824760017567
+    },
+    {
+      "variant": "D02",
+      "bytes": [
+        32270,
+        32055,
+        65729,
+        47928
+      ],
+      "total": 177982,
+      "worst_combined_ms": 1597.9124660007074
+    },
+    {
+      "variant": "K_matches",
+      "bytes": [
+        43592,
+        27554,
+        64555,
+        43757
+      ],
+      "total": 179458,
+      "worst_combined_ms": 88.10677799920086
+    },
+    {
+      "variant": "D21",
+      "bytes": [
+        39679,
+        31331,
+        64463,
+        51026
+      ],
+      "total": 186499,
+      "worst_combined_ms": 3322.901601000922
+    },
+    {
+      "variant": "C00",
+      "bytes": [
+        43611,
+        37990,
+        63073,
+        44105
+      ],
+      "total": 188779,
+      "worst_combined_ms": 2514.3692279962124
+    },
+    {
+      "variant": "P01",
+      "bytes": [
+        50722,
+        32220,
+        64742,
+        49747
+      ],
+      "total": 197431,
+      "worst_combined_ms": 2634.9309549987083
+    },
+    {
+      "variant": "K_entropy",
+      "bytes": [
+        28048,
+        41861,
+        65729,
+        63347
+      ],
+      "total": 198985,
+      "worst_combined_ms": 177.78227200324181
+    },
+    {
+      "variant": "D12",
+      "bytes": [
+        41405,
+        34407,
+        65729,
+        58850
+      ],
+      "total": 200391,
+      "worst_combined_ms": 1942.2414419968845
+    },
+    {
+      "variant": "D31",
+      "bytes": [
+        57743,
+        31737,
+        65729,
+        54375
+      ],
+      "total": 209584,
+      "worst_combined_ms": 2100.3207940011634
+    },
+    {
+      "variant": "P00",
+      "bytes": [
+        58457,
+        32923,
+        64856,
+        53456
+      ],
+      "total": 209692,
+      "worst_combined_ms": 178.8379569989047
+    },
+    {
+      "variant": "D22",
+      "bytes": [
+        49238,
+        36320,
+        65061,
+        60280
+      ],
+      "total": 210899,
+      "worst_combined_ms": 3605.978323997988
+    },
+    {
+      "variant": "D32",
+      "bytes": [
+        65729,
+        36543,
+        65729,
+        64186
+      ],
+      "total": 232187,
+      "worst_combined_ms": 2139.5388370001456
+    }
+  ],
+  "baseline": {
+    "variant": "B00",
+    "bytes": [
+      21730,
+      29715,
+      65729,
+      44374
+    ],
+    "total": 161548,
+    "worst_combined_ms": 162.49536899704253
+  },
+  "per_file_oracle_not_a_measured_selector": [
+    {
+      "input": "Samp1.bin",
+      "variant": "C05",
+      "bytes": 19717
+    },
+    {
+      "input": "Samp2.bin",
+      "variant": "C03",
+      "bytes": 24188
+    },
+    {
+      "input": "Samp3.bin",
+      "variant": "W00",
+      "bytes": 62984
+    },
+    {
+      "input": "Samp4.bin",
+      "variant": "C01",
+      "bytes": 37970
+    }
+  ],
+  "completed_by_family": {
+    "course": 144,
+    "edge": 252,
+    "compressed": 109,
+    "text": 448,
+    "audio": 574,
+    "image": 256,
+    "general": 296,
+    "video": 291
+  },
+  "elapsed_seconds": 5601.058315625995,
+  "initial_sweep_cells": 2337,
+  "followup_baseline_cells": 33,
+  "committed_prefix_source": "trials.jsonl; baseline_completion.jsonl is a separate follow-up journal",
+  "initial_sweep_elapsed_seconds": 5585.132439,
+  "baseline_completion_seconds": 15.925876625995443
+}

@@ -1,0 +1,50 @@
+{
+  "status": "completed",
+  "cells": 244,
+  "planned_cells": 244,
+  "elapsed_seconds": 659.1392455930036,
+  "total_benchmark_seconds": 6244.271684593004,
+  "total_budget_seconds": 7200.0,
+  "budget_remaining_seconds": 955.7268047819971,
+  "bwt_removal_cells": 12,
+  "successful": 244,
+  "sample_gate_failures": [
+    {
+      "path": "data/benchmarks/sample_size/silesia/ooffice.offset0003043232.bin",
+      "remove": "",
+      "combined_ms": 5334.886996999558
+    },
+    {
+      "path": "data/benchmarks/sample_size/silesia/sao.offset0003593108.bin",
+      "remove": "",
+      "combined_ms": 8019.482429001073
+    }
+  ],
+  "target_lengths": {
+    "Samp1.bin": 19717,
+    "Samp2.bin": 21435,
+    "Samp3.bin": 62984,
+    "Samp4.bin": 37542
+  },
+  "target_repeat_determinism": {
+    "data/Sample files for publish/Samp1.bin": {
+      "repeats": 3,
+      "identical": true
+    },
+    "data/Sample files for publish/Samp2.bin": {
+      "repeats": 3,
+      "identical": true
+    },
+    "data/Sample files for publish/Samp3.bin": {
+      "repeats": 3,
+      "identical": true
+    },
+    "data/Sample files for publish/Samp4.bin": {
+      "repeats": 3,
+      "identical": true
+    }
+  },
+  "discount_pilot_cells": 12,
+  "binary_pilot_cells": 24,
+  "bwt_media_control_cells": 0
+}

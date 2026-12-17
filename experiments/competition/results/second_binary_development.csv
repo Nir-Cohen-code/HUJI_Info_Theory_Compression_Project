@@ -1,0 +1,35 @@
+path,split,family,synthetic,input_bytes,buckets,lanes,bytes,native_bytes,encode_ms,decode_ms,combined_ms,roundtrip,native_roundtrip,fresh_process
+data/Sample files for publish/Samp1.bin,target,course,False,65728,256,1,31416,31416,500.22042199998396,618.5381039977074,1118.7585259976913,True,True,True
+data/Sample files for publish/Samp2.bin,target,course,False,65728,256,1,22901,22901,462.5198790017748,574.1829319958924,1036.7028109976673,True,True,True
+data/Sample files for publish/Samp3.bin,target,course,False,65728,256,1,62905,62905,599.9934089995804,758.3389990031719,1358.3324080027523,True,True,True
+data/Sample files for publish/Samp4.bin,target,course,False,65728,256,1,36501,36501,525.3362180010299,662.1888399968157,1187.5250579978456,True,True,True
+data/benchmarks/sample_size/artificial/aaa.txt.offset0000017136.bin,dev,edge,True,65728,256,1,37,37,400.4935730044963,507.99804399866844,908.4916170031647,True,True,True
+data/benchmarks/sample_size/artificial/alphabet.txt.offset0000017136.bin,dev,edge,True,65728,256,1,667,667,437.377607995586,535.0517359984224,972.4293439940084,True,True,True
+data/benchmarks/sample_size/artificial/random.txt.offset0000017136.bin,dev,edge,True,65728,256,1,49853,49853,583.0094429984456,704.4140369980596,1287.4234799965052,True,True,True
+experiments/text_general/inputs/uniform_65728.bin,dev,edge,True,65728,256,1,65729,66760,615.5861840015859,0.01251199864782393,615.5986960002338,True,True,True
+data/benchmarks/originals/artificial/a.txt,dev,edge,True,1,256,1,2,9,0.0992090062936768,0.00894999539013952,0.10815900168381631,True,True,True
+experiments/text_general/inputs/all_bytes.bin,dev,edge,True,256,256,1,257,295,3.0190699981176294,0.0038610014598816633,3.022930999577511,True,True,True
+experiments/text_general/inputs/empty.bin,dev,edge,True,0,256,1,1,4,0.02618100552354008,0.010501993529032916,0.036682999052572995,True,True,True
+data/benchmarks/sample_size/canterbury/kennedy.xls.offset0000482008.bin,dev,general,False,65728,256,1,20699,20699,466.5791360021103,588.726129004499,1055.3052650066093,True,True,True
+data/benchmarks/sample_size/large/E.coli.offset0002286481.bin,dev,general,False,65728,256,1,16279,16279,461.3418449953315,596.4916040029493,1057.8334489982808,True,True,True
+data/benchmarks/sample_size/pizzachili_pitches/pitches.50MB.offset0026181536.bin,dev,general,False,65728,256,1,34401,34401,531.7450709990226,662.8608960018028,1194.6059670008253,True,True,True
+data/benchmarks/sample_size/pizzachili_proteins/proteins.50MB.offset0026181536.bin,dev,general,False,65728,256,1,34434,34434,579.5505799978855,710.7967890042346,1290.34736900212,True,True,True
+data/benchmarks/sample_size/silesia/ooffice.offset0003043232.bin,dev,general,False,65728,256,1,39946,39946,614.3735750010819,790.2949659983278,1404.6685409994097,True,True,True
+data/benchmarks/sample_size/silesia/osdb.offset0005009978.bin,dev,general,False,65728,256,1,44822,44822,605.5068830028176,824.0793419972761,1429.5862250000937,True,True,True
+data/benchmarks/sample_size/silesia/sao.offset0003593108.bin,dev,general,False,65728,256,1,50276,50276,646.1312000028556,796.114901000692,1442.2461010035477,True,True,True
+data/benchmarks/originals/canterbury/sum,dev,general,False,38240,256,1,18223,18223,326.7239429987967,402.00791799725266,728.7318609960494,True,True,True
+data/benchmarks/sample_size/canterbury/alice29.txt.offset0000043180.bin,dev,text,False,65728,256,1,28711,28711,553.7824030034244,697.7235369995469,1251.5059400029713,True,True,True
+data/benchmarks/sample_size/canterbury/lcet10.txt.offset0000180513.bin,dev,text,False,65728,256,1,28944,28944,550.7542949999333,694.0531369982637,1244.807431998197,True,True,True
+data/benchmarks/sample_size/enwik8/enwik8.offset0049967136.bin,dev,text,False,65728,256,1,32003,32003,569.808293999813,694.6176209967234,1264.4259149965364,True,True,True
+data/benchmarks/sample_size/large/bible.txt.offset0001990832.bin,dev,text,False,65728,256,1,27270,27270,557.1325810014969,681.6680880001513,1238.8006690016482,True,True,True
+data/benchmarks/sample_size/large/world192.txt.offset0001203836.bin,dev,text,False,65728,256,1,30905,30905,564.8168459956651,700.9533279997413,1265.7701739954064,True,True,True
+data/benchmarks/sample_size/silesia/nci.offset0016743858.bin,dev,text,False,65728,256,1,16543,16543,501.7806649993872,630.6615799985593,1132.4422449979465,True,True,True
+data/benchmarks/sample_size/silesia/samba.offset0010770336.bin,dev,text,False,65728,256,1,18311,18311,600.8257189969299,790.7919790013693,1391.6176979982993,True,True,True
+data/benchmarks/sample_size/text8/text8.offset0049967136.bin,dev,text,False,65728,256,1,28271,28271,689.2973709982471,818.6351530021057,1507.9325240003527,True,True,True
+data/benchmarks/originals/canterbury/cp.html,dev,text,False,24603,256,1,11725,11725,271.3824120000936,327.7126130051329,599.0950250052265,True,True,True
+data/benchmarks/originals/canterbury/fields.c,dev,text,False,11150,256,1,4978,4978,113.37027500121621,145.61906399467262,258.98933899588883,True,True,True
+data/benchmarks/originals/canterbury/grammar.lsp,dev,text,False,3721,256,1,1703,1703,36.28154099715175,44.35039400414098,80.63193500129273,True,True,True
+data/benchmarks/originals/canterbury/xargs.1,dev,text,False,4227,256,1,2137,2137,42.1303200055263,52.98474699520739,95.11506700073369,True,True,True
+experiments/competition/inputs/hopper.png,dev,compressed,False,30605,256,1,30576,30576,364.3262749974383,463.7416010009474,828.0678759983857,True,True,True
+experiments/competition/inputs/hopper.jpg,dev,compressed,False,6412,256,1,6413,6445,86.94407800066983,0.008661998435854912,86.95273999910569,True,True,True
+experiments/competition/inputs/hopper.webp,dev,compressed,False,3282,256,1,3283,3370,43.21403700305382,0.0071929971454665065,43.221230000199284,True,True,True

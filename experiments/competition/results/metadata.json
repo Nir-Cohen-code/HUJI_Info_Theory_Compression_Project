@@ -1,0 +1,40 @@
+{
+  "status": "stopped_for_selector_reserve",
+  "start_utc": "2026-12-17T10:35:14.792697+00:00",
+  "budget_seconds": 7200.0,
+  "runtime_sha256": {
+    "fetch_more_audio.py": "cd293a5f83848dc0cfc9b20519bb21889428a1bb816d8b3d03e9faf90bb3e0a1",
+    "worker.py": "34fb84dd403896a18810ede74bbf4c3d333433e51ef68871e2da3254fc678b8e",
+    "context.py": "eb511a75480dcaa2e5a8eadcf2b4870b011dc3041ee7ddb9966172f058d68524",
+    "coding.py": "18f8c10bf46ab591faf3d437d9c97a2e9d64e1da4aa73f730df8d7eb2b8de771",
+    "transforms.py": "b501cf4c880b1ac6095fb6a547131cf8fc4b79d09ab5a7abd2fb22006e91f03c",
+    "pilot.py": "14f9476cc7b2e6e27624fd6970f2976b34320ac4709783722b9b5c28838f8d91",
+    "blocksort.py": "0e1cb298b2883be799ceeb316b59ab1966168d999c9b0fe863d1474475b2dffb",
+    "variants.py": "efb7ef7abbfe1acd6592e67cc5c0a5bd434c9a81b8f55c933b0ee3ea0230381a",
+    "codec.py": "56c61a8e47f5119aaf2f63ffc35c9f11e3247c698b4a1f3ab36aeb538d45f8d3",
+    "check_correctness.py": "a2c787a18bb09e97118586a03c6e7ddf12306695d61e23a1d96781fe4766166d",
+    "prepare_data.py": "96d17ed95149d1443d963d8c3dd4b3d5fb80ac03036d1605e7446f105dd92b55",
+    "run_matrix.py": "9a2c9dcf0bc027a8f50ea15c533c36bcd38958b295bc9b181b22caaa052f0f4a",
+    "__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "fetch_media.py": "4f3dd024bd59c2173f4d0194dc3e83c6c50e896475c9154041fb3d9a6cd25316",
+    "vendor/lz77.py": "6f40a3fef7eeeb2180884ef3a959642b1a3248ab30a6d5072c824688ab530e0e",
+    "vendor/codec.py": "cfc7e5a13f7dacf9885cdf8dc5c565632f9f2adea123430242b1d62dd5993fcb",
+    "vendor/entropy.py": "36eff6d09deac19cc3062413c47a085c60d48db053642756d4f2b025f1f209f2",
+    "vendor/configs.py": "c980c42b142354ce4f04b6f5efe1061c22feb2d7a3f6e1e6151e4626fe4ada30",
+    "vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "objective": "Course target lengths, reported individually and summed as working metric",
+  "timing": "One benchmark worker at a time; I/O and fresh/native checks outside encode+decode latency, but inside execution budget",
+  "pilot_caveat": "Pilot timings were collected during correctness preparation; only main sequential timings are used for the gate.",
+  "elapsed_seconds": 5585.132439,
+  "completed_cells": 2337,
+  "planned_cells": 3570,
+  "status_counts": {
+    "ok": 2337
+  },
+  "end_utc": "2026-12-17T12:08:19.925136+00:00",
+  "budget_remaining_seconds": 1614.867561,
+  "stop_reason": "Reserve remaining confirmed benchmark budget for full-selector checks and removals",
+  "external_stop_accounting": "Elapsed budget charge uses the UTC wall span at orderly shutdown. Completed-cell monotonic timings remain unchanged; unfinished work and shutdown are included in the charge.",
+  "last_committed_cell_monotonic_seconds": 5436.8033608900005
+}
