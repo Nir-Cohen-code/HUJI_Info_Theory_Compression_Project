@@ -1,0 +1,468 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=ForestGreen,urlcolor=RoyalBlue]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{definition}[theorem]{Definition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
+
+\newtcolorbox{coursebox}[1][]{colback=NavyBlue!4,colframe=NavyBlue!60,fonttitle=\bfseries,title={#1},breakable}
+\newtcolorbox{projbox}[1][]{colback=ForestGreen!4,colframe=ForestGreen!60,fonttitle=\bfseries,title={#1},breakable}
+\newtcolorbox{constructbox}[1][]{colback=gray!6,colframe=gray!60,fonttitle=\bfseries,title={#1},breakable}
+
+\newcommand{\E}{\mathbb{E}}
+\newcommand{\D}{D}
+\newcommand{\1}{\mathbf{1}}
+\DeclareMathOperator{\str}{stretch}
+\DeclareMathOperator{\sq}{squash}
+\DeclareMathOperator{\Bern}{Bern}
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{3em}
+
+\title{Bitwise Context Mixing in the Project Coder:\\ Construction, Analysis and Measured Results\\[4pt]
+\large The \code{sagy.cm} scheme (\code{schemes/cm.py}) for the 67561 lossless-compression project}
+\author{Sagy Ofran}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+This document describes, completely and exactly, the context-mixing coder \code{cm} in \code{schemes/cm.py}, the smallest coder measured in the project.
+It predicts every bit of the input from 8 to 11 adaptive models and a match model, combines them with a gated logistic mixer, calibrates the result with an adaptive probability map, and codes the bit with a 32-bit binary arithmetic coder.
+For text, a reversible token and capital transform and a shipped primer are added.
+Each component is stated as the code implements it, with its integer constants, and then justified in the course's language: the chain rule, mixtures and Dirichlet estimators, mismatched coding, divergence and the arithmetic-coding bound.
+Two of the analyses are specific to this coder: its counters are exactly a Dirichlet$(\tfrac14,\tfrac14)$ estimator for the first 30 observations of each slot, and its mixer update is online gradient descent on the code length with step $2^{-7}$.
+The last part reports the measurements: \code{cm-all} codes the four course files in 133{,}259 bytes ($-5.2\%$ against the team's best previous selector) and a held-out set of 46 inputs from unseen sources in 1{,}227{,}200 bytes ($-9.8\%$).
+It is the companion of the text survey, whose Sections~9--11 and~15 it implements.
+\end{abstract}
+
+\tableofcontents
+\newpage
+
+%=====================================================================
+\section{Where \code{cm} sits and what it must satisfy}\label{sec:scope}
+%=====================================================================
+
+The project compresses four 65{,}728-byte files, each a MATLAB v5 \code{.mat} container holding one $1\times65{,}536$ \code{uint8} variable: Wikipedia XML (\code{Samp1}), big-endian 16-bit sensor counts (\code{Samp2}), the start of a tiled JPEG GeoTIFF (\code{Samp3}) and the start of an uncompressed little-endian gray TIFF (\code{Samp4}).
+The rules that shape the design:
+\begin{itemize}[leftmargin=*]
+\item compression and decompression are handwritten, standard-library Python, with no compression library;
+\item the decoder receives the compressed bytes only, and every header byte counts;
+\item encoding and decoding a 66\,KB file must each take under 5\,s.
+\end{itemize}
+
+The text survey (Section~15) recommended a PPMd-style coder and named byte-level mixing as the upgrade path, while estimating that full PAQ-style \emph{bitwise} mixing would be too slow in pure Python.
+\code{cm} is a deliberately small bitwise mixer (``lpaq-lite'') that does fit: on the measurement machine (Python 3.12, Apple silicon) the slowest 64\,KiB input took 4.2\,s for encode \emph{plus} decode, 2.1\,s each (Section~\ref{sec:results}).
+In the held-out test it is the best scheme on every input type except gray images and short video crops.
+
+\paragraph{Variants.} The scheme has three registered variants; each adds one group of features to the previous one.
+\begin{center}\small
+\begin{tabular}{llll}\toprule
+Variant & Text contexts & Text transform & Priming\\\midrule
+\code{cm-orders} & no & no & no\\
+\code{cm-text} & yes & no & no\\
+\code{cm-all} & yes & yes & yes\\\bottomrule
+\end{tabular}
+\end{center}
+The text contexts and the transform are used only when the input \emph{looks like text} (Section~\ref{sec:prep}); on binary input \code{cm-all} differs from \code{cm-orders} only by priming with the constant \code{.mat} header.
+
+%=====================================================================
+\section{The framework: a sequential probability assignment over bits}\label{sec:framework}
+%=====================================================================
+
+\subsection{The master bound}
+Section~3.4.2 of the notes gives the bound that organizes every statistical coder.
+If $Q(x_t\mid x^{t-1})$ is any sequential probability assignment the decoder can recompute, arithmetic coding driven by $Q$ gives, for every sequence,
+\begin{equation}\label{eq:master}
+\ell(x^n)\;\le\;-\log_2 Q(x^n)+2,\qquad Q(x^n)=\prod_{t=1}^nQ(x_t\mid x^{t-1}),
+\end{equation}
+and in expectation the excess over $H(X^n)$ is the sum of conditional divergences
+\[
+\textstyle\sum_t\D\bigl(P_{X_t\mid X^{t-1}}\,\big\|\,Q_{X_t\mid X^{t-1}}\,\big|\,P_{X^{t-1}}\bigr).
+\]
+Everything below is a way of building $Q$; the arithmetic coder only turns $-\log_2Q$ into bits.
+
+\subsection{Binarization}
+\code{cm} codes each byte $x$ as its eight bits $b_7b_6\dots b_0$, most significant first.
+By the chain rule,
+\begin{equation}\label{eq:chain}
+Q(x\mid x^{t-1})=\prod_{j=7}^{0}Q\bigl(b_j\mid b_7\dots b_{j+1},\,x^{t-1}\bigr),
+\end{equation}
+so a binary predictor for each bit is a byte predictor, with no loss.
+The bits already coded in the current byte are kept as the \emph{partial byte}
+\[
+c_0=1\,b_7\,b_6\dots b_{j+1}\quad(\text{binary}),\qquad c_0\in\{1,\dots,255\},
+\]
+whose leading 1 records how many bits are known.
+$c_0$ enters every context below: a byte-context model is 255 binary models, one per node of the binary tree over byte values.
+
+\begin{coursebox}[Course link: why bits]
+A byte model over $\sigma=256$ symbols pays about $\frac{\sigma-1}{2}\log n$ bits of learning cost per context (the survey's eq.~(2)).
+The binary decomposition does not remove this cost, but it \emph{spreads} it: the first bit of a new context is learned after one observation, regardless of how many byte values eventually follow it.
+More importantly, mixing many predictions is easy for one probability and hard for a 256-point distribution.
+\end{coursebox}
+
+\subsection{Fixed-point conventions}
+All arithmetic is on integers, so the encoder and the decoder compute bit-identical predictions on any machine.
+\begin{itemize}[leftmargin=*]
+\item A probability $p=P(\text{bit}=1)$ is a 12-bit integer $p_{12}\in[1,4095]$ representing $p_{12}/4096$.
+\item The logistic pair is
+\[
+\sq(d)=\frac{4096}{1+e^{-d/256}},\qquad \str=\sq^{-1},\qquad d\in[-2047,2047].
+\]
+So a \emph{stretch unit} is $1/256$ of a nat of log-odds: $d=256\ln\frac{p}{1-p}$.
+Both are tabulated (\code{lib/binarith.py}): $\sq$ by linear interpolation between 33 integer points spaced 128 apart, exactly as in lpaq1, and $\str$ as its inverse table.
+\end{itemize}
+
+%=====================================================================
+\section{The construction, component by component}\label{sec:construction}
+%=====================================================================
+
+The steps for one bit, in order:
+\begin{constructbox}[Coding one bit $b_j$ of byte $x_t$]
+\begin{enumerate}[leftmargin=*]
+\item Each of the $m$ context models looks up its slot for $(\text{context},c_0)$ and reads a probability $p_i$; input $s_i=\str(p_i)$.
+\item The match model adds input $s_{m+1}=\pm\str(q_L)$ if it is predicting this bit, and $0$ otherwise.
+\item The mixer selects a weight vector $w$ by $(c_0,\text{match active})$ and outputs $p=\sq\bigl(\sum_iw_is_i\bigr)$.
+\item The APM refines $p$ with a table indexed by the previous byte and $\str(p)$; the coded probability is $p_f=\tfrac14p+\tfrac34p_{\mathrm{APM}}$, clamped to $[1,4095]$.
+\item The arithmetic coder codes $b_j$ with $p_f$ (or the decoder decodes it).
+\item Everything learns from the true bit: mixer weights, APM entries, the context-model slots and the match model's confidence.
+\end{enumerate}
+\end{constructbox}
+
+\subsection{Context models}\label{sec:models}
+
+\paragraph{Contexts.} Let $h$ be the last 8 bytes as one 64-bit integer.
+The models and their context values $v_i$ are:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{llX}\toprule
+Index & Context value $v_i$ & Purpose\\\midrule
+0--5 & last 1, 2, \dots, 6 bytes ($h \bmod 2^{8k}$) & orders 1--6\\
+6 & hash of the current word & word model (text only)\\
+7 & current word $+\,2^{32}\times$ previous word & word bigram (text only)\\
+8 & $2^{16}\ell+(h\bmod2^{16})$ & last punctuation byte $\ell$ with order 2 (text only)\\
+-- & constant & order 0\\\bottomrule
+\end{tabularx}
+\end{center}
+A \emph{word} is a maximal run of ASCII letters, case-folded: $w\leftarrow271w+(x\,|\,32)\bmod2^{32}$ on a letter.
+On any other byte the current word (if nonempty) becomes the previous word and $w\leftarrow0$; if that byte is also not a digit or a space, it becomes $\ell$.
+So binary input uses $m=7$ context models (orders 0--6), and text uses $m=10$.
+With the match model the mixer has $m+1=8$, resp.\ $11$, inputs.
+
+\paragraph{Hashing.} All models share one table $T$ of $2^{23}$ 32-bit slots.
+Model $i$'s slot for context $v_i$ and partial byte $c_0$ is
+\[
+\mathrm{slot}=\Bigl(\Bigl\lfloor\frac{(16v_i+i)\,\varphi_{64}}{2^{20}}\Bigr\rfloor\bmod2^{23}\Bigr)\;\oplus\;\bigl(c_0\,\varphi_{32}\bmod2^{23}\bigr),
+\]
+with the golden-ratio multipliers $\varphi_{64}=\code{0x9E3779B97F4A7C15}$, $\varphi_{32}=\code{0x9E3779B1}$, and the order-0 model using base 0.
+The base is computed once per byte; each bit only XORs in the scatter value of $c_0$.
+There is no check field: two contexts that hash to the same slot share its statistics (Section~\ref{sec:collisions}).
+
+\paragraph{Slot contents and update.} A slot packs a 16-bit probability $p_{16}$ (initially $2^{15}$) and a hit count $n\le30$ (initially 0) as $p_{16}\cdot2^{10}+n$.
+The model's prediction is $p_{16}/16$ on the 12-bit scale.
+After the bit $y$ is known,
+\begin{equation}\label{eq:counter}
+p\;\leftarrow\;p+\frac{y-p}{n+1.5},\qquad n\leftarrow\min(n+1,30),
+\end{equation}
+computed as $p_{16}\mathrel{+}=\bigl((2^{16}y-p_{16})\cdot R_n\bigr)\gg16$ with $R_n=\lfloor2^{17}/(2n+3)\rfloor$.
+Section~\ref{sec:counter} shows what~\eqref{eq:counter} is.
+
+\subsection{The match model}\label{sec:match}
+The match model is LZ77 turned into a predictor.
+\begin{itemize}[leftmargin=*]
+\item A dictionary maps each 6-byte string (the exact 48-bit value, no hashing) to the position just after its most recent occurrence.
+\item When no match is active and the last 6 bytes occurred before, the model starts a match: pointer $\pi$ to the byte that followed them, length $L=6$.
+\item The \emph{expected byte} is $e=\text{history}[\pi]$. While the bits coded so far in the current byte agree with $e$'s leading bits, the model predicts that the next bit equals $e$'s next bit.
+\item Its confidence is a probability $q_L$ that the expected bit is right, one per length bucket $\min(L,63)$, initially $\tfrac12$ and updated by $q_L\leftarrow q_L+(\1[\text{right}]-q_L)/32$. Its mixer input is $+\str(q_L)$ if the expected bit is 1 and $-\str(q_L)$ if it is 0.
+\item On the first wrong bit the model stops predicting for the rest of the byte (its input is 0). At the end of the byte, a correct prediction extends the match ($L\leftarrow L+1$, $\pi\leftarrow\pi+1$); a wrong one ends it.
+\end{itemize}
+The table of $q_L$ learns, from the file itself, how far a match of each length can be trusted.
+This is exactly the repeat structure of MediaWiki XML (every \code{<page>} repeats the same element skeleton) and of tiled TIFF headers.
+
+\subsection{The gated logistic mixer}\label{sec:mixer}
+With inputs $s_i$ in stretch units and weights $w_i$ (stored as integers, $2^{16}=1.0$),
+\[
+d=\Bigl\lfloor\sum_iw_is_i\Bigr\rfloor\text{ clamped to }[-2047,2047],\qquad p=\sq(d).
+\]
+In natural units this is $p=\sigma\bigl(\sum_iw_i\,\str_{e}(p_i)\bigr)$, a logistic regression on the models' log-odds.
+\begin{itemize}[leftmargin=*]
+\item \textbf{Gating.} There are 512 weight vectors, selected by $c_0$ and by whether the match model is predicting this bit. Each node of the bit tree, with or without a match, thus learns its own trust in each model: the first bit of a byte (``is it $\ge128$?'') and the last bit are different prediction problems.
+\item \textbf{Initialization.} Every weight starts at $8000/2^{16}\approx0.122$, so the 8 or 11 initial weights sum to about 1.0 or 1.3: initially the mixer averages the models' log-odds.
+\item \textbf{Update.} After the bit, with $p$ the mixer's own output (not the APM output),
+\begin{equation}\label{eq:mixupdate}
+w_i\;\leftarrow\;w_i+\lambda\,(y-p)\,\str_e(p_i),\qquad\lambda=2^{-7},
+\end{equation}
+implemented as $w_i\mathrel{+}=(s_i\cdot e)\gg12$ with $e=2(4096y-p_{12})$.
+\end{itemize}
+
+\subsection{The adaptive probability map (APM, or SSE)}\label{sec:apm}
+The APM is a second, much smaller model that learns to correct the mixer.
+It holds 256 rows (one per value of the previous byte $c_1$) of 33 probabilities, one per bucket of $\str(p)$ spaced 128 stretch units apart, initialized to the identity ($\text{row}[k]=\sq(128(k-16))$).
+For the mixer output $d$, it interpolates linearly between the two buckets around $d$:
+\[
+p_{\mathrm{APM}}=(1-\alpha)\,\text{row}_{c_1}[k]+\alpha\,\text{row}_{c_1}[k+1],\qquad k=\lfloor(d+2048)/128\rfloor,\ \alpha=\tfrac{(d+2048)\bmod128}{128}.
+\]
+The coded probability is $p_f=\tfrac14p+\tfrac34p_{\mathrm{APM}}$, clamped to $[1,4095]$.
+After the bit, only the nearer of the two buckets moves: $\text{row}[\cdot]\leftarrow\text{row}[\cdot]+(y-\text{row}[\cdot])/128$.
+
+\subsection{The binary arithmetic coder}\label{sec:coder}
+\code{lib/binarith.py} is the carry-less 32-bit coder of lpaq.
+It keeps an interval $[x_1,x_2]$ and splits it at $x_{\mathrm{mid}}=x_1+\lfloor(x_2-x_1)/2^{12}\rfloor\,p_f$; a 1 keeps $[x_1,x_{\mathrm{mid}}]$, a 0 keeps $[x_{\mathrm{mid}}+1,x_2]$.
+Whenever $x_1$ and $x_2$ agree in their top byte, that byte is output and both are shifted left by 8 bits.
+At the end one byte (the top byte of $x_1$) is flushed; the decoder reads \code{0xFF} past the end of the stream, which keeps the reconstructed point inside the final interval.
+
+\subsection{Text detection, transform and priming}\label{sec:prep}
+\paragraph{Detection.} The input is \emph{text} if at least 95\% of its bytes are printable ASCII, tab, LF or CR. Only then are the text contexts (6--8), the transform and the text primer used.
+
+\paragraph{Token transform.} A fixed list of 57 strings (MediaWiki XML tags such as \code{<timestamp>}, entities such as \code{\&quot;}, markup such as \code{[[} and \code{'''}, and frequent English fragments such as \code{\textvisiblespace the\textvisiblespace} and \code{tion}) is applied longest first.
+Each string that occurs at least 4 times in what remains is replaced by a \emph{free} byte, one that does not occur in the input (high bytes first, then control bytes, never printable ASCII).
+\paragraph{Capital conversion.} One more free byte, CAP, is chosen. An upper-case letter followed by a lower-case letter becomes CAP and its lower-case form, so ``The'' and ``the'' share all contexts.
+
+\paragraph{Priming.} Before coding, both sides run the full model (all components, with learning) over a \emph{primer}, discarding the output.
+The primer is the transformed text of \code{lib/prior.py}: a 1{,}859-byte handwritten MediaWiki export skeleton with generic English and wikitext (text input only), followed by the 192-byte \code{.mat} header common to all course files (with the creation time zeroed).
+It is written by hand from the public export format and contains no benchmark content.
+
+\subsection{Stream format}
+\begin{center}\small
+\begin{tabular}{lll}\toprule
+Field & Size & Content\\\midrule
+length & varint (1--3 bytes) & number of transformed bytes $n$\\
+flags & 1 byte & bit 0: text; bit 1: text contexts; bit 2: priming\\
+transform table & $2+2k$ bytes & $k$, CAP code (0 = off), then $k$ pairs (token index, code)\\
+body & rest & arithmetic-coded bits\\\bottomrule
+\end{tabular}
+\end{center}
+The decoder reads the flags and the table, rebuilds the identical primed model, decodes $n$ bytes and inverts the transform.
+It needs no parameter from outside the stream.
+For \code{Samp1} the header is $3+1+2+2\cdot57=120$ bytes; for binary files it is 6 bytes.
+
+%=====================================================================
+\section{Analysis}\label{sec:analysis}
+%=====================================================================
+
+\subsection{The counters are a Dirichlet$(\tfrac14,\tfrac14)$ estimator}\label{sec:counter}
+
+\begin{proposition}\label{prop:dirichlet}
+Ignoring integer rounding, a slot that has seen $n\le30$ bits, $n_1$ of them ones, predicts
+\[
+p_n=\frac{n_1+\frac14}{n+\frac12}.
+\]
+This is the Bayes predictive probability of a Bernoulli source under a Beta$(\tfrac14,\tfrac14)$ prior.
+So, by the chain rule, the slot assigns the sequence $y^n$ the mixture probability
+\begin{equation}\label{eq:beta}
+Q(y^n)=\frac{B(n_1+\frac14,\,n_0+\frac14)}{B(\frac14,\frac14)}.
+\end{equation}
+\end{proposition}
+\begin{proof}
+By induction. $p_0=\tfrac12=\frac{1/4}{1/2}$. If $p_n=\frac{n_1+1/4}{n+1/2}$, then~\eqref{eq:counter} gives
+\[
+p_{n+1}=p_n+\frac{y-p_n}{n+\frac32}=\frac{(n+\frac12)p_n+y}{n+\frac32}=\frac{n_1+y+\frac14}{(n+1)+\frac12}.
+\]
+The general Beta$(\alpha,\alpha)$ predictor is $\frac{n_1+\alpha}{n+2\alpha}$, with recursive step $1/(n+1+2\alpha)$; here $1+2\alpha=\tfrac32$, so $\alpha=\tfrac14$.
+(A check of the exact rational recursion against the formula over 30 random bits agrees at every step.)
+\end{proof}
+
+\begin{coursebox}[Course link: Laplace, KT and $\alpha=\tfrac14$]
+The notes' Laplace estimator is $\alpha=1$ and the KT estimator is $\alpha=\tfrac12$.
+Stirling's formula applied to~\eqref{eq:beta} gives, for a sequence with a fraction $\theta$ of ones (both counts growing),
+\begin{equation}\label{eq:regret}
+-\log_2Q(y^n)-n\,h(\theta)\;=\;\tfrac12\log_2n\;+\;\underbrace{\log_2B(\alpha,\alpha)-\tfrac12\log_22\pi}_{1.565\text{ for }\alpha=\frac14,\ 0.326\text{ for }\alpha=\frac12}\;+\;\bigl(\tfrac12-\alpha\bigr)\log_2\theta(1-\theta)+o(1).
+\end{equation}
+For a \emph{deterministic} context (all bits equal), the cost is instead $\alpha\log_2n+O(1)$.
+Exact sums for 1{,}000 identical bits: 3.52 bits with $\alpha=\tfrac14$, 5.81 with KT, 9.97 with Laplace.
+So $\alpha=\tfrac14$ pays at most about $0.74$ bits more than KT on a balanced context and saves $\tfrac14\log_2n$ on a deterministic one.
+Text contexts of order 3 and above are mostly near-deterministic, so the trade favours small $\alpha$.
+\end{coursebox}
+
+\paragraph{After 30 observations} the rate freezes at $1/31.5$: the slot becomes an exponential moving average with memory of about 31 bits, which tracks drifting statistics instead of converging.
+On 64\,KiB files the Dirichlet regime is the one that matters: 65\% of all slot updates on \code{Samp1} and 78\% on \code{Samp3} happen at a hit count below 30, and most slots are hit exactly once (717{,}000 of 1{,}106{,}000 on \code{Samp1}).
+
+\subsection{Hash collisions}\label{sec:collisions}
+With $K$ distinct (model, context, $c_0$) keys in $M=2^{23}$ slots, a uniformly random hash would leave $K-M(1-e^{-K/M})$ keys sharing a slot.
+For \code{Samp1} under \code{cm-all}, $K=1{,}266{,}647$, which predicts about 91{,}000 shared keys (7.2\%).
+The measured number is 160{,}618 (12.7\%): the XOR of a per-context base with a per-$c_0$ scatter value is not a uniform hash of the pair.
+Table load is 13\% on \code{Samp1}, 8\% on \code{Samp2}, 26\% on \code{Samp3} and 18\% on \code{Samp4}.
+A collision makes two contexts share one estimator, which by Lemma~3.4.1 of the notes costs the divergence between their true conditional laws on each use.
+Adding an 8-bit check field, as lpaq does, would reduce this cost; this is one of the improvements left open (Section~\ref{sec:limits}).
+
+\subsection{The mixer minimizes code length by online gradient descent}\label{sec:ogd}
+
+\begin{proposition}[Text survey, Prop.~9.1]\label{prop:ogd}
+Let $x=\sum_iw_i\str_e(p_i)$ and $p=\sigma(x)$. The code length of bit $y$ in nats, $\ell=-y\ln p-(1-y)\ln(1-p)$, satisfies
+\[
+\frac{\partial\ell}{\partial w_i}=-(y-p)\,\str_e(p_i),
+\]
+and $\ell$ is convex in $w$.
+Hence~\eqref{eq:mixupdate} is stochastic gradient descent on the code length with step $\lambda=2^{-7}$.
+\end{proposition}
+\begin{proof}
+$dp/dx=p(1-p)$ and $d\ell/dp=(p-y)/(p(1-p))$, so $d\ell/dx=p-y$; the chain rule gives the gradient.
+$d^2\ell/dx^2=p(1-p)\ge0$ and $x$ is linear in $w$.
+For the step size: the code adds $(s_i\cdot2(4096y-p_{12}))\gg12=2s_i(y-p)$ to an integer weight scaled by $2^{16}$, with $s_i=256\str_e(p_i)$.
+So the real weight changes by $512\str_e(p_i)(y-p)/2^{16}=2^{-7}(y-p)\str_e(p_i)$.
+\end{proof}
+
+\begin{coursebox}[Course link: logistic mixing versus a mixture]
+A Bayesian mixture $\sum_i\alpha_iQ_i$ has regret at most $\log N$ against the best \emph{single} model (notes, \S3.4), but by convexity it can never be sharper than its sharpest component.
+Logistic mixing adds log-odds, and that is what Bayes' rule does with conditionally independent evidence.
+If $y$ has prior $\tfrac12$ and two observations are independent given $y$, each with likelihood ratio $\frac{0.9}{0.1}$, the posterior log-odds are $\ln9+\ln9$ and the posterior is $81/82\approx0.988$.
+This is the logistic mix with $w_1=w_2=1$, and it is sharper than either input.
+When models are redundant (orders 4, 5 and 6 often say the same thing), the learned weights shrink below 1, so that the evidence is not double-counted.
+\end{coursebox}
+
+\begin{remark}
+With a constant step, OGD does not converge to the best fixed weights; it \emph{tracks} them.
+That is intended: which order is reliable changes along a file (inside an XML header versus inside article text).
+The gating by $c_0$ multiplies the number of weights by 512, but each weight vector is still small (8 or 11 numbers) and is learned from thousands of bits.
+\end{remark}
+
+\subsection{The APM is an online calibration map}\label{sec:calibration}
+
+\begin{lemma}\label{lem:calib}
+Let a predictor output $p$, and let $f^*(p)=P(y=1\mid p,c_1)$ be the true frequency of ones among bits that received prediction $p$ in context $c_1$.
+Replacing $p$ by $f^*(p)$ reduces the expected code length by
+\[
+\E\bigl[\D\bigl(\Bern(f^*(p))\,\big\|\,\Bern(p)\bigr)\bigr]\;\ge\;0.
+\]
+\end{lemma}
+\begin{proof}
+For a fixed $p$, the expected cost of coding $y\sim\Bern(f^*)$ with probability $q$ is $h(f^*)+\D(\Bern(f^*)\|\Bern(q))$ (the mismatched-coding identity, Lemma~3.4.1 of the notes).
+This is minimized at $q=f^*$; the saving over $q=p$ is the divergence. Average over $p$.
+\end{proof}
+The APM estimates $f^*$ by a piecewise-linear function of $\str(p)$, learned online per previous byte.
+It corrects systematic over- or under-confidence of the mixer, which a single global weight vector cannot express.
+Averaging $\tfrac14p+\tfrac34p_{\mathrm{APM}}$ hedges against the APM's own learning cost on rare $(c_1,\text{bucket})$ cells.
+
+\subsection{The arithmetic coder's overhead}
+\begin{proposition}\label{prop:coder}
+Let the interval width be $r=x_2-x_1$. Coding a bit costs at most $-\log_2Q_f(\text{bit})+\epsilon$ bits, where $Q_f(1)=p_f/4096$, $Q_f(0)=1-p_f/4096$ and $\epsilon=-\log_2(1-2^{12}/r)$. For $r\ge2^{24}$, $\epsilon\le3.5\times10^{-4}$.
+\end{proposition}
+\begin{proof}
+For a 1 the new width is $\lfloor r/2^{12}\rfloor p_f\ge(r/2^{12}-1)p_f=r\,Q_f(1)\,(1-2^{12}/r)$; for a 0 it is $r-\lfloor r/2^{12}\rfloor p_f\ge r\,Q_f(0)$. (Closed intervals add $\pm1$, which is negligible.) The code length is $-\log_2$ of the final width over $2^{32}$, up to the flushed byte, so each bit costs at most its ideal length plus $\epsilon$.
+\end{proof}
+Two effects bound how cheap a bit can be.
+The clamp $p_f\le4095$ means every bit costs at least $\log_2\frac{4096}{4095}\approx3.5\times10^{-4}$ bits, so a 64\,KiB file can never be coded in fewer than about 23 bytes.
+And the carry-less design can lose precision when $x_1,x_2$ straddle a top-byte boundary and the width falls below $2^{24}$; this is rare and is the price of a coder with no carry propagation.
+Both are negligible against the model's own cost: \code{Samp1} codes at 1.99 bits per byte.
+
+\subsection{The transform is a bijection}\label{sec:bijection}
+\begin{proposition}\label{prop:bijection}
+For every input $s$, $\code{inverse}(t,\code{forward}(t,s))=s$, where $t$ is the table that \code{choose} built from $s$.
+\end{proposition}
+\begin{proof}
+Each code byte $c$ is absent from $s$ and from all previous codes, hence absent from the string at the moment it replaces token $\tau$.
+So $u\mapsto u.\mathrm{replace}(\tau,c)$ is inverted by $v\mapsto v.\mathrm{replace}(c,\tau)$, and applying the inverses in reverse order inverts the composition.
+The CAP byte is also absent, so in the capital-converted string every CAP is followed by exactly the lower-case letter it introduced; mapping ``CAP $x$'' to ``$x-32$'' and copying every other byte inverts it.
+\end{proof}
+The transform shortens \code{Samp1} from 65{,}728 to 51{,}427 bytes before modelling.
+Its value is not the shortening as such (the coder pays for the codes) but that each token becomes one symbol, so the order-$k$ contexts reach further back, and that case variants share statistics.
+
+\subsection{Priming as conditional coding}
+Priming makes the coder compute $Q(x^n\mid D)$ for the primer $D$ instead of $Q(x^n)$.
+In expectation this saves $I(X^n;D)$ bits (text survey, Section~11): the model starts each early context from the primer's statistics instead of from $p=\tfrac12$.
+Under the project's rules the decoder is free, so the 2{,}051-byte primer costs nothing in the score.
+In two-part (MDL) accounting it would cost $L(D)$; Section~\ref{sec:results} reports both.
+
+%=====================================================================
+\section{Complexity}\label{sec:complexity}
+%=====================================================================
+\begin{itemize}[leftmargin=*]
+\item \textbf{Time.} $O(n\cdot8\cdot m)$ table operations: for each of the $8n$ bits, $m+1$ lookups, one dot product, one APM interpolation and $m+1$ updates. In pure Python this comes to about $4\,\mu$s per coded bit; the measured encode or decode time is 1.6--2.1\,s for a 64\,KiB input ($2^{19}$ bits).
+\item \textbf{Memory.} 32\,MiB for $T$ (a typed \code{array} of $2^{23}$ unsigned 32-bit integers), plus the history and match dictionary, $O(n)$.
+\item \textbf{Code.} About 230 lines for \code{schemes/cm.py} and 100 for \code{lib/binarith.py}, plus the shared transform and primer.
+\item \textbf{Symmetry.} Encoder and decoder run the same function \code{\_run}; only the source of each bit differs. This makes model divergence between the two sides impossible by construction.
+\end{itemize}
+
+%=====================================================================
+\section{Measured results}\label{sec:results}
+%=====================================================================
+
+All measurements were made with the team's shared runner (\code{compression\_lab}): each cell encodes, decodes, and decodes again in a fresh process from the bytes alone.
+Sizes are complete files, headers included.
+Run reports are in \code{benchmarks/runs/}.
+
+\subsection{Course files}
+\begin{table}[h]\centering\small
+\caption{Course files (bytes). Run \code{sagy-course-20261217-001}. ``Best previous'' is the team's full selector \code{baseline.best-size}.}\label{tab:course}
+\begin{tabular}{lrrrrr}\toprule
+Codec & \code{Samp1} & \code{Samp2} & \code{Samp3} & \code{Samp4} & Total\\\midrule
+\code{cm-orders} & 17{,}302 & 21{,}653 & 60{,}403 & 35{,}013 & 134{,}371\\
+\code{cm-text} & 16{,}692 & 21{,}653 & 60{,}403 & 35{,}013 & 133{,}761\\
+\code{cm-all} & \textbf{16{,}385} & 21{,}588 & \textbf{60{,}334} & \textbf{34{,}952} & \textbf{133{,}259}\\\midrule
+\code{ppm-o5-all} & 17{,}451 & 23{,}126 & 61{,}060 & 37{,}782 & 139{,}419\\
+best previous & 19{,}717 & \textbf{21{,}435} & 62{,}905 & 36{,}501 & 140{,}558\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}[leftmargin=*]
+\item \code{cm-all} is 5.2\% smaller than the best previous selector and 4.4\% smaller than the PPM coder. It loses only \code{Samp2}, by 153 bytes.
+\item On \code{Samp1}, the text contexts save 610 bytes (3.5\%) and the transform plus priming another 307 (1.8\%): 1.99 bits per byte in total.
+\item On the binary files, \code{cm-text} equals \code{cm-orders} (the text features are off), and \code{cm-all} saves 61--69 bytes per file. That is the 192-byte \code{.mat} header, which priming makes almost free.
+\end{itemize}
+
+\subsection{Held-out test on unseen sources}
+The held-out set (\code{data/holdout/}) has 46 inputs from sources neither team had used, built and committed with the run plan before any codec ran on it.
+26 inputs match the course types (8 Wikipedia exports, 6 16-bit sky-survey scans, 6 aerial GeoTIFFs with \code{Samp3}'s layout, 6 gray TIFFs like \code{Samp4}); 20 are books, source code, speech and video crops.
+\begin{table}[h]\centering\small
+\caption{Held-out set (bytes), run \code{holdout-20261217-001}. ``Full selector'' is \code{matrix.current\_full}.}\label{tab:holdout}
+\begin{tabular}{lrrrrr}\toprule
+Group (files) & Input & \code{cm-orders} & \code{cm-all} & Full selector & Best\\\midrule
+wiki (8) & 525{,}824 & 143{,}961 & \textbf{138{,}070} & 162{,}432 & \code{cm-all}, 8/8\\
+sensor16 (6) & 394{,}368 & 204{,}440 & \textbf{204{,}094} & 227{,}578 & \code{cm-all}, 5/6\\
+geotiff (6) & 394{,}368 & 312{,}932 & \textbf{312{,}514} & 340{,}891 & \code{cm-all}, 6/6\\
+gray (6) & 394{,}368 & 166{,}728 & 166{,}877 & 178{,}878 & \code{universal}, 5/6\\
+books (6) & 393{,}216 & 119{,}317 & \textbf{118{,}034} & 127{,}866 & \code{cm-all}, 6/6\\
+code (6) & 393{,}216 & 65{,}602 & \textbf{63{,}355} & 80{,}203 & \code{cm-all}, 6/6\\
+speech (4) & 262{,}144 & \textbf{165{,}547} & 165{,}593 & 194{,}645 & \code{cm-orders}, 4/4\\
+video (4) & 98{,}600 & 58{,}662 & 58{,}663 & \textbf{48{,}710} & full selector, 3/4\\\midrule
+Total (46) & 2{,}856{,}104 & 1{,}237{,}189 & \textbf{1{,}227{,}200} & 1{,}361{,}203 & \code{cm-all}, 31/46\\\bottomrule
+\end{tabular}
+\end{table}
+\begin{itemize}[leftmargin=*]
+\item \code{cm-all} is 9.8\% smaller than the full selector in total and smaller on 42 of 46 inputs; on the 26 course-type inputs it is 9.7\% smaller.
+\item The text features generalize: 4.1\% on unseen Wikipedia articles, 3.4\% on source code.
+\item The losses are where a specialist knows the format: the image predictor \code{universal} (MED/GAP on the pixels) on gray images, and the team's video specialist on frame crops.
+\end{itemize}
+
+\subsection{Priming in two-part accounting}
+Charging the primer as $L(D)=2{,}051$ bytes per file would erase the priming gain on every file: on \code{Samp1} priming and the transform together save 307 bytes, and on the binary files priming saves about 65 bytes.
+Under the course rules priming is a pure gain; under Hutter-Prize rules it would be a loss.
+The reason is the one the survey gives: the primer pays off only in proportion to how much of it the file reuses, and a 64\,KiB file reuses only a small part of a 2\,KB primer.
+
+%=====================================================================
+\section{Limitations and open improvements}\label{sec:limits}
+%=====================================================================
+\begin{itemize}[leftmargin=*]
+\item \textbf{Runtime.} 4.2\,s for encode plus decode on the slowest 64\,KiB input leaves little room. Any new model must pay for itself in time.
+\item \textbf{Ablations not yet run.} The registered variants switch the text features on and off; the match model, the APM and the $c_0$ gating have no removal measurement yet. Their contribution is argued in Section~\ref{sec:analysis}, not measured.
+\item \textbf{Hash collisions.} About 13\% of keys share a slot on \code{Samp1}, almost twice the random-hash rate. A check field or a better slot function is the cheapest likely gain.
+\item \textbf{Direct counters.} Each slot is one adaptive probability. lpaq's \emph{indirect} models (bit-history states mapped to learned probabilities) adapt better on nonstationary data, at a cost in code and time.
+\item \textbf{Single mixer layer, single APM.} paq8 uses two mixer layers and a chain of APMs with different contexts.
+\item \textbf{No format models.} \code{cm} treats 16-bit samples, image rows and JPEG tiles as byte streams. The held-out results show that the gray-image predictor wins on \code{Samp4}-type files; routing such files to it, behind a format check, is the most direct submission improvement.
+\end{itemize}
+
+%=====================================================================
+\begin{thebibliography}{99}\small
+\bibitem{dce} M.~Mahoney, \emph{Data Compression Explained}. \url{https://mattmahoney.net/dc/dce.html}
+\bibitem{lpaq} M.~Mahoney, lpaq1 source and description, 2007. \url{https://mattmahoney.net/dc/text.html}
+\bibitem{paq8px} paq8px repository. \url{https://github.com/hxim/paq8px}
+\bibitem{kt} R.~Krichevsky, V.~Trofimov, ``The performance of universal encoding,'' \emph{IEEE Trans.\ Inf.\ Theory} 27(2), 1981.
+\bibitem{rissanen84} J.~Rissanen, ``Universal coding, information, prediction, and estimation,'' \emph{IEEE Trans.\ Inf.\ Theory} 30(4), 1984.
+\bibitem{zinkevich} M.~Zinkevich, ``Online convex programming and generalized infinitesimal gradient ascent,'' ICML 2003.
+\bibitem{survey} Lossless Text Compression: the State of the Art, Seen Through the Course's Information Measures (project text survey), December 2026.
+\end{thebibliography}
+\end{document}
