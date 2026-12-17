@@ -84,8 +84,15 @@ stream carries its own settings; decoders take bytes only.
 | [sagy-course-20261217-001](benchmarks/runs/sagy-course-20261217-001/report.html): 20 codecs × 4 course files | `cm-all` 133,259 vs 140,558 (−5.2%); baseline smaller on Samp2 |
 | [sagy-extra-20261217-001](benchmarks/runs/sagy-extra-20261217-001/report.html): 7 codecs × 50 extra inputs | `cm-all` 1,028,900 vs 1,134,383 (−9.3%); smallest on 41 of 50 files |
 | [sagy-vs-finalists-20261217-001](benchmarks/runs/sagy-vs-finalists-20261217-001/report.html): Elad's 14 finalists + 5 `sagy.*` × all 126 inputs above and in the algorithm matrix | `cm-all` 2,410,834 vs `matrix.current_full` 2,620,190 (−8.0%); smaller on 113 of 126 files |
+| [holdout-20261217-001](benchmarks/runs/holdout-20261217-001/report.html): same 19 codecs × 46 [held-out inputs](data/holdout/README.md) from fresh sources | `cm-all` 1,227,200 vs 1,361,203 (−9.8%); smaller on 42 of 46 files; −9.7% on the 26 course-type inputs |
 
-All three are development or reused-validation results, not fresh validation.
+**Held-out result.** On sources neither team had seen, with codecs and plan
+frozen beforehand, `cm-all` is smallest on 31 of 46 files and on every wiki,
+geotiff and text file. `universal` wins 5 of 6 gray (Samp4-type) images,
+`current_full` 3 of 4 videos, and `cm-orders` all 4 audio files. The
+earlier runs below are development or reused-validation evidence.
+
+The first three runs are development or reused-validation results.
 `cm-all` wins every text file and most general files; `matrix.current_full`'s
 media specialists stay smaller on audio, video and some images, and
 `universal` on several images. Choosing the smaller of `cm-all` and

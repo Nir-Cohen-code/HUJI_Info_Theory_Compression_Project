@@ -1,0 +1,19 @@
+{
+  "budget_history": [
+    {
+      "total_budget_seconds": 7200,
+      "utc": "2026-12-17T21:37:07.355696+00:00"
+    }
+  ],
+  "completed_cells": 874,
+  "elapsed_seconds": 1292.779924124996,
+  "finished_utc": "2026-12-17T21:58:40.134211+00:00",
+  "planned_cells": 874,
+  "run_id": "holdout-20261217-001",
+  "schema_version": 1,
+  "started_utc": "2026-12-17T21:37:07.355533+00:00",
+  "status": "completed",
+  "status_counts": {
+    "ok": 874
+  }
+}
