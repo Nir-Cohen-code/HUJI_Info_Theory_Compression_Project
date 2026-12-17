@@ -1,0 +1,91 @@
+{
+  "schema_version": 1,
+  "id": "sagy-vs-finalists",
+  "purpose": "Full Sagy/Elad comparison: Elad's 14 frozen algorithm-matrix finalists and Sagy's 5 main variants on every algorithm-matrix input (course targets, development screen, validation) and Sagy's 50 extra inputs.",
+  "interpretation": "All inputs are reused: course targets and the extra sets were used to tune Sagy's schemes, the screen/validation files to select Elad's finalists. Rankings are cross-team regression evidence, not fresh validation.",
+  "datasets": [
+    "experiments/algorithm_matrix/datasets.csv",
+    "benchmarks/datasets/sagy-extra.csv"
+  ],
+  "codecs": [
+    "matrix.identity__binary",
+    "matrix.lz_greedy__adaptive_arithmetic",
+    "matrix.lz_lazy__conditional_huffman",
+    "matrix.lz_cost__conditional_huffman",
+    "matrix.lz78__adaptive_arithmetic",
+    "matrix.lzw__adaptive_arithmetic",
+    "matrix.bwt__adaptive_arithmetic",
+    "matrix.repair__adaptive_arithmetic",
+    "matrix.stored",
+    "matrix.previous_lz",
+    "matrix.current_simple",
+    "matrix.current_full",
+    "matrix.bwt__binary",
+    "matrix.identity__ppm",
+    "sagy.ac-o1",
+    "sagy.universal",
+    "sagy.ppm-o5-all",
+    "sagy.cm-orders",
+    "sagy.cm-all"
+  ],
+  "repeats": 1,
+  "pairs": [
+    {
+      "parent": "matrix.current_full",
+      "candidate": "sagy.cm-all",
+      "reason": "Sagy's best variant vs Elad's full selector (shipped submission)"
+    },
+    {
+      "parent": "matrix.current_simple",
+      "candidate": "sagy.cm-all",
+      "reason": "Sagy's context mixer vs Elad's byte/binary-context menu"
+    },
+    {
+      "parent": "matrix.identity__ppm",
+      "candidate": "sagy.ppm-o5-all",
+      "reason": "Sagy's PPM vs Elad's PPM pipeline"
+    },
+    {
+      "parent": "matrix.bwt__adaptive_arithmetic",
+      "candidate": "sagy.cm-all",
+      "reason": "Context mixing vs Elad's five-stage BWT pipeline"
+    },
+    {
+      "parent": "matrix.bwt__binary",
+      "candidate": "sagy.cm-orders",
+      "reason": "Bitwise context mixing without text features vs BWT with binary coding"
+    },
+    {
+      "parent": "matrix.lz_cost__conditional_huffman",
+      "candidate": "sagy.ppm-o5-all",
+      "reason": "Statistical modelling vs Elad's best LZ parser"
+    },
+    {
+      "parent": "matrix.identity__binary",
+      "candidate": "sagy.ac-o1",
+      "reason": "Order-1 byte arithmetic vs Elad's binary-context coder without transform"
+    },
+    {
+      "parent": "sagy.cm-orders",
+      "candidate": "sagy.cm-all",
+      "reason": "Text contexts, transform and priming together"
+    },
+    {
+      "parent": "sagy.ppm-o5-all",
+      "candidate": "sagy.cm-all",
+      "reason": "Bitwise context mixing vs PPM, all features on"
+    },
+    {
+      "parent": "sagy.ac-o1",
+      "candidate": "sagy.universal",
+      "reason": "Add image predictors to order-1 arithmetic coding"
+    }
+  ],
+  "limits": {
+    "cell_timeout_seconds": 180,
+    "budget_seconds": 14400,
+    "timing_gate_ms": 5000,
+    "timing_gate_input_bytes": 70000,
+    "timing_gate_mode": "combined"
+  }
+}
