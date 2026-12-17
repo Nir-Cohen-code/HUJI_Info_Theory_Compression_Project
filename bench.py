@@ -5,10 +5,12 @@ Usage::
     python bench.py           # all schemes x all files in the course samples
     python bench.py ac lz     # only schemes whose name contains ac or lz
     python bench.py --fresh   # ignore cached results, re-measure all
+    python bench.py --data data/extra/wiki   # another sample folder
 
 Results are cached by (scheme file + lib/ + variant params + sample
 bytes), so only schemes you changed are re-run.
-Output: a leaderboard, results/comparison.png, results/results.csv.
+Output: a leaderboard, results/comparison.png, results/results.csv
+(results/<folder name>/ for a --data folder other than the default).
 """
 from __future__ import annotations
 
@@ -238,9 +240,10 @@ def report(rows: list[Row], samples: dict[str, bytes]) -> None:
               f"{enc:6.2f} {dec:6.2f}  {notes(row, samples)}")
 
 
-def write_csv(rows: list[Row], samples: dict[str, bytes]) -> None:
-    """Write every measurement to results/results.csv."""
-    with open(RESULTS / "results.csv", "w", newline="") as f:
+def write_csv(rows: list[Row], samples: dict[str, bytes],
+              out: Path) -> None:
+    """Write every measurement to out/results.csv."""
+    with open(out / "results.csv", "w", newline="") as f:
         w = csv.writer(f)
         w.writerow(["scheme", "sample", "original_bytes",
                     "compressed_bytes", "enc_s", "dec_s", "ok"])
@@ -256,26 +259,30 @@ def main() -> None:
     ap.add_argument("filters", nargs="*",
                     help="only run schemes whose name contains one of these")
     ap.add_argument("--fresh", action="store_true", help="ignore the cache")
+    ap.add_argument("--data", type=Path, default=SAMPLES,
+                    help="sample folder (default: data/samples)")
     args = ap.parse_args()
     filters: list[str] = args.filters
     fresh: bool = args.fresh
+    data: Path = args.data.resolve()
 
     samples = {
-        p.name: p.read_bytes() for p in sorted(SAMPLES.iterdir())
+        p.name: p.read_bytes() for p in sorted(data.iterdir())
         if p.is_file() and not p.name.startswith(".")
     }
-    RESULTS.mkdir(exist_ok=True)
+    out_dir = RESULTS if data == SAMPLES else RESULTS / data.name
+    out_dir.mkdir(parents=True, exist_ok=True)
     rows = run(filters, fresh, samples)
     report_entropy(samples)
     report(rows, samples)
-    write_csv(rows, samples)
+    write_csv(rows, samples, out_dir)
     try:
         from plot import plot  # optional: only the plot needs matplotlib
     except ImportError:
         print("\n(matplotlib not installed: skipping plot; "
               "run with .venv/bin/python)")
         return
-    out = RESULTS / "comparison.png"
+    out = out_dir / "comparison.png"
     plot(rows, {k: len(v) for k, v in samples.items()}, out, LIMIT_S)
     print(f"\nplot: {out.relative_to(ROOT)}")
 

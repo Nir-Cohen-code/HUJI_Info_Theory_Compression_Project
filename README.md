@@ -76,7 +76,8 @@ stream carries its own settings; decoders take bytes only.
   `sensor16`, `geotiff` and `gray` match Samp1–4; `corpora` are Canterbury,
   Calgary and Silesia prefixes. Sources: [SOURCES.md](data/extra/SOURCES.md).
 - `bench.py` is the earlier quick leaderboard (needs matplotlib for its plot).
-  Use the shared runner for recorded evidence.
+  `bench.py --data data/extra/wiki` runs another folder, with output in
+  `results/wiki/`. Use the shared runner for recorded evidence.
 
 | Run | Bytes, best `sagy.*` vs `baseline.best-size` |
 | --- | --- |
