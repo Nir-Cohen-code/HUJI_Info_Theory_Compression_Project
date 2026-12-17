@@ -1,0 +1,56 @@
+{
+  "audit": {
+    "errors": [],
+    "ok": 10,
+    "planned": 10,
+    "recorded": 10,
+    "scope": "Recorded verification flags, frozen source integrity, identity/accounting and determinism; not a new decode run",
+    "status": "passed"
+  },
+  "cohorts": [
+    {
+      "codec_id": "sagy.huffman",
+      "complete": true,
+      "compressed_bits_per_original_bit": 0.5318964984870006,
+      "encoded_bytes": 8613,
+      "expected_cells": 6,
+      "family": "synthetic",
+      "files_in_size_total": 6,
+      "median_combined_ms": 2.6926125065074302,
+      "ok_cells": 6,
+      "original_bytes": 16193,
+      "peak_rss_kib": 21660,
+      "phase": "matrix",
+      "saved_bits_per_original_bit": 0.4681035015129994,
+      "small_input_timing_failures": 0,
+      "split": "correctness",
+      "stages": 1,
+      "worst_combined_ms": 7.025421000435017
+    },
+    {
+      "codec_id": "sagy.huffman",
+      "complete": true,
+      "compressed_bits_per_original_bit": 0.6815094023855891,
+      "encoded_bytes": 179177,
+      "expected_cells": 4,
+      "family": "course",
+      "files_in_size_total": 4,
+      "median_combined_ms": 77.84696499584243,
+      "ok_cells": 4,
+      "original_bytes": 262912,
+      "peak_rss_kib": 21660,
+      "phase": "matrix",
+      "saved_bits_per_original_bit": 0.3184905976144109,
+      "small_input_timing_failures": 0,
+      "split": "target",
+      "stages": 1,
+      "worst_combined_ms": 110.50807299034204
+    }
+  ],
+  "elapsed_seconds": 1.9401943989942083,
+  "environment_id": "2c4ef97cc0cdc546c658eca8a9f39d2175a0504226e24e0d3fa0673ebef8635b",
+  "generated_utc": "2026-12-17T19:11:02.723909+00:00",
+  "interpretation": "Compatibility/regression, not a new winner or generalization claim. Original collaborator source commit: 0822aa25e40a99dd73663846ce5e6c6be2004503",
+  "run_id": "sagy-interface-20261217",
+  "status": "completed"
+}

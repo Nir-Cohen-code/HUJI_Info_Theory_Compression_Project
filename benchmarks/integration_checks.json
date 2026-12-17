@@ -1,0 +1,130 @@
+{
+  "baseline_matches": [
+    {
+      "bytes": 19717,
+      "codec": "baseline.best-size",
+      "dataset": "data/Sample files for publish/Samp1.bin",
+      "matches_historical": true,
+      "sha256": "a28fb28cc9761bc3fab7d207464eb72a86a51f9b35ab9daac3acdb3d6d613fb7"
+    },
+    {
+      "bytes": 19717,
+      "codec": "baseline.simple",
+      "dataset": "data/Sample files for publish/Samp1.bin",
+      "matches_historical": true,
+      "sha256": "a28fb28cc9761bc3fab7d207464eb72a86a51f9b35ab9daac3acdb3d6d613fb7"
+    },
+    {
+      "bytes": 20694,
+      "codec": "baseline.five-stage",
+      "dataset": "data/Sample files for publish/Samp1.bin",
+      "matches_historical": true,
+      "sha256": "0993746e4cc0df6359a94415fd8aa0f996da6401c2f9a0df784dce8ac9acac76"
+    },
+    {
+      "bytes": 21435,
+      "codec": "baseline.best-size",
+      "dataset": "data/Sample files for publish/Samp2.bin",
+      "matches_historical": true,
+      "sha256": "19312b885f5548a415ed0c9827949778cff3dd174535d5f0da8912824debebfa"
+    },
+    {
+      "bytes": 21435,
+      "codec": "baseline.simple",
+      "dataset": "data/Sample files for publish/Samp2.bin",
+      "matches_historical": true,
+      "sha256": "19312b885f5548a415ed0c9827949778cff3dd174535d5f0da8912824debebfa"
+    },
+    {
+      "bytes": 25826,
+      "codec": "baseline.five-stage",
+      "dataset": "data/Sample files for publish/Samp2.bin",
+      "matches_historical": true,
+      "sha256": "153349500b64a66a6b8497039bc172cb27835af2337a4704b41808533f4c665b"
+    },
+    {
+      "bytes": 62905,
+      "codec": "baseline.best-size",
+      "dataset": "data/Sample files for publish/Samp3.bin",
+      "matches_historical": true,
+      "sha256": "7a39cf7210097a53b157cc297f9d7de2601894c7785922d2c41d0399843eea95"
+    },
+    {
+      "bytes": 62905,
+      "codec": "baseline.simple",
+      "dataset": "data/Sample files for publish/Samp3.bin",
+      "matches_historical": true,
+      "sha256": "7a39cf7210097a53b157cc297f9d7de2601894c7785922d2c41d0399843eea95"
+    },
+    {
+      "bytes": 62621,
+      "codec": "baseline.five-stage",
+      "dataset": "data/Sample files for publish/Samp3.bin",
+      "matches_historical": true,
+      "sha256": "298ca9c12973e9e28466b2f01b7b60e111a1906e25475f76d9c5b231161b7f44"
+    },
+    {
+      "bytes": 36501,
+      "codec": "baseline.best-size",
+      "dataset": "data/Sample files for publish/Samp4.bin",
+      "matches_historical": true,
+      "sha256": "6f5a47aa28119791d47dc88a255b45994459e137af6e16b205af0126ce3c6878"
+    },
+    {
+      "bytes": 36501,
+      "codec": "baseline.simple",
+      "dataset": "data/Sample files for publish/Samp4.bin",
+      "matches_historical": true,
+      "sha256": "6f5a47aa28119791d47dc88a255b45994459e137af6e16b205af0126ce3c6878"
+    },
+    {
+      "bytes": 39823,
+      "codec": "baseline.five-stage",
+      "dataset": "data/Sample files for publish/Samp4.bin",
+      "matches_historical": true,
+      "sha256": "b388778a552a25d2aacec478648d8a2200e7793ef68633209c885bdfd1340e92"
+    }
+  ],
+  "collaborator_commit": "0822aa25e40a99dd73663846ce5e6c6be2004503",
+  "framework_contract_tests": 21,
+  "historical_imported_cells": 3220,
+  "new_successful_cells": 34,
+  "notes": "Imported historical evidence is not a new run. Baseline outputs match exactly; no new best-size claim.",
+  "runs": {
+    "framework-baselines-20261217": {
+      "errors": [],
+      "ok": 12,
+      "planned": 12,
+      "recorded": 12,
+      "scope": "Recorded verification flags, frozen source integrity, identity/accounting and determinism; not a new decode run",
+      "status": "passed"
+    },
+    "framework-example-20261217": {
+      "errors": [],
+      "ok": 12,
+      "planned": 12,
+      "recorded": 12,
+      "scope": "Recorded verification flags, frozen source integrity, identity/accounting and determinism; not a new decode run",
+      "status": "passed"
+    },
+    "legacy-algorithm-matrix-20261217": {
+      "errors": [],
+      "ok": 3220,
+      "planned": 3220,
+      "recorded": 3220,
+      "scope": "Recorded verification flags, frozen source integrity, identity/accounting and determinism; not a new decode run",
+      "status": "passed"
+    },
+    "sagy-interface-20261217": {
+      "errors": [],
+      "ok": 10,
+      "planned": 10,
+      "recorded": 10,
+      "scope": "Recorded verification flags, frozen source integrity, identity/accounting and determinism; not a new decode run",
+      "status": "passed"
+    }
+  },
+  "status": "passed",
+  "test_command": "python3 -m unittest discover -s tests -v",
+  "test_source_sha256": "2f33b569c745ca524bde1b5ccfb3ea2166b08257660511f8c9eaabc245a7c591"
+}

@@ -1,0 +1,3 @@
+phase,split,family,codec_id,complete,expected_cells,ok_cells,files_in_size_total,original_bytes,encoded_bytes,compressed_bits_per_original_bit,saved_bits_per_original_bit,median_combined_ms,worst_combined_ms,peak_rss_kib,small_input_timing_failures,stages
+matrix,correctness,synthetic,sagy.huffman,True,6,6,6,16193,8613,0.5318964984870006,0.4681035015129994,2.6926125065074302,7.025421000435017,21660,0,1
+matrix,target,course,sagy.huffman,True,4,4,4,262912,179177,0.6815094023855891,0.3184905976144109,77.84696499584243,110.50807299034204,21660,0,1

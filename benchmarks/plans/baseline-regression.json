@@ -1,0 +1,39 @@
+{
+  "schema_version": 1,
+  "id": "baseline-regression",
+  "purpose": "Verify the retained best-size baseline and two alternatives on course targets.",
+  "interpretation": "Reused course optimization targets, not fresh validation.",
+  "codecs": [
+    "baseline.best-size",
+    "baseline.simple",
+    "baseline.five-stage"
+  ],
+  "datasets": [
+    "experiments/algorithm_matrix/datasets.csv"
+  ],
+  "repeats": 1,
+  "limits": {
+    "cell_timeout_seconds": 180,
+    "budget_seconds": 600,
+    "timing_gate_ms": 5000,
+    "timing_gate_input_bytes": 70000,
+    "timing_gate_mode": "combined"
+  },
+  "where": {
+    "split": [
+      "target"
+    ]
+  },
+  "pairs": [
+    {
+      "parent": "baseline.best-size",
+      "candidate": "baseline.simple",
+      "reason": "Cost of a simpler predictor menu"
+    },
+    {
+      "parent": "baseline.best-size",
+      "candidate": "baseline.five-stage",
+      "reason": "Size/time cost of the five-stage pipeline"
+    }
+  ]
+}

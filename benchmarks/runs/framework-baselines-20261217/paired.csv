@@ -1,0 +1,9 @@
+parent,candidate,reason,dataset_id,phase,input_sha256,original_bytes,saved_bytes,extra_bits_saved_per_original_bit,extra_combined_ms
+baseline.best-size,baseline.simple,Cost of a simpler predictor menu,data/Sample files for publish/Samp1.bin,matrix,bbc49c4f097c0e1aac35f18c806f60483b42eb0498386fe5f22be77d69aecd9f,65728,0,0.0,-155.42731901223306
+baseline.best-size,baseline.simple,Cost of a simpler predictor menu,data/Sample files for publish/Samp2.bin,matrix,c83aa0c8daca58834a9eba6b749abbf132b265f090268fa5a308f773dc9d9a2f,65728,0,0.0,-183.3525429974543
+baseline.best-size,baseline.simple,Cost of a simpler predictor menu,data/Sample files for publish/Samp3.bin,matrix,1cd1969a3e0cb0e913f0e7e270f2a6333ce5513fe00cd39ee2ad5fe51f1b7dd2,65728,0,0.0,1408.7546060036402
+baseline.best-size,baseline.simple,Cost of a simpler predictor menu,data/Sample files for publish/Samp4.bin,matrix,3e2f1218c86ebe6a9148d8d9f746ac333dc712f9a71e27f6f77ab5a5fdfc7616,65728,0,0.0,-447.3713939951267
+baseline.best-size,baseline.five-stage,Size/time cost of the five-stage pipeline,data/Sample files for publish/Samp1.bin,matrix,bbc49c4f097c0e1aac35f18c806f60483b42eb0498386fe5f22be77d69aecd9f,65728,-977,-0.014864289191820838,-1653.9404130162438
+baseline.best-size,baseline.five-stage,Size/time cost of the five-stage pipeline,data/Sample files for publish/Samp2.bin,matrix,c83aa0c8daca58834a9eba6b749abbf132b265f090268fa5a308f773dc9d9a2f,65728,-4391,-0.06680562317429406,-1813.0785260000266
+baseline.best-size,baseline.five-stage,Size/time cost of the five-stage pipeline,data/Sample files for publish/Samp3.bin,matrix,1cd1969a3e0cb0e913f0e7e270f2a6333ce5513fe00cd39ee2ad5fe51f1b7dd2,65728,284,0.004320837390457644,-1679.5017510012258
+baseline.best-size,baseline.five-stage,Size/time cost of the five-stage pipeline,data/Sample files for publish/Samp4.bin,matrix,3e2f1218c86ebe6a9148d8d9f746ac333dc712f9a71e27f6f77ab5a5fdfc7616,65728,-3322,-0.050541626095423564,-2220.4468220006675

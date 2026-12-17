@@ -1,0 +1,399 @@
+{
+  "cells": [
+    {
+      "cell_id": "b6a4791f68b838f556e970163b7c070c1767969df1e4e390f9190916d4ab4257",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "data/Sample files for publish/Samp1.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "1fc0bd0482f6dcdbc1e8b50843229e0cecda9196420021a5bd339190a2e4d4f0",
+      "codec_id": "baseline.simple",
+      "dataset_id": "data/Sample files for publish/Samp1.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "5025ad2f9b52667d4315ffcbf227dc45d60095a7abc59e2f251a266dbe20f788",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "data/Sample files for publish/Samp1.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "d4085b8ca5b96649b130cb9312304cdc93beb73540eb62387d268f090a457532",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "data/Sample files for publish/Samp2.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "a81beebceb9bd99977c20ff9438afb26256e49c43bc9021b443f6643f73cb3b9",
+      "codec_id": "baseline.simple",
+      "dataset_id": "data/Sample files for publish/Samp2.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "169f50b5ab9ed10b7b1d23caae757bf09ac3a22d48d122ea33c7081e9fec0110",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "data/Sample files for publish/Samp2.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "2a0afb177bca3443ce7157f47b67d2e0d40ed360b8cd0b9893757737f9d5556a",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "data/Sample files for publish/Samp3.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "e4f9c659ec6633ba80bf03c8ebebbd600c80b35e76315775599c3c73ce67cfb7",
+      "codec_id": "baseline.simple",
+      "dataset_id": "data/Sample files for publish/Samp3.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9ad996f8601e69ce5273661d481b3808fdee29a4bcc8dbdf1c874c257f326974",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "data/Sample files for publish/Samp3.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "c7eef84f50f541a50d7c0256ce9287ebbee52af5ceaae9e8f43c66c96b13b4d1",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "data/Sample files for publish/Samp4.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "bf9f0c4633233213e06722e59dbe9362af2e5ba45f33c859ea7e954c2d8e5da5",
+      "codec_id": "baseline.simple",
+      "dataset_id": "data/Sample files for publish/Samp4.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ed2a4a27bca7e451bd631640228bb89e11687717cd26595348fa9b736de23ece",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "data/Sample files for publish/Samp4.bin",
+      "phase": "matrix",
+      "repeat": 1
+    }
+  ],
+  "codecs": {
+    "baseline.best-size": {
+      "complexity": "High; several alternative predictors and media specialists. Not a guaranteed five-second runtime.",
+      "decode": "compression_lab.adapters:decode",
+      "description": "Best validated size: existing full selector; format-specific candidates and all framing retained",
+      "encode": "compression_lab.adapters:encode",
+      "fingerprint": "2dbe275f7b6812489aab26634b17c4c8dfd703dbebc3cc94b3e46c99dd72e6ee",
+      "id": "baseline.best-size",
+      "manifest": "benchmarks/codecs/baselines.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "bwt",
+        "byte_context",
+        "huffman",
+        "lz_lazy_parser",
+        "media_specialists",
+        "mtf",
+        "runs",
+        "selection"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "variant": "current_full"
+      },
+      "source_sha256": {
+        "compression_lab/__init__.py": "20d4799d4bc1486d6929faf0302be04c282f40bfc07128abce64e88ffdcf164f",
+        "compression_lab/adapters.py": "538cc13e36465ab2ac1d0a994548c17121357b18432a14ac2f11a330ca6850aa",
+        "compression_lab/api.py": "181f353fdb5772aa0c32606074433db73f5db381b5a19bf2900862faa4cfb8c2",
+        "experiments/algorithm_matrix/__init__.py": "dc055f2c84c2e10ddc0023240e3c1b59ab3b20bc29f50eb1c1b1dc99dfa2b23a",
+        "experiments/algorithm_matrix/adaptive_huffman.py": "a43f29b8c5984da053b9cf1f2fa4b27404f5c8c26d24562fe715f38fa16a941f",
+        "experiments/algorithm_matrix/codec.py": "2f74eaf8fbfdafdda5e527269658d34ecfaa6a56b69caf82b184b87b2a8ee0b9",
+        "experiments/algorithm_matrix/coders.py": "52f1cb1e1dafed3047032bcd7507d16901fd28d92469f84c9cf5064e4446001d",
+        "experiments/algorithm_matrix/representations.py": "fc814f0e74d0266b03811552642f768c5d72e193840df4164afeb80a8bdc18e0",
+        "experiments/algorithm_matrix/variants.py": "cadaa0bbb328e2d0682c2e325de8f496f2bb10cfe368d77816a9dfe92bc790db",
+        "experiments/competition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "experiments/competition/binary_context.py": "cb5b0a13b055d7423b677b7970552ce85c76ff18367217560c6b8c902d7b8c2e",
+        "experiments/competition/blocksort.py": "0e1cb298b2883be799ceeb316b59ab1966168d999c9b0fe863d1474475b2dffb",
+        "experiments/competition/codec.py": "56c61a8e47f5119aaf2f63ffc35c9f11e3247c698b4a1f3ab36aeb538d45f8d3",
+        "experiments/competition/coding.py": "18f8c10bf46ab591faf3d437d9c97a2e9d64e1da4aa73f730df8d7eb2b8de771",
+        "experiments/competition/context.py": "eb511a75480dcaa2e5a8eadcf2b4870b011dc3041ee7ddb9966172f058d68524",
+        "experiments/competition/selector.py": "ac6901fe0f7196ab289fdf2ea9e55a1d835a9018e27f79351d6e200268a919d8",
+        "experiments/competition/transforms.py": "b501cf4c880b1ac6095fb6a547131cf8fc4b79d09ab5a7abd2fb22006e91f03c",
+        "experiments/competition/vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "experiments/competition/vendor/codec.py": "cfc7e5a13f7dacf9885cdf8dc5c565632f9f2adea123430242b1d62dd5993fcb",
+        "experiments/competition/vendor/configs.py": "c980c42b142354ce4f04b6f5efe1061c22feb2d7a3f6e1e6151e4626fe4ada30",
+        "experiments/competition/vendor/entropy.py": "36eff6d09deac19cc3062413c47a085c60d48db053642756d4f2b025f1f209f2",
+        "experiments/competition/vendor/lz77.py": "6f40a3fef7eeeb2180884ef3a959642b1a3248ab30a6d5072c824688ab530e0e",
+        "experiments/stream_coding/arithmetic.py": "a47a869c48aa7f71945a850cc87556d5d84f9e5d4bb1cc15eec65282c6fe37fa",
+        "experiments/stream_coding/probability.py": "4852cc1dceb2aaf46a57b181798527693c4624993309e4740080df7ab6cbefc9",
+        "experiments/stream_coding/rans.py": "86a42e58aacc2f8cb82556fe1739e3ce66c7e99bb5e61e2581a5d79eacdc80ea"
+      }
+    },
+    "baseline.five-stage": {
+      "complexity": "Medium; five declared stages; smaller compression gain but faster in the recorded matrix.",
+      "decode": "compression_lab.adapters:decode",
+      "description": "BWT, move-to-front, zero runs, adaptive arithmetic and selection",
+      "encode": "compression_lab.adapters:encode",
+      "fingerprint": "ce512f1eef160d2b617b230f930a88947b05c7ec5e65a203e38ca1082bfafc9b",
+      "id": "baseline.five-stage",
+      "manifest": "benchmarks/codecs/baselines.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mtf",
+        "runs",
+        "selection"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "variant": "bwt__adaptive_arithmetic"
+      },
+      "source_sha256": {
+        "compression_lab/__init__.py": "20d4799d4bc1486d6929faf0302be04c282f40bfc07128abce64e88ffdcf164f",
+        "compression_lab/adapters.py": "538cc13e36465ab2ac1d0a994548c17121357b18432a14ac2f11a330ca6850aa",
+        "compression_lab/api.py": "181f353fdb5772aa0c32606074433db73f5db381b5a19bf2900862faa4cfb8c2",
+        "experiments/algorithm_matrix/__init__.py": "dc055f2c84c2e10ddc0023240e3c1b59ab3b20bc29f50eb1c1b1dc99dfa2b23a",
+        "experiments/algorithm_matrix/adaptive_huffman.py": "a43f29b8c5984da053b9cf1f2fa4b27404f5c8c26d24562fe715f38fa16a941f",
+        "experiments/algorithm_matrix/codec.py": "2f74eaf8fbfdafdda5e527269658d34ecfaa6a56b69caf82b184b87b2a8ee0b9",
+        "experiments/algorithm_matrix/coders.py": "52f1cb1e1dafed3047032bcd7507d16901fd28d92469f84c9cf5064e4446001d",
+        "experiments/algorithm_matrix/representations.py": "fc814f0e74d0266b03811552642f768c5d72e193840df4164afeb80a8bdc18e0",
+        "experiments/algorithm_matrix/variants.py": "cadaa0bbb328e2d0682c2e325de8f496f2bb10cfe368d77816a9dfe92bc790db",
+        "experiments/competition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "experiments/competition/binary_context.py": "cb5b0a13b055d7423b677b7970552ce85c76ff18367217560c6b8c902d7b8c2e",
+        "experiments/competition/blocksort.py": "0e1cb298b2883be799ceeb316b59ab1966168d999c9b0fe863d1474475b2dffb",
+        "experiments/competition/codec.py": "56c61a8e47f5119aaf2f63ffc35c9f11e3247c698b4a1f3ab36aeb538d45f8d3",
+        "experiments/competition/coding.py": "18f8c10bf46ab591faf3d437d9c97a2e9d64e1da4aa73f730df8d7eb2b8de771",
+        "experiments/competition/context.py": "eb511a75480dcaa2e5a8eadcf2b4870b011dc3041ee7ddb9966172f058d68524",
+        "experiments/competition/selector.py": "ac6901fe0f7196ab289fdf2ea9e55a1d835a9018e27f79351d6e200268a919d8",
+        "experiments/competition/transforms.py": "b501cf4c880b1ac6095fb6a547131cf8fc4b79d09ab5a7abd2fb22006e91f03c",
+        "experiments/competition/vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "experiments/competition/vendor/codec.py": "cfc7e5a13f7dacf9885cdf8dc5c565632f9f2adea123430242b1d62dd5993fcb",
+        "experiments/competition/vendor/configs.py": "c980c42b142354ce4f04b6f5efe1061c22feb2d7a3f6e1e6151e4626fe4ada30",
+        "experiments/competition/vendor/entropy.py": "36eff6d09deac19cc3062413c47a085c60d48db053642756d4f2b025f1f209f2",
+        "experiments/competition/vendor/lz77.py": "6f40a3fef7eeeb2180884ef3a959642b1a3248ab30a6d5072c824688ab530e0e",
+        "experiments/stream_coding/arithmetic.py": "a47a869c48aa7f71945a850cc87556d5d84f9e5d4bb1cc15eec65282c6fe37fa",
+        "experiments/stream_coding/probability.py": "4852cc1dceb2aaf46a57b181798527693c4624993309e4740080df7ab6cbefc9",
+        "experiments/stream_coding/rans.py": "86a42e58aacc2f8cb82556fe1739e3ce66c7e99bb5e61e2581a5d79eacdc80ea"
+      }
+    },
+    "baseline.simple": {
+      "complexity": "Medium; four distinct mechanisms. Prior screen exceeded the combined five-second gate.",
+      "decode": "compression_lab.adapters:decode",
+      "description": "Byte-context and binary-context arithmetic models with smallest-stream selection",
+      "encode": "compression_lab.adapters:encode",
+      "fingerprint": "0875af2494e7c10a30b16fc1da346d5fa59b52e8c7f04fa19cc5f8c78b6dcffd",
+      "id": "baseline.simple",
+      "manifest": "benchmarks/codecs/baselines.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "byte_context",
+        "selection"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "variant": "current_simple"
+      },
+      "source_sha256": {
+        "compression_lab/__init__.py": "20d4799d4bc1486d6929faf0302be04c282f40bfc07128abce64e88ffdcf164f",
+        "compression_lab/adapters.py": "538cc13e36465ab2ac1d0a994548c17121357b18432a14ac2f11a330ca6850aa",
+        "compression_lab/api.py": "181f353fdb5772aa0c32606074433db73f5db381b5a19bf2900862faa4cfb8c2",
+        "experiments/algorithm_matrix/__init__.py": "dc055f2c84c2e10ddc0023240e3c1b59ab3b20bc29f50eb1c1b1dc99dfa2b23a",
+        "experiments/algorithm_matrix/adaptive_huffman.py": "a43f29b8c5984da053b9cf1f2fa4b27404f5c8c26d24562fe715f38fa16a941f",
+        "experiments/algorithm_matrix/codec.py": "2f74eaf8fbfdafdda5e527269658d34ecfaa6a56b69caf82b184b87b2a8ee0b9",
+        "experiments/algorithm_matrix/coders.py": "52f1cb1e1dafed3047032bcd7507d16901fd28d92469f84c9cf5064e4446001d",
+        "experiments/algorithm_matrix/representations.py": "fc814f0e74d0266b03811552642f768c5d72e193840df4164afeb80a8bdc18e0",
+        "experiments/algorithm_matrix/variants.py": "cadaa0bbb328e2d0682c2e325de8f496f2bb10cfe368d77816a9dfe92bc790db",
+        "experiments/competition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "experiments/competition/binary_context.py": "cb5b0a13b055d7423b677b7970552ce85c76ff18367217560c6b8c902d7b8c2e",
+        "experiments/competition/blocksort.py": "0e1cb298b2883be799ceeb316b59ab1966168d999c9b0fe863d1474475b2dffb",
+        "experiments/competition/codec.py": "56c61a8e47f5119aaf2f63ffc35c9f11e3247c698b4a1f3ab36aeb538d45f8d3",
+        "experiments/competition/coding.py": "18f8c10bf46ab591faf3d437d9c97a2e9d64e1da4aa73f730df8d7eb2b8de771",
+        "experiments/competition/context.py": "eb511a75480dcaa2e5a8eadcf2b4870b011dc3041ee7ddb9966172f058d68524",
+        "experiments/competition/selector.py": "ac6901fe0f7196ab289fdf2ea9e55a1d835a9018e27f79351d6e200268a919d8",
+        "experiments/competition/transforms.py": "b501cf4c880b1ac6095fb6a547131cf8fc4b79d09ab5a7abd2fb22006e91f03c",
+        "experiments/competition/vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "experiments/competition/vendor/codec.py": "cfc7e5a13f7dacf9885cdf8dc5c565632f9f2adea123430242b1d62dd5993fcb",
+        "experiments/competition/vendor/configs.py": "c980c42b142354ce4f04b6f5efe1061c22feb2d7a3f6e1e6151e4626fe4ada30",
+        "experiments/competition/vendor/entropy.py": "36eff6d09deac19cc3062413c47a085c60d48db053642756d4f2b025f1f209f2",
+        "experiments/competition/vendor/lz77.py": "6f40a3fef7eeeb2180884ef3a959642b1a3248ab30a6d5072c824688ab530e0e",
+        "experiments/stream_coding/arithmetic.py": "a47a869c48aa7f71945a850cc87556d5d84f9e5d4bb1cc15eec65282c6fe37fa",
+        "experiments/stream_coding/probability.py": "4852cc1dceb2aaf46a57b181798527693c4624993309e4740080df7ab6cbefc9",
+        "experiments/stream_coding/rans.py": "86a42e58aacc2f8cb82556fe1739e3ce66c7e99bb5e61e2581a5d79eacdc80ea"
+      }
+    }
+  },
+  "datasets": [
+    {
+      "bytes": 65728,
+      "family": "course",
+      "id": "data/Sample files for publish/Samp1.bin",
+      "manifest": "experiments/algorithm_matrix/datasets.csv",
+      "origin": "previous core matrix",
+      "path": "data/Sample files for publish/Samp1.bin",
+      "phase": "screen",
+      "preparation": "Unchanged",
+      "sha256": "bbc49c4f097c0e1aac35f18c806f60483b42eb0498386fe5f22be77d69aecd9f",
+      "size_class": "sample_65728",
+      "source_id": "course/Samp1.bin",
+      "source_sha256": "",
+      "split": "target",
+      "synthetic": "False",
+      "url": ""
+    },
+    {
+      "bytes": 65728,
+      "family": "course",
+      "id": "data/Sample files for publish/Samp2.bin",
+      "manifest": "experiments/algorithm_matrix/datasets.csv",
+      "origin": "previous core matrix",
+      "path": "data/Sample files for publish/Samp2.bin",
+      "phase": "screen",
+      "preparation": "Unchanged",
+      "sha256": "c83aa0c8daca58834a9eba6b749abbf132b265f090268fa5a308f773dc9d9a2f",
+      "size_class": "sample_65728",
+      "source_id": "course/Samp2.bin",
+      "source_sha256": "",
+      "split": "target",
+      "synthetic": "False",
+      "url": ""
+    },
+    {
+      "bytes": 65728,
+      "family": "course",
+      "id": "data/Sample files for publish/Samp3.bin",
+      "manifest": "experiments/algorithm_matrix/datasets.csv",
+      "origin": "previous core matrix",
+      "path": "data/Sample files for publish/Samp3.bin",
+      "phase": "screen",
+      "preparation": "Unchanged",
+      "sha256": "1cd1969a3e0cb0e913f0e7e270f2a6333ce5513fe00cd39ee2ad5fe51f1b7dd2",
+      "size_class": "sample_65728",
+      "source_id": "course/Samp3.bin",
+      "source_sha256": "",
+      "split": "target",
+      "synthetic": "False",
+      "url": ""
+    },
+    {
+      "bytes": 65728,
+      "family": "course",
+      "id": "data/Sample files for publish/Samp4.bin",
+      "manifest": "experiments/algorithm_matrix/datasets.csv",
+      "origin": "previous core matrix",
+      "path": "data/Sample files for publish/Samp4.bin",
+      "phase": "screen",
+      "preparation": "Unchanged",
+      "sha256": "3e2f1218c86ebe6a9148d8d9f746ac333dc712f9a71e27f6f77ab5a5fdfc7616",
+      "size_class": "sample_65728",
+      "source_id": "course/Samp4.bin",
+      "source_sha256": "",
+      "split": "target",
+      "synthetic": "False",
+      "url": ""
+    }
+  ],
+  "environment": {
+    "cpu_count": 22,
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "peak_rss": "worker process through returned decode, includes interpreter/imports",
+    "processor": "x86_64",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "timing": "sequential isolated workers; no CPU frequency/isolation guarantee"
+  },
+  "environment_id": "0a3ed0c817e96919c9dcd0e22bf00aca4df705185b30f3d7087bbdfa5302ab72",
+  "fingerprint": "de16c9436bdb5afc2065aa139dd72e3086e89bc6df2eb6d80c152844968e3791",
+  "kind": "native",
+  "plan": {
+    "codecs": [
+      "baseline.best-size",
+      "baseline.simple",
+      "baseline.five-stage"
+    ],
+    "datasets": [
+      "experiments/algorithm_matrix/datasets.csv"
+    ],
+    "id": "baseline-regression",
+    "interpretation": "Reused course optimization targets, not fresh validation.",
+    "limits": {
+      "budget_seconds": 600,
+      "cell_timeout_seconds": 180,
+      "timing_gate_input_bytes": 70000,
+      "timing_gate_mode": "combined",
+      "timing_gate_ms": 5000
+    },
+    "pairs": [
+      {
+        "candidate": "baseline.simple",
+        "parent": "baseline.best-size",
+        "reason": "Cost of a simpler predictor menu"
+      },
+      {
+        "candidate": "baseline.five-stage",
+        "parent": "baseline.best-size",
+        "reason": "Size/time cost of the five-stage pipeline"
+      }
+    ],
+    "purpose": "Verify the retained best-size baseline and two alternatives on course targets.",
+    "repeats": 1,
+    "schema_version": 1,
+    "where": {
+      "split": [
+        "target"
+      ]
+    }
+  },
+  "run_id": "framework-baselines-20261217",
+  "schema_version": 1,
+  "sources": {
+    "compression_lab/__init__.py": "20d4799d4bc1486d6929faf0302be04c282f40bfc07128abce64e88ffdcf164f",
+    "compression_lab/__main__.py": "84baabb53641a19432f62ad70e5b07ebdb053148f8c63e69f0a6c54e4121db31",
+    "compression_lab/adapters.py": "538cc13e36465ab2ac1d0a994548c17121357b18432a14ac2f11a330ca6850aa",
+    "compression_lab/api.py": "181f353fdb5772aa0c32606074433db73f5db381b5a19bf2900862faa4cfb8c2",
+    "compression_lab/codec.py": "95f41184dec99b946366a866deaefee1a911d47a3dd0524ea78a29d6bd3acbf8",
+    "compression_lab/common.py": "200282cc8e0e0c11985e0221a70202b1a02962545046cb42b85b39e038b79014",
+    "compression_lab/example_codec.py": "0f6ef85037e2cc87fdc7965070dec2eed52a8bfc743801ed67a523c2e540372d",
+    "compression_lab/legacy.py": "9bf6d0f32526da0c7fa8d0cd1c1e1c606e25af14ffb0c602f10f57d77fdbdada",
+    "compression_lab/registry.py": "aa136d36c7c03b943bdbe8cd623ebf54f3beb51db9f950f04462d597a3632e9c",
+    "compression_lab/report.py": "82b6cb283122d1d95b8a069b6a436ae428590028c923e916db49fe3a3ff35e46",
+    "compression_lab/runner.py": "cb5db6f0faef3551852b99082871f5bbbde09a1b9322d064333a19f218838f55",
+    "compression_lab/scaffold.py": "a3fe69c93269cbf0cb68034bbad6284f82892e7813939894248fd8e2dc971fd1",
+    "compression_lab/worker.py": "296406818a8ceea2979fced8f59fcc3cad79c2a9d963f62bc12a7d4f758a938c",
+    "experiments/algorithm_matrix/__init__.py": "dc055f2c84c2e10ddc0023240e3c1b59ab3b20bc29f50eb1c1b1dc99dfa2b23a",
+    "experiments/algorithm_matrix/adaptive_huffman.py": "a43f29b8c5984da053b9cf1f2fa4b27404f5c8c26d24562fe715f38fa16a941f",
+    "experiments/algorithm_matrix/codec.py": "2f74eaf8fbfdafdda5e527269658d34ecfaa6a56b69caf82b184b87b2a8ee0b9",
+    "experiments/algorithm_matrix/coders.py": "52f1cb1e1dafed3047032bcd7507d16901fd28d92469f84c9cf5064e4446001d",
+    "experiments/algorithm_matrix/representations.py": "fc814f0e74d0266b03811552642f768c5d72e193840df4164afeb80a8bdc18e0",
+    "experiments/algorithm_matrix/variants.py": "cadaa0bbb328e2d0682c2e325de8f496f2bb10cfe368d77816a9dfe92bc790db",
+    "experiments/competition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/competition/binary_context.py": "cb5b0a13b055d7423b677b7970552ce85c76ff18367217560c6b8c902d7b8c2e",
+    "experiments/competition/blocksort.py": "0e1cb298b2883be799ceeb316b59ab1966168d999c9b0fe863d1474475b2dffb",
+    "experiments/competition/codec.py": "56c61a8e47f5119aaf2f63ffc35c9f11e3247c698b4a1f3ab36aeb538d45f8d3",
+    "experiments/competition/coding.py": "18f8c10bf46ab591faf3d437d9c97a2e9d64e1da4aa73f730df8d7eb2b8de771",
+    "experiments/competition/context.py": "eb511a75480dcaa2e5a8eadcf2b4870b011dc3041ee7ddb9966172f058d68524",
+    "experiments/competition/selector.py": "ac6901fe0f7196ab289fdf2ea9e55a1d835a9018e27f79351d6e200268a919d8",
+    "experiments/competition/transforms.py": "b501cf4c880b1ac6095fb6a547131cf8fc4b79d09ab5a7abd2fb22006e91f03c",
+    "experiments/competition/vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/competition/vendor/codec.py": "cfc7e5a13f7dacf9885cdf8dc5c565632f9f2adea123430242b1d62dd5993fcb",
+    "experiments/competition/vendor/configs.py": "c980c42b142354ce4f04b6f5efe1061c22feb2d7a3f6e1e6151e4626fe4ada30",
+    "experiments/competition/vendor/entropy.py": "36eff6d09deac19cc3062413c47a085c60d48db053642756d4f2b025f1f209f2",
+    "experiments/competition/vendor/lz77.py": "6f40a3fef7eeeb2180884ef3a959642b1a3248ab30a6d5072c824688ab530e0e",
+    "experiments/stream_coding/arithmetic.py": "a47a869c48aa7f71945a850cc87556d5d84f9e5d4bb1cc15eec65282c6fe37fa",
+    "experiments/stream_coding/probability.py": "4852cc1dceb2aaf46a57b181798527693c4624993309e4740080df7ab6cbefc9",
+    "experiments/stream_coding/rans.py": "86a42e58aacc2f8cb82556fe1739e3ce66c7e99bb5e61e2581a5d79eacdc80ea"
+  }
+}

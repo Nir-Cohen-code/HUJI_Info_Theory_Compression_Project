@@ -1,0 +1,66 @@
+{
+  "schema_version": 1,
+  "codecs": [
+    {
+      "id": "baseline.best-size",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "current_full"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "bwt",
+        "byte_context",
+        "huffman",
+        "lz_lazy_parser",
+        "media_specialists",
+        "mtf",
+        "runs",
+        "selection"
+      ],
+      "complexity": "High; several alternative predictors and media specialists. Not a guaranteed five-second runtime.",
+      "description": "Best validated size: existing full selector; format-specific candidates and all framing retained",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "baseline.simple",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "current_simple"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "byte_context",
+        "selection"
+      ],
+      "complexity": "Medium; four distinct mechanisms. Prior screen exceeded the combined five-second gate.",
+      "description": "Byte-context and binary-context arithmetic models with smallest-stream selection",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "baseline.five-stage",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__adaptive_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mtf",
+        "runs",
+        "selection"
+      ],
+      "complexity": "Medium; five declared stages; smaller compression gain but faster in the recorded matrix.",
+      "description": "BWT, move-to-front, zero runs, adaptive arithmetic and selection",
+      "max_input_bytes": 1048576
+    }
+  ]
+}

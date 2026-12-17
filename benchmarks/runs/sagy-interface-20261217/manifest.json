@@ -1,0 +1,326 @@
+{
+  "cells": [
+    {
+      "cell_id": "93e115d75e2d7730fb4310219672f012745ebff2aa9c298bfe7a82bbcc42c78c",
+      "codec_id": "sagy.huffman",
+      "dataset_id": "data/Sample files for publish/Samp1.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "075aba08be9e3793105447de3bade8ecec175e052ba0dc4e6369f81cef963012",
+      "codec_id": "sagy.huffman",
+      "dataset_id": "data/Sample files for publish/Samp2.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "014180ec893d230bf31cf82c1218900cf673cade78dfd7337cc311001a8d8ed7",
+      "codec_id": "sagy.huffman",
+      "dataset_id": "data/Sample files for publish/Samp3.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "b4acd73efe8121796684aeb0678682b33e2f6a35101cbcfc21ad3a4d02a6858d",
+      "codec_id": "sagy.huffman",
+      "dataset_id": "data/Sample files for publish/Samp4.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "c5c5436fbc1d70497285ab24cc5c6e8c242d05e28d59015f18773107ce0a68e5",
+      "codec_id": "sagy.huffman",
+      "dataset_id": "fixture.empty.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3a236c0ab38f2a00cedf8b4f36d823145034fa481efe91fd6f384180d691686a",
+      "codec_id": "sagy.huffman",
+      "dataset_id": "fixture.single.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "2a81eed0fcfc1defdb0d8fa32914da2fbd5d44efbc109aba82469305812e0165",
+      "codec_id": "sagy.huffman",
+      "dataset_id": "fixture.alphabet.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "175a3ca0fb23ab161959e8e3fc61cc60d88aafe3cb3a6a21e137ce171eae0c56",
+      "codec_id": "sagy.huffman",
+      "dataset_id": "fixture.runs.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "50f690d50471993481ca7f0eb00d51ff1a0e553f97c4734b682893574dfcbb89",
+      "codec_id": "sagy.huffman",
+      "dataset_id": "fixture.random.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "aba6644ba5563841301ac3184e20d0bc472b0fe2ac311eed14af3df7bec666b0",
+      "codec_id": "sagy.huffman",
+      "dataset_id": "fixture.text.txt",
+      "phase": "matrix",
+      "repeat": 1
+    }
+  ],
+  "codecs": {
+    "sagy.huffman": {
+      "complexity": "Low to medium; transmitted canonical lengths",
+      "decode": "schemes.huffman:decode",
+      "description": "Collaborator static Huffman, using its original complete wire format",
+      "encode": "schemes.huffman:encode",
+      "fingerprint": "170cc0bb8cbb543eae9e652f057bc3036f24afaba0166513305bf044126a3993",
+      "id": "sagy.huffman",
+      "manifest": "benchmarks/codecs/sagy.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "canonical_huffman"
+      ],
+      "native_policy": "no_fallback",
+      "parameters": {},
+      "source_sha256": {
+        "lib/__init__.py": "b70daadd326902c40bd317290f22130e28701a01c73613258b9f7dbe1214470c",
+        "lib/bitio.py": "6028994587646e06a3e5ded1f0cecc9030a63ccead2c0d3727d6f19c0cf9158a",
+        "schemes/__init__.py": "b7c5b22feca63832f60447f1f61ca23ae684830210ab7821f823d6deb20dda32",
+        "schemes/huffman.py": "d82d72ec37548e48086caab3fd85fbff673c7be15eac8ccc32a0640178a954a4"
+      }
+    }
+  },
+  "datasets": [
+    {
+      "bytes": 65728,
+      "family": "course",
+      "id": "data/Sample files for publish/Samp1.bin",
+      "manifest": "benchmarks/datasets/compatibility.csv",
+      "origin": "previous core matrix",
+      "path": "data/Sample files for publish/Samp1.bin",
+      "phase": "screen",
+      "preparation": "Unchanged",
+      "sha256": "bbc49c4f097c0e1aac35f18c806f60483b42eb0498386fe5f22be77d69aecd9f",
+      "size_class": "sample_65728",
+      "source_id": "course/Samp1.bin",
+      "source_sha256": "",
+      "split": "target",
+      "synthetic": "False",
+      "url": ""
+    },
+    {
+      "bytes": 65728,
+      "family": "course",
+      "id": "data/Sample files for publish/Samp2.bin",
+      "manifest": "benchmarks/datasets/compatibility.csv",
+      "origin": "previous core matrix",
+      "path": "data/Sample files for publish/Samp2.bin",
+      "phase": "screen",
+      "preparation": "Unchanged",
+      "sha256": "c83aa0c8daca58834a9eba6b749abbf132b265f090268fa5a308f773dc9d9a2f",
+      "size_class": "sample_65728",
+      "source_id": "course/Samp2.bin",
+      "source_sha256": "",
+      "split": "target",
+      "synthetic": "False",
+      "url": ""
+    },
+    {
+      "bytes": 65728,
+      "family": "course",
+      "id": "data/Sample files for publish/Samp3.bin",
+      "manifest": "benchmarks/datasets/compatibility.csv",
+      "origin": "previous core matrix",
+      "path": "data/Sample files for publish/Samp3.bin",
+      "phase": "screen",
+      "preparation": "Unchanged",
+      "sha256": "1cd1969a3e0cb0e913f0e7e270f2a6333ce5513fe00cd39ee2ad5fe51f1b7dd2",
+      "size_class": "sample_65728",
+      "source_id": "course/Samp3.bin",
+      "source_sha256": "",
+      "split": "target",
+      "synthetic": "False",
+      "url": ""
+    },
+    {
+      "bytes": 65728,
+      "family": "course",
+      "id": "data/Sample files for publish/Samp4.bin",
+      "manifest": "benchmarks/datasets/compatibility.csv",
+      "origin": "previous core matrix",
+      "path": "data/Sample files for publish/Samp4.bin",
+      "phase": "screen",
+      "preparation": "Unchanged",
+      "sha256": "3e2f1218c86ebe6a9148d8d9f746ac333dc712f9a71e27f6f77ab5a5fdfc7616",
+      "size_class": "sample_65728",
+      "source_id": "course/Samp4.bin",
+      "source_sha256": "",
+      "split": "target",
+      "synthetic": "False",
+      "url": ""
+    },
+    {
+      "bytes": 0,
+      "family": "synthetic",
+      "id": "fixture.empty.bin",
+      "manifest": "benchmarks/datasets/compatibility.csv",
+      "origin": "Deterministic synthetic fixture, seed 20261217 where random",
+      "path": "benchmarks/fixtures/empty.bin",
+      "phase": "",
+      "preparation": "",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "size_class": "",
+      "source_id": "fixture/empty.bin",
+      "source_sha256": "",
+      "split": "correctness",
+      "synthetic": "",
+      "url": ""
+    },
+    {
+      "bytes": 1,
+      "family": "synthetic",
+      "id": "fixture.single.bin",
+      "manifest": "benchmarks/datasets/compatibility.csv",
+      "origin": "Deterministic synthetic fixture, seed 20261217 where random",
+      "path": "benchmarks/fixtures/single.bin",
+      "phase": "",
+      "preparation": "",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "size_class": "",
+      "source_id": "fixture/single.bin",
+      "source_sha256": "",
+      "split": "correctness",
+      "synthetic": "",
+      "url": ""
+    },
+    {
+      "bytes": 1024,
+      "family": "synthetic",
+      "id": "fixture.alphabet.bin",
+      "manifest": "benchmarks/datasets/compatibility.csv",
+      "origin": "Deterministic synthetic fixture, seed 20261217 where random",
+      "path": "benchmarks/fixtures/alphabet.bin",
+      "phase": "",
+      "preparation": "",
+      "sha256": "785b0751fc2c53dc14a4ce3d800e69ef9ce1009eb327ccf458afe09c242c26c9",
+      "size_class": "",
+      "source_id": "fixture/alphabet.bin",
+      "source_sha256": "",
+      "split": "correctness",
+      "synthetic": "",
+      "url": ""
+    },
+    {
+      "bytes": 8192,
+      "family": "synthetic",
+      "id": "fixture.runs.bin",
+      "manifest": "benchmarks/datasets/compatibility.csv",
+      "origin": "Deterministic synthetic fixture, seed 20261217 where random",
+      "path": "benchmarks/fixtures/runs.bin",
+      "phase": "",
+      "preparation": "",
+      "sha256": "16d2ec3ea273983d2fd3876e455e67de160c0ec86d1b843a5b8ffb8baca836df",
+      "size_class": "",
+      "source_id": "fixture/runs.bin",
+      "source_sha256": "",
+      "split": "correctness",
+      "synthetic": "",
+      "url": ""
+    },
+    {
+      "bytes": 4096,
+      "family": "synthetic",
+      "id": "fixture.random.bin",
+      "manifest": "benchmarks/datasets/compatibility.csv",
+      "origin": "Deterministic synthetic fixture, seed 20261217 where random",
+      "path": "benchmarks/fixtures/random.bin",
+      "phase": "",
+      "preparation": "",
+      "sha256": "ed56b2dc191ca541f65426f108f3c1693d034e6b2ccc0694fb7e884c3a5f9668",
+      "size_class": "",
+      "source_id": "fixture/random.bin",
+      "source_sha256": "",
+      "split": "correctness",
+      "synthetic": "",
+      "url": ""
+    },
+    {
+      "bytes": 2880,
+      "family": "synthetic",
+      "id": "fixture.text.txt",
+      "manifest": "benchmarks/datasets/compatibility.csv",
+      "origin": "Deterministic synthetic fixture, seed 20261217 where random",
+      "path": "benchmarks/fixtures/text.txt",
+      "phase": "",
+      "preparation": "",
+      "sha256": "c36c14624a7843c93c6a883916fdabd3466038d245e85ce423c4c017c9ae5fc9",
+      "size_class": "",
+      "source_id": "fixture/text.txt",
+      "source_sha256": "",
+      "split": "correctness",
+      "synthetic": "",
+      "url": ""
+    }
+  ],
+  "environment": {
+    "cpu_count": 22,
+    "host": "EladComputer",
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "peak_rss": "worker process through returned decode, includes interpreter/imports",
+    "processor": "x86_64",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "timing": "sequential isolated workers; no CPU frequency/isolation guarantee"
+  },
+  "environment_id": "2c4ef97cc0cdc546c658eca8a9f39d2175a0504226e24e0d3fa0673ebef8635b",
+  "fingerprint": "8ff611d34b0cfd9c0ae46331c1f6420c58a93097734d8028a008576bdb7f5b6d",
+  "kind": "native",
+  "plan": {
+    "codecs": [
+      "sagy.huffman"
+    ],
+    "datasets": [
+      "benchmarks/datasets/compatibility.csv"
+    ],
+    "id": "sagy-interface",
+    "interpretation": "Compatibility/regression, not a new winner or generalization claim. Original collaborator source commit: 0822aa25e40a99dd73663846ce5e6c6be2004503",
+    "limits": {
+      "budget_seconds": 600,
+      "cell_timeout_seconds": 180,
+      "timing_gate_input_bytes": 70000,
+      "timing_gate_mode": "combined",
+      "timing_gate_ms": 5000
+    },
+    "pairs": [],
+    "purpose": "Verify the existing collaborator Huffman codec works through the shared byte-only contract",
+    "repeats": 1,
+    "schema_version": 1,
+    "where": {}
+  },
+  "run_id": "sagy-interface-20261217",
+  "schema_version": 1,
+  "sources": {
+    "compression_lab/__init__.py": "20d4799d4bc1486d6929faf0302be04c282f40bfc07128abce64e88ffdcf164f",
+    "compression_lab/__main__.py": "84baabb53641a19432f62ad70e5b07ebdb053148f8c63e69f0a6c54e4121db31",
+    "compression_lab/adapters.py": "538cc13e36465ab2ac1d0a994548c17121357b18432a14ac2f11a330ca6850aa",
+    "compression_lab/api.py": "181f353fdb5772aa0c32606074433db73f5db381b5a19bf2900862faa4cfb8c2",
+    "compression_lab/codec.py": "95f41184dec99b946366a866deaefee1a911d47a3dd0524ea78a29d6bd3acbf8",
+    "compression_lab/common.py": "40c1c1899d7890ff1884a064ef29f70f03e8349524194a6884ec72078ca07da9",
+    "compression_lab/example_codec.py": "0f6ef85037e2cc87fdc7965070dec2eed52a8bfc743801ed67a523c2e540372d",
+    "compression_lab/legacy.py": "9bf6d0f32526da0c7fa8d0cd1c1e1c606e25af14ffb0c602f10f57d77fdbdada",
+    "compression_lab/registry.py": "aa136d36c7c03b943bdbe8cd623ebf54f3beb51db9f950f04462d597a3632e9c",
+    "compression_lab/report.py": "56ebd532b7801dfae95cc8ba08f5d708e4efea54e3ae6e8667bb40412cd08a24",
+    "compression_lab/runner.py": "cb5db6f0faef3551852b99082871f5bbbde09a1b9322d064333a19f218838f55",
+    "compression_lab/scaffold.py": "a3fe69c93269cbf0cb68034bbad6284f82892e7813939894248fd8e2dc971fd1",
+    "compression_lab/worker.py": "296406818a8ceea2979fced8f59fcc3cad79c2a9d963f62bc12a7d4f758a938c",
+    "lib/__init__.py": "b70daadd326902c40bd317290f22130e28701a01c73613258b9f7dbe1214470c",
+    "lib/bitio.py": "6028994587646e06a3e5ded1f0cecc9030a63ccead2c0d3727d6f19c0cf9158a",
+    "schemes/__init__.py": "b7c5b22feca63832f60447f1f61ca23ae684830210ab7821f823d6deb20dda32",
+    "schemes/huffman.py": "d82d72ec37548e48086caab3fd85fbff673c7be15eac8ccc32a0640178a954a4"
+  }
+}

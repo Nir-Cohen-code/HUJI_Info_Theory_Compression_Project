@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "id": "example-ablation",
+  "purpose": "Does run-length coding earn one algorithm stage?",
+  "interpretation": "Synthetic onboarding/correctness example; not generalization evidence.",
+  "codecs": [
+    "example.raw",
+    "example.rle"
+  ],
+  "datasets": [
+    "benchmarks/datasets/smoke.csv"
+  ],
+  "repeats": 1,
+  "limits": {
+    "cell_timeout_seconds": 180,
+    "budget_seconds": 600,
+    "timing_gate_ms": 5000,
+    "timing_gate_input_bytes": 70000,
+    "timing_gate_mode": "combined"
+  },
+  "pairs": [
+    {
+      "parent": "example.raw",
+      "candidate": "example.rle",
+      "reason": "Add only run-length coding; count header cost and raw fallback"
+    }
+  ]
+}

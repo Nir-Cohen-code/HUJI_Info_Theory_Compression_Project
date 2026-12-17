@@ -1,0 +1,13 @@
+cell_id,codec_id,dataset_id,phase,repeat,status,encoded_bytes
+b6a4791f68b838f556e970163b7c070c1767969df1e4e390f9190916d4ab4257,baseline.best-size,data/Sample files for publish/Samp1.bin,matrix,1,ok,19717
+1fc0bd0482f6dcdbc1e8b50843229e0cecda9196420021a5bd339190a2e4d4f0,baseline.simple,data/Sample files for publish/Samp1.bin,matrix,1,ok,19717
+5025ad2f9b52667d4315ffcbf227dc45d60095a7abc59e2f251a266dbe20f788,baseline.five-stage,data/Sample files for publish/Samp1.bin,matrix,1,ok,20694
+d4085b8ca5b96649b130cb9312304cdc93beb73540eb62387d268f090a457532,baseline.best-size,data/Sample files for publish/Samp2.bin,matrix,1,ok,21435
+a81beebceb9bd99977c20ff9438afb26256e49c43bc9021b443f6643f73cb3b9,baseline.simple,data/Sample files for publish/Samp2.bin,matrix,1,ok,21435
+169f50b5ab9ed10b7b1d23caae757bf09ac3a22d48d122ea33c7081e9fec0110,baseline.five-stage,data/Sample files for publish/Samp2.bin,matrix,1,ok,25826
+2a0afb177bca3443ce7157f47b67d2e0d40ed360b8cd0b9893757737f9d5556a,baseline.best-size,data/Sample files for publish/Samp3.bin,matrix,1,ok,62905
+e4f9c659ec6633ba80bf03c8ebebbd600c80b35e76315775599c3c73ce67cfb7,baseline.simple,data/Sample files for publish/Samp3.bin,matrix,1,ok,62905
+9ad996f8601e69ce5273661d481b3808fdee29a4bcc8dbdf1c874c257f326974,baseline.five-stage,data/Sample files for publish/Samp3.bin,matrix,1,ok,62621
+c7eef84f50f541a50d7c0256ce9287ebbee52af5ceaae9e8f43c66c96b13b4d1,baseline.best-size,data/Sample files for publish/Samp4.bin,matrix,1,ok,36501
+bf9f0c4633233213e06722e59dbe9362af2e5ba45f33c859ea7e954c2d8e5da5,baseline.simple,data/Sample files for publish/Samp4.bin,matrix,1,ok,36501
+ed2a4a27bca7e451bd631640228bb89e11687717cd26595348fa9b736de23ece,baseline.five-stage,data/Sample files for publish/Samp4.bin,matrix,1,ok,39823

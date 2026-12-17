@@ -1,0 +1,36 @@
+{
+  "schema_version": 1,
+  "codecs": [
+    {
+      "id": "example.raw",
+      "encode": "compression_lab.example_codec:encode",
+      "decode": "compression_lab.example_codec:decode",
+      "parameters": {
+        "use_runs": false
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "selection"
+      ],
+      "description": "Synthetic onboarding control: raw",
+      "complexity": "Low; counts repeated adjacent bytes",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "example.rle",
+      "encode": "compression_lab.example_codec:encode",
+      "decode": "compression_lab.example_codec:decode",
+      "parameters": {
+        "use_runs": true
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "selection",
+        "run_length"
+      ],
+      "description": "Synthetic onboarding control: rle",
+      "complexity": "Low; counts repeated adjacent bytes",
+      "max_input_bytes": 1048576
+    }
+  ]
+}

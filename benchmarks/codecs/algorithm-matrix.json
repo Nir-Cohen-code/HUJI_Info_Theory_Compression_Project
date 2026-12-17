@@ -1,0 +1,2071 @@
+{
+  "schema_version": 1,
+  "codecs": [
+    {
+      "id": "matrix.identity__huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "huffman",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (identity__huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__fgk",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__fgk"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "fgk",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (identity__fgk)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__vitter",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__vitter"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "selection",
+        "vitter"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (identity__vitter)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__static_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__static_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (identity__static_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__adaptive_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__adaptive_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (identity__adaptive_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__rans",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__rans"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "rans",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (identity__rans)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_greedy__huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_greedy__huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "huffman",
+        "lz_greedy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_greedy__huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_greedy__fgk",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_greedy__fgk"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "fgk",
+        "lz_greedy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_greedy__fgk)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_greedy__vitter",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_greedy__vitter"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lz_greedy_parser",
+        "selection",
+        "vitter"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_greedy__vitter)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_greedy__static_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_greedy__static_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_greedy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_greedy__static_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_greedy__adaptive_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_greedy__adaptive_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_greedy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_greedy__adaptive_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_greedy__rans",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_greedy__rans"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lz_greedy_parser",
+        "rans",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_greedy__rans)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "huffman",
+        "lz_lazy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_lazy__huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__fgk",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__fgk"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "fgk",
+        "lz_lazy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_lazy__fgk)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__vitter",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__vitter"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lz_lazy_parser",
+        "selection",
+        "vitter"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_lazy__vitter)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__static_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__static_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_lazy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_lazy__static_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__adaptive_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__adaptive_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_lazy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_lazy__adaptive_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__rans",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__rans"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lz_lazy_parser",
+        "rans",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_lazy__rans)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "huffman",
+        "lz_cost_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_cost__huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__fgk",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__fgk"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "fgk",
+        "lz_cost_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_cost__fgk)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__vitter",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__vitter"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lz_cost_parser",
+        "selection",
+        "vitter"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_cost__vitter)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__static_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__static_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_cost_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_cost__static_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__adaptive_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__adaptive_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_cost_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_cost__adaptive_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__rans",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__rans"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lz_cost_parser",
+        "rans",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz_cost__rans)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz78__huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz78__huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "huffman",
+        "lz78",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz78__huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz78__fgk",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz78__fgk"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "fgk",
+        "lz78",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz78__fgk)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz78__vitter",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz78__vitter"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lz78",
+        "selection",
+        "vitter"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz78__vitter)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz78__static_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz78__static_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz78",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz78__static_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz78__adaptive_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz78__adaptive_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz78",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz78__adaptive_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz78__rans",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz78__rans"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lz78",
+        "rans",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lz78__rans)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lzw__huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lzw__huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "huffman",
+        "lzw",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lzw__huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lzw__fgk",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lzw__fgk"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "fgk",
+        "lzw",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lzw__fgk)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lzw__vitter",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lzw__vitter"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lzw",
+        "selection",
+        "vitter"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lzw__vitter)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lzw__static_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lzw__static_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lzw",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lzw__static_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lzw__adaptive_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lzw__adaptive_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lzw",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lzw__adaptive_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lzw__rans",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lzw__rans"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lzw",
+        "rans",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (lzw__rans)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt__huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "bwt",
+        "huffman",
+        "mtf",
+        "runs",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (bwt__huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt__fgk",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__fgk"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "bwt",
+        "fgk",
+        "mtf",
+        "runs",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (bwt__fgk)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt__vitter",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__vitter"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "bwt",
+        "mtf",
+        "runs",
+        "selection",
+        "vitter"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (bwt__vitter)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt__static_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__static_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mtf",
+        "runs",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (bwt__static_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt__adaptive_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__adaptive_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mtf",
+        "runs",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (bwt__adaptive_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt__rans",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__rans"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "bwt",
+        "mtf",
+        "rans",
+        "runs",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (bwt__rans)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.repair__huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "repair__huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "huffman",
+        "repair",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (repair__huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.repair__fgk",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "repair__fgk"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "fgk",
+        "repair",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (repair__fgk)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.repair__vitter",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "repair__vitter"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "repair",
+        "selection",
+        "vitter"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (repair__vitter)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.repair__static_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "repair__static_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "repair",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (repair__static_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.repair__adaptive_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "repair__adaptive_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "repair",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (repair__adaptive_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.repair__rans",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "repair__rans"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "rans",
+        "repair",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change representation/parser or entropy mechanism with all serialized costs counted (repair__rans)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__ppm",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__ppm"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Add a predictive model, or change its input representation; fixed parameters (identity__ppm)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__binary",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__binary"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Add a predictive model, or change its input representation; fixed parameters (identity__binary)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__mixture",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__mixture"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "mixture_weights",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Add a predictive model, or change its input representation; fixed parameters (identity__mixture)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__ppm",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__ppm"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "lz_lazy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Add a predictive model, or change its input representation; fixed parameters (lz_lazy__ppm)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__binary",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__binary"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "lz_lazy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Add a predictive model, or change its input representation; fixed parameters (lz_lazy__binary)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__mixture",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__mixture"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_lazy_parser",
+        "mixture_weights",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Add a predictive model, or change its input representation; fixed parameters (lz_lazy__mixture)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__ppm",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__ppm"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "lz_cost_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Add a predictive model, or change its input representation; fixed parameters (lz_cost__ppm)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__binary",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__binary"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "lz_cost_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Add a predictive model, or change its input representation; fixed parameters (lz_cost__binary)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__mixture",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__mixture"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_cost_parser",
+        "mixture_weights",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Add a predictive model, or change its input representation; fixed parameters (lz_cost__mixture)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt__ppm",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__ppm"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "byte_context",
+        "mtf",
+        "runs",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Add a predictive model, or change its input representation; fixed parameters (bwt__ppm)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt__binary",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__binary"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "bwt",
+        "mtf",
+        "runs",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Add a predictive model, or change its input representation; fixed parameters (bwt__binary)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt__mixture",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__mixture"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mixture_weights",
+        "mtf",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "runs",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Add a predictive model, or change its input representation; fixed parameters (bwt__mixture)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__block_huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__block_huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "block_model",
+        "huffman",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change the Huffman statistical model or adaptation unit, not tree parameters (identity__block_huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__conditional_huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__conditional_huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "conditional_model",
+        "huffman",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change the Huffman statistical model or adaptation unit, not tree parameters (identity__conditional_huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__block_huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__block_huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "block_model",
+        "huffman",
+        "lz_lazy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change the Huffman statistical model or adaptation unit, not tree parameters (lz_lazy__block_huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__conditional_huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__conditional_huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "conditional_model",
+        "huffman",
+        "lz_lazy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change the Huffman statistical model or adaptation unit, not tree parameters (lz_lazy__conditional_huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__block_huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__block_huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "block_model",
+        "huffman",
+        "lz_cost_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change the Huffman statistical model or adaptation unit, not tree parameters (lz_cost__block_huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__conditional_huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__conditional_huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "conditional_model",
+        "huffman",
+        "lz_cost_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Change the Huffman statistical model or adaptation unit, not tree parameters (lz_cost__conditional_huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.stored",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "stored"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Unchanged existing control; original wire format (stored)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.previous_lz",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "previous_lz"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "huffman",
+        "lz_lazy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Unchanged existing control; original wire format (previous_lz)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.current_simple",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "current_simple"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "byte_context",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Unchanged existing control; original wire format (current_simple)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.current_full",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "current_full"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "bwt",
+        "byte_context",
+        "huffman",
+        "lz_lazy_parser",
+        "media_specialists",
+        "mtf",
+        "runs",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Unchanged existing control; original wire format (current_full)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__raw",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__raw"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove the entropy stage; preserve representation and metadata (identity__raw)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_greedy__raw",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_greedy__raw"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lz_greedy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove the entropy stage; preserve representation and metadata (lz_greedy__raw)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__raw",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__raw"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lz_lazy_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove the entropy stage; preserve representation and metadata (lz_lazy__raw)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__raw",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__raw"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lz_cost_parser",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove the entropy stage; preserve representation and metadata (lz_cost__raw)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz78__raw",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz78__raw"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lz78",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove the entropy stage; preserve representation and metadata (lz78__raw)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lzw__raw",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lzw__raw"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "lzw",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove the entropy stage; preserve representation and metadata (lzw__raw)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt__raw",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__raw"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "bwt",
+        "mtf",
+        "runs",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove the entropy stage; preserve representation and metadata (bwt__raw)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.repair__raw",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "repair__raw"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "repair",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove the entropy stage; preserve representation and metadata (repair__raw)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__mixture_fixed",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__mixture_fixed"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (identity__mixture_fixed)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__mixture_no_global",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__mixture_no_global"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "mixture_weights",
+        "parity_bit_model",
+        "previous_byte_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (identity__mixture_no_global)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__mixture_no_previous",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__mixture_no_previous"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "mixture_weights",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (identity__mixture_no_previous)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.identity__mixture_no_parity",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "identity__mixture_no_parity"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "mixture_weights",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (identity__mixture_no_parity)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__mixture_fixed",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__mixture_fixed"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_lazy_parser",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (lz_lazy__mixture_fixed)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__mixture_no_global",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__mixture_no_global"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_lazy_parser",
+        "mixture_weights",
+        "parity_bit_model",
+        "previous_byte_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (lz_lazy__mixture_no_global)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__mixture_no_previous",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__mixture_no_previous"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_lazy_parser",
+        "mixture_weights",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (lz_lazy__mixture_no_previous)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_lazy__mixture_no_parity",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_lazy__mixture_no_parity"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_lazy_parser",
+        "mixture_weights",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (lz_lazy__mixture_no_parity)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__mixture_fixed",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__mixture_fixed"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_cost_parser",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (lz_cost__mixture_fixed)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__mixture_no_global",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__mixture_no_global"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_cost_parser",
+        "mixture_weights",
+        "parity_bit_model",
+        "previous_byte_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (lz_cost__mixture_no_global)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__mixture_no_previous",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__mixture_no_previous"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_cost_parser",
+        "mixture_weights",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (lz_cost__mixture_no_previous)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.lz_cost__mixture_no_parity",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "lz_cost__mixture_no_parity"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "lz_cost_parser",
+        "mixture_weights",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (lz_cost__mixture_no_parity)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt__mixture_fixed",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__mixture_fixed"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mtf",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "runs",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (bwt__mixture_fixed)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt__mixture_no_global",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__mixture_no_global"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mixture_weights",
+        "mtf",
+        "parity_bit_model",
+        "previous_byte_bit_model",
+        "runs",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (bwt__mixture_no_global)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt__mixture_no_previous",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__mixture_no_previous"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mixture_weights",
+        "mtf",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "runs",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (bwt__mixture_no_previous)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt__mixture_no_parity",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt__mixture_no_parity"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mixture_weights",
+        "mtf",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "runs",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one expert or weight learning from the identical mixture (bwt__mixture_no_parity)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_runs__huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_runs__huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "bwt",
+        "huffman",
+        "mtf",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_runs__huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_runs__fgk",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_runs__fgk"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "bwt",
+        "fgk",
+        "mtf",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_runs__fgk)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_runs__vitter",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_runs__vitter"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "bwt",
+        "mtf",
+        "selection",
+        "vitter"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_runs__vitter)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_runs__static_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_runs__static_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mtf",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_runs__static_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_runs__adaptive_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_runs__adaptive_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mtf",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_runs__adaptive_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_runs__rans",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_runs__rans"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "bwt",
+        "mtf",
+        "rans",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_runs__rans)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_runs__ppm",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_runs__ppm"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "byte_context",
+        "mtf",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_runs__ppm)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_runs__binary",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_runs__binary"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "bwt",
+        "mtf",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_runs__binary)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_runs__mixture",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_runs__mixture"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mixture_weights",
+        "mtf",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_runs__mixture)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_mtf_runs__huffman",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_mtf_runs__huffman"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "bwt",
+        "huffman",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_mtf_runs__huffman)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_mtf_runs__fgk",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_mtf_runs__fgk"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "bwt",
+        "fgk",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_mtf_runs__fgk)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_mtf_runs__vitter",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_mtf_runs__vitter"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "bwt",
+        "selection",
+        "vitter"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_mtf_runs__vitter)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_mtf_runs__static_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_mtf_runs__static_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_mtf_runs__static_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_mtf_runs__adaptive_arithmetic",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_mtf_runs__adaptive_arithmetic"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_mtf_runs__adaptive_arithmetic)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_mtf_runs__rans",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_mtf_runs__rans"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "bwt",
+        "rans",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_mtf_runs__rans)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_mtf_runs__ppm",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_mtf_runs__ppm"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "byte_context",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_mtf_runs__ppm)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_mtf_runs__binary",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_mtf_runs__binary"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "bwt",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_mtf_runs__binary)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.bwt_no_mtf_runs__mixture",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "bwt_no_mtf_runs__mixture"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mixture_weights",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove zero runs, then move-to-front, from the BWT representation (bwt_no_mtf_runs__mixture)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.current_simple_without_byte",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "current_simple_without_byte"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one retained predictor from the existing simple menu (current_simple_without_byte)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.current_simple_without_bit16",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "current_simple_without_bit16"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "byte_context",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one retained predictor from the existing simple menu (current_simple_without_bit16)",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "matrix.current_simple_without_bit256",
+      "encode": "compression_lab.adapters:encode",
+      "decode": "compression_lab.adapters:decode",
+      "parameters": {
+        "variant": "current_simple_without_bit256"
+      },
+      "native_policy": "explicit",
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "byte_context",
+        "selection"
+      ],
+      "complexity": "See algorithm matrix definitions; stage count is not a complexity score",
+      "description": "Remove one retained predictor from the existing simple menu (current_simple_without_bit256)",
+      "max_input_bytes": 1048576
+    }
+  ]
+}

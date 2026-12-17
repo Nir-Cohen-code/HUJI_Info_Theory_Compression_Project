@@ -1,0 +1,11 @@
+cell_id,codec_id,dataset_id,phase,repeat,status,encoded_bytes
+93e115d75e2d7730fb4310219672f012745ebff2aa9c298bfe7a82bbcc42c78c,sagy.huffman,data/Sample files for publish/Samp1.bin,matrix,1,ok,43534
+075aba08be9e3793105447de3bade8ecec175e052ba0dc4e6369f81cef963012,sagy.huffman,data/Sample files for publish/Samp2.bin,matrix,1,ok,27442
+014180ec893d230bf31cf82c1218900cf673cade78dfd7337cc311001a8d8ed7,sagy.huffman,data/Sample files for publish/Samp3.bin,matrix,1,ok,64458
+b4acd73efe8121796684aeb0678682b33e2f6a35101cbcfc21ad3a4d02a6858d,sagy.huffman,data/Sample files for publish/Samp4.bin,matrix,1,ok,43743
+c5c5436fbc1d70497285ab24cc5c6e8c242d05e28d59015f18773107ce0a68e5,sagy.huffman,fixture.empty.bin,matrix,1,ok,1
+3a236c0ab38f2a00cedf8b4f36d823145034fa481efe91fd6f384180d691686a,sagy.huffman,fixture.single.bin,matrix,1,ok,162
+2a81eed0fcfc1defdb0d8fa32914da2fbd5d44efbc109aba82469305812e0165,sagy.huffman,fixture.alphabet.bin,matrix,1,ok,1186
+175a3ca0fb23ab161959e8e3fc61cc60d88aafe3cb3a6a21e137ce171eae0c56,sagy.huffman,fixture.runs.bin,matrix,1,ok,1186
+50f690d50471993481ca7f0eb00d51ff1a0e553f97c4734b682893574dfcbb89,sagy.huffman,fixture.random.bin,matrix,1,ok,4252
+aba6644ba5563841301ac3184e20d0bc472b0fe2ac311eed14af3df7bec666b0,sagy.huffman,fixture.text.txt,matrix,1,ok,1826

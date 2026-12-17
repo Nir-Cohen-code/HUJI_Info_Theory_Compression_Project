@@ -1,0 +1,7 @@
+id,path,bytes,sha256,family,split,source_id,origin
+fixture.empty.bin,benchmarks/fixtures/empty.bin,0,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,synthetic,correctness,fixture/empty.bin,"Deterministic synthetic fixture, seed 20261217 where random"
+fixture.single.bin,benchmarks/fixtures/single.bin,1,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d,synthetic,correctness,fixture/single.bin,"Deterministic synthetic fixture, seed 20261217 where random"
+fixture.alphabet.bin,benchmarks/fixtures/alphabet.bin,1024,785b0751fc2c53dc14a4ce3d800e69ef9ce1009eb327ccf458afe09c242c26c9,synthetic,correctness,fixture/alphabet.bin,"Deterministic synthetic fixture, seed 20261217 where random"
+fixture.runs.bin,benchmarks/fixtures/runs.bin,8192,16d2ec3ea273983d2fd3876e455e67de160c0ec86d1b843a5b8ffb8baca836df,synthetic,correctness,fixture/runs.bin,"Deterministic synthetic fixture, seed 20261217 where random"
+fixture.random.bin,benchmarks/fixtures/random.bin,4096,ed56b2dc191ca541f65426f108f3c1693d034e6b2ccc0694fb7e884c3a5f9668,synthetic,correctness,fixture/random.bin,"Deterministic synthetic fixture, seed 20261217 where random"
+fixture.text.txt,benchmarks/fixtures/text.txt,2880,c36c14624a7843c93c6a883916fdabd3466038d245e85ce423c4c017c9ae5fc9,synthetic,correctness,fixture/text.txt,"Deterministic synthetic fixture, seed 20261217 where random"

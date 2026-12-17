@@ -1,0 +1,3 @@
+fixtures/** -text -diff
+*.csv -text
+runs/** -text

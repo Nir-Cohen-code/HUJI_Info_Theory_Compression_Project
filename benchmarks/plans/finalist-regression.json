@@ -1,0 +1,38 @@
+{
+  "schema_version": 1,
+  "id": "finalist-regression",
+  "purpose": "Repeat the frozen historical finalists on the 48 validation files.",
+  "interpretation": "These 48 files are now reused validation/regression evidence, not a fresh holdout.",
+  "codecs": [
+    "matrix.identity__binary",
+    "matrix.lz_greedy__adaptive_arithmetic",
+    "matrix.lz_lazy__conditional_huffman",
+    "matrix.lz_cost__conditional_huffman",
+    "matrix.lz78__adaptive_arithmetic",
+    "matrix.lzw__adaptive_arithmetic",
+    "matrix.bwt__adaptive_arithmetic",
+    "matrix.repair__adaptive_arithmetic",
+    "matrix.stored",
+    "matrix.previous_lz",
+    "matrix.current_simple",
+    "matrix.current_full",
+    "matrix.bwt__binary",
+    "matrix.identity__ppm"
+  ],
+  "datasets": [
+    "experiments/algorithm_matrix/datasets.csv"
+  ],
+  "repeats": 1,
+  "limits": {
+    "cell_timeout_seconds": 180,
+    "budget_seconds": 10800,
+    "timing_gate_ms": 5000,
+    "timing_gate_input_bytes": 70000,
+    "timing_gate_mode": "combined"
+  },
+  "where": {
+    "phase": [
+      "validation"
+    ]
+  }
+}

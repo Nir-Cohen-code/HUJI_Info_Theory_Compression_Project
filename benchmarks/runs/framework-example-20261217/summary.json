@@ -1,0 +1,56 @@
+{
+  "audit": {
+    "errors": [],
+    "ok": 12,
+    "planned": 12,
+    "recorded": 12,
+    "scope": "Recorded verification flags, frozen source integrity, identity/accounting and determinism; not a new decode run",
+    "status": "passed"
+  },
+  "cohorts": [
+    {
+      "codec_id": "example.raw",
+      "complete": true,
+      "compressed_bits_per_original_bit": 1.0003705304761317,
+      "encoded_bytes": 16199,
+      "expected_cells": 6,
+      "family": "synthetic",
+      "files_in_size_total": 6,
+      "median_combined_ms": 0.005627000064123422,
+      "ok_cells": 6,
+      "original_bytes": 16193,
+      "peak_rss_kib": 21320,
+      "phase": "matrix",
+      "saved_bits_per_original_bit": -0.00037053047613166967,
+      "small_input_timing_failures": 0,
+      "split": "correctness",
+      "stages": 1,
+      "worst_combined_ms": 0.00678299693390727
+    },
+    {
+      "codec_id": "example.rle",
+      "complete": true,
+      "compressed_bits_per_original_bit": 0.4950904711912555,
+      "encoded_bytes": 8017,
+      "expected_cells": 6,
+      "family": "synthetic",
+      "files_in_size_total": 6,
+      "median_combined_ms": 0.27366149879526347,
+      "ok_cells": 6,
+      "original_bytes": 16193,
+      "peak_rss_kib": 21320,
+      "phase": "matrix",
+      "saved_bits_per_original_bit": 0.5049095288087445,
+      "small_input_timing_failures": 0,
+      "split": "correctness",
+      "stages": 2,
+      "worst_combined_ms": 0.5569990025833249
+    }
+  ],
+  "elapsed_seconds": 1.4043986440083245,
+  "environment_id": "0a3ed0c817e96919c9dcd0e22bf00aca4df705185b30f3d7087bbdfa5302ab72",
+  "generated_utc": "2026-12-17T19:07:40.183794+00:00",
+  "interpretation": "Synthetic onboarding/correctness example; not generalization evidence.",
+  "run_id": "framework-example-20261217",
+  "status": "completed"
+}

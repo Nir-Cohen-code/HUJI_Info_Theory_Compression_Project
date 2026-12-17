@@ -1,0 +1,7 @@
+parent,candidate,reason,dataset_id,phase,input_sha256,original_bytes,saved_bytes,extra_bits_saved_per_original_bit,extra_combined_ms
+example.raw,example.rle,Add only run-length coding; count header cost and raw fallback,fixture.empty.bin,matrix,e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855,0,0,,0.001305001205764711
+example.raw,example.rle,Add only run-length coding; count header cost and raw fallback,fixture.single.bin,matrix,6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d,1,0,0.0,0.00316700607072562
+example.raw,example.rle,Add only run-length coding; count header cost and raw fallback,fixture.alphabet.bin,matrix,785b0751fc2c53dc14a4ce3d800e69ef9ce1009eb327ccf458afe09c242c26c9,1024,0,0.0,0.16251100169029087
+example.raw,example.rle,Add only run-length coding; count header cost and raw fallback,fixture.runs.bin,matrix,16d2ec3ea273983d2fd3876e455e67de160c0ec86d1b843a5b8ffb8baca836df,8192,8182,0.998779296875,0.5502160056494176
+example.raw,example.rle,Add only run-length coding; count header cost and raw fallback,fixture.random.bin,matrix,ed56b2dc191ca541f65426f108f3c1693d034e6b2ccc0694fb7e884c3a5f9668,4096,0,0.0,0.46324299182742834
+example.raw,example.rle,Add only run-length coding; count header cost and raw fallback,fixture.text.txt,matrix,c36c14624a7843c93c6a883916fdabd3466038d245e85ce423c4c017c9ae5fc9,2880,0,0.0,0.37453899858519435

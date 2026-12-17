@@ -1,0 +1,75 @@
+{
+  "rows": [
+    {
+      "available_files": 6,
+      "codec_fingerprint": "170cc0bb8cbb543eae9e652f057bc3036f24afaba0166513305bf044126a3993",
+      "codec_id": "sagy.huffman",
+      "common_files": 6,
+      "compressed_bits_per_original_bit": 0.5318964984870006,
+      "encoded_bytes": 8613,
+      "environments": "2c4ef97cc0cdc546c658eca8a9f39d2175a0504226e24e0d3fa0673ebef8635b",
+      "family": "synthetic",
+      "original_bytes": 16193,
+      "phase": "matrix",
+      "runs": "sagy-interface-20261217",
+      "split": "correctness"
+    },
+    {
+      "available_files": 4,
+      "codec_fingerprint": "2dbe275f7b6812489aab26634b17c4c8dfd703dbebc3cc94b3e46c99dd72e6ee",
+      "codec_id": "baseline.best-size",
+      "common_files": 4,
+      "compressed_bits_per_original_bit": 0.5346199488802337,
+      "encoded_bytes": 140558,
+      "environments": "0a3ed0c817e96919c9dcd0e22bf00aca4df705185b30f3d7087bbdfa5302ab72",
+      "family": "course",
+      "original_bytes": 262912,
+      "phase": "matrix",
+      "runs": "framework-baselines-20261217",
+      "split": "target"
+    },
+    {
+      "available_files": 4,
+      "codec_fingerprint": "0875af2494e7c10a30b16fc1da346d5fa59b52e8c7f04fa19cc5f8c78b6dcffd",
+      "codec_id": "baseline.simple",
+      "common_files": 4,
+      "compressed_bits_per_original_bit": 0.5346199488802337,
+      "encoded_bytes": 140558,
+      "environments": "0a3ed0c817e96919c9dcd0e22bf00aca4df705185b30f3d7087bbdfa5302ab72",
+      "family": "course",
+      "original_bytes": 262912,
+      "phase": "matrix",
+      "runs": "framework-baselines-20261217",
+      "split": "target"
+    },
+    {
+      "available_files": 4,
+      "codec_fingerprint": "ce512f1eef160d2b617b230f930a88947b05c7ec5e65a203e38ca1082bfafc9b",
+      "codec_id": "baseline.five-stage",
+      "common_files": 4,
+      "compressed_bits_per_original_bit": 0.5665926241480039,
+      "encoded_bytes": 148964,
+      "environments": "0a3ed0c817e96919c9dcd0e22bf00aca4df705185b30f3d7087bbdfa5302ab72",
+      "family": "course",
+      "original_bytes": 262912,
+      "phase": "matrix",
+      "runs": "framework-baselines-20261217",
+      "split": "target"
+    },
+    {
+      "available_files": 4,
+      "codec_fingerprint": "170cc0bb8cbb543eae9e652f057bc3036f24afaba0166513305bf044126a3993",
+      "codec_id": "sagy.huffman",
+      "common_files": 4,
+      "compressed_bits_per_original_bit": 0.6815094023855891,
+      "encoded_bytes": 179177,
+      "environments": "2c4ef97cc0cdc546c658eca8a9f39d2175a0504226e24e0d3fa0673ebef8635b",
+      "family": "course",
+      "original_bytes": 262912,
+      "phase": "matrix",
+      "runs": "sagy-interface-20261217",
+      "split": "target"
+    }
+  ],
+  "scope": "Matched SHA-256/size intersection within phase, split and family. Versions stay separate. No cross-machine timing aggregation; inspect individual reports for coverage."
+}

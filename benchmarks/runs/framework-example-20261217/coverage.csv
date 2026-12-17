@@ -1,0 +1,13 @@
+cell_id,codec_id,dataset_id,phase,repeat,status,encoded_bytes
+33faa97300150243ba4b77e21bbc9461c92dbccd5df6950cb42c601b9c7a4acc,example.raw,fixture.empty.bin,matrix,1,ok,1
+52a82af557efcad2e15108284359134c217dd171c8d68ef9631bd07f3bb7e310,example.rle,fixture.empty.bin,matrix,1,ok,1
+2881ac9545f9b2e334893fbe75ea5a0ab0d46ebf1a2c59cd4df94b4116c790a7,example.raw,fixture.single.bin,matrix,1,ok,2
+c0747a43bbacc54d26dbdf088e1d6e914545a631c839381ecdc6449a11e6cf29,example.rle,fixture.single.bin,matrix,1,ok,2
+ece7473c52ea0be09cbf9d7f69e1f9865d0e3d4ba134cb61d65cbbfb514663fb,example.raw,fixture.alphabet.bin,matrix,1,ok,1025
+5d8226d5b85190d9671af0e77ac5e205d7be0711d9400c47a71f602ccc1eee25,example.rle,fixture.alphabet.bin,matrix,1,ok,1025
+98ef32bb81d1a1a364ba35c2e01a8b88bf17807fbd6c863227e9d938eaedb7bd,example.raw,fixture.runs.bin,matrix,1,ok,8193
+3b35865fc5fca4894de5efd55ea1cf3b6fee43929ab57217c3dd090cb47a27ee,example.rle,fixture.runs.bin,matrix,1,ok,11
+c629898cc8b571ccc44305ca8e681ab57259f22daf75501fd322151cc4ff53dc,example.raw,fixture.random.bin,matrix,1,ok,4097
+ebc5ca0c9f91bc0c323b1bd13b6ae71f8ce7058dca91c0e5c53fb89061000b21,example.rle,fixture.random.bin,matrix,1,ok,4097
+f8429dcb639adfc367c83cd3e6bfc8694e9f4f79bb9adbdb56181d3c4ddfdc09,example.raw,fixture.text.txt,matrix,1,ok,2881
+5f9c7418ea915cea4cd52e23c104c7bb1ff90c240d9af00f8ef714adc7cd98d9,example.rle,fixture.text.txt,matrix,1,ok,2881

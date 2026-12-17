@@ -1,0 +1,4 @@
+phase,split,family,codec_id,complete,expected_cells,ok_cells,files_in_size_total,original_bytes,encoded_bytes,compressed_bits_per_original_bit,saved_bits_per_original_bit,median_combined_ms,worst_combined_ms,peak_rss_kib,small_input_timing_failures,stages
+matrix,target,course,baseline.best-size,True,4,4,4,262912,140558,0.5346199488802337,0.4653800511197663,2361.8042074958794,2793.206175992964,60996,0,10
+matrix,target,course,baseline.five-stage,True,4,4,4,262912,148964,0.5665926241480039,0.43340737585199607,519.7971214947756,764.1932489932515,31392,0,5
+matrix,target,course,baseline.simple,True,4,4,4,262912,140558,0.5346199488802337,0.4653800511197663,2221.197826998832,3852.4496059981175,90664,0,4

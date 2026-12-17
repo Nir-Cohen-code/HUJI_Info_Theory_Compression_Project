@@ -1,0 +1,12 @@
+{
+  "schema_version": 1,
+  "default": "baseline.best-size",
+  "rationale": "Smallest fresh text/general aggregate among the validated finalists; course total tied with simple. Timing is not consistently below five seconds.",
+  "evidence": "experiments/algorithm_matrix/results/trials.jsonl",
+  "course_bytes": 140558,
+  "fresh_text_general_bytes": 804546,
+  "simpler_alternative": "baseline.simple",
+  "five_stage_faster_alternative": "baseline.five-stage",
+  "historical_submission": "experiments/competition/submission/project.zip",
+  "promotion": "A new baseline requires measured same-input comparisons, lossless fresh-process verification, a declared complexity/runtime tradeoff, and new independent validation or an explicit reused-validation label."
+}

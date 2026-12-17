@@ -1,0 +1,421 @@
+{
+  "schema_version": 1,
+  "id": "algorithm-screen",
+  "purpose": "Repeat the algorithm-first 70-profile screen through the shared framework.",
+  "interpretation": "All inputs have been seen before; regression/development only.",
+  "codecs": [
+    "matrix.identity__huffman",
+    "matrix.identity__fgk",
+    "matrix.identity__vitter",
+    "matrix.identity__static_arithmetic",
+    "matrix.identity__adaptive_arithmetic",
+    "matrix.identity__rans",
+    "matrix.lz_greedy__huffman",
+    "matrix.lz_greedy__fgk",
+    "matrix.lz_greedy__vitter",
+    "matrix.lz_greedy__static_arithmetic",
+    "matrix.lz_greedy__adaptive_arithmetic",
+    "matrix.lz_greedy__rans",
+    "matrix.lz_lazy__huffman",
+    "matrix.lz_lazy__fgk",
+    "matrix.lz_lazy__vitter",
+    "matrix.lz_lazy__static_arithmetic",
+    "matrix.lz_lazy__adaptive_arithmetic",
+    "matrix.lz_lazy__rans",
+    "matrix.lz_cost__huffman",
+    "matrix.lz_cost__fgk",
+    "matrix.lz_cost__vitter",
+    "matrix.lz_cost__static_arithmetic",
+    "matrix.lz_cost__adaptive_arithmetic",
+    "matrix.lz_cost__rans",
+    "matrix.lz78__huffman",
+    "matrix.lz78__fgk",
+    "matrix.lz78__vitter",
+    "matrix.lz78__static_arithmetic",
+    "matrix.lz78__adaptive_arithmetic",
+    "matrix.lz78__rans",
+    "matrix.lzw__huffman",
+    "matrix.lzw__fgk",
+    "matrix.lzw__vitter",
+    "matrix.lzw__static_arithmetic",
+    "matrix.lzw__adaptive_arithmetic",
+    "matrix.lzw__rans",
+    "matrix.bwt__huffman",
+    "matrix.bwt__fgk",
+    "matrix.bwt__vitter",
+    "matrix.bwt__static_arithmetic",
+    "matrix.bwt__adaptive_arithmetic",
+    "matrix.bwt__rans",
+    "matrix.repair__huffman",
+    "matrix.repair__fgk",
+    "matrix.repair__vitter",
+    "matrix.repair__static_arithmetic",
+    "matrix.repair__adaptive_arithmetic",
+    "matrix.repair__rans",
+    "matrix.identity__ppm",
+    "matrix.identity__binary",
+    "matrix.identity__mixture",
+    "matrix.lz_lazy__ppm",
+    "matrix.lz_lazy__binary",
+    "matrix.lz_lazy__mixture",
+    "matrix.lz_cost__ppm",
+    "matrix.lz_cost__binary",
+    "matrix.lz_cost__mixture",
+    "matrix.bwt__ppm",
+    "matrix.bwt__binary",
+    "matrix.bwt__mixture",
+    "matrix.identity__block_huffman",
+    "matrix.identity__conditional_huffman",
+    "matrix.lz_lazy__block_huffman",
+    "matrix.lz_lazy__conditional_huffman",
+    "matrix.lz_cost__block_huffman",
+    "matrix.lz_cost__conditional_huffman",
+    "matrix.stored",
+    "matrix.previous_lz",
+    "matrix.current_simple",
+    "matrix.current_full"
+  ],
+  "datasets": [
+    "experiments/algorithm_matrix/datasets.csv"
+  ],
+  "repeats": 1,
+  "limits": {
+    "cell_timeout_seconds": 180,
+    "budget_seconds": 10800,
+    "timing_gate_ms": 5000,
+    "timing_gate_input_bytes": 70000,
+    "timing_gate_mode": "combined"
+  },
+  "where": {
+    "phase": [
+      "screen"
+    ]
+  },
+  "pairs": [
+    {
+      "parent": "matrix.identity__huffman",
+      "candidate": "matrix.identity__fgk",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__huffman",
+      "candidate": "matrix.identity__vitter",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__huffman",
+      "candidate": "matrix.identity__static_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__huffman",
+      "candidate": "matrix.identity__adaptive_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__huffman",
+      "candidate": "matrix.identity__rans",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__huffman",
+      "candidate": "matrix.lz_greedy__huffman",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__fgk",
+      "candidate": "matrix.lz_greedy__fgk",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__vitter",
+      "candidate": "matrix.lz_greedy__vitter",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__static_arithmetic",
+      "candidate": "matrix.lz_greedy__static_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__adaptive_arithmetic",
+      "candidate": "matrix.lz_greedy__adaptive_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__rans",
+      "candidate": "matrix.lz_greedy__rans",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.lz_greedy__huffman",
+      "candidate": "matrix.lz_lazy__huffman",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.lz_greedy__fgk",
+      "candidate": "matrix.lz_lazy__fgk",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.lz_greedy__vitter",
+      "candidate": "matrix.lz_lazy__vitter",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.lz_greedy__static_arithmetic",
+      "candidate": "matrix.lz_lazy__static_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.lz_greedy__adaptive_arithmetic",
+      "candidate": "matrix.lz_lazy__adaptive_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.lz_greedy__rans",
+      "candidate": "matrix.lz_lazy__rans",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.lz_lazy__huffman",
+      "candidate": "matrix.lz_cost__huffman",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.lz_lazy__fgk",
+      "candidate": "matrix.lz_cost__fgk",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.lz_lazy__vitter",
+      "candidate": "matrix.lz_cost__vitter",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.lz_lazy__static_arithmetic",
+      "candidate": "matrix.lz_cost__static_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.lz_lazy__adaptive_arithmetic",
+      "candidate": "matrix.lz_cost__adaptive_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.lz_lazy__rans",
+      "candidate": "matrix.lz_cost__rans",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__huffman",
+      "candidate": "matrix.lz78__huffman",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__fgk",
+      "candidate": "matrix.lz78__fgk",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__vitter",
+      "candidate": "matrix.lz78__vitter",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__static_arithmetic",
+      "candidate": "matrix.lz78__static_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__adaptive_arithmetic",
+      "candidate": "matrix.lz78__adaptive_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__rans",
+      "candidate": "matrix.lz78__rans",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__huffman",
+      "candidate": "matrix.lzw__huffman",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__fgk",
+      "candidate": "matrix.lzw__fgk",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__vitter",
+      "candidate": "matrix.lzw__vitter",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__static_arithmetic",
+      "candidate": "matrix.lzw__static_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__adaptive_arithmetic",
+      "candidate": "matrix.lzw__adaptive_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__rans",
+      "candidate": "matrix.lzw__rans",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__huffman",
+      "candidate": "matrix.bwt__huffman",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__fgk",
+      "candidate": "matrix.bwt__fgk",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__vitter",
+      "candidate": "matrix.bwt__vitter",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__static_arithmetic",
+      "candidate": "matrix.bwt__static_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__adaptive_arithmetic",
+      "candidate": "matrix.bwt__adaptive_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__rans",
+      "candidate": "matrix.bwt__rans",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__huffman",
+      "candidate": "matrix.repair__huffman",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__fgk",
+      "candidate": "matrix.repair__fgk",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__vitter",
+      "candidate": "matrix.repair__vitter",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__static_arithmetic",
+      "candidate": "matrix.repair__static_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__adaptive_arithmetic",
+      "candidate": "matrix.repair__adaptive_arithmetic",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__rans",
+      "candidate": "matrix.repair__rans",
+      "reason": "Change representation/parser or entropy mechanism with all serialized costs counted"
+    },
+    {
+      "parent": "matrix.identity__adaptive_arithmetic",
+      "candidate": "matrix.identity__ppm",
+      "reason": "Add a predictive model, or change its input representation; fixed parameters"
+    },
+    {
+      "parent": "matrix.identity__adaptive_arithmetic",
+      "candidate": "matrix.identity__binary",
+      "reason": "Add a predictive model, or change its input representation; fixed parameters"
+    },
+    {
+      "parent": "matrix.identity__adaptive_arithmetic",
+      "candidate": "matrix.identity__mixture",
+      "reason": "Add a predictive model, or change its input representation; fixed parameters"
+    },
+    {
+      "parent": "matrix.identity__ppm",
+      "candidate": "matrix.lz_lazy__ppm",
+      "reason": "Add a predictive model, or change its input representation; fixed parameters"
+    },
+    {
+      "parent": "matrix.identity__binary",
+      "candidate": "matrix.lz_lazy__binary",
+      "reason": "Add a predictive model, or change its input representation; fixed parameters"
+    },
+    {
+      "parent": "matrix.identity__mixture",
+      "candidate": "matrix.lz_lazy__mixture",
+      "reason": "Add a predictive model, or change its input representation; fixed parameters"
+    },
+    {
+      "parent": "matrix.lz_lazy__ppm",
+      "candidate": "matrix.lz_cost__ppm",
+      "reason": "Add a predictive model, or change its input representation; fixed parameters"
+    },
+    {
+      "parent": "matrix.lz_lazy__binary",
+      "candidate": "matrix.lz_cost__binary",
+      "reason": "Add a predictive model, or change its input representation; fixed parameters"
+    },
+    {
+      "parent": "matrix.lz_lazy__mixture",
+      "candidate": "matrix.lz_cost__mixture",
+      "reason": "Add a predictive model, or change its input representation; fixed parameters"
+    },
+    {
+      "parent": "matrix.identity__ppm",
+      "candidate": "matrix.bwt__ppm",
+      "reason": "Add a predictive model, or change its input representation; fixed parameters"
+    },
+    {
+      "parent": "matrix.identity__binary",
+      "candidate": "matrix.bwt__binary",
+      "reason": "Add a predictive model, or change its input representation; fixed parameters"
+    },
+    {
+      "parent": "matrix.identity__mixture",
+      "candidate": "matrix.bwt__mixture",
+      "reason": "Add a predictive model, or change its input representation; fixed parameters"
+    },
+    {
+      "parent": "matrix.identity__huffman",
+      "candidate": "matrix.identity__block_huffman",
+      "reason": "Change the Huffman statistical model or adaptation unit, not tree parameters"
+    },
+    {
+      "parent": "matrix.identity__huffman",
+      "candidate": "matrix.identity__conditional_huffman",
+      "reason": "Change the Huffman statistical model or adaptation unit, not tree parameters"
+    },
+    {
+      "parent": "matrix.lz_lazy__huffman",
+      "candidate": "matrix.lz_lazy__block_huffman",
+      "reason": "Change the Huffman statistical model or adaptation unit, not tree parameters"
+    },
+    {
+      "parent": "matrix.lz_lazy__huffman",
+      "candidate": "matrix.lz_lazy__conditional_huffman",
+      "reason": "Change the Huffman statistical model or adaptation unit, not tree parameters"
+    },
+    {
+      "parent": "matrix.lz_cost__huffman",
+      "candidate": "matrix.lz_cost__block_huffman",
+      "reason": "Change the Huffman statistical model or adaptation unit, not tree parameters"
+    },
+    {
+      "parent": "matrix.lz_cost__huffman",
+      "candidate": "matrix.lz_cost__conditional_huffman",
+      "reason": "Change the Huffman statistical model or adaptation unit, not tree parameters"
+    }
+  ]
+}

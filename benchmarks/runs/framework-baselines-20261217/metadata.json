@@ -1,0 +1,19 @@
+{
+  "budget_history": [
+    {
+      "total_budget_seconds": 600,
+      "utc": "2026-12-17T19:07:40.425736+00:00"
+    }
+  ],
+  "completed_cells": 12,
+  "elapsed_seconds": 35.27254125199397,
+  "finished_utc": "2026-12-17T19:08:16.442504+00:00",
+  "planned_cells": 12,
+  "run_id": "framework-baselines-20261217",
+  "schema_version": 1,
+  "started_utc": "2026-12-17T19:07:40.425641+00:00",
+  "status": "completed",
+  "status_counts": {
+    "ok": 12
+  }
+}

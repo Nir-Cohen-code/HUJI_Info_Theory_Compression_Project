@@ -1,0 +1,18 @@
+{
+  "schema_version": 1,
+  "codecs": [
+    {
+      "id": "sagy.huffman",
+      "encode": "schemes.huffman:encode",
+      "decode": "schemes.huffman:decode",
+      "parameters": {},
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "canonical_huffman"
+      ],
+      "description": "Collaborator static Huffman, using its original complete wire format",
+      "complexity": "Low to medium; transmitted canonical lengths",
+      "max_input_bytes": 1048576
+    }
+  ]
+}

@@ -1,0 +1,261 @@
+{
+  "cells": [
+    {
+      "cell_id": "33faa97300150243ba4b77e21bbc9461c92dbccd5df6950cb42c601b9c7a4acc",
+      "codec_id": "example.raw",
+      "dataset_id": "fixture.empty.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "52a82af557efcad2e15108284359134c217dd171c8d68ef9631bd07f3bb7e310",
+      "codec_id": "example.rle",
+      "dataset_id": "fixture.empty.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "2881ac9545f9b2e334893fbe75ea5a0ab0d46ebf1a2c59cd4df94b4116c790a7",
+      "codec_id": "example.raw",
+      "dataset_id": "fixture.single.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "c0747a43bbacc54d26dbdf088e1d6e914545a631c839381ecdc6449a11e6cf29",
+      "codec_id": "example.rle",
+      "dataset_id": "fixture.single.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ece7473c52ea0be09cbf9d7f69e1f9865d0e3d4ba134cb61d65cbbfb514663fb",
+      "codec_id": "example.raw",
+      "dataset_id": "fixture.alphabet.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "5d8226d5b85190d9671af0e77ac5e205d7be0711d9400c47a71f602ccc1eee25",
+      "codec_id": "example.rle",
+      "dataset_id": "fixture.alphabet.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "98ef32bb81d1a1a364ba35c2e01a8b88bf17807fbd6c863227e9d938eaedb7bd",
+      "codec_id": "example.raw",
+      "dataset_id": "fixture.runs.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3b35865fc5fca4894de5efd55ea1cf3b6fee43929ab57217c3dd090cb47a27ee",
+      "codec_id": "example.rle",
+      "dataset_id": "fixture.runs.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "c629898cc8b571ccc44305ca8e681ab57259f22daf75501fd322151cc4ff53dc",
+      "codec_id": "example.raw",
+      "dataset_id": "fixture.random.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ebc5ca0c9f91bc0c323b1bd13b6ae71f8ce7058dca91c0e5c53fb89061000b21",
+      "codec_id": "example.rle",
+      "dataset_id": "fixture.random.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f8429dcb639adfc367c83cd3e6bfc8694e9f4f79bb9adbdb56181d3c4ddfdc09",
+      "codec_id": "example.raw",
+      "dataset_id": "fixture.text.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "5f9c7418ea915cea4cd52e23c104c7bb1ff90c240d9af00f8ef714adc7cd98d9",
+      "codec_id": "example.rle",
+      "dataset_id": "fixture.text.txt",
+      "phase": "matrix",
+      "repeat": 1
+    }
+  ],
+  "codecs": {
+    "example.raw": {
+      "complexity": "Low; counts repeated adjacent bytes",
+      "decode": "compression_lab.example_codec:decode",
+      "description": "Synthetic onboarding control: raw",
+      "encode": "compression_lab.example_codec:encode",
+      "fingerprint": "c074983f5bb5d98ffdc2ce3a87e91c3d5fdbe294d6861256e4a99365f227b047",
+      "id": "example.raw",
+      "manifest": "benchmarks/codecs/example.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "selection"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "use_runs": false
+      },
+      "source_sha256": {
+        "compression_lab/__init__.py": "20d4799d4bc1486d6929faf0302be04c282f40bfc07128abce64e88ffdcf164f",
+        "compression_lab/api.py": "181f353fdb5772aa0c32606074433db73f5db381b5a19bf2900862faa4cfb8c2",
+        "compression_lab/example_codec.py": "0f6ef85037e2cc87fdc7965070dec2eed52a8bfc743801ed67a523c2e540372d"
+      }
+    },
+    "example.rle": {
+      "complexity": "Low; counts repeated adjacent bytes",
+      "decode": "compression_lab.example_codec:decode",
+      "description": "Synthetic onboarding control: rle",
+      "encode": "compression_lab.example_codec:encode",
+      "fingerprint": "8d9511f96ef621475c668c20976c694abe9d8b790b5228efb9196882b5593a90",
+      "id": "example.rle",
+      "manifest": "benchmarks/codecs/example.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "selection",
+        "run_length"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "use_runs": true
+      },
+      "source_sha256": {
+        "compression_lab/__init__.py": "20d4799d4bc1486d6929faf0302be04c282f40bfc07128abce64e88ffdcf164f",
+        "compression_lab/api.py": "181f353fdb5772aa0c32606074433db73f5db381b5a19bf2900862faa4cfb8c2",
+        "compression_lab/example_codec.py": "0f6ef85037e2cc87fdc7965070dec2eed52a8bfc743801ed67a523c2e540372d"
+      }
+    }
+  },
+  "datasets": [
+    {
+      "bytes": 0,
+      "family": "synthetic",
+      "id": "fixture.empty.bin",
+      "manifest": "benchmarks/datasets/smoke.csv",
+      "origin": "Deterministic synthetic fixture, seed 20261217 where random",
+      "path": "benchmarks/fixtures/empty.bin",
+      "sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "source_id": "fixture/empty.bin",
+      "split": "correctness"
+    },
+    {
+      "bytes": 1,
+      "family": "synthetic",
+      "id": "fixture.single.bin",
+      "manifest": "benchmarks/datasets/smoke.csv",
+      "origin": "Deterministic synthetic fixture, seed 20261217 where random",
+      "path": "benchmarks/fixtures/single.bin",
+      "sha256": "6e340b9cffb37a989ca544e6bb780a2c78901d3fb33738768511a30617afa01d",
+      "source_id": "fixture/single.bin",
+      "split": "correctness"
+    },
+    {
+      "bytes": 1024,
+      "family": "synthetic",
+      "id": "fixture.alphabet.bin",
+      "manifest": "benchmarks/datasets/smoke.csv",
+      "origin": "Deterministic synthetic fixture, seed 20261217 where random",
+      "path": "benchmarks/fixtures/alphabet.bin",
+      "sha256": "785b0751fc2c53dc14a4ce3d800e69ef9ce1009eb327ccf458afe09c242c26c9",
+      "source_id": "fixture/alphabet.bin",
+      "split": "correctness"
+    },
+    {
+      "bytes": 8192,
+      "family": "synthetic",
+      "id": "fixture.runs.bin",
+      "manifest": "benchmarks/datasets/smoke.csv",
+      "origin": "Deterministic synthetic fixture, seed 20261217 where random",
+      "path": "benchmarks/fixtures/runs.bin",
+      "sha256": "16d2ec3ea273983d2fd3876e455e67de160c0ec86d1b843a5b8ffb8baca836df",
+      "source_id": "fixture/runs.bin",
+      "split": "correctness"
+    },
+    {
+      "bytes": 4096,
+      "family": "synthetic",
+      "id": "fixture.random.bin",
+      "manifest": "benchmarks/datasets/smoke.csv",
+      "origin": "Deterministic synthetic fixture, seed 20261217 where random",
+      "path": "benchmarks/fixtures/random.bin",
+      "sha256": "ed56b2dc191ca541f65426f108f3c1693d034e6b2ccc0694fb7e884c3a5f9668",
+      "source_id": "fixture/random.bin",
+      "split": "correctness"
+    },
+    {
+      "bytes": 2880,
+      "family": "synthetic",
+      "id": "fixture.text.txt",
+      "manifest": "benchmarks/datasets/smoke.csv",
+      "origin": "Deterministic synthetic fixture, seed 20261217 where random",
+      "path": "benchmarks/fixtures/text.txt",
+      "sha256": "c36c14624a7843c93c6a883916fdabd3466038d245e85ce423c4c017c9ae5fc9",
+      "source_id": "fixture/text.txt",
+      "split": "correctness"
+    }
+  ],
+  "environment": {
+    "cpu_count": 22,
+    "implementation": "CPython",
+    "machine": "x86_64",
+    "peak_rss": "worker process through returned decode, includes interpreter/imports",
+    "processor": "x86_64",
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+    "system": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+    "timing": "sequential isolated workers; no CPU frequency/isolation guarantee"
+  },
+  "environment_id": "0a3ed0c817e96919c9dcd0e22bf00aca4df705185b30f3d7087bbdfa5302ab72",
+  "fingerprint": "8ffe8458cae98e98d05181d644656b6d717f35ab9c1dcad350bc4129f2de4058",
+  "kind": "native",
+  "plan": {
+    "codecs": [
+      "example.raw",
+      "example.rle"
+    ],
+    "datasets": [
+      "benchmarks/datasets/smoke.csv"
+    ],
+    "id": "example-ablation",
+    "interpretation": "Synthetic onboarding/correctness example; not generalization evidence.",
+    "limits": {
+      "budget_seconds": 600,
+      "cell_timeout_seconds": 180,
+      "timing_gate_input_bytes": 70000,
+      "timing_gate_mode": "combined",
+      "timing_gate_ms": 5000
+    },
+    "pairs": [
+      {
+        "candidate": "example.rle",
+        "parent": "example.raw",
+        "reason": "Add only run-length coding; count header cost and raw fallback"
+      }
+    ],
+    "purpose": "Does run-length coding earn one algorithm stage?",
+    "repeats": 1,
+    "schema_version": 1
+  },
+  "run_id": "framework-example-20261217",
+  "schema_version": 1,
+  "sources": {
+    "compression_lab/__init__.py": "20d4799d4bc1486d6929faf0302be04c282f40bfc07128abce64e88ffdcf164f",
+    "compression_lab/__main__.py": "84baabb53641a19432f62ad70e5b07ebdb053148f8c63e69f0a6c54e4121db31",
+    "compression_lab/adapters.py": "538cc13e36465ab2ac1d0a994548c17121357b18432a14ac2f11a330ca6850aa",
+    "compression_lab/api.py": "181f353fdb5772aa0c32606074433db73f5db381b5a19bf2900862faa4cfb8c2",
+    "compression_lab/codec.py": "95f41184dec99b946366a866deaefee1a911d47a3dd0524ea78a29d6bd3acbf8",
+    "compression_lab/common.py": "200282cc8e0e0c11985e0221a70202b1a02962545046cb42b85b39e038b79014",
+    "compression_lab/example_codec.py": "0f6ef85037e2cc87fdc7965070dec2eed52a8bfc743801ed67a523c2e540372d",
+    "compression_lab/legacy.py": "9bf6d0f32526da0c7fa8d0cd1c1e1c606e25af14ffb0c602f10f57d77fdbdada",
+    "compression_lab/registry.py": "aa136d36c7c03b943bdbe8cd623ebf54f3beb51db9f950f04462d597a3632e9c",
+    "compression_lab/report.py": "82b6cb283122d1d95b8a069b6a436ae428590028c923e916db49fe3a3ff35e46",
+    "compression_lab/runner.py": "cb5db6f0faef3551852b99082871f5bbbde09a1b9322d064333a19f218838f55",
+    "compression_lab/scaffold.py": "a3fe69c93269cbf0cb68034bbad6284f82892e7813939894248fd8e2dc971fd1",
+    "compression_lab/worker.py": "296406818a8ceea2979fced8f59fcc3cad79c2a9d963f62bc12a7d4f758a938c"
+  }
+}
