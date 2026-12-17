@@ -1,0 +1,209 @@
+{
+  "status": "completed",
+  "generated_utc": "2026-12-17T18:49:39.807493+00:00",
+  "recorded_trials": 3220,
+  "status_counts": {
+    "ok": 3220
+  },
+  "screen_done": 1960,
+  "screen_planned": 1960,
+  "elapsed_seconds": 5160.587679449003,
+  "selected": [
+    "identity__binary",
+    "lz_greedy__adaptive_arithmetic",
+    "lz_lazy__conditional_huffman",
+    "lz_cost__conditional_huffman",
+    "lz78__adaptive_arithmetic",
+    "lzw__adaptive_arithmetic",
+    "bwt__adaptive_arithmetic",
+    "repair__adaptive_arithmetic",
+    "stored",
+    "previous_lz",
+    "current_simple",
+    "current_full",
+    "bwt__binary",
+    "identity__ppm"
+  ],
+  "menus": {
+    "five_stage": {
+      "profiles": [
+        "bwt__adaptive_arithmetic"
+      ],
+      "stage_count_with_selection": 5,
+      "training_bytes": 381702,
+      "projected_worst_ms": 1188.2347279970418,
+      "selection_log": [
+        {
+          "menu_before": [],
+          "candidate": "identity__binary",
+          "gain_bytes": 576974,
+          "projected_worst_ms": 3916.123321003397,
+          "stage_count_with_selection": 3,
+          "eligible": true
+        },
+        {
+          "menu_before": [],
+          "candidate": "lz_greedy__adaptive_arithmetic",
+          "gain_bytes": 559539,
+          "projected_worst_ms": 1690.0829169971985,
+          "stage_count_with_selection": 3,
+          "eligible": true
+        },
+        {
+          "menu_before": [],
+          "candidate": "lz_lazy__conditional_huffman",
+          "gain_bytes": 665139,
+          "projected_worst_ms": 1529.3914089997998,
+          "stage_count_with_selection": 4,
+          "eligible": true
+        },
+        {
+          "menu_before": [],
+          "candidate": "lz_cost__conditional_huffman",
+          "gain_bytes": 679457,
+          "projected_worst_ms": 1655.3315480050514,
+          "stage_count_with_selection": 4,
+          "eligible": true
+        },
+        {
+          "menu_before": [],
+          "candidate": "lz78__adaptive_arithmetic",
+          "gain_bytes": 448445,
+          "projected_worst_ms": 887.9662469989853,
+          "stage_count_with_selection": 3,
+          "eligible": true
+        },
+        {
+          "menu_before": [],
+          "candidate": "lzw__adaptive_arithmetic",
+          "gain_bytes": 514470,
+          "projected_worst_ms": 706.5152360009961,
+          "stage_count_with_selection": 3,
+          "eligible": true
+        },
+        {
+          "menu_before": [],
+          "candidate": "bwt__adaptive_arithmetic",
+          "gain_bytes": 686179,
+          "projected_worst_ms": 1188.2347279970418,
+          "stage_count_with_selection": 5,
+          "eligible": true
+        },
+        {
+          "menu_before": [],
+          "candidate": "repair__adaptive_arithmetic",
+          "gain_bytes": 556377,
+          "projected_worst_ms": 1435.5529110034695,
+          "stage_count_with_selection": 3,
+          "eligible": true
+        },
+        {
+          "menu_before": [],
+          "candidate": "previous_lz",
+          "gain_bytes": 666314,
+          "projected_worst_ms": 315.49314499716274,
+          "stage_count_with_selection": 3,
+          "eligible": true
+        },
+        {
+          "menu_before": [
+            "bwt__adaptive_arithmetic"
+          ],
+          "candidate": "identity__binary",
+          "gain_bytes": 5899,
+          "projected_worst_ms": 2693.3856199975708,
+          "stage_count_with_selection": 6,
+          "eligible": false
+        },
+        {
+          "menu_before": [
+            "bwt__adaptive_arithmetic"
+          ],
+          "candidate": "lz_greedy__adaptive_arithmetic",
+          "gain_bytes": 0,
+          "projected_worst_ms": 1993.0966640022234,
+          "stage_count_with_selection": 6,
+          "eligible": false
+        },
+        {
+          "menu_before": [
+            "bwt__adaptive_arithmetic"
+          ],
+          "candidate": "lz_lazy__conditional_huffman",
+          "gain_bytes": 5462,
+          "projected_worst_ms": 2000.1585469944985,
+          "stage_count_with_selection": 8,
+          "eligible": false
+        },
+        {
+          "menu_before": [
+            "bwt__adaptive_arithmetic"
+          ],
+          "candidate": "lz_cost__conditional_huffman",
+          "gain_bytes": 8208,
+          "projected_worst_ms": 2120.800454998971,
+          "stage_count_with_selection": 8,
+          "eligible": false
+        },
+        {
+          "menu_before": [
+            "bwt__adaptive_arithmetic"
+          ],
+          "candidate": "lz78__adaptive_arithmetic",
+          "gain_bytes": 0,
+          "projected_worst_ms": 1535.4550499978359,
+          "stage_count_with_selection": 6,
+          "eligible": false
+        },
+        {
+          "menu_before": [
+            "bwt__adaptive_arithmetic"
+          ],
+          "candidate": "lzw__adaptive_arithmetic",
+          "gain_bytes": 0,
+          "projected_worst_ms": 1504.8275159933837,
+          "stage_count_with_selection": 6,
+          "eligible": false
+        },
+        {
+          "menu_before": [
+            "bwt__adaptive_arithmetic"
+          ],
+          "candidate": "repair__adaptive_arithmetic",
+          "gain_bytes": 0,
+          "projected_worst_ms": 2377.151747998141,
+          "stage_count_with_selection": 6,
+          "eligible": false
+        },
+        {
+          "menu_before": [
+            "bwt__adaptive_arithmetic"
+          ],
+          "candidate": "previous_lz",
+          "gain_bytes": 5567,
+          "projected_worst_ms": 1370.5561419992591,
+          "stage_count_with_selection": 7,
+          "eligible": false
+        }
+      ],
+      "rule": "Greedy development savings, <=5 distinct mechanisms including selection; projected<=4500ms; min gain max(64B,0.25%); prune redundant branches."
+    },
+    "current_simple": {
+      "profiles": [
+        "current_simple"
+      ],
+      "stage_count_with_selection": 4,
+      "training_bytes": 359047,
+      "projected_worst_ms": 7539.574443995662,
+      "rule": "Unchanged reference, even if runtime gate fails"
+    }
+  },
+  "audit_failures": [],
+  "runtime_hashes_unchanged": true,
+  "metrics": {
+    "compressed_bits_per_original_bit": "encoded bytes / original bytes; lower is better",
+    "saved_bits_per_original_bit": "1 - encoded/original; higher is better",
+    "extra_bits_saved_per_original_bit": "(parent encoded bytes - candidate encoded bytes) / original bytes; higher is better"
+  },
+  "fresh_groups": 44
+}

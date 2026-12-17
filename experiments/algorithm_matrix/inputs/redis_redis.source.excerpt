@@ -1,0 +1,1732 @@
+ASK(d->ht_size_exp[table]);
+            *bucket = &d->ht_table[table][idx].slots[0];
+        }
+    }
+
+    dictBucket *b = findBucketForKey(d, hash, key, &pos, NULL, NULL);
+    return b ? &b->slots[pos] : NULL;
+}
+
+dictEntry *dictFind(dict *d, const void *key)
+{
+    dictEntryLink link = dictFindLink(d, key, NULL);
+    return (link) ? *link : NULL;
+}
+
+/* Finds the dictEntry using pointer and pre-calculated hash.
+ * oldptr is a dead pointer and should not be accessed.
+ * the hash value should be provided using dictGetHash.
+ * no string / key comparison is performed.
+ * return value is a pointer to the dictEntry if found, or NULL if not found. */
+dictEntry *dictFindByHashAndPtr(dict *d, const void *oldptr, const uint64_t hash) {
+    unsigned long idx, table;
+    uint8_t tag = hashTag(hash);
+
+    if (dictSize(d) == 0) return NULL; /* dict is empty */
+    for (table = 0; table <= 1; table++) {
+        idx = hash & DICTHT_SIZE_MASK(d->ht_size_exp[table]);
+        if (table == 0 && (long)idx < d->rehashidx) continue;
+        for (dictBucket *b = &d->ht_table[table][idx]; b; b = getChildBucket(b)) {
+            bucketBits candidates = b->presence & findHashMatches(b->hashes, tag);
+            while (candidates) {
+                dictEntry *he = b->slots[__builtin_ctz(candidates)];
+                if (oldptr == dictGetKey(he))
+                    return he;
+                candidates &= candidates - 1;
+            }
+        }
+        if (!dictIsRehashing(d)) return NULL;
+    }
+    return NULL;
+}
+
+/* Find a key and return its dictEntryLink reference. Otherwise, return NULL
+ * 
+ * A dictEntryLink is the address of the bucket slot that holds the entry of the
+ * searched item. It is Useful for deletion, addition, unlinking and updating,
+ * especially for dict configured with 'no_value'. In such cases returning only
+ * `dictEntry` from a lookup may be insufficient since it might be opt-out to be
+ * the object itself. By locating the slot (dictEntryLink) these ops can be
+ * properly handled.
+ *
+ * A link is valid only until the dict is modified: an insert into the same
+ * bucket chain (a full bucket moves its last entry to a child bucket), a delete
+ * that compacts the chain, a rehash step (that lookups do too) and a resize
+ * can invalidate it. dictPauseRehashing() keeps it valid across lookups and
+ * deletes of other keys in the same dict, but not across inserts.
+ * 
+ * After calling link = dictFindLink(...), any necessary updates based on returned 
+ * link or bucket must be performed immediately after by calling dictSetKeyAtLink() 
+ * without any intervening operations on given dict. Otherwise, `dictEntryLink` may 
+ * become invalid. Plain lookups count too: they may run a rehash step that moves
+ * entries (e.g. keyspace notifications running module callbacks).
+ * Example with kvobj of replacing key with new key:
+ * 
+ *      link = dictFindLink(d, key, &bucket);
+ *      ... Do something, but don't modify the dict ...
+ *      // assert(link != NULL);
+ *      dictSetKeyAtLink(d, kv, &link, 0);
+ *      
+ * To add new value (dictSetKeyAtLink() expands the dict if there is no space
+ * for the new key, and looks up the insert position again):
+ *   
+ *      link = dictFindLink(d, key, &bucket);
+ *      ... Do something, but don't modify the dict ...
+ *      // assert(link == NULL);
+ *      dictSetKeyAtLink(d, kv, &bucket, 1);
+ *  
+ *  bucket - return link to bucket that the key was mapped. unless dict is empty.
+ */
+dictEntryLink dictFindLink(dict *d, const void *key, dictEntryLink *bucket) {
+    if (bucket) *bucket = NULL;
+    if (unlikely(dictSize(d) == 0))
+        return NULL;
+    
+    return dictFindLinkInternal(d, key, dictGetHash(d, key), bucket);
+}
+
+/* Same as dictFindLink(), but for a caller that already computed this exact
+ * key's hash (via dictGetHash(d, key)) for another purpose and wants to avoid
+ * paying for the dict type's hashFunction() a second time. The hash is not
+ * validated against key -- passing a mismatched hash silently searches the
+ * wrong bucket. */
+dictEntryLink dictFindLinkWithHash(dict *d, const void *key, uint64_t hash, dictEntryLink *bucket) {
+    if (bucket) *bucket = NULL;
+    if (unlikely(dictSize(d) == 0))
+        return NULL;
+
+    return dictFindLinkInternal(d, key, hash, bucket);
+}
+
+/* Set the key with link
+ *
+ * link:    - When `newItem` is set, `link` points to the bucket of the key, or
+ *            to NULL. The insert position is looked up again, as it depends
+ *            on the hash of the key.
+ *          - When `newItem` is not set, `link` points to the link of the key.
+ *          - When `newItem` is not set and *link is NULL, dictFindLink() will
+ *            be called to locate the key.
+ *          - On return, get updated, by need, to the inserted key. 
+ *
+ * newItem: 1 = Add a key with a new dictEntry.
+ *          0 = Set a key to an existing dictEntry. 
+ */
+void dictSetKeyAtLink(dict *d, void *key __stored_key, dictEntryLink *link, int newItem) {
+    dictEntryLink dummy = NULL;
+    if (link == NULL) link = &dummy;
+    void *addedKey = (d->type->keyDup) ? d->type->keyDup(d, key) : key;
+    
+    if (newItem) {
+        /* Make room if needed for the new key */
+        dictExpandIfNeeded(d);
+
+        uint64_t hash = dictGetHash(d, dictStoredKey2Key(d, key));
+        dictInsertKey(d, hash, addedKey, link);
+        return;
+    } 
+    
+    /* Setting key of existing dictEntry (newItem == 0)*/
+    
+    if (*link == NULL) {
+        *link = dictFindLink(d, key, NULL);
+        assert(*link != NULL);
+    }
+    
+    dictEntry **de = *link;
+    if (entryIsKey(*de)) {
+        /* `de` opt-out to be actually a key. Replace key but keep the lsb flags */
+        *de = encodeEntryKey(d, addedKey);
+    } else {
+        (*de)->key = addedKey;
+    }
+}
+
+void *dictFetchValue(dict *d, const void *key) {
+    dictEntry *he;
+
+    he = dictFind(d,key);
+    return he ? dictGetVal(he) : NULL;
+}
+
+/* Find an element from the table. A link is returned if the element is found, and
+ * the user should later call `dictTwoPhaseUnlinkFree` with it in order to unlink
+ * and release it. Otherwise if the key is not found, NULL is returned. These two
+ * functions should be used in pair.
+ * `dictTwoPhaseUnlinkFind` pauses rehash and `dictTwoPhaseUnlinkFree` resumes rehash.
+ *
+ * We can use like this:
+ *
+ * dictEntryLink link = dictTwoPhaseUnlinkFind(db->dict,key->ptr, &table);
+ * // Do something, but we can't modify the dict
+ * dictTwoPhaseUnlinkFree(db->dict, link, table); // We don't need to lookup again
+ *
+ * If we want to find an entry before delete this entry, this an optimization to avoid
+ * dictFind followed by dictDelete. i.e. the first API is a find, and it gives some info
+ * to the second one to avoid repeating the lookup
+ *
+ * `table_index` holds the table and the position of the entry in its bucket.
+ */
+dictEntryLink dictTwoPhaseUnlinkFind(dict *d, const void *key, int *table_index) {
+    dictBucket *b, *parent;
+    uint64_t h;
+    int pos, table;
+
+    if (dictSize(d) == 0) return NULL; /* dict is empty */
+    if (dictIsRehashing(d)) _dictRehashStep(d);
+
+    h = dictGetHash(d, key);    
+    b = findBucketForKey(d, h, key, &pos, &table, &parent);
+    if (!b) return NULL;
+
+    /* Freeing an entry of the last bucket of a chain may free that bucket,
+     * which needs its parent bucket. Move the entry into the parent (swapping
+     * it with an entry of the parent, if there is one), so that
+     * dictTwoPhaseUnlinkFree() can compact the chain without it. Entries must
+     * not move while rehashing is paused, in which case it stays where it is. */
+    if (parent && !b->chained && d->pauserehash == 0) {
+        bucketBits filled = parent->presence;
+        int parent_pos = filled ? __builtin_ctz(filled) : 0;
+        if (filled)
+            swapEntries(parent, parent_pos, b, pos);
+        else
+            moveEntry(parent, parent_pos, b, pos);
+        b = parent;
+        pos = parent_pos;
+    }
+    *table_index = table | (pos << 1);
+    dictPauseRehashing(d);
+    return &b->slots[pos];
+}
+
+void dictTwoPhaseUnlinkFree(dict *d, dictEntryLink plink, int table_index) {
+    if (plink == NULL || *plink == NULL) return;
+    int table = table_index & 1;
+    int pos = table_index >> 1;
+    dictBucket *b = (dictBucket *)(void *)((char *)(plink - pos) - offsetof(dictBucket, slots));
+    debugAssert(isPositionFilled(b, pos) && !(b->chained && pos == DICT_BUCKET_SLOTS - 1));
+    dictEntry *de = *plink;
+    d->ht_used[table]--;
+
+    b->presence &= ~(1u << pos);
+    dictFreeKey(d, de);
+    dictFreeVal(d, de);
+    if (!entryIsKey(de)) zfree(decodeMaskedPtr(de));
+    dictResumeRehashing(d);
+    /* The parent of the bucket isn't known: dictTwoPhaseUnlinkFind() moved the
+     * entry out of the last bucket of the chain, unless rehashing was paused. */
+    compactAfterDelete(d, b, NULL, pos, table);
+    _dictShrinkIfNeeded(d);
+}
+
+void dictSetKey(dict *d, dictEntry* de, void *key __stored_key) {
+    assert(!d->type->no_value);
+    if (d->type->keyDup)
+        de->key = d->type->keyDup(d, key);
+    else
+        de->key = key;
+}
+
+void dictSetVal(dict *d, dictEntry *de, void *val) {
+    assert(entryHasValue(de));
+    de->v.val = d->type->valDup ? d->type->valDup(d, val) : val;
+}
+
+void dictSetSignedIntegerVal(dictEntry *de, int64_t val) {
+    assert(entryHasValue(de));
+    de->v.s64 = val;
+}
+
+void dictSetUnsignedIntegerVal(dictEntry *de, uint64_t val) {
+    assert(entryHasValue(de));
+    de->v.u64 = val;
+}
+
+void dictSetDoubleVal(dictEntry *de, double val) {
+    assert(entryHasValue(de));
+    de->v.d = val;
+}
+
+int64_t dictIncrSignedIntegerVal(dictEntry *de, int64_t val) {
+    assert(entryHasValue(de));
+    return de->v.s64 += val;
+}
+
+uint64_t dictIncrUnsignedIntegerVal(dictEntry *de, uint64_t val) {
+    assert(entryHasValue(de));
+    return de->v.u64 += val;
+}
+
+double dictIncrDoubleVal(dictEntry *de, double val) {
+    assert(entryHasValue(de));
+    return de->v.d += val;
+}
+
+void *dictGetKey(const dictEntry *de) {
+    /* if entryIsKey() */
+    if ((uintptr_t)de & ENTRY_PTR_IS_ODD_KEY) return (void *) de;
+    if ((uintptr_t)de & ENTRY_PTR_IS_EVEN_KEY) return decodeMaskedPtr(de);    
+    /* Regular entry */
+    return de->key;
+}
+
+void *dictGetVal(const dictEntry *de) {
+    assert(entryHasValue(de));
+    return de->v.val;
+}
+
+int64_t dictGetSignedIntegerVal(const dictEntry *de) {
+    assert(entryHasValue(de));
+    return de->v.s64;
+}
+
+uint64_t dictGetUnsignedIntegerVal(const dictEntry *de) {
+    assert(entryHasValue(de));
+    return de->v.u64;
+}
+
+double dictGetDoubleVal(const dictEntry *de) {
+    assert(entryHasValue(de));
+    return de->v.d;
+}
+
+/* Returns a mutable reference to the value as a double within the entry. */
+double *dictGetDoubleValPtr(dictEntry *de) {
+    assert(entryHasValue(de));
+    return &de->v.d;
+}
+
+/* Returns the memory usage in bytes of the dict, excluding the size of the keys
+ * and values. */
+size_t dictMemUsage(const dict *d) {
+    /* The buckets (top-level and child) plus the per-entry structures. no_value=1
+     * dicts (sets, the sorted-set element index, hashes) store the key in the
+     * bucket slot and allocate nothing per entry, see dictEntryMemUsage(). */
+    return dictSize(d) * dictEntryMemUsage(d->type->no_value) +
+        (dictBuckets(d) + dictChildBuckets(d)) * DICT_BUCKET_BYTES;
+}
+
+size_t dictEntryMemUsage(int noValueDict) {
+    return (noValueDict) ? 0 : sizeof(dictEntry);
+}
+
+/* A fingerprint is a 64 bit number that represents the state of the dictionary
+ * at a given time, it's just a few dict properties xored together.
+ * When an unsafe iterator is initialized, we get the dict fingerprint, and check
+ * the fingerprint again when the iterator is released.
+ * If the two fingerprints are different it means that the user of the iterator
+ * performed forbidden operations against the dictionary while iterating. */
+unsigned long long dictFingerprint(dict *d) {
+    unsigned long long integers[6], hash = 0;
+    int j;
+
+    integers[0] = (long) d->ht_table[0];
+    integers[1] = d->ht_size_exp[0];
+    integers[2] = d->ht_used[0];
+    integers[3] = (long) d->ht_table[1];
+    integers[4] = d->ht_size_exp[1];
+    integers[5] = d->ht_used[1];
+
+    /* We hash N integers by summing every successive integer with the integer
+     * hashing of the previous sum. Basically:
+     *
+     * Result = hash(hash(hash(int1)+int2)+int3) ...
+     *
+     * This way the same set of integers in a different order will (likely) hash
+     * to a different number. */
+    for (j = 0; j < 6; j++) {
+        hash += integers[j];
+        /* For the hashing step we use Tomas Wang's 64 bit integer hash. */
+        hash = (~hash) + (hash << 21); // hash = (hash << 21) - hash - 1;
+        hash = hash ^ (hash >> 24);
+        hash = (hash + (hash << 3)) + (hash << 8); // hash * 265
+        hash = hash ^ (hash >> 14);
+        hash = (hash + (hash << 2)) + (hash << 4); // hash * 21
+        hash = hash ^ (hash >> 28);
+        hash = hash + (hash << 31);
+    }
+    return hash;
+}
+
+void dictInitIterator(dictIterator *iter, dict *d)
+{
+    iter->d = d;
+    iter->table = 0;
+    iter->index = -1;
+    iter->safe = 0;
+    iter->bucket = NULL;
+    iter->pos = 0;
+    iter->prefetch = 0;
+}
+
+/* Make dictNext() prefetch entries ahead. Use it for full scans that read
+ * every entry, like the RDB save. It is meant for no_value dicts, where the
+ * entry is the key itself. In a dict with values only the dictEntry is
+ * prefetched, not the key it points to. */
+void dictIteratorEnablePrefetch(dictIterator *iter) {
+    iter->prefetch = 1;
+}
+
+void dictInitSafeIterator(dictIterator *iter, dict *d)
+{
+    dictInitIterator(iter, d);
+    iter->safe = 1;
+}
+
+void dictResetIterator(dictIterator *iter)
+{
+    if (!(iter->index == -1 && iter->table == 0)) {
+        if (iter->safe)
+            dictResumeRehashing(iter->d);
+        else
+            assert(iter->fingerprint == dictFingerprint(iter->d));
+    }
+}
+
+dictIterator *dictGetIterator(dict *d)
+{
+    dictIterator *iter = zmalloc(sizeof(*iter));
+    dictInitIterator(iter, d);
+    return iter;
+}
+
+dictIterator *dictGetSafeIterator(dict *d) {
+    dictIterator *i = dictGetIterator(d);
+
+    i->safe = 1;
+    return i;
+}
+
+#define DICT_ITER_PREFETCH_AHEAD 16
+
+/* Prefetch the entries and the child bucket of bucket `b`, which must be in
+ * cache. An entry is the key itself or the dictEntry that holds it. */
+static inline void prefetchBucketEntries(const dictBucket *b) {
+    bucketBits present = b->presence;
+    while (present) {
+        redis_prefetch_read(b->slots[__builtin_ctz(present)]);
+        present &= present - 1;
+    }
+    if (b->chained) redis_prefetch_read(getChildBucket(b));
+}
+
+/* Prefetch the values of the entries of bucket `b`, whose entries must be in
+ * cache. */
+static inline void prefetchBucketValues(dict *d, const dictBucket *b) {
+    bucketBits present = b->presence;
+    while (present) {
+        void *addr = d->type->prefetchEntryValue(b->slots[__builtin_ctz(present)]);
+        present &= present - 1;
+        if (addr) redis_prefetch_read(addr);
+    }
+}
+
+/* Prefetch each bucket in three steps as the iterator gets closer: the bucket,
+ * its entries and their values. A child bucket is another allocation, so each
+ * of its steps comes one step after the same step of its parent. */
+static void dictIteratorPrefetchAhead(dictIterator *iter) {
+    dict *d = iter->d;
+    int t = iter->table;
+    long size = DICTHT_SIZE(d->ht_size_exp[t]);
+
+    /* Bucket 2*AHEAD away: prefetch the bucket. */
+    long idx = iter->index + 2*DICT_ITER_PREFETCH_AHEAD;
+    if (idx < size) redis_prefetch_read(&d->ht_table[t][idx]);
+
+    /* Bucket AHEAD away: prefetch the entries and the child bucket, the
+     * bucket is in cache by now. */
+    idx = iter->index + DICT_ITER_PREFETCH_AHEAD;
+    if (idx < size) prefetchBucketEntries(&d->ht_table[t][idx]);
+
+    /* Bucket AHEAD/2 away: prefetch the values and the entries of the child
+     * bucket, the entries and the child bucket are in cache by now. */
+    idx = iter->index + DICT_ITER_PREFETCH_AHEAD/2;
+    if (idx < size) {
+        dictBucket *b = &d->ht_table[t][idx];
+        if (d->type->prefetchEntryValue) prefetchBucketValues(d, b);
+        if (b->chained) prefetchBucketEntries(getChildBucket(b));
+    }
+
+    /* Bucket AHEAD/4 away: prefetch the values of the child bucket and the
+     * entries of its child, its entries and its child are in cache by now. */
+    idx = iter->index + DICT_ITER_PREFETCH_AHEAD/4;
+    if (idx < size && d->ht_table[t][idx].chained) {
+        dictBucket *child = getChildBucket(&d->ht_table[t][idx]);
+        if (d->type->prefetchEntryValue) prefetchBucketValues(d, child);
+        if (child->chained) prefetchBucketEntries(getChildBucket(child));
+    }
+}
+
+dictEntry *dictNext(dictIterator *iter)
+{
+    dict *d = iter->d;
+    dictBucket *b;
+    int pos;
+
+    if (iter->index == -1 && iter->table == 0) {
+        if (iter->safe) {
+            dictPauseRehashing(d);
+        } else {
+            iter->fingerprint = dictFingerprint(d);
+        }
+
+        /* skip the rehashed buckets in table[0] */
+        iter->index = dictIsRehashing(d) ? d->rehashidx : 0;
+        if (d->ht_table[0] == NULL) {
+            iter->bucket = NULL;
+            return NULL;
+        }
+        if (iter->index >= (long) DICTHT_SIZE(d->ht_size_exp[0])) {
+            /* Only while rehashing: all the buckets of table[0] are rehashed,
+             * so continue with table[1], like the end-of-table path below. */
+            iter->table = 1;
+            iter->index = 0;
+        }
+        b = &d->ht_table[iter->table][iter->index];
+        pos = 0;
+        if (iter->prefetch) dictIteratorPrefetchAhead(iter);
+    } else {
+        b = iter->bucket;
+        if (b == NULL) return NULL;
+        if (b->chained && iter->pos == DICT_BUCKET_SLOTS - 1) {
+            /* The last returned entry was in the last slot of a bucket that
+             * was not chained then. An insert chained the bucket since, moving
+             * that entry to slot 0 of the child bucket, so skip it. */
+            b = getChildBucket(b);
+            pos = 1;
+        } else {
+            pos = iter->pos + 1;
+        }
+    }
+
+    while (1) {
+        /* Return the next filled position of the bucket. The user of the
+         * iterator may delete the entry we are returning: a safe iterator
+         * pauses the compaction of bucket chains, so no entry moves. */
+        bucketBits present = b->presence >> pos;
+        if (present) {
+            iter->bucket = b;
+            iter->pos = pos + __builtin_ctz(present);
+            return b->slots[iter->pos];
+        }
+        if (b->chained) {
+            b = getChildBucket(b);
+            pos = 0;
+            continue;
+        }
+
+        /* The chain is done. Fill the holes that deletes left in it, also
+         * those made before the iterator got to it, unless something else
+         * pauses rehashing. The chains already walked keep their holes. */
+        if (iter->safe && d->pauserehash == 1 &&
+            d->ht_table[iter->table][iter->index].chained)
+            compactBucketChain(d, iter->index, iter->table);
+        iter->index++;
+        if (iter->index >= (long) DICTHT_SIZE(d->ht_size_exp[iter->table])) {
+            if (dictIsRehashing(d) && iter->table == 0) {
+                iter->table++;
+                iter->index = 0;
+            } else {
+                iter->bucket = NULL;
+                return NULL;
+            }
+        }
+        b = &d->ht_table[iter->table][iter->index];
+        pos = 0;
+        if (iter->prefetch) dictIteratorPrefetchAhead(iter);
+    }
+}
+
+void dictReleaseIterator(dictIterator *iter)
+{
+    dictResetIterator(iter);
+    zfree(iter);
+}
+
+/* Returns entry `n` (0-based) of the bucket chain of `b`, which must hold
+ * more than `n` entries. */
+static dictEntry *chainEntryAt(dictBucket *b, unsigned long n) {
+    for (; b; b = getChildBucket(b)) {
+        unsigned long here = __builtin_popcount(b->presence);
+        if (n < here) {
+            bucketBits present = b->presence;
+            while (n--) present &= present - 1;
+            return b->slots[__builtin_ctz(present)];
+        }
+        n -= here;
+    }
+    assert(0);
+    return NULL;
+}
+
+/* Return a random entry from the hash table. Useful to
+ * implement randomized algorithms */
+dictEntry *dictGetRandomKey(dict *d)
+{
+    dictBucket *b;
+    unsigned long h;
+    unsigned long listlen;
+
+    if (dictSize(d) == 0) return NULL;
+    if (dictIsRehashing(d)) _dictRehashStep(d);
+    if (dictIsRehashing(d)) {
+        unsigned long s0 = DICTHT_SIZE(d->ht_size_exp[0]);
+        do {
+            /* We are sure there are no elements in indexes from 0
+             * to rehashidx-1 */
+            h = d->rehashidx + (randomULong() % (dictBuckets(d) - d->rehashidx));
+            b = (h >= s0) ? &d->ht_table[1][h - s0] : &d->ht_table[0][h];
+        } while((listlen = chainEntries(b)) == 0);
+    } else {
+        unsigned long m = DICTHT_SIZE_MASK(d->ht_size_exp[0]);
+        do {
+            h = randomULong() & m;
+            b = &d->ht_table[0][h];
+        } while((listlen = chainEntries(b)) == 0);
+    }
+
+    /* Now we found a non empty bucket, but it may be a chain of buckets
+     * and we need to get a random element from the chain. The only sane
+     * way to do so is counting the elements and select a random index. */
+    return chainEntryAt(b, random() % listlen);
+}
+
+/* Called by dictSampleChains() for each bucket chain that is not empty, in the
+ * order of the walk. Returns non-zero to stop the walk. */
+typedef int dictSampleChainFn(dictBucket *b, void *privdata);
+
+/* The sampling walk shared by dictGetSomeKeys() and dictGetFairRandomKey().
+ * It does rehashing work proportional to 'count', which must not exceed the
+ * size of the dict. Then it calls fn() for the bucket chains of a "linear"
+ * range of the table: from a random bucket, the consecutive chains of both
+ * tables while rehashing, jumping to another random bucket after a run of
+ * empty buckets, for at most count*10 bucket indexes. */
+static inline void dictSampleChains(dict *d, unsigned long count,
+                                    dictSampleChainFn *fn, void *privdata)
+{
+    unsigned long j; /* internal hash table id, 0 or 1. */
+    unsigned long tables; /* 1 or 2 tables? */
+    unsigned long maxsizemask;
+    unsigned long maxsteps = count*10;
+
+    /* Try to do a rehashing work proportional to 'count'. */
+    for (j = 0; j < count; j++) {
+        if (dictIsRehashing(d))
+            _dictRehashStep(d);
+        else
+            break;
+    }
+
+    tables = dictIsRehashing(d) ? 2 : 1;
+    maxsizemask = DICTHT_SIZE_MASK(d->ht_size_exp[0]);
+    if (tables > 1 && maxsizemask < DICTHT_SIZE_MASK(d->ht_size_exp[1]))
+        maxsizemask = DICTHT_SIZE_MASK(d->ht_size_exp[1]);
+
+    /* Pick a random point inside the larger table. */
+    unsigned long i = randomULong() & maxsizemask;
+    unsigned long emptylen = 0; /* Continuous empty entries so far. */
+    while(maxsteps--) {
+        for (j = 0; j < tables; j++) {
+            /* Invariant of the dict.c rehashing: up to the indexes already
+             * visited in ht[0] during the rehashing, there are no populated
+             * buckets, so we can skip ht[0] for indexes between 0 and idx-1. */
+            if (tables == 2 && j == 0 && i < (unsigned long) d->rehashidx) {
+                /* Moreover, if we are currently out of range in the second
+                 * table, there will be no elements in both tables up to
+                 * the current rehashing index, so we jump if possible.
+                 * (this happens when going from big to small table). */
+                if (i >= DICTHT_SIZE(d->ht_size_exp[1]))
+                    i = d->rehashidx;
+                else
+                    continue;
+            }
+            if (i >= DICTHT_SIZE(d->ht_size_exp[j])) continue; /* Out of range for this table. */
+            dictBucket *b = &d->ht_table[j][i];
+
+            /* Count contiguous empty buckets, and jump to other
+             * locations if they reach 'count' (with a minimum of 5). */
+            if (bucketIsEmpty(b)) {
+                emptylen++;
+                if (emptylen >= 5 && emptylen > count) {
+                    i = randomULong() & maxsizemask;
+                    emptylen = 0;
+                }
+            } else {
+                emptylen = 0;
+                if (fn(b, privdata)) return;
+            }
+        }
+        i = (i+1) & maxsizemask;
+    }
+}
+
+typedef struct {
+    dictEntry **des;
+    unsigned long count, stored;
+} someKeysSample;
+
+/* dictSampleChainFn of dictGetSomeKeys(). */
+static inline int someKeysSampleChain(dictBucket *b, void *privdata) {
+    someKeysSample *s = privdata;
+    for (; b; b = getChildBucket(b)) {
+        bucketBits present = b->presence;
+        while (present) {
+            dictEntry *he = b->slots[__builtin_ctz(present)];
+            present &= present - 1;
+            /* Collect all the elements of the buckets found non empty while iterating.
+             * To avoid the issue of being unable to sample the end of a long chain,
+             * we utilize the Reservoir Sampling algorithm to optimize the sampling process.
+             * This means that even when the maximum number of samples has been reached,
+             * we continue sampling until we reach the end of the chain.
+             * See https://en.wikipedia.org/wiki/Reservoir_sampling. */
+            if (s->stored < s->count) {
+                s->des[s->stored] = he;
+            } else {
+                unsigned long r = randomULong() % (s->stored + 1);
+                if (r < s->count) s->des[r] = he;
+            }
+            s->stored++;
+        }
+    }
+    return s->stored >= s->count;
+}
+
+/* This function samples the dictionary to return a few keys from random
+ * locations.
+ *
+ * It does not guarantee to return all the keys specified in 'count', nor
+ * it does guarantee to return non-duplicated elements, however it will make
+ * some effort to do both things.
+ *
+ * Returned pointers to hash table entries are stored into 'des' that
+ * points to an array of dictEntry pointers. The array must have room for
+ * at least 'count' elements, that is the argument we pass to the function
+ * to tell how many random elements we need.
+ *
+ * The function returns the number of items stored into 'des', that may
+ * be less than 'count' if the hash table has less than 'count' elements
+ * inside, or if not enough elements were found in a reasonable amount of
+ * steps.
+ *
+ * Note that this function is not suitable when you need a good distribution
+ * of the returned items, but only when you need to "sample" a given number
+ * of continuous elements to run some kind of algorithm or to produce
+ * statistics. However the function is much faster than dictGetRandomKey()
+ * at producing N elements. */
+unsigned int dictGetSomeKeys(dict *d, dictEntry **des, unsigned int count) {
+    someKeysSample s = {.des = des, .count = count, .stored = 0};
+
+    if (dictSize(d) < s.count) s.count = dictSize(d);
+    dictSampleChains(d, s.count, someKeysSampleChain, &s);
+    return s.stored > s.count ? s.count : s.stored;
+}
+
+
+/* Reallocate the dictEntry, key and value allocations in a bucket using the
+ * provided allocation functions in order to defrag them. The child buckets of
+ * the chain are reallocated too. */
+static void dictDefragBucket(dict *d, dictBucket *b, dictDefragFunctions *defragfns) {
+    dictDefragAllocFunction *defragalloc = defragfns->defragAlloc;
+    dictDefragAllocFunction *defragkey = defragfns->defragKey;
+    dictDefragAllocFunction *defragval = defragfns->defragVal;
+    while (b) {
+        bucketBits present = b->presence;
+        while (present) {
+            int pos = __builtin_ctz(present);
+            present &= present - 1;
+            dictEntry *de = b->slots[pos], *newde = NULL;
+            void *newkey = defragkey ? defragkey(dictGetKey(de)) : NULL;
+
+            if (d->type->no_value) {
+                if (newkey) b->slots[pos] = encodeEntryKey(d, newkey);
+            } else {
+                void *newval = defragval ? defragval(dictGetVal(de)) : NULL;
+                assert(entryIsNormal(de));
+                newde = defragalloc(de);
+                if (newde) de = newde;
+                if (newkey) de->key = newkey;
+                if (newval) de->v.val = newval;
+            }
+            if (newde) {
+                b->slots[pos] = newde;
+            }
+        }
+        dictBucket *child = getChildBucket(b), *newchild;
+        if (child && (newchild = defragalloc(child))) {
+            setChildBucket(b, newchild);
+            child = newchild;
+        }
+        b = child;
+    }
+}
+
+/* This is like dictGetRandomKey() from the POV of the API, but will do more
+ * work to ensure a better distribution of the returned element.
+ *
+ * This function improves the distribution because the dictGetRandomKey()
+ * problem is that it selects a random bucket, then it selects a random
+ * element from the chain in the bucket. However elements being in different
+ * chain lengths will have different probabilities of being reported. With
+ * this function instead what we do is to consider a "linear" range of the table
+ * that may be constituted of N buckets with chains of different lengths
+ * appearing one after the other. Then we report a random element in the range.
+ * In this way we smooth away the problem of different chain lengths.
+ *
+ * The range is the one dictGetSomeKeys(d, ..., GETFAIR_NUM_ENTRIES) samples,
+ * as both use dictSampleChains(): from a random bucket, consecutive bucket
+ * chains until they hold GETFAIR_NUM_ENTRIES entries. Instead of sampling the
+ * entries and picking one of the sample, this function counts the entries of
+ * the chains of the range and picks one of them, which has the same
+ * distribution without a random number per entry. */
+#define GETFAIR_NUM_ENTRIES 15
+
+typedef struct {
+    dictBucket *chains[GETFAIR_NUM_ENTRIES];
+    unsigned long counts[GETFAIR_NUM_ENTRIES];
+    unsigned long count, nchains, total;
+} fairRange;
+
+/* dictSampleChainFn of dictGetFairRandomKey(). Every chain it stores adds at
+ * least one entry, and it stops at 'count' entries, so at most 'count' (no
+ * more than GETFAIR_NUM_ENTRIES) chains are stored. */
+static inline int fairRangeChain(dictBucket *b, void *privdata) {
+    fairRange *r = privdata;
+    unsigned long n = chainEntries(b);
+    if (n) {
+        r->chains[r->nchains] = b;
+        r->counts[r->nchains++] = n;
+        r->total += n;
+    }
+    return r->total >= r->count;
+}
+
+dictEntry *dictGetFairRandomKey(dict *d) {
+    fairRange r; /* Not zeroed: only the stored chains are read. */
+    unsigned long j, pick;
+
+    r.count = GETFAIR_NUM_ENTRIES;
+    r.nchains = r.total = 0;
+    if (dictSize(d) < r.count) r.count = dictSize(d);
+    dictSampleChains(d, r.count, fairRangeChain, &r);
+
+    /* Note that the walk may find no entry in an unlucky run even if there
+     * are entries in the hash table. So when we get zero, we call the true
+     * dictGetRandomKey() that will always yield the element if the hash table
+     * has at least one. */
+    if (r.total == 0) return dictGetRandomKey(d);
+
+    pick = randomULong() % r.total;
+    for (j = 0; pick >= r.counts[j]; j++) pick -= r.counts[j];
+    return chainEntryAt(r.chains[j], pick);
+}
+
+/* Function to reverse bits. Algorithm from:
+ * http://graphics.stanford.edu/~seander/bithacks.html#ReverseParallel */
+static unsigned long rev(unsigned long v) {
+    unsigned long s = CHAR_BIT * sizeof(v); // bit size; must be power of 2
+    unsigned long mask = ~0UL;
+    while ((s >>= 1) > 0) {
+        mask ^= (mask << s);
+        v = ((v >> s) & mask) | ((v << s) & ~mask);
+    }
+    return v;
+}
+
+/* dictScan() is used to iterate over the elements of a dictionary.
+ *
+ * Iterating works the following way:
+ *
+ * 1) Initially you call the function using a cursor (v) value of 0.
+ * 2) The function performs one step of the iteration, and returns the
+ *    new cursor value you must use in the next call.
+ * 3) When the returned cursor is 0, the iteration is complete.
+ *
+ * The function guarantees all elements present in the
+ * dictionary get returned between the start and end of the iteration.
+ * However it is possible some elements get returned multiple times.
+ *
+ * For every element returned, the callback argument 'fn' is
+ * called with 'privdata' as first argument, the dictionary entry
+ * 'de' as second argument and the link of the entry as third argument.
+ *
+ * The callback may delete, insert or replace entries. Bucket chains are not
+ * compacted while a callback runs, so deletes leave holes and never move an
+ * entry that is yet to be returned. The chain being scanned is compacted once
+ * its callbacks are done, unless something else also pauses rehashing; holes
+ * left in other chains are filled by later inserts, scans, safe iterators or
+ * rehashing.
+ *
+ * HOW IT WORKS.
+ *
+ * The iteration algorithm was designed by Pieter Noordhuis.
+ * The main idea is to increment a cursor starting from the higher order
+ * bits. That is, instead of incrementing the cursor normally, the bits
+ * of the cursor are reversed, then the cursor is incremented, and finally
+ * the bits are reversed again.
+ *
+ * This strategy is needed because the hash table may be resized between
+ * iteration calls.
+ *
+ * dict.c hash tables are always power of two in size, and they
+ * use chaining, so the position of an element in a given table is given
+ * by computing the bitwise AND between Hash(key) and SIZE-1
+ * (where SIZE-1 is always the mask that is equivalent to taking the rest
+ *  of the division between the Hash of the key and SIZE).
+ *
+ * For example if the current hash table size is 16, the mask is
+ * (in binary) 1111. The position of a key in the hash table will always be
+ * the last four bits of the hash output, and so forth.
+ *
+ * WHAT HAPPENS IF THE TABLE CHANGES IN SIZE?
+ *
+ * If the hash table grows, elements can go anywhere in one multiple of
+ * the old bucket: for example let's say we already iterated with
+ * a 4 bit cursor 1100 (the mask is 1111 because hash table size = 16).
+ *
+ * If the hash table will be resized to 64 elements, then the new mask will
+ * be 111111. The new buckets you obtain by substituting in ??1100
+ * with either 0 or 1 can be targeted only by keys we already visited
+ * when scanning the bucket 1100 in the smaller hash table.
+ *
+ * By iterating the higher bits first, because of the inverted counter, the
+ * cursor does not need to restart if the table size gets bigger. It will
+ * continue iterating using cursors without '1100' at the end, and also
+ * without any other combination of the final 4 bits already explored.
+ *
+ * Similarly when the table size shrinks over time, for example going from
+ * 16 to 8, if a combination of the lower three bits (the mask for size 8
+ * is 111) were already completely explored, it would not be visited again
+ * because we are sure we tried, for example, both 0111 and 1111 (all the
+ * variations of the higher bit) so we don't need to test it again.
+ *
+ * WAIT... YOU HAVE *TWO* TABLES DURING REHASHING!
+ *
+ * Yes, this is true, but we always iterate the smaller table first, then
+ * we test all the expansions of the current cursor into the larger
+ * table. For example if the current cursor is 101 and we also have a
+ * larger table of size 16, we also test (0)101 and (1)101 inside the larger
+ * table. This reduces the problem back to having only one table, where
+ * the larger one, if it exists, is just an expansion of the smaller one.
+ *
+ * LIMITATIONS
+ *
+ * This iterator is completely stateless, and this is a huge advantage,
+ * including no additional memory used.
+ *
+ * The disadvantages resulting from this design are:
+ *
+ * 1) It is possible we return elements more than once. However this is usually
+ *    easy to deal with in the application level.
+ * 2) The iterator must return multiple elements per call, as it needs to always
+ *    return all the keys chained in a given bucket, and all the expansions, so
+ *    we are sure we don't miss keys moving during rehashing.
+ * 3) The reverse cursor is somewhat hard to understand at first, but this
+ *    comment is supposed to help.
+ */
+unsigned long dictScan(dict *d,
+                       unsigned long v,
+                       dictScanFunction *fn,
+                       void *privdata)
+{
+    return dictScanDefrag(d, v, fn, NULL, privdata);
+}
+
+void dictScanDefragBucket(dict *d,dictScanFunction *fn,
+                          dictDefragFunctions *defragfns,
+                          void *privdata,
+                          int htidx, unsigned long idx) {
+    dictBucket *root = &d->ht_table[htidx][idx];
+
+    /* Defrag the bucket chain if requested, then emit its entries */
+    if (defragfns) dictDefragBucket(d, root, defragfns);
+
+    /* Rehashing is paused, so the deletes of the callbacks only clear presence
+     * bits: no entry moves and no bucket is freed while the chain is walked.
+     * presence is read again after each callback, since inserts may fill
+     * holes or chain a full bucket. The child slot of a chained bucket never
+     * has its presence bit set. */
+    for (dictBucket *b = root; b; b = getChildBucket(b)) {
+        bucketBits rest;
+        for (int pos = 0; (rest = b->presence >> pos) != 0; pos++) {
+            pos += __builtin_ctz(rest);
+            fn(privdata, b->slots[pos], &b->slots[pos]);
+        }
+    }
+
+    /* Fill the holes that deletes left in this chain, unless something else
+     * (an outer scan or iterator of this dict, a held link) also pauses
+     * rehashing: entries must not move under it. */
+    if (d->pauserehash == 1) compactBucketChain(d, idx, htidx);
+}
+
+/* Like dictScan, but additionally reallocates the memory used by the dict
+ * entries and child buckets using the provided allocation function. This
+ * feature was added for the active defrag feature.
+ *
+ * The 'defragfns' callbacks are called with a pointer to memory that callback
+ * can reallocate. The callbacks should return a new memory address or NULL,
+ * where NULL means that no reallocation happened and the old memory is still
+ * valid. */
+unsigned long dictScanDefrag(dict *d,
+                             unsigned long v,
+                             dictScanFunction *fn,
+                             dictDefragFunctions *defragfns,
+                             void *privdata)
+{
+    int htidx0, htidx1;
+    unsigned long m0, m1;
+
+    if (dictSize(d) == 0) return 0;
+
+    /* This is needed in case the scan callback tries to do dictFind or alike. */
+    dictPauseRehashing(d);
+
+    if (!dictIsRehashing(d)) {
+        htidx0 = 0;
+        m0 = DICTHT_SIZE_MASK(d->ht_size_exp[htidx0]);
+        dictScanDefragBucket(d, fn, defragfns, privdata, htidx0, v & m0);
+
+        /* Set unmasked bits so incrementing the reversed cursor
+         * operates on the masked bits */
+        v |= ~m0;
+
+        /* Increment the reverse cursor */
+        v = rev(v);
+        v++;
+        v = rev(v);
+
+    } else {
+        htidx0 = 0;
+        htidx1 = 1;
+
+        /* Make sure t0 is the smaller and t1 is the bigger table */
+        if (DICTHT_SIZE(d->ht_size_exp[htidx0]) > DICTHT_SIZE(d->ht_size_exp[htidx1])) {
+            htidx0 = 1;
+            htidx1 = 0;
+        }
+
+        m0 = DICTHT_SIZE_MASK(d->ht_size_exp[htidx0]);
+        m1 = DICTHT_SIZE_MASK(d->ht_size_exp[htidx1]);
+
+        dictScanDefragBucket(d, fn, defragfns, privdata, htidx0, v & m0);
+
+        /* Iterate over indices in larger table that are the expansion
+         * of the index pointed to by the cursor in the smaller table */
+        do {
+            dictScanDefragBucket(d, fn, defragfns, privdata, htidx1, v & m1);
+
+            /* Increment the reverse cursor not covered by the smaller mask.*/
+            v |= ~m1;
+            v = rev(v);
+            v++;
+            v = rev(v);
+
+            /* Continue while bits covered by mask difference is non-zero */
+        } while (v & (m0 ^ m1));
+    }
+
+    dictResumeRehashing(d);
+
+    return v;
+}
+
+/* ------------------------- private functions ------------------------------ */
+
+/* Because we may need to allocate huge memory chunk at once when dict
+ * resizes, we will check this allocation is allowed or not if the dict
+ * type has resizeAllowed member function. */
+static int dictTypeResizeAllowed(dict *d, size_t size) {
+    if (d->type->resizeAllowed == NULL) return 1;
+    return d->type->resizeAllowed(
+                    DICTHT_SIZE(_dictNextExp(size)) * DICT_BUCKET_BYTES,
+                    (double)d->ht_used[0] / (DICTHT_SIZE(d->ht_size_exp[0]) * DICT_BUCKET_SLOTS));
+}
+
+/* Returning DICT_OK indicates a successful expand or the dictionary is undergoing rehashing, 
+ * and there is nothing else we need to do about this dictionary currently. While DICT_ERR indicates
+ * that expand has not been triggered (may be try shrinking?)*/
+int dictExpandIfNeeded(dict *d) {
+    /* Incremental rehashing already in progress. Return. */
+    if (dictIsRehashing(d)) return DICT_OK;
+
+    /* If the hash table is empty expand it to the initial size. */
+    if (DICTHT_SIZE(d->ht_size_exp[0]) == 0) {
+        dictExpand(d, DICT_HT_INITIAL_SIZE);
+        return DICT_OK;
+    }
+
+    /* If we reached the 1:1 ratio, and we are allowed to resize the hash
+     * table (global setting) or we should avoid it but the ratio between
+     * elements/slots is over the "safe" threshold, we resize doubling
+     * the number of buckets. */
+    size_t slots = DICTHT_SIZE(d->ht_size_exp[0]) * DICT_BUCKET_SLOTS;
+    dictResizeEnable can_resize;
+    atomicGet(dict_can_resize, can_resize);
+    if ((can_resize == DICT_RESIZE_ENABLE &&
+         d->ht_used[0] >= slots) ||
+        (can_resize != DICT_RESIZE_FORBID &&
+         d->ht_used[0] >= dict_force_resize_ratio * slots))
+    {
+        if (dictTypeResizeAllowed(d, d->ht_used[0] + 1))
+            dictExpand(d, d->ht_used[0] + 1);
+        return DICT_OK;
+    }
+    return DICT_ERR;
+}
+
+/* Expand the hash table if needed (OK=Expanded, ERR=Not expanded) */
+static int _dictExpandIfNeeded(dict *d) {
+    /* Automatic resizing is disallowed. Return */
+    if (d->pauseAutoResize > 0) return DICT_ERR;
+    
+    return dictExpandIfNeeded(d);
+}
+
+/* Returning DICT_OK indicates a successful shrinking or the dictionary is undergoing rehashing, 
+ * and there is nothing else we need to do about this dictionary currently. While DICT_ERR indicates
+ * that shrinking has not been triggered (may be try expanding?)*/
+int dictShrinkIfNeeded(dict *d) {
+    /* Incremental rehashing already in progress. Return. */
+    if (dictIsRehashing(d)) return DICT_OK;
+    
+    /* If the size of hash table is DICT_HT_INITIAL_SIZE, don't shrink it. */
+    size_t slots = DICTHT_SIZE(d->ht_size_exp[0]) * DICT_BUCKET_SLOTS;
+    if (slots <= DICT_HT_INITIAL_SIZE) return DICT_OK;
+
+    /* If we reached below 1:8 elements/slots ratio, and we are allowed to resize
+     * the hash table (global setting) or we should avoid it but the ratio is below 1:32,
+     * we'll trigger a resize of the hash table. */
+    dictResizeEnable can_resize;
+    atomicGet(dict_can_resize, can_resize);
+    if ((can_resize == DICT_RESIZE_ENABLE &&
+         d->ht_used[0] * HASHTABLE_MIN_FILL <= slots) ||
+        (can_resize != DICT_RESIZE_FORBID &&
+         d->ht_used[0] * HASHTABLE_MIN_FILL * dict_force_resize_ratio <= slots))
+    {
+        if (dictTypeResizeAllowed(d, d->ht_used[0]))
+            dictShrink(d, d->ht_used[0]);
+        return DICT_OK;
+    }
+    return DICT_ERR;
+}
+
+static void _dictShrinkIfNeeded(dict *d) 
+{
+    /* Automatic resizing is disallowed. Return */
+    if (d->pauseAutoResize > 0) return;
+
+    dictShrinkIfNeeded(d);
+}
+
+static void _dictRehashStepIfNeeded(dict *d, uint64_t visitedIdx) {
+    if ((!dictIsRehashing(d)) || (d->pauserehash != 0))
+        return;
+    /* rehashing not in progress if rehashidx == -1 */
+    if ((long)visitedIdx >= d->rehashidx && !bucketIsEmpty(&d->ht_table[0][visitedIdx])) {
+        /* If we have a valid hash entry at `idx` in ht0, we perform
+         * rehash on the bucket at `idx` (being more CPU cache friendly) */
+        _dictBucketRehash(d, visitedIdx);
+    } else {
+        /* If the hash entry is not in ht0, we rehash the buckets based
+         * on the rehashidx (not CPU cache friendly). */
+        dictRehash(d,1);
+    }
+}
+
+/* Our hash table capability is a power of two number of buckets. We aim for a
+ * fill of at most BUCKET_DIVISOR / (BUCKET_FACTOR * DICT_BUCKET_SLOTS) when the
+ * table is sized for `size` elements, i.e. 91% with 7 slots per bucket
+ * (32 / 5 / 7) or 89% with 12 (32 / 3 / 12), which lets us avoid a division:
+ * buckets = ceil(size * BUCKET_FACTOR / BUCKET_DIVISOR). */
+static signed char _dictNextExp(unsigned long size)
+{
+    if (size <= DICT_HT_INITIAL_SIZE) return DICT_HT_INITIAL_EXP;
+    unsigned long buckets = (size * BUCKET_FACTOR - 1) / BUCKET_DIVISOR + 1;
+    if (buckets == 1) return 0;
+    if (buckets >= LONG_MAX) return (8*sizeof(long)-1);
+
+    return 8*sizeof(long) - __builtin_clzl(buckets-1);
+}
+
+void dictEmpty(dict *d, void(callback)(dict*)) {
+    /* Someone may be monitoring a dict that started rehashing, before
+     * destroying the dict fake completion. */
+    if (dictIsRehashing(d) && d->type->rehashingCompleted)
+        d->type->rehashingCompleted(d);
+
+    /* Subtract the size of all buckets. */
+    if (d->type->bucketChanged)
+        d->type->bucketChanged(d, -(long long)(dictBuckets(d) + dictChildBuckets(d)));
+
+    _dictClear(d,0,callback);
+    _dictClear(d,1,callback);
+    d->rehashidx = -1;
+    d->pauserehash = 0;
+    d->pauseAutoResize = 0;
+}
+
+void dictSetResizeEnabled(dictResizeEnable enable) {
+    atomicSet(dict_can_resize, enable);
+}
+
+/* Compiler inlines this for internal calls within dict.c (verified with -O3). */
+uint64_t dictGetHash(dict *d, const void *key) {
+    return d->type->hashFunction(key);
+}
+
+/* Provides the old and new ht size for a given dictionary during rehashing. This method
+ * should only be invoked during initialization/rehashing. */
+void dictRehashingInfo(dict *d, unsigned long long *from_size, unsigned long long *to_size) {
+    /* Invalid method usage if rehashing isn't ongoing. */
+    assert(dictIsRehashing(d));
+    *from_size = DICTHT_SIZE(d->ht_size_exp[0]);
+    *to_size = DICTHT_SIZE(d->ht_size_exp[1]);
+}
+
+/* ------------------------------- Debugging ---------------------------------*/
+#define DICT_STATS_VECTLEN 50
+void dictFreeStats(dictStats *stats) {
+    zfree(stats->clvector);
+    zfree(stats);
+}
+
+void dictCombineStats(dictStats *from, dictStats *into) {
+    into->buckets += from->buckets;
+    into->childBuckets += from->childBuckets;
+    into->maxChainLen = (from->maxChainLen > into->maxChainLen) ? from->maxChainLen : into->maxChainLen;
+    into->totalChainLen += from->totalChainLen;
+    into->htSize += from->htSize;
+    into->htUsed += from->htUsed;
+    for (int i = 0; i < DICT_STATS_VECTLEN; i++) {
+        into->clvector[i] += from->clvector[i];
+    }
+}
+
+dictStats *dictGetStatsHt(dict *d, int htidx, int full) {
+    unsigned long *clvector = zcalloc(sizeof(unsigned long) * DICT_STATS_VECTLEN);
+    dictStats *stats = zcalloc(sizeof(dictStats));
+    stats->htidx = htidx;
+    stats->clvector = clvector;
+    stats->htSize = DICTHT_SIZE(d->ht_size_exp[htidx]);
+    stats->htUsed = d->ht_used[htidx];
+    stats->childBuckets = d->child_buckets[htidx];
+    if (!full) return stats;
+    /* Compute stats. */
+    for (unsigned long i = 0; i < DICTHT_SIZE(d->ht_size_exp[htidx]); i++) {
+        /* Count the entries of this bucket and of its child buckets. */
+        unsigned long chainlen = chainEntries(&d->ht_table[htidx][i]);
+
+        if (chainlen == 0) {
+            clvector[0]++;
+            continue;
+        }
+        stats->buckets++;
+        clvector[(chainlen < DICT_STATS_VECTLEN) ? chainlen : (DICT_STATS_VECTLEN-1)]++;
+        if (chainlen > stats->maxChainLen) stats->maxChainLen = chainlen;
+        stats->totalChainLen += chainlen;
+    }
+
+    return stats;
+}
+
+/* Generates human readable stats. */
+size_t dictGetStatsMsg(char *buf, size_t bufsize, dictStats *stats, int full) {
+    if (bufsize == 0) return 0;
+    if (stats->htUsed == 0) {
+        snprintf(buf,bufsize,
+            "Hash table %d stats (%s):\n"
+            "No stats available for empty dictionaries\n",
+            stats->htidx, (stats->htidx == 0) ? "main hash table" : "rehashing target");
+        return strlen(buf);
+    }
+    size_t l = 0;
+    l += snprintf(buf + l, bufsize - l,
+                  "Hash table %d stats (%s):\n"
+                  " table size: %lu\n"
+                  " number of elements: %lu\n",
+                  stats->htidx, (stats->htidx == 0) ? "main hash table" : "rehashing target",
+                  stats->htSize, stats->htUsed);
+    /* snprintf() returns the length of the whole message, so once it is
+     * truncated l >= bufsize, and bufsize - l would wrap around. */
+    if (full && l < bufsize) {
+        l += snprintf(buf + l, bufsize - l,
+                      " different slots: %lu\n"
+                      " child buckets: %lu\n"
+                      " max chain length: %lu\n"
+                      " avg chain length (counted): %.02f\n"
+                      " avg chain length (computed): %.02f\n"
+                      " Chain length distribution:\n",
+                      stats->buckets, stats->childBuckets, stats->maxChainLen,
+                      (float) stats->totalChainLen / stats->buckets, (float) stats->htUsed / stats->buckets);
+
+        for (unsigned long i = 0; i < DICT_STATS_VECTLEN - 1; i++) {
+            if (stats->clvector[i] == 0) continue;
+            if (l >= bufsize) break;
+            l += snprintf(buf + l, bufsize - l,
+                          "   %ld: %ld (%.02f%%)\n",
+                          i, stats->clvector[i], ((float) stats->clvector[i] / stats->htSize) * 100);
+        }
+    }
+
+    /* Make sure there is a NULL term at the end. */
+    buf[bufsize-1] = '\0';
+    /* Unlike snprintf(), return the number of characters actually written. */
+    return strlen(buf);
+}
+
+void dictGetStats(char *buf, size_t bufsize, dict *d, int full) {
+    size_t l;
+    char *orig_buf = buf;
+    size_t orig_bufsize = bufsize;
+
+    if (bufsize == 0) return;
+    dictStats *mainHtStats = dictGetStatsHt(d, 0, full);
+    l = dictGetStatsMsg(buf, bufsize, mainHtStats, full);
+    dictFreeStats(mainHtStats);
+    buf += l;
+    bufsize -= l;
+    if (dictIsRehashing(d) && bufsize > 0) {
+        dictStats *rehashHtStats = dictGetStatsHt(d, 1, full);
+        dictGetStatsMsg(buf, bufsize, rehashHtStats, full);
+        dictFreeStats(rehashHtStats);
+    }
+    /* Make sure there is a NULL term at the end. */
+    orig_buf[orig_bufsize-1] = '\0';
+}
+
+static int dictDefaultCompare(dictCmpCache *cache, const void *key1, const void *key2) {
+    (void)(cache); /*unused*/
+    return key1 == key2;
+}
+
+/* ------------------------- Prefetch state machine ------------------------- */
+
+/* Steps of a lookup driven by dictPrefetchNext(). */
+enum {
+    PREFETCH_BUCKET,        /* Pick the next table and prefetch the key's bucket */
+    PREFETCH_MATCH,         /* Match the hash tags of the bucket (now in cache) */
+    PREFETCH_CANDIDATE,     /* Prefetch the next tag-matching entry, or the child bucket */
+    PREFETCH_ENTRY_VALUE,   /* Compare keys; on match, dictType-driven prefetch of the value payload */
+    PREFETCH_DONE           /* Indicates that prefetching for this key is complete */
+};
+
+/* Initialize the state of a prefetch lookup of `key` in `d`. The lookup is
+ * done right away if `d` is NULL or empty. */
+void dictPrefetchInit(dictPrefetchState *st, dict *d, const void *key) {
+    st->d = d;
+    st->key = key;
+    st->hash = 0;
+    st->bucket = NULL;
+    st->current_entry = NULL;
+    st->candidates = 0;
+    st->ht_idx = -1;
+    st->lone = 0;
+    if (!d || dictSize(d) == 0) {
+        st->stage = PREFETCH_DONE;
+        st->done = 1;
+        return;
+    }
+    /* We skip prefetch during loading, so ht_table[0] should never be NULL
+     * when dictSize() > 0 (which only happens mid-dictEmpty via _dictReset). */
+    assert(d->ht_table[0]);
+    st->hash = dictGetHash(d, key);
+    st->stage = PREFETCH_BUCKET;
+    st->done = 0;
+}
+
+/* Advance the lookup until it gets to an address that is worth prefetching,
+ * and return it. The steps follow a dictFind(): the bucket, the hash tag
+ * match in the bucket (which is in cache by then), the tag-matching entry
+ * (the key itself in a no_value dict), and the key compare followed by the
+ * value payload of the entry. If the key is not found in a bucket, its child
+ * bucket is next, and then the bucket in the other table if the dict is
+ * rehashing.
+ *
+ * When the lookup completes, st->done is set and the address of the value
+ * payload or NULL is returned. */
+void *dictPrefetchNext(dictPrefetchState *st) {
+    dict *d = st->d;
+    while (1) {
+        switch (st->stage) {
+            case PREFETCH_BUCKET: {
+                /* Pick the next table that may hold the key; none left means done. */
+                int table = st->ht_idx + 1;
+                size_t idx = 0;
+                for (; table <= 1; table++) {
+                    if (table == 1 && !dictIsRehashing(d)) {
+                        table = 2;
+                        break;
+                    }
+                    if (d->ht_used[table] == 0) continue;
+                    idx = st->hash & DICTHT_SIZE_MASK(d->ht_size_exp[table]);
+                    if (table == 0 && (long)idx < d->rehashidx) continue;
+                    break;
+                }
+                if (table > 1) {
+                    st->stage = PREFETCH_DONE;
+                    st->done = 1;
+                    return NULL;
+                }
+                st->ht_idx = table;
+                st->bucket = &d->ht_table[table][idx];
+                st->stage = PREFETCH_MATCH;
+                return st->bucket;
+            }
+            case PREFETCH_MATCH: {
+                dictBucket *b = st->bucket;
+                st->candidates = b->presence & findHashMatches(b->hashes, hashTag(st->hash));
+                st->lone = (st->candidates && (st->candidates & (st->candidates - 1)) == 0 &&
+                            !b->chained && !dictIsRehashing(d));
+                st->stage = PREFETCH_CANDIDATE;
+                break;
+            }
+            case PREFETCH_CANDIDATE: {
+                dictBucket *b = st->bucket;
+                if (st->candidates) {
+                    int pos = __builtin_ctz(st->candidates);
+                    st->candidates &= st->candidates - 1;
+                    st->current_entry = b->slots[pos];
+                    st->stage = PREFETCH_ENTRY_VALUE;
+                    return st->current_entry;
+                }
+                /* No (more) candidates here: the child bucket, else the next table. */
+                dictBucket *child = getChildBucket(b);
+                if (child) {
+                    st->bucket = child;
+                    st->stage = PREFETCH_MATCH;
+                    return child;
+                }
+                st->stage = PREFETCH_BUCKET;
+                break;
+            }
+            case PREFETCH_ENTRY_VALUE: {
+                const void *cmp_key = dictStoredKey2Key(d, dictGetKey(st->current_entry));
+                /* The only tag match in an unchained bucket, while not rehashing,
+                 * is assumed to be a hit without comparing the keys. */
+                if (st->lone || dictCompareKeys(d, st->key, cmp_key)) {
+                    st->stage = PREFETCH_DONE;
+                    st->done = 1;
+                    if (d->type->prefetchEntryValue)
+                        return d->type->prefetchEntryValue(st->current_entry);
+                    return NULL;
+                }
+                st->stage = PREFETCH_CANDIDATE;
+                break;
+            }
+            default:
+                st->done = 1;
+                return NULL;
+        }
+    }
+}
+
+/* ------------------------------- Benchmark ---------------------------------*/
+
+#ifdef REDIS_TEST
+#include "testhelp.h"
+
+#define UNUSED(V) ((void) V)
+#define TEST(name) printf("test — %s\n", name);
+
+uint64_t hashCallback(const void *key) {
+    return dictGenHashFunction((unsigned char*)key, strlen((char*)key));
+}
+
+int compareCallback(dictCmpCache *cache, const void *key1, const void *key2) {
+    int l1,l2;
+    UNUSED(cache);
+
+    l1 = strlen((char*)key1);
+    l2 = strlen((char*)key2);
+    if (l1 != l2) return 0;
+    return memcmp(key1, key2, l1) == 0;
+}
+
+void freeCallback(dict *d, void *val) {
+    UNUSED(d);
+
+    zfree(val);
+}
+
+char *stringFromLongLong(long long value) {
+    char buf[32];
+    int len;
+    char *s;
+
+    len = snprintf(buf,sizeof(buf),"%lld",value);
+    s = zmalloc(len+1);
+    memcpy(s, buf, len);
+    s[len] = '\0';
+    return s;
+}
+
+char *stringFromSubstring(void) {
+    #define LARGE_STRING_SIZE 10000
+    #define MIN_STRING_SIZE 100
+    #define MAX_STRING_SIZE 500
+    static char largeString[LARGE_STRING_SIZE + 1];
+    static int init = 0;
+    if (init == 0) {
+        /* Generate a large string */
+        for (size_t i = 0; i < LARGE_STRING_SIZE; i++) {
+            /* Random printable ASCII character (33 to 126) */
+            largeString[i] = 33 + (rand() % 94);
+        }
+        /* Null-terminate the large string */
+        largeString[LARGE_STRING_SIZE] = '\0';
+        init = 1;
+    }
+    /* Randomly choose a size between minSize and maxSize */
+    size_t substringSize = MIN_STRING_SIZE + (rand() % (MAX_STRING_SIZE - MIN_STRING_SIZE + 1));
+    size_t startIndex = rand() % (LARGE_STRING_SIZE - substringSize + 1);
+    /* Allocate memory for the substring (+1 for null terminator) */
+    char *s = zmalloc(substringSize + 1);
+    memcpy(s, largeString + startIndex, substringSize); // Copy the substring
+    s[substringSize] = '\0'; // Null-terminate the string
+    return s;
+}
+
+dictType BenchmarkDictType = {
+    hashCallback,
+    NULL,
+    NULL,
+    compareCallback,
+    freeCallback,
+    NULL,
+    NULL
+};
+
+/* Same as BenchmarkDictType, but a no_value=1 (set-style) dict -- used to verify
+ * that dictMemUsage() charges nothing per entry for dicts without values. */
+static dictType BenchmarkDictTypeNoValue = {
+    .hashFunction = hashCallback,
+    .keyCompare = compareCallback,
+    .keyDestructor = freeCallback,
+    .no_value = 1,
+};
+
+/* ------------------------- verification helpers --------------------------- */
+
+/* Sum of the bucketChanged() deltas of the dict under test. */
+static long long test_buckets = 0;
+
+static void testBucketChanged(dict *d, long long delta) {
+    UNUSED(d);
+    test_buckets += delta;
+}
+
+/* A hash function that maps every key to the same bucket chain (but still
+ * produces a valid tag), to build long bucket chains. */
+static uint64_t constHashCallback(const void *key) {
+    UNUSED(key);
+    return 0x5a5a5a5a5a5a5a5aULL;
+}
+
+/* Maps every key to one of 4 bucket indexes (but keeps the real tag), so
+ * there are several long chains instead of a single one. */
+static uint64_t fewBucketsHashCallback(const void *key) {
+    return (hashCallback(key) & 0x3) | (hashCallback(key) & 0xff00000000000000ULL);
+}
+
+/* Keeps the real bucket index, but gives every key the same tag, so every
+ * entry of a bucket is a tag match. */
+static uint64_t sameTagHashCallback(const void *key) {
+    return (hashCallback(key) & 0x00ffffffffffffffULL) | 0x5a00000000000000ULL;
+}
+
+static dictType verifyDictType = {
+    .hashFunction = hashCallback,
+    .keyCompare = compareCallback,
+    .keyDestructor = freeCallback,
+    .no_value = 1,
+    .keys_are_odd = 0,
+    .bucketChanged = testBucketChanged,
+};
+
+static dictType verifyDictTypeVal = {
+    .hashFunction = hashCallback,
+    .keyCompare = compareCallback,
+    .keyDestructor = freeCallback,
+    .bucketChanged = testBucketChanged,
+};
+
+static dictType chainDictType = {
+    .hashFunction = constHashCallback,
+    .keyCompare = compareCallback,
+    .keyDestructor = freeCallback,
+    .no_value = 1,
+    .bucketChanged = testBucketChanged,
+};
+
+static dictType fewBucketsDictType = {
+    .hashFunction = fewBucketsHashCallback,
+    .keyCompare = compareCallback,
+    .keyDestructor = freeCallback,
+    .bucketChanged = testBucketChanged,
+};
+
+static dictType sameTagDictType = {
+    .hashFunction = sameTagHashCallback,
+    .keyCompare = compareCallback,
+    .keyDestructor = freeCallback,
+    .no_value = 1,
+    .bucketChanged = testBucketChanged,
+};
+
+/* Checks the structural invariants of the dict: presence bits, tags, bucket
+ * indexes, chains, counters and memory accounting. */
+static void dictVerify(dict *d) {
+    size_t counted[2] = {0, 0}, children[2] = {0, 0};
+    for (int t = 0; t <= 1; t++) {
+        if (!d->ht_table[t]) {
+            assert(d->ht_size_exp[t] == -1);
+            assert(d->ht_used[t] == 0 && d->child_buckets[t] == 0);
+            continue;
+        }
+        size_t nb = DICTHT_SIZE(d->ht_size_exp[t]);
+        for (size_t idx = 0; idx < nb; idx++) {
+            dictBucket *root = &d->ht_table[t][idx];
+            if (t == 0 && dictIsRehashing(d) && (long)idx < d->rehashidx)
+                assert(bucketIsEmpty(root)); /* already moved */
+            for (dictBucket *b = root; b; b = getChildBucket(b)) {
+                if (b != root) children[t]++;
+                if (b->chained) {
+                    assert(!isPositionFilled(b, DICT_BUCKET_SLOTS - 1));
+                    assert(getChildBucket(b) != NULL);
+                }
+                for (int pos = 0; pos < DICT_BUCKET_SLOTS; pos++) {
+                    if (!isPositionFilled(b, pos)) continue;
+                    dictEntry *e = b->slots[pos];
+                    if (d->type->no_value) assert(entryIsKey(e));
+                    else assert(entryIsNormal(e));
+                    uint64_t hash = dictGetHash(d, dictStoredKey2Key(d, dictGetKey(e)));
+                    assert(hashTag(hash) == b->hashes[pos]);
+                    assert((hash & DICTHT_SIZE_MASK(d->ht_size_exp[t])) == idx);
+                    counted[t]++;
+                }
+            }
+        }
+    }
+    for (int t = 0; t <= 1; t++) {
+        assert(counted[t] == d->ht_used[t]);
+        assert(children[t] == d->child_buckets[t]);
+    }
+    if (dictIsRehashing(d)) {
+        assert(d->ht_table[0] && d->ht_table[1]);
+        assert(d->rehashidx >= 0 && (size_t)d->rehashidx <= DICTHT_SIZE(d->ht_size_exp[0]));
+    } else {
+        assert(d->ht_table[1] == NULL && d->ht_used[1] == 0);
+    }
+    if (d->type->bucketChanged == testBucketChanged)
+        assert(test_buckets == (long long)(dictBuckets(d) + dictChildBuckets(d)));
+}
+
+/* Finish an ongoing rehashing. Rehashing is not forced under
+ * DICT_RESIZE_AVOID, so make sure it's enabled. */
+static void drainRehash(dict *d) {
+    dictSetResizeEnabled(DICT_RESIZE_ENABLE);
+    while (dictIsRehashing(d)) dictRehashMicroseconds(d, 1000);
+}
+
+/* Reference model for randomized tests: keys are "k<id>" strings. */
+#define MODEL_KEYS 4000
+
+typedef struct modelCtx {
+    uint8_t present[MODEL_KEYS];
+    uint32_t seen[MODEL_KEYS];
+    unsigned long count;
+    int delete_percent; /* in scan/iterator callbacks */
+    dict *d;
+} modelCtx;
+
+static int keyId(const void *key) {
+    return atoi((const char *)key + 1);
+}
+
+static char *keyForId(int id) {
+    char buf[32];
+    snprintf(buf, sizeof(buf), "k%d", id);
+    size_t len = strlen(buf) + 1;
+    char *s = zmalloc(len);
+    memcpy(s, buf, len);
+    return s;
+}
+
+static int modelAdd(modelCtx *m, dict *d, int id) {
+    char *k = keyForId(id);
+    int ret = dictAdd(d, k, (void *)(long)id);
+    if (m->present[id]) {
+        assert(ret == DICT_ERR);
+        zfree(k);
+        return 0;
+    }
+    assert(ret == DICT_OK);
+    m->present[id] = 1;
+    m->count++;
+    return 1;
+}
+
+static int modelDel(modelCtx *m, dict *d, int id) {
+    char *k = keyForId(id);
+    int ret = dictDelete(d, k);
+    zfree(k);
+    if (!m->present[id]) {
+        assert(ret == DICT_ERR);
+        return 0;
+    }
+    assert(ret == DICT_OK);
+    m->present[id] = 0;
+    m->count--;
+    return 1;
+}
+
+/* Verify content equals the model by iterating (safe) and by lookups. */
+static void modelCheck(modelCtx *m, dict *d) {
+    assert(dictSize(d) == m->count);
+    memset(m->seen, 0, sizeof(m->seen));
+    dictIterator it;
+    dictEntry *de;
+    dictInitSafeIterator(&it, d);
+    while ((de = dictNext(&it))) {
+        int id = keyId(dictGetKey(de));
+        assert(m->present[id]);
+        assert(++m->seen[id] == 1);
+    }
+    dictResetIterator(&it);
+    for (int i = 0; i < MODEL_KEYS; i++) assert(m->seen[i] == m->present[i]);
+    for (int i = 0; i < MODEL_KEYS; i += 7) {
+        char *k = keyForId(i);
+        assert((dictFind(d, k) != NULL) == m->present[i]);
+        zfree(k);
+    }
+    dictVerify(d);
+}
+
+static void modelScanCb(void *privdata, const dictEntry *de, dictEntryLink plink) {
+    modelCtx *m = privdata;
+    UNUSED(plink);
+    int id = keyId(dictGetKey(de));
+    m->seen[id]++;
+    if ((int)(rand() % 100) < m->delete_percent) {
+        /* Deleting the entry passed to us is allowed. */
+        char *k = keyForId(id);
+        assert(dictDelete(m->d, k) == DICT_OK);
+        zfree(k);
+        m->present[id] = 0;
+        m->count--;
+    }
+}
+
+typedef struct scanMutationCtx {
+    dict *d;
+    int seen[DICT_BUCKET_SLOTS + 3];
+    int deletion; /* dictDelete, dictUnlink, or two-phase unlink */
+    int additions;
+    int nested;
+    int delete_id;
+} scanMutationCtx;
+
+static void scanMutationCb(void *privdata, const dictEntry *de, dictEntryLink plink) {
+    scanMutationCtx *ctx = privdata;
+    int id = keyId(dictGetKey(de));
+    UNUSED(plink);
+    assert(id >= 0 && id < DICT_BUCKET_S

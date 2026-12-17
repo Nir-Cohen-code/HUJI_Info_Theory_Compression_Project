@@ -1,0 +1,10 @@
+{
+  "completed": 3220,
+  "phase": "menu_repeat",
+  "variant": "menu:current_simple",
+  "path": "data/Sample files for publish/Samp4.bin",
+  "elapsed_seconds": 5160.586506580003,
+  "status_counts": {
+    "ok": 3220
+  }
+}

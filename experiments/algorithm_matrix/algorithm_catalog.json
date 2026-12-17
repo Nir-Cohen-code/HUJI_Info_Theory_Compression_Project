@@ -1,0 +1,1606 @@
+{
+  "identity__huffman": {
+    "id": 0,
+    "representation": "identity",
+    "coder": "huffman",
+    "parent": null,
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "huffman"
+    ],
+    "mechanisms_including_selection": 2
+  },
+  "identity__fgk": {
+    "id": 1,
+    "representation": "identity",
+    "coder": "fgk",
+    "parent": "identity__huffman",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "fgk"
+    ],
+    "mechanisms_including_selection": 2
+  },
+  "identity__vitter": {
+    "id": 2,
+    "representation": "identity",
+    "coder": "vitter",
+    "parent": "identity__huffman",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "vitter"
+    ],
+    "mechanisms_including_selection": 2
+  },
+  "identity__static_arithmetic": {
+    "id": 3,
+    "representation": "identity",
+    "coder": "static_arithmetic",
+    "parent": "identity__huffman",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic"
+    ],
+    "mechanisms_including_selection": 2
+  },
+  "identity__adaptive_arithmetic": {
+    "id": 4,
+    "representation": "identity",
+    "coder": "adaptive_arithmetic",
+    "parent": "identity__huffman",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic"
+    ],
+    "mechanisms_including_selection": 2
+  },
+  "identity__rans": {
+    "id": 5,
+    "representation": "identity",
+    "coder": "rans",
+    "parent": "identity__huffman",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "rans"
+    ],
+    "mechanisms_including_selection": 2
+  },
+  "lz_greedy__huffman": {
+    "id": 6,
+    "representation": "lz_greedy",
+    "coder": "huffman",
+    "parent": "identity__huffman",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "huffman",
+      "lz_greedy_parser"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_greedy__fgk": {
+    "id": 7,
+    "representation": "lz_greedy",
+    "coder": "fgk",
+    "parent": "identity__fgk",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "fgk",
+      "lz_greedy_parser"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_greedy__vitter": {
+    "id": 8,
+    "representation": "lz_greedy",
+    "coder": "vitter",
+    "parent": "identity__vitter",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "lz_greedy_parser",
+      "vitter"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_greedy__static_arithmetic": {
+    "id": 9,
+    "representation": "lz_greedy",
+    "coder": "static_arithmetic",
+    "parent": "identity__static_arithmetic",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "lz_greedy_parser"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_greedy__adaptive_arithmetic": {
+    "id": 10,
+    "representation": "lz_greedy",
+    "coder": "adaptive_arithmetic",
+    "parent": "identity__adaptive_arithmetic",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "lz_greedy_parser"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_greedy__rans": {
+    "id": 11,
+    "representation": "lz_greedy",
+    "coder": "rans",
+    "parent": "identity__rans",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "lz_greedy_parser",
+      "rans"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_lazy__huffman": {
+    "id": 12,
+    "representation": "lz_lazy",
+    "coder": "huffman",
+    "parent": "lz_greedy__huffman",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "huffman",
+      "lz_lazy_parser"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_lazy__fgk": {
+    "id": 13,
+    "representation": "lz_lazy",
+    "coder": "fgk",
+    "parent": "lz_greedy__fgk",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "fgk",
+      "lz_lazy_parser"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_lazy__vitter": {
+    "id": 14,
+    "representation": "lz_lazy",
+    "coder": "vitter",
+    "parent": "lz_greedy__vitter",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "lz_lazy_parser",
+      "vitter"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_lazy__static_arithmetic": {
+    "id": 15,
+    "representation": "lz_lazy",
+    "coder": "static_arithmetic",
+    "parent": "lz_greedy__static_arithmetic",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "lz_lazy_parser"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_lazy__adaptive_arithmetic": {
+    "id": 16,
+    "representation": "lz_lazy",
+    "coder": "adaptive_arithmetic",
+    "parent": "lz_greedy__adaptive_arithmetic",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "lz_lazy_parser"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_lazy__rans": {
+    "id": 17,
+    "representation": "lz_lazy",
+    "coder": "rans",
+    "parent": "lz_greedy__rans",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "lz_lazy_parser",
+      "rans"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_cost__huffman": {
+    "id": 18,
+    "representation": "lz_cost",
+    "coder": "huffman",
+    "parent": "lz_lazy__huffman",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "huffman",
+      "lz_cost_parser"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_cost__fgk": {
+    "id": 19,
+    "representation": "lz_cost",
+    "coder": "fgk",
+    "parent": "lz_lazy__fgk",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "fgk",
+      "lz_cost_parser"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_cost__vitter": {
+    "id": 20,
+    "representation": "lz_cost",
+    "coder": "vitter",
+    "parent": "lz_lazy__vitter",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "lz_cost_parser",
+      "vitter"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_cost__static_arithmetic": {
+    "id": 21,
+    "representation": "lz_cost",
+    "coder": "static_arithmetic",
+    "parent": "lz_lazy__static_arithmetic",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "lz_cost_parser"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_cost__adaptive_arithmetic": {
+    "id": 22,
+    "representation": "lz_cost",
+    "coder": "adaptive_arithmetic",
+    "parent": "lz_lazy__adaptive_arithmetic",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "lz_cost_parser"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_cost__rans": {
+    "id": 23,
+    "representation": "lz_cost",
+    "coder": "rans",
+    "parent": "lz_lazy__rans",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "lz_cost_parser",
+      "rans"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz78__huffman": {
+    "id": 24,
+    "representation": "lz78",
+    "coder": "huffman",
+    "parent": "identity__huffman",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "huffman",
+      "lz78"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz78__fgk": {
+    "id": 25,
+    "representation": "lz78",
+    "coder": "fgk",
+    "parent": "identity__fgk",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "fgk",
+      "lz78"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz78__vitter": {
+    "id": 26,
+    "representation": "lz78",
+    "coder": "vitter",
+    "parent": "identity__vitter",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "lz78",
+      "vitter"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz78__static_arithmetic": {
+    "id": 27,
+    "representation": "lz78",
+    "coder": "static_arithmetic",
+    "parent": "identity__static_arithmetic",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "lz78"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz78__adaptive_arithmetic": {
+    "id": 28,
+    "representation": "lz78",
+    "coder": "adaptive_arithmetic",
+    "parent": "identity__adaptive_arithmetic",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "lz78"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz78__rans": {
+    "id": 29,
+    "representation": "lz78",
+    "coder": "rans",
+    "parent": "identity__rans",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "lz78",
+      "rans"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lzw__huffman": {
+    "id": 30,
+    "representation": "lzw",
+    "coder": "huffman",
+    "parent": "identity__huffman",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "huffman",
+      "lzw"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lzw__fgk": {
+    "id": 31,
+    "representation": "lzw",
+    "coder": "fgk",
+    "parent": "identity__fgk",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "fgk",
+      "lzw"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lzw__vitter": {
+    "id": 32,
+    "representation": "lzw",
+    "coder": "vitter",
+    "parent": "identity__vitter",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "lzw",
+      "vitter"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lzw__static_arithmetic": {
+    "id": 33,
+    "representation": "lzw",
+    "coder": "static_arithmetic",
+    "parent": "identity__static_arithmetic",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "lzw"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lzw__adaptive_arithmetic": {
+    "id": 34,
+    "representation": "lzw",
+    "coder": "adaptive_arithmetic",
+    "parent": "identity__adaptive_arithmetic",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "lzw"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lzw__rans": {
+    "id": 35,
+    "representation": "lzw",
+    "coder": "rans",
+    "parent": "identity__rans",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "lzw",
+      "rans"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "bwt__huffman": {
+    "id": 36,
+    "representation": "bwt",
+    "coder": "huffman",
+    "parent": "identity__huffman",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "bwt",
+      "huffman",
+      "mtf",
+      "runs"
+    ],
+    "mechanisms_including_selection": 5
+  },
+  "bwt__fgk": {
+    "id": 37,
+    "representation": "bwt",
+    "coder": "fgk",
+    "parent": "identity__fgk",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "bwt",
+      "fgk",
+      "mtf",
+      "runs"
+    ],
+    "mechanisms_including_selection": 5
+  },
+  "bwt__vitter": {
+    "id": 38,
+    "representation": "bwt",
+    "coder": "vitter",
+    "parent": "identity__vitter",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "bwt",
+      "mtf",
+      "runs",
+      "vitter"
+    ],
+    "mechanisms_including_selection": 5
+  },
+  "bwt__static_arithmetic": {
+    "id": 39,
+    "representation": "bwt",
+    "coder": "static_arithmetic",
+    "parent": "identity__static_arithmetic",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "bwt",
+      "mtf",
+      "runs"
+    ],
+    "mechanisms_including_selection": 5
+  },
+  "bwt__adaptive_arithmetic": {
+    "id": 40,
+    "representation": "bwt",
+    "coder": "adaptive_arithmetic",
+    "parent": "identity__adaptive_arithmetic",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "bwt",
+      "mtf",
+      "runs"
+    ],
+    "mechanisms_including_selection": 5
+  },
+  "bwt__rans": {
+    "id": 41,
+    "representation": "bwt",
+    "coder": "rans",
+    "parent": "identity__rans",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "bwt",
+      "mtf",
+      "rans",
+      "runs"
+    ],
+    "mechanisms_including_selection": 5
+  },
+  "repair__huffman": {
+    "id": 42,
+    "representation": "repair",
+    "coder": "huffman",
+    "parent": "identity__huffman",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "huffman",
+      "repair"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "repair__fgk": {
+    "id": 43,
+    "representation": "repair",
+    "coder": "fgk",
+    "parent": "identity__fgk",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "fgk",
+      "repair"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "repair__vitter": {
+    "id": 44,
+    "representation": "repair",
+    "coder": "vitter",
+    "parent": "identity__vitter",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "repair",
+      "vitter"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "repair__static_arithmetic": {
+    "id": 45,
+    "representation": "repair",
+    "coder": "static_arithmetic",
+    "parent": "identity__static_arithmetic",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "repair"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "repair__adaptive_arithmetic": {
+    "id": 46,
+    "representation": "repair",
+    "coder": "adaptive_arithmetic",
+    "parent": "identity__adaptive_arithmetic",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "repair"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "repair__rans": {
+    "id": 47,
+    "representation": "repair",
+    "coder": "rans",
+    "parent": "identity__rans",
+    "question": "Change representation/parser or entropy mechanism with all serialized costs counted",
+    "category": "main",
+    "mechanisms": [
+      "rans",
+      "repair"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "identity__ppm": {
+    "id": 48,
+    "representation": "identity",
+    "coder": "ppm",
+    "parent": "identity__adaptive_arithmetic",
+    "question": "Add a predictive model, or change its input representation; fixed parameters",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "byte_context"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "identity__binary": {
+    "id": 49,
+    "representation": "identity",
+    "coder": "binary",
+    "parent": "identity__adaptive_arithmetic",
+    "question": "Add a predictive model, or change its input representation; fixed parameters",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "binary_context"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "identity__mixture": {
+    "id": 50,
+    "representation": "identity",
+    "coder": "mixture",
+    "parent": "identity__adaptive_arithmetic",
+    "question": "Add a predictive model, or change its input representation; fixed parameters",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "mixture_weights",
+      "parity_bit_model",
+      "prefix_bit_model",
+      "previous_byte_bit_model"
+    ],
+    "mechanisms_including_selection": 6
+  },
+  "lz_lazy__ppm": {
+    "id": 51,
+    "representation": "lz_lazy",
+    "coder": "ppm",
+    "parent": "identity__ppm",
+    "question": "Add a predictive model, or change its input representation; fixed parameters",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "byte_context",
+      "lz_lazy_parser"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "lz_lazy__binary": {
+    "id": 52,
+    "representation": "lz_lazy",
+    "coder": "binary",
+    "parent": "identity__binary",
+    "question": "Add a predictive model, or change its input representation; fixed parameters",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "binary_context",
+      "lz_lazy_parser"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "lz_lazy__mixture": {
+    "id": 53,
+    "representation": "lz_lazy",
+    "coder": "mixture",
+    "parent": "identity__mixture",
+    "question": "Add a predictive model, or change its input representation; fixed parameters",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "lz_lazy_parser",
+      "mixture_weights",
+      "parity_bit_model",
+      "prefix_bit_model",
+      "previous_byte_bit_model"
+    ],
+    "mechanisms_including_selection": 7
+  },
+  "lz_cost__ppm": {
+    "id": 54,
+    "representation": "lz_cost",
+    "coder": "ppm",
+    "parent": "lz_lazy__ppm",
+    "question": "Add a predictive model, or change its input representation; fixed parameters",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "byte_context",
+      "lz_cost_parser"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "lz_cost__binary": {
+    "id": 55,
+    "representation": "lz_cost",
+    "coder": "binary",
+    "parent": "lz_lazy__binary",
+    "question": "Add a predictive model, or change its input representation; fixed parameters",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "binary_context",
+      "lz_cost_parser"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "lz_cost__mixture": {
+    "id": 56,
+    "representation": "lz_cost",
+    "coder": "mixture",
+    "parent": "lz_lazy__mixture",
+    "question": "Add a predictive model, or change its input representation; fixed parameters",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "lz_cost_parser",
+      "mixture_weights",
+      "parity_bit_model",
+      "prefix_bit_model",
+      "previous_byte_bit_model"
+    ],
+    "mechanisms_including_selection": 7
+  },
+  "bwt__ppm": {
+    "id": 57,
+    "representation": "bwt",
+    "coder": "ppm",
+    "parent": "identity__ppm",
+    "question": "Add a predictive model, or change its input representation; fixed parameters",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "bwt",
+      "byte_context",
+      "mtf",
+      "runs"
+    ],
+    "mechanisms_including_selection": 6
+  },
+  "bwt__binary": {
+    "id": 58,
+    "representation": "bwt",
+    "coder": "binary",
+    "parent": "identity__binary",
+    "question": "Add a predictive model, or change its input representation; fixed parameters",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "binary_context",
+      "bwt",
+      "mtf",
+      "runs"
+    ],
+    "mechanisms_including_selection": 6
+  },
+  "bwt__mixture": {
+    "id": 59,
+    "representation": "bwt",
+    "coder": "mixture",
+    "parent": "identity__mixture",
+    "question": "Add a predictive model, or change its input representation; fixed parameters",
+    "category": "main",
+    "mechanisms": [
+      "arithmetic",
+      "bwt",
+      "mixture_weights",
+      "mtf",
+      "parity_bit_model",
+      "prefix_bit_model",
+      "previous_byte_bit_model",
+      "runs"
+    ],
+    "mechanisms_including_selection": 9
+  },
+  "identity__block_huffman": {
+    "id": 60,
+    "representation": "identity",
+    "coder": "block_huffman",
+    "parent": "identity__huffman",
+    "question": "Change the Huffman statistical model or adaptation unit, not tree parameters",
+    "category": "main",
+    "mechanisms": [
+      "block_model",
+      "huffman"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "identity__conditional_huffman": {
+    "id": 61,
+    "representation": "identity",
+    "coder": "conditional_huffman",
+    "parent": "identity__huffman",
+    "question": "Change the Huffman statistical model or adaptation unit, not tree parameters",
+    "category": "main",
+    "mechanisms": [
+      "conditional_model",
+      "huffman"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "lz_lazy__block_huffman": {
+    "id": 62,
+    "representation": "lz_lazy",
+    "coder": "block_huffman",
+    "parent": "lz_lazy__huffman",
+    "question": "Change the Huffman statistical model or adaptation unit, not tree parameters",
+    "category": "main",
+    "mechanisms": [
+      "block_model",
+      "huffman",
+      "lz_lazy_parser"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "lz_lazy__conditional_huffman": {
+    "id": 63,
+    "representation": "lz_lazy",
+    "coder": "conditional_huffman",
+    "parent": "lz_lazy__huffman",
+    "question": "Change the Huffman statistical model or adaptation unit, not tree parameters",
+    "category": "main",
+    "mechanisms": [
+      "conditional_model",
+      "huffman",
+      "lz_lazy_parser"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "lz_cost__block_huffman": {
+    "id": 64,
+    "representation": "lz_cost",
+    "coder": "block_huffman",
+    "parent": "lz_cost__huffman",
+    "question": "Change the Huffman statistical model or adaptation unit, not tree parameters",
+    "category": "main",
+    "mechanisms": [
+      "block_model",
+      "huffman",
+      "lz_cost_parser"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "lz_cost__conditional_huffman": {
+    "id": 65,
+    "representation": "lz_cost",
+    "coder": "conditional_huffman",
+    "parent": "lz_cost__huffman",
+    "question": "Change the Huffman statistical model or adaptation unit, not tree parameters",
+    "category": "main",
+    "mechanisms": [
+      "conditional_model",
+      "huffman",
+      "lz_cost_parser"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "stored": {
+    "id": 66,
+    "representation": "baseline",
+    "coder": "stored",
+    "parent": null,
+    "question": "Unchanged existing control; original wire format",
+    "category": "control",
+    "mechanisms": [],
+    "mechanisms_including_selection": 1
+  },
+  "previous_lz": {
+    "id": 67,
+    "representation": "baseline",
+    "coder": "previous_lz",
+    "parent": null,
+    "question": "Unchanged existing control; original wire format",
+    "category": "control",
+    "mechanisms": [
+      "huffman",
+      "lz_lazy_parser"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "current_simple": {
+    "id": 68,
+    "representation": "baseline",
+    "coder": "current_simple",
+    "parent": null,
+    "question": "Unchanged existing control; original wire format",
+    "category": "control",
+    "mechanisms": [
+      "arithmetic",
+      "binary_context",
+      "byte_context"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "current_full": {
+    "id": 69,
+    "representation": "baseline",
+    "coder": "current_full",
+    "parent": null,
+    "question": "Unchanged existing control; original wire format",
+    "category": "control",
+    "mechanisms": [
+      "arithmetic",
+      "binary_context",
+      "bwt",
+      "byte_context",
+      "huffman",
+      "lz_lazy_parser",
+      "media_specialists",
+      "mtf",
+      "runs"
+    ],
+    "mechanisms_including_selection": 10
+  },
+  "identity__raw": {
+    "id": 70,
+    "representation": "identity",
+    "coder": "raw",
+    "parent": null,
+    "question": "Remove the entropy stage; preserve representation and metadata",
+    "category": "ablation",
+    "mechanisms": [],
+    "mechanisms_including_selection": 1
+  },
+  "lz_greedy__raw": {
+    "id": 71,
+    "representation": "lz_greedy",
+    "coder": "raw",
+    "parent": null,
+    "question": "Remove the entropy stage; preserve representation and metadata",
+    "category": "ablation",
+    "mechanisms": [
+      "lz_greedy_parser"
+    ],
+    "mechanisms_including_selection": 2
+  },
+  "lz_lazy__raw": {
+    "id": 72,
+    "representation": "lz_lazy",
+    "coder": "raw",
+    "parent": null,
+    "question": "Remove the entropy stage; preserve representation and metadata",
+    "category": "ablation",
+    "mechanisms": [
+      "lz_lazy_parser"
+    ],
+    "mechanisms_including_selection": 2
+  },
+  "lz_cost__raw": {
+    "id": 73,
+    "representation": "lz_cost",
+    "coder": "raw",
+    "parent": null,
+    "question": "Remove the entropy stage; preserve representation and metadata",
+    "category": "ablation",
+    "mechanisms": [
+      "lz_cost_parser"
+    ],
+    "mechanisms_including_selection": 2
+  },
+  "lz78__raw": {
+    "id": 74,
+    "representation": "lz78",
+    "coder": "raw",
+    "parent": null,
+    "question": "Remove the entropy stage; preserve representation and metadata",
+    "category": "ablation",
+    "mechanisms": [
+      "lz78"
+    ],
+    "mechanisms_including_selection": 2
+  },
+  "lzw__raw": {
+    "id": 75,
+    "representation": "lzw",
+    "coder": "raw",
+    "parent": null,
+    "question": "Remove the entropy stage; preserve representation and metadata",
+    "category": "ablation",
+    "mechanisms": [
+      "lzw"
+    ],
+    "mechanisms_including_selection": 2
+  },
+  "bwt__raw": {
+    "id": 76,
+    "representation": "bwt",
+    "coder": "raw",
+    "parent": null,
+    "question": "Remove the entropy stage; preserve representation and metadata",
+    "category": "ablation",
+    "mechanisms": [
+      "bwt",
+      "mtf",
+      "runs"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "repair__raw": {
+    "id": 77,
+    "representation": "repair",
+    "coder": "raw",
+    "parent": null,
+    "question": "Remove the entropy stage; preserve representation and metadata",
+    "category": "ablation",
+    "mechanisms": [
+      "repair"
+    ],
+    "mechanisms_including_selection": 2
+  },
+  "identity__mixture_fixed": {
+    "id": 78,
+    "representation": "identity",
+    "coder": "mixture_fixed",
+    "parent": "identity__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "parity_bit_model",
+      "prefix_bit_model",
+      "previous_byte_bit_model"
+    ],
+    "mechanisms_including_selection": 5
+  },
+  "identity__mixture_no_global": {
+    "id": 79,
+    "representation": "identity",
+    "coder": "mixture_no_global",
+    "parent": "identity__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "mixture_weights",
+      "parity_bit_model",
+      "previous_byte_bit_model"
+    ],
+    "mechanisms_including_selection": 5
+  },
+  "identity__mixture_no_previous": {
+    "id": 80,
+    "representation": "identity",
+    "coder": "mixture_no_previous",
+    "parent": "identity__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "mixture_weights",
+      "parity_bit_model",
+      "prefix_bit_model"
+    ],
+    "mechanisms_including_selection": 5
+  },
+  "identity__mixture_no_parity": {
+    "id": 81,
+    "representation": "identity",
+    "coder": "mixture_no_parity",
+    "parent": "identity__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "mixture_weights",
+      "prefix_bit_model",
+      "previous_byte_bit_model"
+    ],
+    "mechanisms_including_selection": 5
+  },
+  "lz_lazy__mixture_fixed": {
+    "id": 82,
+    "representation": "lz_lazy",
+    "coder": "mixture_fixed",
+    "parent": "lz_lazy__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "lz_lazy_parser",
+      "parity_bit_model",
+      "prefix_bit_model",
+      "previous_byte_bit_model"
+    ],
+    "mechanisms_including_selection": 6
+  },
+  "lz_lazy__mixture_no_global": {
+    "id": 83,
+    "representation": "lz_lazy",
+    "coder": "mixture_no_global",
+    "parent": "lz_lazy__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "lz_lazy_parser",
+      "mixture_weights",
+      "parity_bit_model",
+      "previous_byte_bit_model"
+    ],
+    "mechanisms_including_selection": 6
+  },
+  "lz_lazy__mixture_no_previous": {
+    "id": 84,
+    "representation": "lz_lazy",
+    "coder": "mixture_no_previous",
+    "parent": "lz_lazy__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "lz_lazy_parser",
+      "mixture_weights",
+      "parity_bit_model",
+      "prefix_bit_model"
+    ],
+    "mechanisms_including_selection": 6
+  },
+  "lz_lazy__mixture_no_parity": {
+    "id": 85,
+    "representation": "lz_lazy",
+    "coder": "mixture_no_parity",
+    "parent": "lz_lazy__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "lz_lazy_parser",
+      "mixture_weights",
+      "prefix_bit_model",
+      "previous_byte_bit_model"
+    ],
+    "mechanisms_including_selection": 6
+  },
+  "lz_cost__mixture_fixed": {
+    "id": 86,
+    "representation": "lz_cost",
+    "coder": "mixture_fixed",
+    "parent": "lz_cost__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "lz_cost_parser",
+      "parity_bit_model",
+      "prefix_bit_model",
+      "previous_byte_bit_model"
+    ],
+    "mechanisms_including_selection": 6
+  },
+  "lz_cost__mixture_no_global": {
+    "id": 87,
+    "representation": "lz_cost",
+    "coder": "mixture_no_global",
+    "parent": "lz_cost__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "lz_cost_parser",
+      "mixture_weights",
+      "parity_bit_model",
+      "previous_byte_bit_model"
+    ],
+    "mechanisms_including_selection": 6
+  },
+  "lz_cost__mixture_no_previous": {
+    "id": 88,
+    "representation": "lz_cost",
+    "coder": "mixture_no_previous",
+    "parent": "lz_cost__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "lz_cost_parser",
+      "mixture_weights",
+      "parity_bit_model",
+      "prefix_bit_model"
+    ],
+    "mechanisms_including_selection": 6
+  },
+  "lz_cost__mixture_no_parity": {
+    "id": 89,
+    "representation": "lz_cost",
+    "coder": "mixture_no_parity",
+    "parent": "lz_cost__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "lz_cost_parser",
+      "mixture_weights",
+      "prefix_bit_model",
+      "previous_byte_bit_model"
+    ],
+    "mechanisms_including_selection": 6
+  },
+  "bwt__mixture_fixed": {
+    "id": 90,
+    "representation": "bwt",
+    "coder": "mixture_fixed",
+    "parent": "bwt__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "bwt",
+      "mtf",
+      "parity_bit_model",
+      "prefix_bit_model",
+      "previous_byte_bit_model",
+      "runs"
+    ],
+    "mechanisms_including_selection": 8
+  },
+  "bwt__mixture_no_global": {
+    "id": 91,
+    "representation": "bwt",
+    "coder": "mixture_no_global",
+    "parent": "bwt__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "bwt",
+      "mixture_weights",
+      "mtf",
+      "parity_bit_model",
+      "previous_byte_bit_model",
+      "runs"
+    ],
+    "mechanisms_including_selection": 8
+  },
+  "bwt__mixture_no_previous": {
+    "id": 92,
+    "representation": "bwt",
+    "coder": "mixture_no_previous",
+    "parent": "bwt__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "bwt",
+      "mixture_weights",
+      "mtf",
+      "parity_bit_model",
+      "prefix_bit_model",
+      "runs"
+    ],
+    "mechanisms_including_selection": 8
+  },
+  "bwt__mixture_no_parity": {
+    "id": 93,
+    "representation": "bwt",
+    "coder": "mixture_no_parity",
+    "parent": "bwt__mixture",
+    "question": "Remove one expert or weight learning from the identical mixture",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "bwt",
+      "mixture_weights",
+      "mtf",
+      "prefix_bit_model",
+      "previous_byte_bit_model",
+      "runs"
+    ],
+    "mechanisms_including_selection": 8
+  },
+  "bwt_no_runs__huffman": {
+    "id": 94,
+    "representation": "bwt_no_runs",
+    "coder": "huffman",
+    "parent": "bwt__huffman",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "bwt",
+      "huffman",
+      "mtf"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "bwt_no_runs__fgk": {
+    "id": 95,
+    "representation": "bwt_no_runs",
+    "coder": "fgk",
+    "parent": "bwt__fgk",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "bwt",
+      "fgk",
+      "mtf"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "bwt_no_runs__vitter": {
+    "id": 96,
+    "representation": "bwt_no_runs",
+    "coder": "vitter",
+    "parent": "bwt__vitter",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "bwt",
+      "mtf",
+      "vitter"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "bwt_no_runs__static_arithmetic": {
+    "id": 97,
+    "representation": "bwt_no_runs",
+    "coder": "static_arithmetic",
+    "parent": "bwt__static_arithmetic",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "bwt",
+      "mtf"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "bwt_no_runs__adaptive_arithmetic": {
+    "id": 98,
+    "representation": "bwt_no_runs",
+    "coder": "adaptive_arithmetic",
+    "parent": "bwt__adaptive_arithmetic",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "bwt",
+      "mtf"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "bwt_no_runs__rans": {
+    "id": 99,
+    "representation": "bwt_no_runs",
+    "coder": "rans",
+    "parent": "bwt__rans",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "bwt",
+      "mtf",
+      "rans"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "bwt_no_runs__ppm": {
+    "id": 100,
+    "representation": "bwt_no_runs",
+    "coder": "ppm",
+    "parent": "bwt__ppm",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "bwt",
+      "byte_context",
+      "mtf"
+    ],
+    "mechanisms_including_selection": 5
+  },
+  "bwt_no_runs__binary": {
+    "id": 101,
+    "representation": "bwt_no_runs",
+    "coder": "binary",
+    "parent": "bwt__binary",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "binary_context",
+      "bwt",
+      "mtf"
+    ],
+    "mechanisms_including_selection": 5
+  },
+  "bwt_no_runs__mixture": {
+    "id": 102,
+    "representation": "bwt_no_runs",
+    "coder": "mixture",
+    "parent": "bwt__mixture",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "bwt",
+      "mixture_weights",
+      "mtf",
+      "parity_bit_model",
+      "prefix_bit_model",
+      "previous_byte_bit_model"
+    ],
+    "mechanisms_including_selection": 8
+  },
+  "bwt_no_mtf_runs__huffman": {
+    "id": 103,
+    "representation": "bwt_no_mtf_runs",
+    "coder": "huffman",
+    "parent": "bwt_no_runs__huffman",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "bwt",
+      "huffman"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "bwt_no_mtf_runs__fgk": {
+    "id": 104,
+    "representation": "bwt_no_mtf_runs",
+    "coder": "fgk",
+    "parent": "bwt_no_runs__fgk",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "bwt",
+      "fgk"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "bwt_no_mtf_runs__vitter": {
+    "id": 105,
+    "representation": "bwt_no_mtf_runs",
+    "coder": "vitter",
+    "parent": "bwt_no_runs__vitter",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "bwt",
+      "vitter"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "bwt_no_mtf_runs__static_arithmetic": {
+    "id": 106,
+    "representation": "bwt_no_mtf_runs",
+    "coder": "static_arithmetic",
+    "parent": "bwt_no_runs__static_arithmetic",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "bwt"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "bwt_no_mtf_runs__adaptive_arithmetic": {
+    "id": 107,
+    "representation": "bwt_no_mtf_runs",
+    "coder": "adaptive_arithmetic",
+    "parent": "bwt_no_runs__adaptive_arithmetic",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "bwt"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "bwt_no_mtf_runs__rans": {
+    "id": 108,
+    "representation": "bwt_no_mtf_runs",
+    "coder": "rans",
+    "parent": "bwt_no_runs__rans",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "bwt",
+      "rans"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "bwt_no_mtf_runs__ppm": {
+    "id": 109,
+    "representation": "bwt_no_mtf_runs",
+    "coder": "ppm",
+    "parent": "bwt_no_runs__ppm",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "bwt",
+      "byte_context"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "bwt_no_mtf_runs__binary": {
+    "id": 110,
+    "representation": "bwt_no_mtf_runs",
+    "coder": "binary",
+    "parent": "bwt_no_runs__binary",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "binary_context",
+      "bwt"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "bwt_no_mtf_runs__mixture": {
+    "id": 111,
+    "representation": "bwt_no_mtf_runs",
+    "coder": "mixture",
+    "parent": "bwt_no_runs__mixture",
+    "question": "Remove zero runs, then move-to-front, from the BWT representation",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "bwt",
+      "mixture_weights",
+      "parity_bit_model",
+      "prefix_bit_model",
+      "previous_byte_bit_model"
+    ],
+    "mechanisms_including_selection": 7
+  },
+  "current_simple_without_byte": {
+    "id": 112,
+    "representation": "baseline",
+    "coder": "current_simple_without_byte",
+    "parent": "current_simple",
+    "question": "Remove one retained predictor from the existing simple menu",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "binary_context"
+    ],
+    "mechanisms_including_selection": 3
+  },
+  "current_simple_without_bit16": {
+    "id": 113,
+    "representation": "baseline",
+    "coder": "current_simple_without_bit16",
+    "parent": "current_simple",
+    "question": "Remove one retained predictor from the existing simple menu",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "binary_context",
+      "byte_context"
+    ],
+    "mechanisms_including_selection": 4
+  },
+  "current_simple_without_bit256": {
+    "id": 114,
+    "representation": "baseline",
+    "coder": "current_simple_without_bit256",
+    "parent": "current_simple",
+    "question": "Remove one retained predictor from the existing simple menu",
+    "category": "ablation",
+    "mechanisms": [
+      "arithmetic",
+      "binary_context",
+      "byte_context"
+    ],
+    "mechanisms_including_selection": 4
+  }
+}

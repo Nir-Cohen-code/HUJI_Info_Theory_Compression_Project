@@ -1,0 +1,58 @@
+[
+  {
+    "program": "bash",
+    "path": "/usr/bin/bash",
+    "full_bytes": 1446024,
+    "sha256": "bc5945feb8bd26203ebfafea5ce1878bb2e32cb8fb50ab7ae395cfb1e1aaaef1",
+    "source_id": "gnu/bash"
+  },
+  {
+    "program": "python3",
+    "path": "/usr/bin/python3.12",
+    "full_bytes": 8025024,
+    "sha256": "6aadb2fdb67d93edade833a074619e6be6b060d25ef47b0cebb6f0aa952bd410",
+    "source_id": "github/python/cpython"
+  },
+  {
+    "program": "grep",
+    "path": "/usr/bin/grep",
+    "full_bytes": 186824,
+    "sha256": "20a35a4c18f2fe9e6305c1cbf866b9c0fcc3f957132ae66028c99ec353bb0a80",
+    "source_id": "gnu/grep"
+  },
+  {
+    "program": "sed",
+    "path": "/usr/bin/sed",
+    "full_bytes": 113224,
+    "sha256": "23f70dd6496d75419823039e1cebf95a2fd0508c6dfec72ac2352f7e08391dd5",
+    "source_id": "gnu/sed"
+  },
+  {
+    "program": "find",
+    "path": "/usr/bin/find",
+    "full_bytes": 204264,
+    "sha256": "ac1ea1c5391de921aca1572f1bf25d03707beb3887b27c16a5b4948fd553941b",
+    "source_id": "gnu/findutils"
+  },
+  {
+    "program": "awk",
+    "path": "/usr/bin/gawk",
+    "full_bytes": 739840,
+    "sha256": "9150b42e78b22231bd83131e1db2530a7a7fa0677e189ac7c5cc1520c42c9e88",
+    "source_id": "mawk"
+  },
+  {
+    "program": "tar",
+    "path": "/usr/bin/tar",
+    "full_bytes": 444360,
+    "sha256": "c5040264a2663f3e0fe0963c4518d54e6292f1a84a7279144ac00ed1079d9df5",
+    "source_id": "gnu/tar"
+  },
+  {
+    "program": "git",
+    "path": "/usr/bin/git",
+    "full_bytes": 4066232,
+    "sha256": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a",
+    "source_id": "github/git/git"
+  }
+]

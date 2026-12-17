@@ -1,0 +1,841 @@
+{
+  "frozen_utc": "2026-12-17T16:10:07.844268+00:00",
+  "frozen_after_screen_cells": 1960,
+  "winners": [
+    "identity__binary",
+    "lz_greedy__adaptive_arithmetic",
+    "lz_lazy__conditional_huffman",
+    "lz_cost__conditional_huffman",
+    "lz78__adaptive_arithmetic",
+    "lzw__adaptive_arithmetic",
+    "bwt__adaptive_arithmetic",
+    "repair__adaptive_arithmetic"
+  ],
+  "controls": [
+    "stored",
+    "previous_lz",
+    "current_simple",
+    "current_full"
+  ],
+  "challengers": [
+    "bwt__binary",
+    "identity__ppm"
+  ],
+  "selected": [
+    "identity__binary",
+    "lz_greedy__adaptive_arithmetic",
+    "lz_lazy__conditional_huffman",
+    "lz_cost__conditional_huffman",
+    "lz78__adaptive_arithmetic",
+    "lzw__adaptive_arithmetic",
+    "bwt__adaptive_arithmetic",
+    "repair__adaptive_arithmetic",
+    "stored",
+    "previous_lz",
+    "current_simple",
+    "current_full",
+    "bwt__binary",
+    "identity__ppm"
+  ],
+  "representation_choices": [
+    {
+      "representation": "identity",
+      "winner": "identity__binary",
+      "eligible": true
+    },
+    {
+      "representation": "lz_greedy",
+      "winner": "lz_greedy__adaptive_arithmetic",
+      "eligible": true
+    },
+    {
+      "representation": "lz_lazy",
+      "winner": "lz_lazy__conditional_huffman",
+      "eligible": true
+    },
+    {
+      "representation": "lz_cost",
+      "winner": "lz_cost__conditional_huffman",
+      "eligible": true
+    },
+    {
+      "representation": "lz78",
+      "winner": "lz78__adaptive_arithmetic",
+      "eligible": true
+    },
+    {
+      "representation": "lzw",
+      "winner": "lzw__adaptive_arithmetic",
+      "eligible": true
+    },
+    {
+      "representation": "bwt",
+      "winner": "bwt__adaptive_arithmetic",
+      "eligible": true
+    },
+    {
+      "representation": "repair",
+      "winner": "repair__adaptive_arithmetic",
+      "eligible": true
+    }
+  ],
+  "scores": {
+    "identity__huffman": {
+      "bytes": 640313,
+      "worst_small_ms": 118.56557700230042,
+      "mechanisms": [
+        "huffman"
+      ],
+      "stage_count_with_selection": 2,
+      "eligible": true
+    },
+    "identity__fgk": {
+      "bytes": 643178,
+      "worst_small_ms": 1606.2472600024194,
+      "mechanisms": [
+        "fgk"
+      ],
+      "stage_count_with_selection": 2,
+      "eligible": true
+    },
+    "identity__vitter": {
+      "bytes": 642701,
+      "worst_small_ms": 2611.8294699990656,
+      "mechanisms": [
+        "vitter"
+      ],
+      "stage_count_with_selection": 2,
+      "eligible": true
+    },
+    "identity__static_arithmetic": {
+      "bytes": 639421,
+      "worst_small_ms": 527.4634750021505,
+      "mechanisms": [
+        "arithmetic"
+      ],
+      "stage_count_with_selection": 2,
+      "eligible": true
+    },
+    "identity__adaptive_arithmetic": {
+      "bytes": 635520,
+      "worst_small_ms": 1016.2149349998799,
+      "mechanisms": [
+        "arithmetic"
+      ],
+      "stage_count_with_selection": 2,
+      "eligible": true
+    },
+    "identity__rans": {
+      "bytes": 639405,
+      "worst_small_ms": 57.255653002357576,
+      "mechanisms": [
+        "rans"
+      ],
+      "stage_count_with_selection": 2,
+      "eligible": true
+    },
+    "lz_greedy__huffman": {
+      "bytes": 515366,
+      "worst_small_ms": 1175.9472239937168,
+      "mechanisms": [
+        "huffman",
+        "lz_greedy_parser"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_greedy__fgk": {
+      "bytes": 516924,
+      "worst_small_ms": 2924.945217993809,
+      "mechanisms": [
+        "fgk",
+        "lz_greedy_parser"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_greedy__vitter": {
+      "bytes": 516269,
+      "worst_small_ms": 3517.5407999995514,
+      "mechanisms": [
+        "lz_greedy_parser",
+        "vitter"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_greedy__static_arithmetic": {
+      "bytes": 517912,
+      "worst_small_ms": 1282.0885069959331,
+      "mechanisms": [
+        "arithmetic",
+        "lz_greedy_parser"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_greedy__adaptive_arithmetic": {
+      "bytes": 508342,
+      "worst_small_ms": 1690.0829169971985,
+      "mechanisms": [
+        "arithmetic",
+        "lz_greedy_parser"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_greedy__rans": {
+      "bytes": 517893,
+      "worst_small_ms": 1247.5198970059864,
+      "mechanisms": [
+        "lz_greedy_parser",
+        "rans"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_lazy__huffman": {
+      "bytes": 509550,
+      "worst_small_ms": 1217.2115150024183,
+      "mechanisms": [
+        "huffman",
+        "lz_lazy_parser"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_lazy__fgk": {
+      "bytes": 511092,
+      "worst_small_ms": 2254.061293002451,
+      "mechanisms": [
+        "fgk",
+        "lz_lazy_parser"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_lazy__vitter": {
+      "bytes": 510445,
+      "worst_small_ms": 3038.368249006453,
+      "mechanisms": [
+        "lz_lazy_parser",
+        "vitter"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_lazy__static_arithmetic": {
+      "bytes": 512150,
+      "worst_small_ms": 1865.7631070018397,
+      "mechanisms": [
+        "arithmetic",
+        "lz_lazy_parser"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_lazy__adaptive_arithmetic": {
+      "bytes": 502724,
+      "worst_small_ms": 2044.7915039985674,
+      "mechanisms": [
+        "arithmetic",
+        "lz_lazy_parser"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_lazy__rans": {
+      "bytes": 512132,
+      "worst_small_ms": 1687.6165369976661,
+      "mechanisms": [
+        "lz_lazy_parser",
+        "rans"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_cost__huffman": {
+      "bytes": 500533,
+      "worst_small_ms": 1589.8390950023895,
+      "mechanisms": [
+        "huffman",
+        "lz_cost_parser"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_cost__fgk": {
+      "bytes": 502008,
+      "worst_small_ms": 2122.9104149970226,
+      "mechanisms": [
+        "fgk",
+        "lz_cost_parser"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_cost__vitter": {
+      "bytes": 501377,
+      "worst_small_ms": 2671.5765219996683,
+      "mechanisms": [
+        "lz_cost_parser",
+        "vitter"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_cost__static_arithmetic": {
+      "bytes": 502981,
+      "worst_small_ms": 1729.054133000318,
+      "mechanisms": [
+        "arithmetic",
+        "lz_cost_parser"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_cost__adaptive_arithmetic": {
+      "bytes": 494037,
+      "worst_small_ms": 2312.4214080016827,
+      "mechanisms": [
+        "arithmetic",
+        "lz_cost_parser"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_cost__rans": {
+      "bytes": 502966,
+      "worst_small_ms": 1523.3911300019827,
+      "mechanisms": [
+        "lz_cost_parser",
+        "rans"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz78__huffman": {
+      "bytes": 626957,
+      "worst_small_ms": 155.43657400121447,
+      "mechanisms": [
+        "huffman",
+        "lz78"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz78__fgk": {
+      "bytes": 628803,
+      "worst_small_ms": 1486.121372996422,
+      "mechanisms": [
+        "fgk",
+        "lz78"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz78__vitter": {
+      "bytes": 628117,
+      "worst_small_ms": 2107.3285919992486,
+      "mechanisms": [
+        "lz78",
+        "vitter"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz78__static_arithmetic": {
+      "bytes": 629707,
+      "worst_small_ms": 448.6469549956382,
+      "mechanisms": [
+        "arithmetic",
+        "lz78"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz78__adaptive_arithmetic": {
+      "bytes": 619436,
+      "worst_small_ms": 887.9662469989853,
+      "mechanisms": [
+        "arithmetic",
+        "lz78"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz78__rans": {
+      "bytes": 629691,
+      "worst_small_ms": 82.78578000317793,
+      "mechanisms": [
+        "lz78",
+        "rans"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lzw__huffman": {
+      "bytes": 561363,
+      "worst_small_ms": 117.30936300591566,
+      "mechanisms": [
+        "huffman",
+        "lzw"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lzw__fgk": {
+      "bytes": 563394,
+      "worst_small_ms": 1234.3019069958245,
+      "mechanisms": [
+        "fgk",
+        "lzw"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lzw__vitter": {
+      "bytes": 562550,
+      "worst_small_ms": 1887.5362659964594,
+      "mechanisms": [
+        "lzw",
+        "vitter"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lzw__static_arithmetic": {
+      "bytes": 564583,
+      "worst_small_ms": 433.3212999990792,
+      "mechanisms": [
+        "arithmetic",
+        "lzw"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lzw__adaptive_arithmetic": {
+      "bytes": 553411,
+      "worst_small_ms": 706.5152360009961,
+      "mechanisms": [
+        "arithmetic",
+        "lzw"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lzw__rans": {
+      "bytes": 564567,
+      "worst_small_ms": 79.19808899896452,
+      "mechanisms": [
+        "lzw",
+        "rans"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "bwt__huffman": {
+      "bytes": 385923,
+      "worst_small_ms": 528.2439830043586,
+      "mechanisms": [
+        "bwt",
+        "huffman",
+        "mtf",
+        "runs"
+      ],
+      "stage_count_with_selection": 5,
+      "eligible": true
+    },
+    "bwt__fgk": {
+      "bytes": 386049,
+      "worst_small_ms": 1953.2564849941991,
+      "mechanisms": [
+        "bwt",
+        "fgk",
+        "mtf",
+        "runs"
+      ],
+      "stage_count_with_selection": 5,
+      "eligible": true
+    },
+    "bwt__vitter": {
+      "bytes": 385702,
+      "worst_small_ms": 3322.944188999827,
+      "mechanisms": [
+        "bwt",
+        "mtf",
+        "runs",
+        "vitter"
+      ],
+      "stage_count_with_selection": 5,
+      "eligible": true
+    },
+    "bwt__static_arithmetic": {
+      "bytes": 385135,
+      "worst_small_ms": 808.0583900009515,
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mtf",
+        "runs"
+      ],
+      "stage_count_with_selection": 5,
+      "eligible": true
+    },
+    "bwt__adaptive_arithmetic": {
+      "bytes": 381702,
+      "worst_small_ms": 1188.2347279970418,
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mtf",
+        "runs"
+      ],
+      "stage_count_with_selection": 5,
+      "eligible": true
+    },
+    "bwt__rans": {
+      "bytes": 385115,
+      "worst_small_ms": 515.942758996971,
+      "mechanisms": [
+        "bwt",
+        "mtf",
+        "rans",
+        "runs"
+      ],
+      "stage_count_with_selection": 5,
+      "eligible": true
+    },
+    "repair__huffman": {
+      "bytes": 517041,
+      "worst_small_ms": 544.8746439942624,
+      "mechanisms": [
+        "huffman",
+        "repair"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "repair__fgk": {
+      "bytes": 518661,
+      "worst_small_ms": 1657.7450780023355,
+      "mechanisms": [
+        "fgk",
+        "repair"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "repair__vitter": {
+      "bytes": 517955,
+      "worst_small_ms": 2318.845939997118,
+      "mechanisms": [
+        "repair",
+        "vitter"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "repair__static_arithmetic": {
+      "bytes": 519239,
+      "worst_small_ms": 797.2379550046753,
+      "mechanisms": [
+        "arithmetic",
+        "repair"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "repair__adaptive_arithmetic": {
+      "bytes": 511504,
+      "worst_small_ms": 1435.5320120012038,
+      "mechanisms": [
+        "arithmetic",
+        "repair"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "repair__rans": {
+      "bytes": 519223,
+      "worst_small_ms": 1028.9121430032537,
+      "mechanisms": [
+        "rans",
+        "repair"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "identity__ppm": {
+      "bytes": 366115,
+      "worst_small_ms": 13076.726348997909,
+      "mechanisms": [
+        "arithmetic",
+        "byte_context"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": false
+    },
+    "identity__binary": {
+      "bytes": 490907,
+      "worst_small_ms": 3916.123321003397,
+      "mechanisms": [
+        "arithmetic",
+        "binary_context"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "identity__mixture": {
+      "bytes": 571714,
+      "worst_small_ms": 8682.489136997901,
+      "mechanisms": [
+        "arithmetic",
+        "mixture_weights",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "previous_byte_bit_model"
+      ],
+      "stage_count_with_selection": 6,
+      "eligible": false
+    },
+    "lz_lazy__ppm": {
+      "bytes": 482111,
+      "worst_small_ms": 4369.738770998083,
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "lz_lazy_parser"
+      ],
+      "stage_count_with_selection": 4,
+      "eligible": true
+    },
+    "lz_lazy__binary": {
+      "bytes": 442262,
+      "worst_small_ms": 2946.6099989949726,
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "lz_lazy_parser"
+      ],
+      "stage_count_with_selection": 4,
+      "eligible": true
+    },
+    "lz_lazy__mixture": {
+      "bytes": 461711,
+      "worst_small_ms": 8911.390872999618,
+      "mechanisms": [
+        "arithmetic",
+        "lz_lazy_parser",
+        "mixture_weights",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "previous_byte_bit_model"
+      ],
+      "stage_count_with_selection": 7,
+      "eligible": false
+    },
+    "lz_cost__ppm": {
+      "bytes": 466985,
+      "worst_small_ms": 5441.207809999469,
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "lz_cost_parser"
+      ],
+      "stage_count_with_selection": 4,
+      "eligible": false
+    },
+    "lz_cost__binary": {
+      "bytes": 429760,
+      "worst_small_ms": 8342.589615000179,
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "lz_cost_parser"
+      ],
+      "stage_count_with_selection": 4,
+      "eligible": false
+    },
+    "lz_cost__mixture": {
+      "bytes": 452593,
+      "worst_small_ms": 16876.859162999608,
+      "mechanisms": [
+        "arithmetic",
+        "lz_cost_parser",
+        "mixture_weights",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "previous_byte_bit_model"
+      ],
+      "stage_count_with_selection": 7,
+      "eligible": false
+    },
+    "bwt__ppm": {
+      "bytes": 402687,
+      "worst_small_ms": 2958.0769339954713,
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "byte_context",
+        "mtf",
+        "runs"
+      ],
+      "stage_count_with_selection": 6,
+      "eligible": false
+    },
+    "bwt__binary": {
+      "bytes": 360471,
+      "worst_small_ms": 2652.204844998778,
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "bwt",
+        "mtf",
+        "runs"
+      ],
+      "stage_count_with_selection": 6,
+      "eligible": false
+    },
+    "bwt__mixture": {
+      "bytes": 372223,
+      "worst_small_ms": 7528.062170000339,
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mixture_weights",
+        "mtf",
+        "parity_bit_model",
+        "prefix_bit_model",
+        "previous_byte_bit_model",
+        "runs"
+      ],
+      "stage_count_with_selection": 9,
+      "eligible": false
+    },
+    "identity__block_huffman": {
+      "bytes": 651901,
+      "worst_small_ms": 111.75460799859138,
+      "mechanisms": [
+        "block_model",
+        "huffman"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "identity__conditional_huffman": {
+      "bytes": 590443,
+      "worst_small_ms": 128.52854099764954,
+      "mechanisms": [
+        "conditional_model",
+        "huffman"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "lz_lazy__block_huffman": {
+      "bytes": 540736,
+      "worst_small_ms": 1506.719852994138,
+      "mechanisms": [
+        "block_model",
+        "huffman",
+        "lz_lazy_parser"
+      ],
+      "stage_count_with_selection": 4,
+      "eligible": true
+    },
+    "lz_lazy__conditional_huffman": {
+      "bytes": 402742,
+      "worst_small_ms": 1529.3914089997998,
+      "mechanisms": [
+        "conditional_model",
+        "huffman",
+        "lz_lazy_parser"
+      ],
+      "stage_count_with_selection": 4,
+      "eligible": true
+    },
+    "lz_cost__block_huffman": {
+      "bytes": 533585,
+      "worst_small_ms": 1574.7366409996175,
+      "mechanisms": [
+        "block_model",
+        "huffman",
+        "lz_cost_parser"
+      ],
+      "stage_count_with_selection": 4,
+      "eligible": true
+    },
+    "lz_cost__conditional_huffman": {
+      "bytes": 388424,
+      "worst_small_ms": 1655.3315480050514,
+      "mechanisms": [
+        "conditional_model",
+        "huffman",
+        "lz_cost_parser"
+      ],
+      "stage_count_with_selection": 4,
+      "eligible": true
+    },
+    "stored": {
+      "bytes": 1067881,
+      "worst_small_ms": 0.21291200391715392,
+      "mechanisms": [],
+      "stage_count_with_selection": 1,
+      "eligible": true
+    },
+    "previous_lz": {
+      "bytes": 401567,
+      "worst_small_ms": 315.49314499716274,
+      "mechanisms": [
+        "huffman",
+        "lz_lazy_parser"
+      ],
+      "stage_count_with_selection": 3,
+      "eligible": true
+    },
+    "current_simple": {
+      "bytes": 359047,
+      "worst_small_ms": 7539.574443995662,
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "byte_context"
+      ],
+      "stage_count_with_selection": 4,
+      "eligible": false
+    },
+    "current_full": {
+      "bytes": 354914,
+      "worst_small_ms": 7546.7570969994995,
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "bwt",
+        "byte_context",
+        "huffman",
+        "lz_lazy_parser",
+        "media_specialists",
+        "mtf",
+        "runs"
+      ],
+      "stage_count_with_selection": 10,
+      "eligible": false
+    }
+  },
+  "ablations": [
+    "identity__raw",
+    "lz_greedy__raw",
+    "lz_lazy__raw",
+    "lz_cost__raw",
+    "lz78__raw",
+    "lzw__raw",
+    "bwt__raw",
+    "bwt_no_runs__adaptive_arithmetic",
+    "bwt_no_mtf_runs__adaptive_arithmetic",
+    "repair__raw",
+    "bwt_no_runs__binary",
+    "bwt_no_mtf_runs__binary"
+  ],
+  "selection_data": "20 development text/general inputs; screen runtime checks include4course and4media; fresh validation scores not read"
+}

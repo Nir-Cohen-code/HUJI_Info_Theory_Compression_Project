@@ -1,0 +1,296 @@
+{
+  "exact_hash_overlap": false,
+  "declared_source_group_overlap": false,
+  "fresh_files": 48,
+  "fresh_source_groups": 44,
+  "sampled_overlap": [
+    {
+      "path": "experiments/algorithm_matrix/inputs/0_george_0.wav",
+      "sampled_informative_64byte_chunks": 2,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/0_lucas_0.wav",
+      "sampled_informative_64byte_chunks": 3,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/apache_spark.source.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/crop_bus_qcif_15fps.y4m",
+      "sampled_informative_64byte_chunks": 7,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/bus_qcif_15fps.y4m.pgm",
+      "sampled_informative_64byte_chunks": 7,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/crop_carphone_qcif.y4m",
+      "sampled_informative_64byte_chunks": 7,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/crop_container_qcif.y4m",
+      "sampled_informative_64byte_chunks": 7,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/container_qcif.y4m.pgm",
+      "sampled_informative_64byte_chunks": 7,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/curl_curl.source.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/django_django.source.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/git_git.source.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/golang_go.source.excerpt",
+      "sampled_informative_64byte_chunks": 9,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_1232.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_1260.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_1342.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_1661.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_174.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_1952.txt.excerpt",
+      "sampled_informative_64byte_chunks": 13,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_2000.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_2600.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_2701.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_345.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_4300.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_4363.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_520.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_74.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_76.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/gutenberg_84.txt.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/kubernetes_kubernetes.source.excerpt",
+      "sampled_informative_64byte_chunks": 8,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/llvm_llvm-project.source.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/crop_miss_am_qcif.y4m",
+      "sampled_informative_64byte_chunks": 7,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/nginx_nginx.source.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/numpy_numpy.source.excerpt",
+      "sampled_informative_64byte_chunks": 12,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/pallets_flask.source.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/postgres_postgres.source.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/python_cpython.source.excerpt",
+      "sampled_informative_64byte_chunks": 7,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/redis_redis.source.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/rust-lang_rust.source.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/sqlite_sqlite.source.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/torvalds_linux.source.excerpt",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/elf_bash.bin",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/elf_python3.bin",
+      "sampled_informative_64byte_chunks": 0,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/elf_grep.bin",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/elf_sed.bin",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/elf_find.bin",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/elf_awk.bin",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/elf_tar.bin",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    },
+    {
+      "path": "experiments/algorithm_matrix/inputs/elf_git.bin",
+      "sampled_informative_64byte_chunks": 16,
+      "chunks_found_in_previous_inputs": 0,
+      "note": "Sparse overlap diagnostic, not proof of source independence"
+    }
+  ]
+}

@@ -1,0 +1,116 @@
+variant,category,status,attempted_screen_or_ablation,stages_including_selection,mechanisms,question
+identity__huffman,main,complete,28,2,"[""huffman""]",Change representation/parser or entropy mechanism with all serialized costs counted
+identity__fgk,main,complete,28,2,"[""fgk""]",Change representation/parser or entropy mechanism with all serialized costs counted
+identity__vitter,main,complete,28,2,"[""vitter""]",Change representation/parser or entropy mechanism with all serialized costs counted
+identity__static_arithmetic,main,complete,28,2,"[""arithmetic""]",Change representation/parser or entropy mechanism with all serialized costs counted
+identity__adaptive_arithmetic,main,complete,28,2,"[""arithmetic""]",Change representation/parser or entropy mechanism with all serialized costs counted
+identity__rans,main,complete,28,2,"[""rans""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_greedy__huffman,main,complete,28,3,"[""huffman"", ""lz_greedy_parser""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_greedy__fgk,main,complete,28,3,"[""fgk"", ""lz_greedy_parser""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_greedy__vitter,main,complete,28,3,"[""lz_greedy_parser"", ""vitter""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_greedy__static_arithmetic,main,complete,28,3,"[""arithmetic"", ""lz_greedy_parser""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_greedy__adaptive_arithmetic,main,complete,28,3,"[""arithmetic"", ""lz_greedy_parser""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_greedy__rans,main,complete,28,3,"[""lz_greedy_parser"", ""rans""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_lazy__huffman,main,complete,28,3,"[""huffman"", ""lz_lazy_parser""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_lazy__fgk,main,complete,28,3,"[""fgk"", ""lz_lazy_parser""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_lazy__vitter,main,complete,28,3,"[""lz_lazy_parser"", ""vitter""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_lazy__static_arithmetic,main,complete,28,3,"[""arithmetic"", ""lz_lazy_parser""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_lazy__adaptive_arithmetic,main,complete,28,3,"[""arithmetic"", ""lz_lazy_parser""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_lazy__rans,main,complete,28,3,"[""lz_lazy_parser"", ""rans""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_cost__huffman,main,complete,28,3,"[""huffman"", ""lz_cost_parser""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_cost__fgk,main,complete,28,3,"[""fgk"", ""lz_cost_parser""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_cost__vitter,main,complete,28,3,"[""lz_cost_parser"", ""vitter""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_cost__static_arithmetic,main,complete,28,3,"[""arithmetic"", ""lz_cost_parser""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_cost__adaptive_arithmetic,main,complete,28,3,"[""arithmetic"", ""lz_cost_parser""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz_cost__rans,main,complete,28,3,"[""lz_cost_parser"", ""rans""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz78__huffman,main,complete,28,3,"[""huffman"", ""lz78""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz78__fgk,main,complete,28,3,"[""fgk"", ""lz78""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz78__vitter,main,complete,28,3,"[""lz78"", ""vitter""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz78__static_arithmetic,main,complete,28,3,"[""arithmetic"", ""lz78""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz78__adaptive_arithmetic,main,complete,28,3,"[""arithmetic"", ""lz78""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lz78__rans,main,complete,28,3,"[""lz78"", ""rans""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lzw__huffman,main,complete,28,3,"[""huffman"", ""lzw""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lzw__fgk,main,complete,28,3,"[""fgk"", ""lzw""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lzw__vitter,main,complete,28,3,"[""lzw"", ""vitter""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lzw__static_arithmetic,main,complete,28,3,"[""arithmetic"", ""lzw""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lzw__adaptive_arithmetic,main,complete,28,3,"[""arithmetic"", ""lzw""]",Change representation/parser or entropy mechanism with all serialized costs counted
+lzw__rans,main,complete,28,3,"[""lzw"", ""rans""]",Change representation/parser or entropy mechanism with all serialized costs counted
+bwt__huffman,main,complete,28,5,"[""bwt"", ""huffman"", ""mtf"", ""runs""]",Change representation/parser or entropy mechanism with all serialized costs counted
+bwt__fgk,main,complete,28,5,"[""bwt"", ""fgk"", ""mtf"", ""runs""]",Change representation/parser or entropy mechanism with all serialized costs counted
+bwt__vitter,main,complete,28,5,"[""bwt"", ""mtf"", ""runs"", ""vitter""]",Change representation/parser or entropy mechanism with all serialized costs counted
+bwt__static_arithmetic,main,complete,28,5,"[""arithmetic"", ""bwt"", ""mtf"", ""runs""]",Change representation/parser or entropy mechanism with all serialized costs counted
+bwt__adaptive_arithmetic,main,complete,28,5,"[""arithmetic"", ""bwt"", ""mtf"", ""runs""]",Change representation/parser or entropy mechanism with all serialized costs counted
+bwt__rans,main,complete,28,5,"[""bwt"", ""mtf"", ""rans"", ""runs""]",Change representation/parser or entropy mechanism with all serialized costs counted
+repair__huffman,main,complete,28,3,"[""huffman"", ""repair""]",Change representation/parser or entropy mechanism with all serialized costs counted
+repair__fgk,main,complete,28,3,"[""fgk"", ""repair""]",Change representation/parser or entropy mechanism with all serialized costs counted
+repair__vitter,main,complete,28,3,"[""repair"", ""vitter""]",Change representation/parser or entropy mechanism with all serialized costs counted
+repair__static_arithmetic,main,complete,28,3,"[""arithmetic"", ""repair""]",Change representation/parser or entropy mechanism with all serialized costs counted
+repair__adaptive_arithmetic,main,complete,28,3,"[""arithmetic"", ""repair""]",Change representation/parser or entropy mechanism with all serialized costs counted
+repair__rans,main,complete,28,3,"[""rans"", ""repair""]",Change representation/parser or entropy mechanism with all serialized costs counted
+identity__ppm,main,complete,28,3,"[""arithmetic"", ""byte_context""]","Add a predictive model, or change its input representation; fixed parameters"
+identity__binary,main,complete,28,3,"[""arithmetic"", ""binary_context""]","Add a predictive model, or change its input representation; fixed parameters"
+identity__mixture,main,complete,28,6,"[""arithmetic"", ""mixture_weights"", ""parity_bit_model"", ""prefix_bit_model"", ""previous_byte_bit_model""]","Add a predictive model, or change its input representation; fixed parameters"
+lz_lazy__ppm,main,complete,28,4,"[""arithmetic"", ""byte_context"", ""lz_lazy_parser""]","Add a predictive model, or change its input representation; fixed parameters"
+lz_lazy__binary,main,complete,28,4,"[""arithmetic"", ""binary_context"", ""lz_lazy_parser""]","Add a predictive model, or change its input representation; fixed parameters"
+lz_lazy__mixture,main,complete,28,7,"[""arithmetic"", ""lz_lazy_parser"", ""mixture_weights"", ""parity_bit_model"", ""prefix_bit_model"", ""previous_byte_bit_model""]","Add a predictive model, or change its input representation; fixed parameters"
+lz_cost__ppm,main,complete,28,4,"[""arithmetic"", ""byte_context"", ""lz_cost_parser""]","Add a predictive model, or change its input representation; fixed parameters"
+lz_cost__binary,main,complete,28,4,"[""arithmetic"", ""binary_context"", ""lz_cost_parser""]","Add a predictive model, or change its input representation; fixed parameters"
+lz_cost__mixture,main,complete,28,7,"[""arithmetic"", ""lz_cost_parser"", ""mixture_weights"", ""parity_bit_model"", ""prefix_bit_model"", ""previous_byte_bit_model""]","Add a predictive model, or change its input representation; fixed parameters"
+bwt__ppm,main,complete,28,6,"[""arithmetic"", ""bwt"", ""byte_context"", ""mtf"", ""runs""]","Add a predictive model, or change its input representation; fixed parameters"
+bwt__binary,main,complete,28,6,"[""arithmetic"", ""binary_context"", ""bwt"", ""mtf"", ""runs""]","Add a predictive model, or change its input representation; fixed parameters"
+bwt__mixture,main,complete,28,9,"[""arithmetic"", ""bwt"", ""mixture_weights"", ""mtf"", ""parity_bit_model"", ""prefix_bit_model"", ""previous_byte_bit_model"", ""runs""]","Add a predictive model, or change its input representation; fixed parameters"
+identity__block_huffman,main,complete,28,3,"[""block_model"", ""huffman""]","Change the Huffman statistical model or adaptation unit, not tree parameters"
+identity__conditional_huffman,main,complete,28,3,"[""conditional_model"", ""huffman""]","Change the Huffman statistical model or adaptation unit, not tree parameters"
+lz_lazy__block_huffman,main,complete,28,4,"[""block_model"", ""huffman"", ""lz_lazy_parser""]","Change the Huffman statistical model or adaptation unit, not tree parameters"
+lz_lazy__conditional_huffman,main,complete,28,4,"[""conditional_model"", ""huffman"", ""lz_lazy_parser""]","Change the Huffman statistical model or adaptation unit, not tree parameters"
+lz_cost__block_huffman,main,complete,28,4,"[""block_model"", ""huffman"", ""lz_cost_parser""]","Change the Huffman statistical model or adaptation unit, not tree parameters"
+lz_cost__conditional_huffman,main,complete,28,4,"[""conditional_model"", ""huffman"", ""lz_cost_parser""]","Change the Huffman statistical model or adaptation unit, not tree parameters"
+stored,control,complete,28,1,[],Unchanged existing control; original wire format
+previous_lz,control,complete,28,3,"[""huffman"", ""lz_lazy_parser""]",Unchanged existing control; original wire format
+current_simple,control,complete,28,4,"[""arithmetic"", ""binary_context"", ""byte_context""]",Unchanged existing control; original wire format
+current_full,control,complete,28,10,"[""arithmetic"", ""binary_context"", ""bwt"", ""byte_context"", ""huffman"", ""lz_lazy_parser"", ""media_specialists"", ""mtf"", ""runs""]",Unchanged existing control; original wire format
+identity__raw,ablation,complete,28,1,[],Remove the entropy stage; preserve representation and metadata
+lz_greedy__raw,ablation,complete,28,2,"[""lz_greedy_parser""]",Remove the entropy stage; preserve representation and metadata
+lz_lazy__raw,ablation,complete,28,2,"[""lz_lazy_parser""]",Remove the entropy stage; preserve representation and metadata
+lz_cost__raw,ablation,complete,28,2,"[""lz_cost_parser""]",Remove the entropy stage; preserve representation and metadata
+lz78__raw,ablation,complete,28,2,"[""lz78""]",Remove the entropy stage; preserve representation and metadata
+lzw__raw,ablation,complete,28,2,"[""lzw""]",Remove the entropy stage; preserve representation and metadata
+bwt__raw,ablation,complete,28,4,"[""bwt"", ""mtf"", ""runs""]",Remove the entropy stage; preserve representation and metadata
+repair__raw,ablation,complete,28,2,"[""repair""]",Remove the entropy stage; preserve representation and metadata
+identity__mixture_fixed,ablation,condition_not_triggered,0,5,"[""arithmetic"", ""parity_bit_model"", ""prefix_bit_model"", ""previous_byte_bit_model""]",Remove one expert or weight learning from the identical mixture
+identity__mixture_no_global,ablation,condition_not_triggered,0,5,"[""arithmetic"", ""mixture_weights"", ""parity_bit_model"", ""previous_byte_bit_model""]",Remove one expert or weight learning from the identical mixture
+identity__mixture_no_previous,ablation,condition_not_triggered,0,5,"[""arithmetic"", ""mixture_weights"", ""parity_bit_model"", ""prefix_bit_model""]",Remove one expert or weight learning from the identical mixture
+identity__mixture_no_parity,ablation,condition_not_triggered,0,5,"[""arithmetic"", ""mixture_weights"", ""prefix_bit_model"", ""previous_byte_bit_model""]",Remove one expert or weight learning from the identical mixture
+lz_lazy__mixture_fixed,ablation,condition_not_triggered,0,6,"[""arithmetic"", ""lz_lazy_parser"", ""parity_bit_model"", ""prefix_bit_model"", ""previous_byte_bit_model""]",Remove one expert or weight learning from the identical mixture
+lz_lazy__mixture_no_global,ablation,condition_not_triggered,0,6,"[""arithmetic"", ""lz_lazy_parser"", ""mixture_weights"", ""parity_bit_model"", ""previous_byte_bit_model""]",Remove one expert or weight learning from the identical mixture
+lz_lazy__mixture_no_previous,ablation,condition_not_triggered,0,6,"[""arithmetic"", ""lz_lazy_parser"", ""mixture_weights"", ""parity_bit_model"", ""prefix_bit_model""]",Remove one expert or weight learning from the identical mixture
+lz_lazy__mixture_no_parity,ablation,condition_not_triggered,0,6,"[""arithmetic"", ""lz_lazy_parser"", ""mixture_weights"", ""prefix_bit_model"", ""previous_byte_bit_model""]",Remove one expert or weight learning from the identical mixture
+lz_cost__mixture_fixed,ablation,condition_not_triggered,0,6,"[""arithmetic"", ""lz_cost_parser"", ""parity_bit_model"", ""prefix_bit_model"", ""previous_byte_bit_model""]",Remove one expert or weight learning from the identical mixture
+lz_cost__mixture_no_global,ablation,condition_not_triggered,0,6,"[""arithmetic"", ""lz_cost_parser"", ""mixture_weights"", ""parity_bit_model"", ""previous_byte_bit_model""]",Remove one expert or weight learning from the identical mixture
+lz_cost__mixture_no_previous,ablation,condition_not_triggered,0,6,"[""arithmetic"", ""lz_cost_parser"", ""mixture_weights"", ""parity_bit_model"", ""prefix_bit_model""]",Remove one expert or weight learning from the identical mixture
+lz_cost__mixture_no_parity,ablation,condition_not_triggered,0,6,"[""arithmetic"", ""lz_cost_parser"", ""mixture_weights"", ""prefix_bit_model"", ""previous_byte_bit_model""]",Remove one expert or weight learning from the identical mixture
+bwt__mixture_fixed,ablation,condition_not_triggered,0,8,"[""arithmetic"", ""bwt"", ""mtf"", ""parity_bit_model"", ""prefix_bit_model"", ""previous_byte_bit_model"", ""runs""]",Remove one expert or weight learning from the identical mixture
+bwt__mixture_no_global,ablation,condition_not_triggered,0,8,"[""arithmetic"", ""bwt"", ""mixture_weights"", ""mtf"", ""parity_bit_model"", ""previous_byte_bit_model"", ""runs""]",Remove one expert or weight learning from the identical mixture
+bwt__mixture_no_previous,ablation,condition_not_triggered,0,8,"[""arithmetic"", ""bwt"", ""mixture_weights"", ""mtf"", ""parity_bit_model"", ""prefix_bit_model"", ""runs""]",Remove one expert or weight learning from the identical mixture
+bwt__mixture_no_parity,ablation,condition_not_triggered,0,8,"[""arithmetic"", ""bwt"", ""mixture_weights"", ""mtf"", ""prefix_bit_model"", ""previous_byte_bit_model"", ""runs""]",Remove one expert or weight learning from the identical mixture
+bwt_no_runs__huffman,ablation,condition_not_triggered,0,4,"[""bwt"", ""huffman"", ""mtf""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_runs__fgk,ablation,condition_not_triggered,0,4,"[""bwt"", ""fgk"", ""mtf""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_runs__vitter,ablation,condition_not_triggered,0,4,"[""bwt"", ""mtf"", ""vitter""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_runs__static_arithmetic,ablation,condition_not_triggered,0,4,"[""arithmetic"", ""bwt"", ""mtf""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_runs__adaptive_arithmetic,ablation,complete,28,4,"[""arithmetic"", ""bwt"", ""mtf""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_runs__rans,ablation,condition_not_triggered,0,4,"[""bwt"", ""mtf"", ""rans""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_runs__ppm,ablation,condition_not_triggered,0,5,"[""arithmetic"", ""bwt"", ""byte_context"", ""mtf""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_runs__binary,ablation,complete,28,5,"[""arithmetic"", ""binary_context"", ""bwt"", ""mtf""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_runs__mixture,ablation,condition_not_triggered,0,8,"[""arithmetic"", ""bwt"", ""mixture_weights"", ""mtf"", ""parity_bit_model"", ""prefix_bit_model"", ""previous_byte_bit_model""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_mtf_runs__huffman,ablation,condition_not_triggered,0,3,"[""bwt"", ""huffman""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_mtf_runs__fgk,ablation,condition_not_triggered,0,3,"[""bwt"", ""fgk""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_mtf_runs__vitter,ablation,condition_not_triggered,0,3,"[""bwt"", ""vitter""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_mtf_runs__static_arithmetic,ablation,condition_not_triggered,0,3,"[""arithmetic"", ""bwt""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_mtf_runs__adaptive_arithmetic,ablation,complete,28,3,"[""arithmetic"", ""bwt""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_mtf_runs__rans,ablation,condition_not_triggered,0,3,"[""bwt"", ""rans""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_mtf_runs__ppm,ablation,condition_not_triggered,0,4,"[""arithmetic"", ""bwt"", ""byte_context""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_mtf_runs__binary,ablation,complete,28,4,"[""arithmetic"", ""binary_context"", ""bwt""]","Remove zero runs, then move-to-front, from the BWT representation"
+bwt_no_mtf_runs__mixture,ablation,condition_not_triggered,0,7,"[""arithmetic"", ""bwt"", ""mixture_weights"", ""parity_bit_model"", ""prefix_bit_model"", ""previous_byte_bit_model""]","Remove zero runs, then move-to-front, from the BWT representation"
+current_simple_without_byte,ablation,condition_not_triggered,0,3,"[""arithmetic"", ""binary_context""]",Remove one retained predictor from the existing simple menu
+current_simple_without_bit16,ablation,condition_not_triggered,0,4,"[""arithmetic"", ""binary_context"", ""byte_context""]",Remove one retained predictor from the existing simple menu
+current_simple_without_bit256,ablation,condition_not_triggered,0,4,"[""arithmetic"", ""binary_context"", ""byte_context""]",Remove one retained predictor from the existing simple menu

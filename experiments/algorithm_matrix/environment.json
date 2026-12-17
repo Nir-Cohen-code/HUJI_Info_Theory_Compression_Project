@@ -1,0 +1,7 @@
+{
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "cpu": "Intel(R) Core(TM) Ultra 7 155H",
+  "worker_concurrency": 1,
+  "cpu_affinity_or_frequency_lock": false
+}

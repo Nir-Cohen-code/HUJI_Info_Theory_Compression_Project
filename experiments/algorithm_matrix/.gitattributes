@@ -1,0 +1,6 @@
+# Preserve exact downloaded/prepared bytes and recorded evidence.
+inputs/** -text -diff
+sources/** -text -diff
+*.csv -text
+*.jsonl -text
+results/** -text

@@ -1,0 +1,150 @@
+{
+  "scope": "Static import inspection of frozen runtime files; worker subprocesses invoke only Python native verification. Non-compression standard-library utilities are allowed. This is not a complete dynamic security proof.",
+  "forbidden_imports": [],
+  "imports": {
+    "experiments/algorithm_matrix/__init__.py": [],
+    "experiments/algorithm_matrix/adaptive_huffman.py": [
+      "experiments.competition.vendor.entropy",
+      "heapq"
+    ],
+    "experiments/algorithm_matrix/codec.py": [
+      "experiments.competition",
+      "experiments.competition.vendor",
+      "experiments.competition.vendor.configs",
+      "experiments.competition.vendor.entropy",
+      "variants"
+    ],
+    "experiments/algorithm_matrix/coders.py": [
+      "array",
+      "collections",
+      "experiments.competition",
+      "experiments.competition.vendor.entropy",
+      "experiments.stream_coding",
+      "experiments.stream_coding.probability"
+    ],
+    "experiments/algorithm_matrix/menu_worker.py": [
+      "argparse",
+      "codec",
+      "hashlib",
+      "json",
+      "pathlib",
+      "resource",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "time"
+    ],
+    "experiments/algorithm_matrix/representations.py": [
+      "array",
+      "collections",
+      "experiments.competition",
+      "experiments.competition.vendor.entropy",
+      "heapq"
+    ],
+    "experiments/algorithm_matrix/run_matrix.py": [
+      "argparse",
+      "collections",
+      "csv",
+      "datetime",
+      "hashlib",
+      "json",
+      "pathlib",
+      "representations",
+      "shutil",
+      "subprocess",
+      "sys",
+      "time",
+      "variants"
+    ],
+    "experiments/algorithm_matrix/selfcheck.py": [
+      "argparse",
+      "collections",
+      "experiments.competition.prepare_data",
+      "experiments.competition.vendor.entropy",
+      "functools",
+      "hashlib",
+      "heapq",
+      "json",
+      "pathlib",
+      "random",
+      "time",
+      "variants"
+    ],
+    "experiments/algorithm_matrix/variants.py": [
+      "coders",
+      "representations"
+    ],
+    "experiments/algorithm_matrix/worker.py": [
+      "argparse",
+      "codec",
+      "hashlib",
+      "json",
+      "pathlib",
+      "resource",
+      "subprocess",
+      "sys",
+      "tempfile",
+      "time"
+    ],
+    "experiments/competition/__init__.py": [],
+    "experiments/competition/binary_context.py": [
+      "array",
+      "context",
+      "vendor.entropy"
+    ],
+    "experiments/competition/blocksort.py": [
+      "vendor.entropy"
+    ],
+    "experiments/competition/codec.py": [
+      "vendor",
+      "vendor.configs",
+      "vendor.entropy"
+    ],
+    "experiments/competition/coding.py": [
+      "vendor.entropy"
+    ],
+    "experiments/competition/context.py": [
+      "vendor.entropy"
+    ],
+    "experiments/competition/selector.py": [
+      "codec",
+      "collections",
+      "math"
+    ],
+    "experiments/competition/transforms.py": [
+      "math",
+      "re",
+      "struct"
+    ],
+    "experiments/competition/vendor/__init__.py": [],
+    "experiments/competition/vendor/codec.py": [
+      "configs",
+      "entropy",
+      "lz77"
+    ],
+    "experiments/competition/vendor/configs.py": [
+      "dataclasses"
+    ],
+    "experiments/competition/vendor/entropy.py": [
+      "heapq"
+    ],
+    "experiments/competition/vendor/lz77.py": [
+      "array"
+    ],
+    "experiments/stream_coding/arithmetic.py": [
+      "argparse",
+      "array",
+      "hashlib",
+      "json",
+      "pathlib",
+      "probability",
+      "random",
+      "sys",
+      "time"
+    ],
+    "experiments/stream_coding/probability.py": [],
+    "experiments/stream_coding/rans.py": [
+      "collections.abc"
+    ]
+  }
+}
