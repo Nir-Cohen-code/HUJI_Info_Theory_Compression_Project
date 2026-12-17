@@ -1,0 +1,19 @@
+{
+  "budget_history": [
+    {
+      "total_budget_seconds": 14400,
+      "utc": "2026-12-17T20:05:48.797979+00:00"
+    }
+  ],
+  "completed_cells": 2394,
+  "elapsed_seconds": 3024.241963875,
+  "finished_utc": "2026-12-17T20:56:13.036895+00:00",
+  "planned_cells": 2394,
+  "run_id": "sagy-vs-finalists-20261217-001",
+  "schema_version": 1,
+  "started_utc": "2026-12-17T20:05:48.797793+00:00",
+  "status": "completed",
+  "status_counts": {
+    "ok": 2394
+  }
+}
