@@ -2,3 +2,11 @@ __pycache__/
 *.py[cod]
 *.lock
 *.tmp
+.venv/
+.DS_Store
+# Output of the legacy bench.py and local LaTeX builds (root only: master
+# commits results/, submission/ and PDFs under experiments/).
+/results/
+/build/
+/submission/
+/*.tex
