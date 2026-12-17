@@ -1,0 +1,5 @@
+split,menu,reference,files,original_bytes,reference_bytes,encoded_bytes,bytes_saved,added_saved_bits_per_original_bit,algorithms_plus_selection,interpretation
+dev,bit_lz_five_stage,current_simple,11,647036,291375,287219,4156,0.006423135652421194,5,"Predeclared alternative portfolios; this changes available predictors as well as LZ preprocessing, not a pure LZ ablation."
+target,bit_lz_five_stage,current_simple,4,262912,140620,140137,483,0.0018371166017526776,5,"Predeclared alternative portfolios; this changes available predictors as well as LZ preprocessing, not a pure LZ ablation."
+validation,bit_lz_five_stage,current_simple,9,1127047,935427,931792,3635,0.003225242603014781,5,"Predeclared alternative portfolios; this changes available predictors as well as LZ preprocessing, not a pure LZ ablation."
+validation_reused,bit_lz_five_stage,current_simple,24,1478215,453501,502770,-49269,-0.03333006362403304,5,"Predeclared alternative portfolios; this changes available predictors as well as LZ preprocessing, not a pure LZ ablation."

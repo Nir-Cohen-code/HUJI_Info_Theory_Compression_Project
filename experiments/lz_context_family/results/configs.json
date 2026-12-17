@@ -1,0 +1,281 @@
+{
+  "raw": {
+    "id": 0,
+    "preprocess": "none",
+    "coder": "raw",
+    "parent": null,
+    "question": "Framed uncompressed control",
+    "lazy": true,
+    "chain": 32
+  },
+  "direct_huff": {
+    "id": 1,
+    "preprocess": "none",
+    "coder": "huff",
+    "parent": "raw",
+    "question": "No preprocessing; fixed entropy/model control",
+    "lazy": true,
+    "chain": 32
+  },
+  "direct_ppm0": {
+    "id": 2,
+    "preprocess": "none",
+    "coder": "ppm0",
+    "parent": "raw",
+    "question": "No preprocessing; fixed entropy/model control",
+    "lazy": true,
+    "chain": 32
+  },
+  "direct_ppm3": {
+    "id": 3,
+    "preprocess": "none",
+    "coder": "ppm3",
+    "parent": "raw",
+    "question": "No preprocessing; fixed entropy/model control",
+    "lazy": true,
+    "chain": 32
+  },
+  "direct_ppm5": {
+    "id": 4,
+    "preprocess": "none",
+    "coder": "ppm5",
+    "parent": "raw",
+    "question": "No preprocessing; fixed entropy/model control",
+    "lazy": true,
+    "chain": 32
+  },
+  "direct_bit16x2": {
+    "id": 5,
+    "preprocess": "none",
+    "coder": "bit16x2",
+    "parent": "raw",
+    "question": "No preprocessing; fixed entropy/model control",
+    "lazy": true,
+    "chain": 32
+  },
+  "direct_bit256x1": {
+    "id": 6,
+    "preprocess": "none",
+    "coder": "bit256x1",
+    "parent": "raw",
+    "question": "No preprocessing; fixed entropy/model control",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_inter_raw": {
+    "id": 7,
+    "preprocess": "lz_inter",
+    "coder": "raw",
+    "parent": "raw",
+    "question": "Add LZ with explicit reversible token bytes",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_inter_huff": {
+    "id": 8,
+    "preprocess": "lz_inter",
+    "coder": "huff",
+    "parent": "direct_huff",
+    "question": "Add LZ with explicit reversible token bytes",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_inter_ppm0": {
+    "id": 9,
+    "preprocess": "lz_inter",
+    "coder": "ppm0",
+    "parent": "direct_ppm0",
+    "question": "Add LZ with explicit reversible token bytes",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_inter_ppm3": {
+    "id": 10,
+    "preprocess": "lz_inter",
+    "coder": "ppm3",
+    "parent": "direct_ppm3",
+    "question": "Add LZ with explicit reversible token bytes",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_inter_ppm5": {
+    "id": 11,
+    "preprocess": "lz_inter",
+    "coder": "ppm5",
+    "parent": "direct_ppm5",
+    "question": "Add LZ with explicit reversible token bytes",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_inter_bit16x2": {
+    "id": 12,
+    "preprocess": "lz_inter",
+    "coder": "bit16x2",
+    "parent": "direct_bit16x2",
+    "question": "Add LZ with explicit reversible token bytes",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_inter_bit256x1": {
+    "id": 13,
+    "preprocess": "lz_inter",
+    "coder": "bit256x1",
+    "parent": "direct_bit256x1",
+    "question": "Add LZ with explicit reversible token bytes",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_split_raw": {
+    "id": 14,
+    "preprocess": "lz_split",
+    "coder": "raw",
+    "parent": "lz_inter_raw",
+    "question": "Same LZ tokens: group fields and reset models separately; joint layout/model-boundary effect",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_split_huff": {
+    "id": 15,
+    "preprocess": "lz_split",
+    "coder": "huff",
+    "parent": "lz_inter_huff",
+    "question": "Same LZ tokens: group fields and reset models separately; joint layout/model-boundary effect",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_split_ppm0": {
+    "id": 16,
+    "preprocess": "lz_split",
+    "coder": "ppm0",
+    "parent": "lz_inter_ppm0",
+    "question": "Same LZ tokens: group fields and reset models separately; joint layout/model-boundary effect",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_split_ppm3": {
+    "id": 17,
+    "preprocess": "lz_split",
+    "coder": "ppm3",
+    "parent": "lz_inter_ppm3",
+    "question": "Same LZ tokens: group fields and reset models separately; joint layout/model-boundary effect",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_split_ppm5": {
+    "id": 18,
+    "preprocess": "lz_split",
+    "coder": "ppm5",
+    "parent": "lz_inter_ppm5",
+    "question": "Same LZ tokens: group fields and reset models separately; joint layout/model-boundary effect",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_split_bit16x2": {
+    "id": 19,
+    "preprocess": "lz_split",
+    "coder": "bit16x2",
+    "parent": "lz_inter_bit16x2",
+    "question": "Same LZ tokens: group fields and reset models separately; joint layout/model-boundary effect",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_split_bit256x1": {
+    "id": 20,
+    "preprocess": "lz_split",
+    "coder": "bit256x1",
+    "parent": "lz_inter_bit256x1",
+    "question": "Same LZ tokens: group fields and reset models separately; joint layout/model-boundary effect",
+    "lazy": true,
+    "chain": 32
+  },
+  "legacy_lzhuff": {
+    "id": 21,
+    "preprocess": "lzhuff",
+    "coder": "raw",
+    "parent": "direct_huff",
+    "question": "Legacy structured LZ/Huffman complete native stream",
+    "lazy": true,
+    "chain": 32
+  },
+  "huff_then_ppm5": {
+    "id": 22,
+    "preprocess": "huff",
+    "coder": "ppm5",
+    "parent": "direct_huff",
+    "question": "Recompress complete native huff stream with current context/arithmetic model",
+    "lazy": true,
+    "chain": 32
+  },
+  "huff_then_bit16x2": {
+    "id": 23,
+    "preprocess": "huff",
+    "coder": "bit16x2",
+    "parent": "direct_huff",
+    "question": "Recompress complete native huff stream with current context/arithmetic model",
+    "lazy": true,
+    "chain": 32
+  },
+  "huff_then_bit256x1": {
+    "id": 24,
+    "preprocess": "huff",
+    "coder": "bit256x1",
+    "parent": "direct_huff",
+    "question": "Recompress complete native huff stream with current context/arithmetic model",
+    "lazy": true,
+    "chain": 32
+  },
+  "lzhuff_then_ppm5": {
+    "id": 25,
+    "preprocess": "lzhuff",
+    "coder": "ppm5",
+    "parent": "legacy_lzhuff",
+    "question": "Recompress complete native lzhuff stream with current context/arithmetic model",
+    "lazy": true,
+    "chain": 32
+  },
+  "lzhuff_then_bit16x2": {
+    "id": 26,
+    "preprocess": "lzhuff",
+    "coder": "bit16x2",
+    "parent": "legacy_lzhuff",
+    "question": "Recompress complete native lzhuff stream with current context/arithmetic model",
+    "lazy": true,
+    "chain": 32
+  },
+  "lzhuff_then_bit256x1": {
+    "id": 27,
+    "preprocess": "lzhuff",
+    "coder": "bit256x1",
+    "parent": "legacy_lzhuff",
+    "question": "Recompress complete native lzhuff stream with current context/arithmetic model",
+    "lazy": true,
+    "chain": 32
+  },
+  "lz_inter_ppm5_greedy": {
+    "id": 28,
+    "preprocess": "lz_inter",
+    "coder": "ppm5",
+    "parent": "lz_inter_ppm5",
+    "question": "Remove lazy lookahead; same byte representation and coder",
+    "lazy": false,
+    "chain": 32
+  },
+  "lz_split_ppm5_greedy": {
+    "id": 29,
+    "preprocess": "lz_split",
+    "coder": "ppm5",
+    "parent": "lz_split_ppm5",
+    "question": "Remove lazy lookahead; same byte representation and coder",
+    "lazy": false,
+    "chain": 32
+  },
+  "lz_split_ppm5_deep": {
+    "id": 30,
+    "preprocess": "lz_split",
+    "coder": "ppm5",
+    "parent": "lz_split_ppm5",
+    "question": "Increase search chain from 32 to 128 only",
+    "lazy": true,
+    "chain": 128
+  }
+}

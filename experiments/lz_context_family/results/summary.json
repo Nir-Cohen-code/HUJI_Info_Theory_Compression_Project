@@ -1,0 +1,2502 @@
+{
+  "status": "recorded_results",
+  "recorded_trials": 983,
+  "successful_trials": 983,
+  "error_trials": 0,
+  "unique_measured_cells": 927,
+  "coverage": {
+    "measured": 927,
+    "not_selected_for_validation": 561
+  },
+  "datasets": 48,
+  "variants": 31,
+  "checks": {
+    "roundtrip": 983,
+    "native_roundtrip": 983,
+    "fresh_process_roundtrip": 983
+  },
+  "execution_status": "completed",
+  "elapsed_seconds": 2734.472923754998,
+  "source_hashes_unchanged": true,
+  "candidate_timing_checks": [
+    {
+      "variant": "raw",
+      "recorded_timings": 48,
+      "cases_up_to_70000": 45,
+      "timings_up_to_70000": 45,
+      "max_combined_ms_up_to_70000": 0.24080999719444662,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 3,
+      "max_combined_ms_over_70000": 1.389151999319438,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "direct_huff",
+      "recorded_timings": 48,
+      "cases_up_to_70000": 45,
+      "timings_up_to_70000": 45,
+      "max_combined_ms_up_to_70000": 163.92896499746712,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 3,
+      "max_combined_ms_over_70000": 938.4713440013002,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "direct_ppm0",
+      "recorded_timings": 48,
+      "cases_up_to_70000": 45,
+      "timings_up_to_70000": 45,
+      "max_combined_ms_up_to_70000": 3169.983219006099,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 3,
+      "max_combined_ms_over_70000": 40008.42893400113,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "direct_ppm3",
+      "recorded_timings": 48,
+      "cases_up_to_70000": 45,
+      "timings_up_to_70000": 45,
+      "max_combined_ms_up_to_70000": 4054.516844000318,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 3,
+      "max_combined_ms_over_70000": 20884.666557001765,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "direct_ppm5",
+      "recorded_timings": 48,
+      "cases_up_to_70000": 45,
+      "timings_up_to_70000": 45,
+      "max_combined_ms_up_to_70000": 3870.6985500029987,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 3,
+      "max_combined_ms_over_70000": 22137.106916998164,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "direct_bit16x2",
+      "recorded_timings": 48,
+      "cases_up_to_70000": 45,
+      "timings_up_to_70000": 45,
+      "max_combined_ms_up_to_70000": 1777.1079710000777,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 3,
+      "max_combined_ms_over_70000": 19811.21496999549,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "direct_bit256x1",
+      "recorded_timings": 48,
+      "cases_up_to_70000": 45,
+      "timings_up_to_70000": 45,
+      "max_combined_ms_up_to_70000": 2093.3438630017918,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 3,
+      "max_combined_ms_over_70000": 21224.701213002845,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_inter_raw",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 175.1793209987227,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_inter_huff",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 371.68239099992206,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_inter_ppm0",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 3060.584711995034,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_inter_ppm3",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 3028.7418860025355,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_inter_ppm5",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 3360.135310998885,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_inter_bit16x2",
+      "recorded_timings": 56,
+      "cases_up_to_70000": 45,
+      "timings_up_to_70000": 53,
+      "max_combined_ms_up_to_70000": 2288.4650060004788,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 3,
+      "max_combined_ms_over_70000": 31278.67803600384,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_inter_bit256x1",
+      "recorded_timings": 56,
+      "cases_up_to_70000": 45,
+      "timings_up_to_70000": 53,
+      "max_combined_ms_up_to_70000": 2388.9609739999287,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 3,
+      "max_combined_ms_over_70000": 17276.05275699898,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_split_raw",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 204.2588290059939,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_split_huff",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 252.27080399781698,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_split_ppm0",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 2839.4146069986164,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_split_ppm3",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 3251.5764859999763,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_split_ppm5",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 3413.8264569992316,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_split_bit16x2",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 2134.7087409958476,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_split_bit256x1",
+      "recorded_timings": 56,
+      "cases_up_to_70000": 45,
+      "timings_up_to_70000": 53,
+      "max_combined_ms_up_to_70000": 2294.270630001847,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 3,
+      "max_combined_ms_over_70000": 27678.338644000178,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "legacy_lzhuff",
+      "recorded_timings": 56,
+      "cases_up_to_70000": 45,
+      "timings_up_to_70000": 53,
+      "max_combined_ms_up_to_70000": 317.2518589999527,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 3,
+      "max_combined_ms_over_70000": 1709.9410890004947,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "huff_then_ppm5",
+      "recorded_timings": 56,
+      "cases_up_to_70000": 45,
+      "timings_up_to_70000": 53,
+      "max_combined_ms_up_to_70000": 3111.373180996452,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 3,
+      "max_combined_ms_over_70000": 24543.819991995406,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "huff_then_bit16x2",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 2133.8887410020106,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "huff_then_bit256x1",
+      "recorded_timings": 56,
+      "cases_up_to_70000": 45,
+      "timings_up_to_70000": 53,
+      "max_combined_ms_up_to_70000": 2089.488991005055,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 3,
+      "max_combined_ms_over_70000": 9363.597404000757,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lzhuff_then_ppm5",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 3107.0572739990894,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lzhuff_then_bit16x2",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 1598.257569996349,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lzhuff_then_bit256x1",
+      "recorded_timings": 56,
+      "cases_up_to_70000": 45,
+      "timings_up_to_70000": 53,
+      "max_combined_ms_up_to_70000": 2335.358950003865,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 3,
+      "max_combined_ms_over_70000": 12622.795905001112,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_inter_ppm5_greedy",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 3629.228828001942,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_split_ppm5_greedy",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 3753.411309000512,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    },
+    {
+      "variant": "lz_split_ppm5_deep",
+      "recorded_timings": 15,
+      "cases_up_to_70000": 15,
+      "timings_up_to_70000": 15,
+      "max_combined_ms_up_to_70000": 3833.0020810026326,
+      "timings_over_5000ms_up_to_70000": 0,
+      "cases_over_70000": 0,
+      "max_combined_ms_over_70000": null,
+      "scope": "Candidate encode + returned-stream decode; excludes native/fresh verification and does not time a portfolio"
+    }
+  ],
+  "candidate_gate_failures_up_to_70000": [],
+  "repetition_checks": [
+    {
+      "variant": "huff_then_bit256x1",
+      "path": "data/Sample files for publish/Samp1.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 1007.2557870007586
+    },
+    {
+      "variant": "huff_then_bit256x1",
+      "path": "data/Sample files for publish/Samp2.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 1107.4178600028972
+    },
+    {
+      "variant": "huff_then_bit256x1",
+      "path": "data/Sample files for publish/Samp3.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 1798.3490780025022
+    },
+    {
+      "variant": "huff_then_bit256x1",
+      "path": "data/Sample files for publish/Samp4.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 1358.6472789975232
+    },
+    {
+      "variant": "huff_then_ppm5",
+      "path": "data/Sample files for publish/Samp1.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 1636.2437309944653
+    },
+    {
+      "variant": "huff_then_ppm5",
+      "path": "data/Sample files for publish/Samp2.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 2706.3117569996393
+    },
+    {
+      "variant": "huff_then_ppm5",
+      "path": "data/Sample files for publish/Samp3.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 2232.958773005521
+    },
+    {
+      "variant": "huff_then_ppm5",
+      "path": "data/Sample files for publish/Samp4.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 2821.196377997694
+    },
+    {
+      "variant": "legacy_lzhuff",
+      "path": "data/Sample files for publish/Samp1.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 117.41690400231164
+    },
+    {
+      "variant": "legacy_lzhuff",
+      "path": "data/Sample files for publish/Samp2.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 317.2518589999527
+    },
+    {
+      "variant": "legacy_lzhuff",
+      "path": "data/Sample files for publish/Samp3.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 154.11948400287656
+    },
+    {
+      "variant": "legacy_lzhuff",
+      "path": "data/Sample files for publish/Samp4.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 190.2995220007142
+    },
+    {
+      "variant": "lz_inter_bit16x2",
+      "path": "data/Sample files for publish/Samp1.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 992.1021619957173
+    },
+    {
+      "variant": "lz_inter_bit16x2",
+      "path": "data/Sample files for publish/Samp2.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 1307.8402129976894
+    },
+    {
+      "variant": "lz_inter_bit16x2",
+      "path": "data/Sample files for publish/Samp3.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 2288.4650060004788
+    },
+    {
+      "variant": "lz_inter_bit16x2",
+      "path": "data/Sample files for publish/Samp4.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 2076.5793469981872
+    },
+    {
+      "variant": "lz_inter_bit256x1",
+      "path": "data/Sample files for publish/Samp1.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 1110.4031010036124
+    },
+    {
+      "variant": "lz_inter_bit256x1",
+      "path": "data/Sample files for publish/Samp2.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 1271.5390730008949
+    },
+    {
+      "variant": "lz_inter_bit256x1",
+      "path": "data/Sample files for publish/Samp3.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 2327.0493950039963
+    },
+    {
+      "variant": "lz_inter_bit256x1",
+      "path": "data/Sample files for publish/Samp4.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 2388.9609739999287
+    },
+    {
+      "variant": "lz_split_bit256x1",
+      "path": "data/Sample files for publish/Samp1.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 1047.335692004708
+    },
+    {
+      "variant": "lz_split_bit256x1",
+      "path": "data/Sample files for publish/Samp2.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 2113.3236750029027
+    },
+    {
+      "variant": "lz_split_bit256x1",
+      "path": "data/Sample files for publish/Samp3.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 2294.270630001847
+    },
+    {
+      "variant": "lz_split_bit256x1",
+      "path": "data/Sample files for publish/Samp4.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 2095.320072003233
+    },
+    {
+      "variant": "lzhuff_then_bit256x1",
+      "path": "data/Sample files for publish/Samp1.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 626.5303899999708
+    },
+    {
+      "variant": "lzhuff_then_bit256x1",
+      "path": "data/Sample files for publish/Samp2.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 917.8510170022491
+    },
+    {
+      "variant": "lzhuff_then_bit256x1",
+      "path": "data/Sample files for publish/Samp3.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 982.849049003562
+    },
+    {
+      "variant": "lzhuff_then_bit256x1",
+      "path": "data/Sample files for publish/Samp4.bin",
+      "measurements": 3,
+      "declared_repeats": [
+        1,
+        2,
+        3
+      ],
+      "hash_fields_complete": true,
+      "input_and_output_hashes_consistent": true,
+      "sizes_consistent": true,
+      "status": "passed",
+      "max_combined_ms": 1422.313941999164
+    }
+  ],
+  "repeated_groups_checked": 28,
+  "repeated_groups_failed": 0,
+  "selection": {
+    "chosen": [
+      "lz_inter_bit16x2",
+      "lz_inter_bit256x1",
+      "lz_split_bit256x1",
+      "legacy_lzhuff",
+      "lzhuff_then_bit256x1",
+      "huff_then_bit256x1",
+      "huff_then_ppm5"
+    ],
+    "controls": [
+      "raw",
+      "direct_huff",
+      "direct_ppm0",
+      "direct_ppm3",
+      "direct_ppm5",
+      "direct_bit16x2",
+      "direct_bit256x1"
+    ],
+    "scores": [
+      {
+        "preprocess": "lz_inter",
+        "cohort": "target",
+        "scores": {
+          "lz_inter_raw": 229284,
+          "lz_inter_huff": 185862,
+          "lz_inter_ppm0": 201840,
+          "lz_inter_ppm3": 181012,
+          "lz_inter_ppm5": 183553,
+          "lz_inter_bit16x2": 167292,
+          "lz_inter_bit256x1": 171160,
+          "lz_inter_ppm5_greedy": 184428
+        },
+        "winner": "lz_inter_bit16x2"
+      },
+      {
+        "preprocess": "lz_inter",
+        "cohort": "dev_text_general",
+        "scores": {
+          "lz_inter_raw": 333232,
+          "lz_inter_huff": 239552,
+          "lz_inter_ppm0": 258894,
+          "lz_inter_ppm3": 210687,
+          "lz_inter_ppm5": 214219,
+          "lz_inter_bit16x2": 200520,
+          "lz_inter_bit256x1": 200408,
+          "lz_inter_ppm5_greedy": 217338
+        },
+        "winner": "lz_inter_bit256x1"
+      },
+      {
+        "preprocess": "lz_split",
+        "cohort": "target",
+        "scores": {
+          "lz_split_raw": 229334,
+          "lz_split_huff": 161778,
+          "lz_split_ppm0": 154800,
+          "lz_split_ppm3": 163911,
+          "lz_split_ppm5": 164554,
+          "lz_split_bit16x2": 153082,
+          "lz_split_bit256x1": 152910,
+          "lz_split_ppm5_greedy": 165100,
+          "lz_split_ppm5_deep": 164173
+        },
+        "winner": "lz_split_bit256x1"
+      },
+      {
+        "preprocess": "lz_split",
+        "cohort": "dev_text_general",
+        "scores": {
+          "lz_split_raw": 333385,
+          "lz_split_huff": 186920,
+          "lz_split_ppm0": 181605,
+          "lz_split_ppm3": 186296,
+          "lz_split_ppm5": 187444,
+          "lz_split_bit16x2": 178547,
+          "lz_split_bit256x1": 174298,
+          "lz_split_ppm5_greedy": 189683,
+          "lz_split_ppm5_deep": 185972
+        },
+        "winner": "lz_split_bit256x1"
+      },
+      {
+        "preprocess": "lzhuff",
+        "cohort": "target",
+        "scores": {
+          "legacy_lzhuff": 161602,
+          "lzhuff_then_ppm5": 168795,
+          "lzhuff_then_bit16x2": 162810,
+          "lzhuff_then_bit256x1": 162814
+        },
+        "winner": "legacy_lzhuff"
+      },
+      {
+        "preprocess": "lzhuff",
+        "cohort": "dev_text_general",
+        "scores": {
+          "legacy_lzhuff": 190659,
+          "lzhuff_then_ppm5": 194665,
+          "lzhuff_then_bit16x2": 189019,
+          "lzhuff_then_bit256x1": 186315
+        },
+        "winner": "lzhuff_then_bit256x1"
+      },
+      {
+        "preprocess": "huff",
+        "cohort": "target",
+        "scores": {
+          "huff_then_ppm5": 170618,
+          "huff_then_bit16x2": 177472,
+          "huff_then_bit256x1": 170021
+        },
+        "winner": "huff_then_bit256x1"
+      },
+      {
+        "preprocess": "huff",
+        "cohort": "dev_text_general",
+        "scores": {
+          "huff_then_ppm5": 227323,
+          "huff_then_bit16x2": 268270,
+          "huff_then_bit256x1": 239977
+        },
+        "winner": "huff_then_ppm5"
+      }
+    ],
+    "rule": "Best course sum and best eight-file real text/general development sum per preprocessing family; ties registry order. All identity controls + matched ancestor chains.",
+    "frozen_before_validation": true,
+    "frozen_after_cells": 465,
+    "frozen_utc": "2026-12-17T14:03:32.699569+00:00"
+  },
+  "single_profile_rankings": [
+    {
+      "split": "dev",
+      "variant": "direct_ppm3",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 292332,
+      "compressed_bits_per_original_bit": 0.45180175446188464,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_split_bit256x1",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 294492,
+      "compressed_bits_per_original_bit": 0.4551400540309967,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "direct_ppm5",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 295892,
+      "compressed_bits_per_original_bit": 0.4573037667146805,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_split_bit16x2",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 299052,
+      "compressed_bits_per_original_bit": 0.46218757534356664,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_split_ppm0",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 307872,
+      "compressed_bits_per_original_bit": 0.4758189652507743,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lzhuff_then_bit256x1",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 316816,
+      "compressed_bits_per_original_bit": 0.48964199828139393,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_split_ppm5_deep",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 316972,
+      "compressed_bits_per_original_bit": 0.48988309769471866,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_split_ppm3",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 317101,
+      "compressed_bits_per_original_bit": 0.49008246836342956,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_split_huff",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 317224,
+      "compressed_bits_per_original_bit": 0.49027256597778174,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_split_ppm5",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 318687,
+      "compressed_bits_per_original_bit": 0.4925336457322313,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lzhuff_then_bit16x2",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 320002,
+      "compressed_bits_per_original_bit": 0.49456599014583424,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "legacy_lzhuff",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 321077,
+      "compressed_bits_per_original_bit": 0.4962274123850914,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_split_ppm5_greedy",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 321185,
+      "compressed_bits_per_original_bit": 0.496394327363547,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lzhuff_then_ppm5",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 333254,
+      "compressed_bits_per_original_bit": 0.5150470762059607,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_inter_bit16x2",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 336635,
+      "compressed_bits_per_original_bit": 0.5202724423370569,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_inter_bit256x1",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 337460,
+      "compressed_bits_per_original_bit": 0.5215474873113706,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "direct_bit256x1",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 341109,
+      "compressed_bits_per_original_bit": 0.5271870498704864,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_inter_ppm3",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 352795,
+      "compressed_bits_per_original_bit": 0.5452478687430066,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_inter_ppm5",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 359760,
+      "compressed_bits_per_original_bit": 0.5560123393443333,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_inter_ppm5_greedy",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 363187,
+      "compressed_bits_per_original_bit": 0.5613087988921791,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "direct_bit16x2",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 379106,
+      "compressed_bits_per_original_bit": 0.5859117576147231,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "huff_then_ppm5",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 379189,
+      "compressed_bits_per_original_bit": 0.5860400348666844,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "huff_then_bit256x1",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 389894,
+      "compressed_bits_per_original_bit": 0.6025847093515663,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_inter_huff",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 399942,
+      "compressed_bits_per_original_bit": 0.6181139843841764,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "huff_then_bit16x2",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 421883,
+      "compressed_bits_per_original_bit": 0.6520239986646802,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_inter_ppm0",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 427619,
+      "compressed_bits_per_original_bit": 0.6608890386315445,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "direct_huff",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 443200,
+      "compressed_bits_per_original_bit": 0.6849696152918848,
+      "algorithms_plus_selection": 2,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "direct_ppm0",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 451838,
+      "compressed_bits_per_original_bit": 0.6983197225502136,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_inter_raw",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 509025,
+      "compressed_bits_per_original_bit": 0.7867027491515155,
+      "algorithms_plus_selection": 2,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "lz_split_raw",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 509178,
+      "compressed_bits_per_original_bit": 0.7869392120376609,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "dev",
+      "variant": "raw",
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 647047,
+      "compressed_bits_per_original_bit": 1.0000170005996576,
+      "algorithms_plus_selection": 1,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "direct_ppm3",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 149819,
+      "compressed_bits_per_original_bit": 0.5698446628529699,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "direct_ppm5",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 151223,
+      "compressed_bits_per_original_bit": 0.5751848527263875,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_split_bit256x1",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 152910,
+      "compressed_bits_per_original_bit": 0.5816014483933788,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_split_bit16x2",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 153082,
+      "compressed_bits_per_original_bit": 0.5822556596884129,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "direct_bit256x1",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 153795,
+      "compressed_bits_per_original_bit": 0.5849675937195715,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_split_ppm0",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 154800,
+      "compressed_bits_per_original_bit": 0.5887901655306719,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "direct_bit16x2",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 160629,
+      "compressed_bits_per_original_bit": 0.6109610820350535,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "legacy_lzhuff",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 161602,
+      "compressed_bits_per_original_bit": 0.6146619401168452,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_split_huff",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 161778,
+      "compressed_bits_per_original_bit": 0.6153313656280428,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lzhuff_then_bit16x2",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 162810,
+      "compressed_bits_per_original_bit": 0.6192566333982473,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lzhuff_then_bit256x1",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 162814,
+      "compressed_bits_per_original_bit": 0.6192718476144109,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_split_ppm3",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 163911,
+      "compressed_bits_per_original_bit": 0.6234443463972736,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_split_ppm5_deep",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 164173,
+      "compressed_bits_per_original_bit": 0.6244408775559883,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_split_ppm5",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 164554,
+      "compressed_bits_per_original_bit": 0.6258900316455697,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_split_ppm5_greedy",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 165100,
+      "compressed_bits_per_original_bit": 0.6279667721518988,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_inter_bit16x2",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 167292,
+      "compressed_bits_per_original_bit": 0.6363041626095424,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lzhuff_then_ppm5",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 168795,
+      "compressed_bits_per_original_bit": 0.6420209043330087,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "huff_then_bit256x1",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 170021,
+      "compressed_bits_per_original_bit": 0.6466840615871471,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "huff_then_ppm5",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 170618,
+      "compressed_bits_per_original_bit": 0.6489547833495618,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_inter_bit256x1",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 171160,
+      "compressed_bits_per_original_bit": 0.6510163096397273,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "huff_then_bit16x2",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 177472,
+      "compressed_bits_per_original_bit": 0.6750243427458618,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "direct_huff",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 179530,
+      "compressed_bits_per_original_bit": 0.6828520569620253,
+      "algorithms_plus_selection": 2,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_inter_ppm3",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 181012,
+      "compressed_bits_per_original_bit": 0.6884889240506329,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_inter_ppm5",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 183553,
+      "compressed_bits_per_original_bit": 0.6981537548685491,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_inter_ppm5_greedy",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 184428,
+      "compressed_bits_per_original_bit": 0.701481864654333,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_inter_huff",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 185862,
+      "compressed_bits_per_original_bit": 0.7069361611489776,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "direct_ppm0",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 188811,
+      "compressed_bits_per_original_bit": 0.7181528420155794,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_inter_ppm0",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 201840,
+      "compressed_bits_per_original_bit": 0.7677093476144109,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_inter_raw",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 229284,
+      "compressed_bits_per_original_bit": 0.8720940847127556,
+      "algorithms_plus_selection": 2,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "lz_split_raw",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 229334,
+      "compressed_bits_per_original_bit": 0.8722842624148004,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "target",
+      "variant": "raw",
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 262916,
+      "compressed_bits_per_original_bit": 1.0000152142161636,
+      "algorithms_plus_selection": 1,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation",
+      "variant": "direct_bit256x1",
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 937515,
+      "compressed_bits_per_original_bit": 0.8318331001280337,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation",
+      "variant": "lz_split_bit256x1",
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 952715,
+      "compressed_bits_per_original_bit": 0.8453196716729648,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation",
+      "variant": "direct_ppm3",
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 955717,
+      "compressed_bits_per_original_bit": 0.8479832695530888,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation",
+      "variant": "direct_ppm5",
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 957282,
+      "compressed_bits_per_original_bit": 0.8493718540575504,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation",
+      "variant": "direct_bit16x2",
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 966356,
+      "compressed_bits_per_original_bit": 0.8574229823600967,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation",
+      "variant": "lzhuff_then_bit256x1",
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 991961,
+      "compressed_bits_per_original_bit": 0.8801416444921996,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation",
+      "variant": "legacy_lzhuff",
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 993137,
+      "compressed_bits_per_original_bit": 0.8811850792380442,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation",
+      "variant": "lz_inter_bit16x2",
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 997807,
+      "compressed_bits_per_original_bit": 0.8853286508903355,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation",
+      "variant": "lz_inter_bit256x1",
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 1002044,
+      "compressed_bits_per_original_bit": 0.8890880327084851,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation",
+      "variant": "huff_then_ppm5",
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 1010689,
+      "compressed_bits_per_original_bit": 0.8967585202746646,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation",
+      "variant": "huff_then_bit256x1",
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 1010811,
+      "compressed_bits_per_original_bit": 0.8968667677568016,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation",
+      "variant": "direct_ppm0",
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 1029519,
+      "compressed_bits_per_original_bit": 0.9134658980503919,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation",
+      "variant": "direct_huff",
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 1056730,
+      "compressed_bits_per_original_bit": 0.9376095229391498,
+      "algorithms_plus_selection": 2,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation",
+      "variant": "raw",
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 1127056,
+      "compressed_bits_per_original_bit": 1.0000079854699937,
+      "algorithms_plus_selection": 1,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation_reused",
+      "variant": "direct_ppm5",
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 463181,
+      "compressed_bits_per_original_bit": 0.3133380462246696,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation_reused",
+      "variant": "direct_ppm3",
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 475473,
+      "compressed_bits_per_original_bit": 0.32165348071829875,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation_reused",
+      "variant": "lz_split_bit256x1",
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 507239,
+      "compressed_bits_per_original_bit": 0.34314291222860005,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation_reused",
+      "variant": "legacy_lzhuff",
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 524789,
+      "compressed_bits_per_original_bit": 0.3550153394465622,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation_reused",
+      "variant": "lzhuff_then_bit256x1",
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 530823,
+      "compressed_bits_per_original_bit": 0.35909728963648724,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation_reused",
+      "variant": "lz_inter_bit16x2",
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 575753,
+      "compressed_bits_per_original_bit": 0.38949205629762923,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation_reused",
+      "variant": "lz_inter_bit256x1",
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 589485,
+      "compressed_bits_per_original_bit": 0.3987816386655527,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation_reused",
+      "variant": "direct_bit256x1",
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 642725,
+      "compressed_bits_per_original_bit": 0.43479805035126823,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation_reused",
+      "variant": "huff_then_ppm5",
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 689984,
+      "compressed_bits_per_original_bit": 0.4667683659007654,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation_reused",
+      "variant": "direct_bit16x2",
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 751413,
+      "compressed_bits_per_original_bit": 0.5083245671299507,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation_reused",
+      "variant": "huff_then_bit256x1",
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 765725,
+      "compressed_bits_per_original_bit": 0.5180065146139093,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation_reused",
+      "variant": "direct_huff",
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 902562,
+      "compressed_bits_per_original_bit": 0.6105755928603078,
+      "algorithms_plus_selection": 2,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation_reused",
+      "variant": "direct_ppm0",
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 937434,
+      "compressed_bits_per_original_bit": 0.6341662072161357,
+      "algorithms_plus_selection": 3,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    },
+    {
+      "split": "validation_reused",
+      "variant": "raw",
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 1478239,
+      "compressed_bits_per_original_bit": 1.000016235797905,
+      "algorithms_plus_selection": 1,
+      "interpretation": "Retrospective size ranking; validation ranking does not select a deployment profile"
+    }
+  ],
+  "portfolios": [
+    {
+      "split": "dev",
+      "menu": "current_simple",
+      "variants": [
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1"
+      ],
+      "files": 11,
+      "evidence_kind": "predeclared_constrained_menu",
+      "original_bytes": 647036,
+      "encoded_bytes": 291375,
+      "compressed_bits_per_original_bit": 0.4503227022916808,
+      "saved_bits_per_original_bit": 0.5496772977083192,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "dev",
+      "menu": "bit_lz_five_stage",
+      "variants": [
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_split_bit256x1"
+      ],
+      "files": 11,
+      "evidence_kind": "predeclared_constrained_menu",
+      "original_bytes": 647036,
+      "encoded_bytes": 287219,
+      "compressed_bits_per_original_bit": 0.4438995666392596,
+      "saved_bits_per_original_bit": 0.5561004333607403,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "dev",
+      "menu": "frozen_chosen_menu",
+      "variants": [
+        "lz_inter_bit16x2",
+        "lz_inter_bit256x1",
+        "lz_split_bit256x1",
+        "legacy_lzhuff",
+        "lzhuff_then_bit256x1",
+        "huff_then_bit256x1",
+        "huff_then_ppm5"
+      ],
+      "files": 11,
+      "evidence_kind": "screen_selected_menu",
+      "original_bytes": 647036,
+      "encoded_bytes": 290822,
+      "compressed_bits_per_original_bit": 0.44946803578162575,
+      "saved_bits_per_original_bit": 0.5505319642183742,
+      "algorithms_plus_selection": 7,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "dev",
+      "menu": "measured_oracle",
+      "variants": [
+        "raw",
+        "direct_huff",
+        "direct_ppm0",
+        "direct_ppm3",
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_inter_raw",
+        "lz_inter_huff",
+        "lz_inter_ppm0",
+        "lz_inter_ppm3",
+        "lz_inter_ppm5",
+        "lz_inter_bit16x2",
+        "lz_inter_bit256x1",
+        "lz_split_raw",
+        "lz_split_huff",
+        "lz_split_ppm0",
+        "lz_split_ppm3",
+        "lz_split_ppm5",
+        "lz_split_bit16x2",
+        "lz_split_bit256x1",
+        "legacy_lzhuff",
+        "huff_then_ppm5",
+        "huff_then_bit16x2",
+        "huff_then_bit256x1",
+        "lzhuff_then_ppm5",
+        "lzhuff_then_bit16x2",
+        "lzhuff_then_bit256x1",
+        "lz_inter_ppm5_greedy",
+        "lz_split_ppm5_greedy",
+        "lz_split_ppm5_deep"
+      ],
+      "files": 11,
+      "evidence_kind": "retrospective_oracle",
+      "original_bytes": 647036,
+      "encoded_bytes": 277763,
+      "compressed_bits_per_original_bit": 0.4292852329700357,
+      "saved_bits_per_original_bit": 0.5707147670299644,
+      "algorithms_plus_selection": 7,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "target",
+      "menu": "current_simple",
+      "variants": [
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1"
+      ],
+      "files": 4,
+      "evidence_kind": "predeclared_constrained_menu",
+      "original_bytes": 262912,
+      "encoded_bytes": 140620,
+      "compressed_bits_per_original_bit": 0.5348557692307693,
+      "saved_bits_per_original_bit": 0.4651442307692308,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "target",
+      "menu": "bit_lz_five_stage",
+      "variants": [
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_split_bit256x1"
+      ],
+      "files": 4,
+      "evidence_kind": "predeclared_constrained_menu",
+      "original_bytes": 262912,
+      "encoded_bytes": 140137,
+      "compressed_bits_per_original_bit": 0.5330186526290166,
+      "saved_bits_per_original_bit": 0.46698134737098346,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "target",
+      "menu": "frozen_chosen_menu",
+      "variants": [
+        "lz_inter_bit16x2",
+        "lz_inter_bit256x1",
+        "lz_split_bit256x1",
+        "legacy_lzhuff",
+        "lzhuff_then_bit256x1",
+        "huff_then_bit256x1",
+        "huff_then_ppm5"
+      ],
+      "files": 4,
+      "evidence_kind": "screen_selected_menu",
+      "original_bytes": 262912,
+      "encoded_bytes": 150640,
+      "compressed_bits_per_original_bit": 0.5729673807205453,
+      "saved_bits_per_original_bit": 0.42703261927945474,
+      "algorithms_plus_selection": 7,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "target",
+      "menu": "measured_oracle",
+      "variants": [
+        "raw",
+        "direct_huff",
+        "direct_ppm0",
+        "direct_ppm3",
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_inter_raw",
+        "lz_inter_huff",
+        "lz_inter_ppm0",
+        "lz_inter_ppm3",
+        "lz_inter_ppm5",
+        "lz_inter_bit16x2",
+        "lz_inter_bit256x1",
+        "lz_split_raw",
+        "lz_split_huff",
+        "lz_split_ppm0",
+        "lz_split_ppm3",
+        "lz_split_ppm5",
+        "lz_split_bit16x2",
+        "lz_split_bit256x1",
+        "legacy_lzhuff",
+        "huff_then_ppm5",
+        "huff_then_bit16x2",
+        "huff_then_bit256x1",
+        "lzhuff_then_ppm5",
+        "lzhuff_then_bit16x2",
+        "lzhuff_then_bit256x1",
+        "lz_inter_ppm5_greedy",
+        "lz_split_ppm5_greedy",
+        "lz_split_ppm5_deep"
+      ],
+      "files": 4,
+      "evidence_kind": "retrospective_oracle",
+      "original_bytes": 262912,
+      "encoded_bytes": 138433,
+      "compressed_bits_per_original_bit": 0.5265373965433301,
+      "saved_bits_per_original_bit": 0.4734626034566699,
+      "algorithms_plus_selection": 7,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "validation",
+      "menu": "current_simple",
+      "variants": [
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1"
+      ],
+      "files": 9,
+      "evidence_kind": "predeclared_constrained_menu",
+      "original_bytes": 1127047,
+      "encoded_bytes": 935427,
+      "compressed_bits_per_original_bit": 0.8299804710894931,
+      "saved_bits_per_original_bit": 0.17001952891050684,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "validation",
+      "menu": "bit_lz_five_stage",
+      "variants": [
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_split_bit256x1"
+      ],
+      "files": 9,
+      "evidence_kind": "predeclared_constrained_menu",
+      "original_bytes": 1127047,
+      "encoded_bytes": 931792,
+      "compressed_bits_per_original_bit": 0.8267552284864784,
+      "saved_bits_per_original_bit": 0.1732447715135216,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "validation",
+      "menu": "frozen_chosen_menu",
+      "variants": [
+        "lz_inter_bit16x2",
+        "lz_inter_bit256x1",
+        "lz_split_bit256x1",
+        "legacy_lzhuff",
+        "lzhuff_then_bit256x1",
+        "huff_then_bit256x1",
+        "huff_then_ppm5"
+      ],
+      "files": 9,
+      "evidence_kind": "screen_selected_menu",
+      "original_bytes": 1127047,
+      "encoded_bytes": 952715,
+      "compressed_bits_per_original_bit": 0.8453196716729648,
+      "saved_bits_per_original_bit": 0.15468032832703515,
+      "algorithms_plus_selection": 7,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "validation",
+      "menu": "measured_oracle",
+      "variants": [
+        "raw",
+        "direct_huff",
+        "direct_ppm0",
+        "direct_ppm3",
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_inter_bit16x2",
+        "lz_inter_bit256x1",
+        "lz_split_bit256x1",
+        "legacy_lzhuff",
+        "huff_then_ppm5",
+        "huff_then_bit256x1",
+        "lzhuff_then_bit256x1"
+      ],
+      "files": 9,
+      "evidence_kind": "retrospective_oracle",
+      "original_bytes": 1127047,
+      "encoded_bytes": 930179,
+      "compressed_bits_per_original_bit": 0.825324054808717,
+      "saved_bits_per_original_bit": 0.17467594519128307,
+      "algorithms_plus_selection": 7,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "validation_reused",
+      "menu": "current_simple",
+      "variants": [
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1"
+      ],
+      "files": 24,
+      "evidence_kind": "predeclared_constrained_menu",
+      "original_bytes": 1478215,
+      "encoded_bytes": 453501,
+      "compressed_bits_per_original_bit": 0.3067896077363577,
+      "saved_bits_per_original_bit": 0.6932103922636423,
+      "algorithms_plus_selection": 4,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "validation_reused",
+      "menu": "bit_lz_five_stage",
+      "variants": [
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_split_bit256x1"
+      ],
+      "files": 24,
+      "evidence_kind": "predeclared_constrained_menu",
+      "original_bytes": 1478215,
+      "encoded_bytes": 502770,
+      "compressed_bits_per_original_bit": 0.34011967136039073,
+      "saved_bits_per_original_bit": 0.6598803286396092,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "validation_reused",
+      "menu": "frozen_chosen_menu",
+      "variants": [
+        "lz_inter_bit16x2",
+        "lz_inter_bit256x1",
+        "lz_split_bit256x1",
+        "legacy_lzhuff",
+        "lzhuff_then_bit256x1",
+        "huff_then_bit256x1",
+        "huff_then_ppm5"
+      ],
+      "files": 24,
+      "evidence_kind": "screen_selected_menu",
+      "original_bytes": 1478215,
+      "encoded_bytes": 506208,
+      "compressed_bits_per_original_bit": 0.34244544941026844,
+      "saved_bits_per_original_bit": 0.6575545505897316,
+      "algorithms_plus_selection": 7,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    },
+    {
+      "split": "validation_reused",
+      "menu": "measured_oracle",
+      "variants": [
+        "raw",
+        "direct_huff",
+        "direct_ppm0",
+        "direct_ppm3",
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_inter_bit16x2",
+        "lz_inter_bit256x1",
+        "lz_split_bit256x1",
+        "legacy_lzhuff",
+        "huff_then_ppm5",
+        "huff_then_bit256x1",
+        "lzhuff_then_bit256x1"
+      ],
+      "files": 24,
+      "evidence_kind": "retrospective_oracle",
+      "original_bytes": 1478215,
+      "encoded_bytes": 447545,
+      "compressed_bits_per_original_bit": 0.30276042388962365,
+      "saved_bits_per_original_bit": 0.6972395761103763,
+      "algorithms_plus_selection": 7,
+      "interpretation": "Derived minimum of measured self-describing outputs; selector runtime not measured. Oracle is retrospective."
+    }
+  ],
+  "portfolio_plan": {
+    "registered_utc": "2026-12-17T13:52:06.141485+00:00",
+    "registered_before_validation": true,
+    "registered_after_recorded_cells": 188,
+    "membership_rule": "Intersect each declared list with frozen selection controls + chosen. Freeze source selection before validation. Do not select members using validation sizes.",
+    "scope": "Derived minimum of complete verified output streams; no selector implementation or latency claim.",
+    "plans": [
+      {
+        "name": "current_simple",
+        "allowed": [
+          "direct_ppm5",
+          "direct_bit16x2",
+          "direct_bit256x1"
+        ],
+        "algorithms_plus_selection": 4,
+        "requires_selected_lz": false,
+        "description": "Byte-context and binary-context models sharing arithmetic coding, plus selection; new experiment framing and no historical entropy gate."
+      },
+      {
+        "name": "bit_lz_five_stage",
+        "allowed": [
+          "direct_bit16x2",
+          "direct_bit256x1",
+          "lz_split_bit16x2",
+          "lz_split_bit256x1"
+        ],
+        "algorithms_plus_selection": 5,
+        "requires_selected_lz": true,
+        "description": "LZ parsing + field splitting + binary-context model + arithmetic coding + selection."
+      },
+      {
+        "name": "byte_lz_five_stage",
+        "allowed": [
+          "direct_ppm3",
+          "direct_ppm5",
+          "lz_split_ppm3",
+          "lz_split_ppm5",
+          "lz_split_ppm5_greedy",
+          "lz_split_ppm5_deep"
+        ],
+        "algorithms_plus_selection": 5,
+        "requires_selected_lz": true,
+        "description": "LZ parsing + field splitting + byte-context model + arithmetic coding + selection."
+      }
+    ]
+  },
+  "resolved_constrained_menus": [
+    {
+      "name": "current_simple",
+      "members": [
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1"
+      ],
+      "stage_limit": 4,
+      "description": "Byte-context and binary-context models sharing arithmetic coding, plus selection; new experiment framing and no historical entropy gate."
+    },
+    {
+      "name": "bit_lz_five_stage",
+      "members": [
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_split_bit256x1"
+      ],
+      "stage_limit": 5,
+      "description": "LZ parsing + field splitting + binary-context model + arithmetic coding + selection."
+    }
+  ],
+  "constrained_portfolio_effects": [
+    {
+      "split": "dev",
+      "menu": "bit_lz_five_stage",
+      "reference": "current_simple",
+      "files": 11,
+      "original_bytes": 647036,
+      "reference_bytes": 291375,
+      "encoded_bytes": 287219,
+      "bytes_saved": 4156,
+      "added_saved_bits_per_original_bit": 0.006423135652421194,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Predeclared alternative portfolios; this changes available predictors as well as LZ preprocessing, not a pure LZ ablation."
+    },
+    {
+      "split": "target",
+      "menu": "bit_lz_five_stage",
+      "reference": "current_simple",
+      "files": 4,
+      "original_bytes": 262912,
+      "reference_bytes": 140620,
+      "encoded_bytes": 140137,
+      "bytes_saved": 483,
+      "added_saved_bits_per_original_bit": 0.0018371166017526776,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Predeclared alternative portfolios; this changes available predictors as well as LZ preprocessing, not a pure LZ ablation."
+    },
+    {
+      "split": "validation",
+      "menu": "bit_lz_five_stage",
+      "reference": "current_simple",
+      "files": 9,
+      "original_bytes": 1127047,
+      "reference_bytes": 935427,
+      "encoded_bytes": 931792,
+      "bytes_saved": 3635,
+      "added_saved_bits_per_original_bit": 0.003225242603014781,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Predeclared alternative portfolios; this changes available predictors as well as LZ preprocessing, not a pure LZ ablation."
+    },
+    {
+      "split": "validation_reused",
+      "menu": "bit_lz_five_stage",
+      "reference": "current_simple",
+      "files": 24,
+      "original_bytes": 1478215,
+      "reference_bytes": 453501,
+      "encoded_bytes": 502770,
+      "bytes_saved": -49269,
+      "added_saved_bits_per_original_bit": -0.03333006362403304,
+      "algorithms_plus_selection": 5,
+      "interpretation": "Predeclared alternative portfolios; this changes available predictors as well as LZ preprocessing, not a pure LZ ablation."
+    }
+  ],
+  "exploratory_portfolios": [
+    {
+      "split": "dev",
+      "menu": "current_plus_inter",
+      "variants": [
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_inter_bit16x2",
+        "lz_inter_bit256x1"
+      ],
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 287886,
+      "reference": "current_simple",
+      "reference_bytes": 291375,
+      "bytes_saved": 3489,
+      "compressed_bits_per_original_bit": 0.44493042118212894,
+      "added_saved_bits_per_original_bit": 0.005392281109551865,
+      "relative_compressed_size_reduction": 0.011974259974259974,
+      "algorithms_plus_selection": 5,
+      "evidence_kind": "retrospective_menu_after_validation",
+      "interpretation": "Constituent profiles were frozen before validation; this exact menu was analyzed after validation. Size counterfactual only, no combined runtime measurement."
+    },
+    {
+      "split": "dev",
+      "menu": "current_plus_split",
+      "variants": [
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_split_bit256x1"
+      ],
+      "files": 11,
+      "original_bytes": 647036,
+      "encoded_bytes": 278685,
+      "reference": "current_simple",
+      "reference_bytes": 291375,
+      "bytes_saved": 12690,
+      "compressed_bits_per_original_bit": 0.4307101923231474,
+      "added_saved_bits_per_original_bit": 0.019612509968533434,
+      "relative_compressed_size_reduction": 0.04355212355212355,
+      "algorithms_plus_selection": 6,
+      "evidence_kind": "retrospective_menu_after_validation",
+      "interpretation": "Constituent profiles were frozen before validation; this exact menu was analyzed after validation. Size counterfactual only, no combined runtime measurement."
+    },
+    {
+      "split": "target",
+      "menu": "current_plus_inter",
+      "variants": [
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_inter_bit16x2",
+        "lz_inter_bit256x1"
+      ],
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 139828,
+      "reference": "current_simple",
+      "reference_bytes": 140620,
+      "bytes_saved": 792,
+      "compressed_bits_per_original_bit": 0.5318433544303798,
+      "added_saved_bits_per_original_bit": 0.003012414800389484,
+      "relative_compressed_size_reduction": 0.005632200256009102,
+      "algorithms_plus_selection": 5,
+      "evidence_kind": "retrospective_menu_after_validation",
+      "interpretation": "Constituent profiles were frozen before validation; this exact menu was analyzed after validation. Size counterfactual only, no combined runtime measurement."
+    },
+    {
+      "split": "target",
+      "menu": "current_plus_split",
+      "variants": [
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_split_bit256x1"
+      ],
+      "files": 4,
+      "original_bytes": 262912,
+      "encoded_bytes": 138433,
+      "reference": "current_simple",
+      "reference_bytes": 140620,
+      "bytes_saved": 2187,
+      "compressed_bits_per_original_bit": 0.5265373965433301,
+      "added_saved_bits_per_original_bit": 0.008318372687439143,
+      "relative_compressed_size_reduction": 0.015552552979661498,
+      "algorithms_plus_selection": 6,
+      "evidence_kind": "retrospective_menu_after_validation",
+      "interpretation": "Constituent profiles were frozen before validation; this exact menu was analyzed after validation. Size counterfactual only, no combined runtime measurement."
+    },
+    {
+      "split": "validation",
+      "menu": "current_plus_inter",
+      "variants": [
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_inter_bit16x2",
+        "lz_inter_bit256x1"
+      ],
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 935427,
+      "reference": "current_simple",
+      "reference_bytes": 935427,
+      "bytes_saved": 0,
+      "compressed_bits_per_original_bit": 0.8299804710894931,
+      "added_saved_bits_per_original_bit": 0.0,
+      "relative_compressed_size_reduction": 0.0,
+      "algorithms_plus_selection": 5,
+      "evidence_kind": "retrospective_menu_after_validation",
+      "interpretation": "Constituent profiles were frozen before validation; this exact menu was analyzed after validation. Size counterfactual only, no combined runtime measurement."
+    },
+    {
+      "split": "validation",
+      "menu": "current_plus_split",
+      "variants": [
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_split_bit256x1"
+      ],
+      "files": 9,
+      "original_bytes": 1127047,
+      "encoded_bytes": 930269,
+      "reference": "current_simple",
+      "reference_bytes": 935427,
+      "bytes_saved": 5158,
+      "compressed_bits_per_original_bit": 0.825403909508654,
+      "added_saved_bits_per_original_bit": 0.004576561580839131,
+      "relative_compressed_size_reduction": 0.005514059354711805,
+      "algorithms_plus_selection": 6,
+      "evidence_kind": "retrospective_menu_after_validation",
+      "interpretation": "Constituent profiles were frozen before validation; this exact menu was analyzed after validation. Size counterfactual only, no combined runtime measurement."
+    },
+    {
+      "split": "validation_reused",
+      "menu": "current_plus_inter",
+      "variants": [
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_inter_bit16x2",
+        "lz_inter_bit256x1"
+      ],
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 451535,
+      "reference": "current_simple",
+      "reference_bytes": 453501,
+      "bytes_saved": 1966,
+      "compressed_bits_per_original_bit": 0.3054596252913142,
+      "added_saved_bits_per_original_bit": 0.0013299824450435152,
+      "relative_compressed_size_reduction": 0.004335161333712605,
+      "algorithms_plus_selection": 5,
+      "evidence_kind": "retrospective_menu_after_validation",
+      "interpretation": "Constituent profiles were frozen before validation; this exact menu was analyzed after validation. Size counterfactual only, no combined runtime measurement."
+    },
+    {
+      "split": "validation_reused",
+      "menu": "current_plus_split",
+      "variants": [
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_split_bit256x1"
+      ],
+      "files": 24,
+      "original_bytes": 1478215,
+      "encoded_bytes": 448811,
+      "reference": "current_simple",
+      "reference_bytes": 453501,
+      "bytes_saved": 4690,
+      "compressed_bits_per_original_bit": 0.3036168622291074,
+      "added_saved_bits_per_original_bit": 0.0031727455072502984,
+      "relative_compressed_size_reduction": 0.010341763303719286,
+      "algorithms_plus_selection": 6,
+      "evidence_kind": "retrospective_menu_after_validation",
+      "interpretation": "Constituent profiles were frozen before validation; this exact menu was analyzed after validation. Size counterfactual only, no combined runtime measurement."
+    }
+  ],
+  "methodology": "Weighted compressed bits/original bit = sum(encoded bytes)/sum(input bytes). All framing counts.",
+  "limitations": [
+    "Course files are optimization targets, not blind validation.",
+    "Corpus validation was reused in earlier experiments; it is explicitly validation_reused.",
+    "Historical comparisons require identical input hashes and compare size only.",
+    "Portfolio minima derive sizes from measured candidates; runtime is not inferred.",
+    "Per-file minima chosen after seeing validation outcomes are an oracle, not a deployable selected result.",
+    "Incomplete cells are explicit and never treated as zero bytes."
+  ]
+}

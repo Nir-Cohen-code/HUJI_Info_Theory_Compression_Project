@@ -1,0 +1,10 @@
+{
+  "completed": 983,
+  "elapsed_seconds": 2734.4721433939994,
+  "phase": "repeat",
+  "variant": "huff_then_ppm5",
+  "path": "data/Sample files for publish/Samp4.bin",
+  "status_counts": {
+    "ok": 983
+  }
+}

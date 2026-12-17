@@ -1,0 +1,32 @@
+{
+  "status": "passed",
+  "audited_utc": "2026-12-17T14:31:21.968955+00:00",
+  "recorded_trials": 983,
+  "phase_counts": {
+    "screen": 465,
+    "validation": 462,
+    "repeat": 56
+  },
+  "matrix_counts": {
+    "measured": 927,
+    "not_selected_for_validation": 561
+  },
+  "planned_unique_cells_verified": true,
+  "selection_rule_independently_recomputed": true,
+  "portfolio_plan_precedes_validation_selection": true,
+  "all_native_returned_fresh_checks": true,
+  "all_input_hashes_match_manifest": true,
+  "all_header_body_sums_match": true,
+  "all_cohorts_and_pairs_recomputed": true,
+  "all_portfolio_minima_recomputed": true,
+  "repeated_groups": 28,
+  "repeats_per_group": 3,
+  "repeated_hash_failures": 0,
+  "candidate_gate_failures_up_to_70000": 0,
+  "worst_candidate_combined_ms_up_to_70000": 4054.516844000318,
+  "local_report_links_verified": 12,
+  "report_sha256": "366a530fe4a6ac103768f09b39ecc9887f09e35d1d6e581d2d7f6736ce2f78bb",
+  "report_script_sha256": "c8528479e2d2c7a7a79ce27fa49c01b3a3693844a80a59e9c080becc0f27b53f",
+  "journal_sha256": "a99d631b0aceb56c32e4933cb61dd0ad1ff36ee9572a4039421eff5e298432b7",
+  "benchmark_seconds": 2734.472923754998
+}

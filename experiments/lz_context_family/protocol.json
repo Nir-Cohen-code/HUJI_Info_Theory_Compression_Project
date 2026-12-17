@@ -1,0 +1,23 @@
+{
+  "status": "registered_before_measurement",
+  "question": "Does LZ parsing or Huffman encoding before current context/arithmetic coding improve complete size?",
+  "scope": "15-input full screen (4 course, 8 real text/general development, 3 real media development); frozen candidate shortlist validated on 24 reused text/general + 9 new-media inputs.",
+  "selection": "Choose best screen-course and best screen-text/general-development profile within each non-identity preprocessing family; retain matched parent chains and identity controls. Freeze before validation. Existing validation data are reused evidence, not pristine holdout.",
+  "metrics": {
+    "ratio": "sum(output bytes)/sum(input bytes), lower better",
+    "saved_bits_per_original_bit": "1-ratio",
+    "incremental_stage_savings": "sum(parent bytes - candidate bytes)/sum(input bytes)"
+  },
+  "safety": "Every returned and native stream must decode exactly; fresh decoder is given native bytes only. No compression libraries. Intermediate expansion and every header count.",
+  "timing": "Sequential workers. Encoding + returned decoding timed; native/fresh verification outside codec latency but within experiment wall time. Timeout 180s per worker. One run per broad cell, three repetitions of finalists on course files.",
+  "complexity": "Count LZ, stream split, Huffman, byte model, binary model, arithmetic, and selection separately. Multiple parameter settings of same implementation share an algorithm count but still cost time.",
+  "limitations": [
+    "Screen is selected subset of prior corpus, not exhaustive.",
+    "Course files are optimization targets.",
+    "All validation sources were seen in previous study; no new holdout claim.",
+    "Fixed framing and block boundaries can differ from historical codecs.",
+    "Timed shortlisted candidates do not establish latency of trying their entire portfolio."
+  ],
+  "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39"
+}

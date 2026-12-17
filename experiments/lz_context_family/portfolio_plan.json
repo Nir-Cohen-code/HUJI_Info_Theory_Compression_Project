@@ -1,0 +1,46 @@
+{
+  "registered_utc": "2026-12-17T13:52:06.141485+00:00",
+  "registered_before_validation": true,
+  "registered_after_recorded_cells": 188,
+  "membership_rule": "Intersect each declared list with frozen selection controls + chosen. Freeze source selection before validation. Do not select members using validation sizes.",
+  "scope": "Derived minimum of complete verified output streams; no selector implementation or latency claim.",
+  "plans": [
+    {
+      "name": "current_simple",
+      "allowed": [
+        "direct_ppm5",
+        "direct_bit16x2",
+        "direct_bit256x1"
+      ],
+      "algorithms_plus_selection": 4,
+      "requires_selected_lz": false,
+      "description": "Byte-context and binary-context models sharing arithmetic coding, plus selection; new experiment framing and no historical entropy gate."
+    },
+    {
+      "name": "bit_lz_five_stage",
+      "allowed": [
+        "direct_bit16x2",
+        "direct_bit256x1",
+        "lz_split_bit16x2",
+        "lz_split_bit256x1"
+      ],
+      "algorithms_plus_selection": 5,
+      "requires_selected_lz": true,
+      "description": "LZ parsing + field splitting + binary-context model + arithmetic coding + selection."
+    },
+    {
+      "name": "byte_lz_five_stage",
+      "allowed": [
+        "direct_ppm3",
+        "direct_ppm5",
+        "lz_split_ppm3",
+        "lz_split_ppm5",
+        "lz_split_ppm5_greedy",
+        "lz_split_ppm5_deep"
+      ],
+      "algorithms_plus_selection": 5,
+      "requires_selected_lz": true,
+      "description": "LZ parsing + field splitting + byte-context model + arithmetic coding + selection."
+    }
+  ]
+}

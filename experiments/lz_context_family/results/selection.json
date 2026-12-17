@@ -1,0 +1,130 @@
+{
+  "chosen": [
+    "lz_inter_bit16x2",
+    "lz_inter_bit256x1",
+    "lz_split_bit256x1",
+    "legacy_lzhuff",
+    "lzhuff_then_bit256x1",
+    "huff_then_bit256x1",
+    "huff_then_ppm5"
+  ],
+  "controls": [
+    "raw",
+    "direct_huff",
+    "direct_ppm0",
+    "direct_ppm3",
+    "direct_ppm5",
+    "direct_bit16x2",
+    "direct_bit256x1"
+  ],
+  "scores": [
+    {
+      "preprocess": "lz_inter",
+      "cohort": "target",
+      "scores": {
+        "lz_inter_raw": 229284,
+        "lz_inter_huff": 185862,
+        "lz_inter_ppm0": 201840,
+        "lz_inter_ppm3": 181012,
+        "lz_inter_ppm5": 183553,
+        "lz_inter_bit16x2": 167292,
+        "lz_inter_bit256x1": 171160,
+        "lz_inter_ppm5_greedy": 184428
+      },
+      "winner": "lz_inter_bit16x2"
+    },
+    {
+      "preprocess": "lz_inter",
+      "cohort": "dev_text_general",
+      "scores": {
+        "lz_inter_raw": 333232,
+        "lz_inter_huff": 239552,
+        "lz_inter_ppm0": 258894,
+        "lz_inter_ppm3": 210687,
+        "lz_inter_ppm5": 214219,
+        "lz_inter_bit16x2": 200520,
+        "lz_inter_bit256x1": 200408,
+        "lz_inter_ppm5_greedy": 217338
+      },
+      "winner": "lz_inter_bit256x1"
+    },
+    {
+      "preprocess": "lz_split",
+      "cohort": "target",
+      "scores": {
+        "lz_split_raw": 229334,
+        "lz_split_huff": 161778,
+        "lz_split_ppm0": 154800,
+        "lz_split_ppm3": 163911,
+        "lz_split_ppm5": 164554,
+        "lz_split_bit16x2": 153082,
+        "lz_split_bit256x1": 152910,
+        "lz_split_ppm5_greedy": 165100,
+        "lz_split_ppm5_deep": 164173
+      },
+      "winner": "lz_split_bit256x1"
+    },
+    {
+      "preprocess": "lz_split",
+      "cohort": "dev_text_general",
+      "scores": {
+        "lz_split_raw": 333385,
+        "lz_split_huff": 186920,
+        "lz_split_ppm0": 181605,
+        "lz_split_ppm3": 186296,
+        "lz_split_ppm5": 187444,
+        "lz_split_bit16x2": 178547,
+        "lz_split_bit256x1": 174298,
+        "lz_split_ppm5_greedy": 189683,
+        "lz_split_ppm5_deep": 185972
+      },
+      "winner": "lz_split_bit256x1"
+    },
+    {
+      "preprocess": "lzhuff",
+      "cohort": "target",
+      "scores": {
+        "legacy_lzhuff": 161602,
+        "lzhuff_then_ppm5": 168795,
+        "lzhuff_then_bit16x2": 162810,
+        "lzhuff_then_bit256x1": 162814
+      },
+      "winner": "legacy_lzhuff"
+    },
+    {
+      "preprocess": "lzhuff",
+      "cohort": "dev_text_general",
+      "scores": {
+        "legacy_lzhuff": 190659,
+        "lzhuff_then_ppm5": 194665,
+        "lzhuff_then_bit16x2": 189019,
+        "lzhuff_then_bit256x1": 186315
+      },
+      "winner": "lzhuff_then_bit256x1"
+    },
+    {
+      "preprocess": "huff",
+      "cohort": "target",
+      "scores": {
+        "huff_then_ppm5": 170618,
+        "huff_then_bit16x2": 177472,
+        "huff_then_bit256x1": 170021
+      },
+      "winner": "huff_then_bit256x1"
+    },
+    {
+      "preprocess": "huff",
+      "cohort": "dev_text_general",
+      "scores": {
+        "huff_then_ppm5": 227323,
+        "huff_then_bit16x2": 268270,
+        "huff_then_bit256x1": 239977
+      },
+      "winner": "huff_then_ppm5"
+    }
+  ],
+  "rule": "Best course sum and best eight-file real text/general development sum per preprocessing family; ties registry order. All identity controls + matched ancestor chains.",
+  "frozen_before_validation": true,
+  "frozen_after_cells": 465,
+  "frozen_utc": "2026-12-17T14:03:32.699569+00:00"
+}

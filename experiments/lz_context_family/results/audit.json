@@ -1,0 +1,20 @@
+{
+  "status": "passed",
+  "trials": 983,
+  "unique_matrix_cells": 927,
+  "screen_cells": 465,
+  "validation_cells": 462,
+  "repeated_groups": 28,
+  "repeated_trials": 56,
+  "source_hashes_checked": 39,
+  "input_hashes_checked": 48,
+  "native_and_returned_and_fresh_decoders": true,
+  "all_planned_cells_present": true,
+  "selection_frozen_before_validation": true,
+  "benchmark_minutes": 45.57454872924997,
+  "small_input_max_ms": 4054.516844000318,
+  "small_input_worst_variant": "direct_ppm3",
+  "small_input_worst_path": "data/Sample files for publish/Samp3.bin",
+  "small_input_gate_failures": 0,
+  "journal_sha256": "a99d631b0aceb56c32e4933cb61dd0ad1ff36ee9572a4039421eff5e298432b7"
+}
