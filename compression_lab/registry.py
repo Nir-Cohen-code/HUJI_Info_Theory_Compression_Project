@@ -99,6 +99,7 @@ def dependencies(root: Path, entries: list[str]) -> dict[str, str]:
 
 
 def load_registry(root: Path, directory: str = "benchmarks/codecs") -> dict[str, dict]:
+    root = root.resolve()
     registry = {}
     for path in sorted(repo_path(root, directory).glob("*.json")):
         document = read_json(path)

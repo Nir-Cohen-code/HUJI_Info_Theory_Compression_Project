@@ -104,6 +104,14 @@ class FrameworkTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "Duplicate codec"):
             load_registry(self.root)
 
+    def test_registry_accepts_symlinked_root(self):
+        # macOS temp dirs live under /var -> /private/var; any symlinked root must work.
+        link = Path(self.tmp.name + "_link")
+        link.symlink_to(self.root, target_is_directory=True)
+        self.addCleanup(link.unlink)
+        self.assertEqual(load_registry(link)["test.rle"]["manifest"], "benchmarks/codecs/test.json")
+        self.assertEqual(resolve_plan(link, link / "benchmarks/plans/test.json")["plan"]["id"], "test")
+
     def test_split_leakage_by_source_or_bytes_rejected(self):
         for cases in ([('a', b'a', 'dev', 'same'), ('b', b'b', 'validation', 'same')],
                       [('a', b'a', 'dev', 'one'), ('b', b'a', 'validation', 'two')]):
