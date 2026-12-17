@@ -1,0 +1,19 @@
+{
+  "budget_history": [
+    {
+      "total_budget_seconds": 5400,
+      "utc": "2026-12-17T19:32:38.911309+00:00"
+    }
+  ],
+  "completed_cells": 350,
+  "elapsed_seconds": 828.2500694170012,
+  "finished_utc": "2026-12-17T19:46:27.157995+00:00",
+  "planned_cells": 350,
+  "run_id": "sagy-extra-20261217-001",
+  "schema_version": 1,
+  "started_utc": "2026-12-17T19:32:38.911169+00:00",
+  "status": "completed",
+  "status_counts": {
+    "ok": 350
+  }
+}

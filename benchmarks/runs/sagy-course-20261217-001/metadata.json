@@ -1,0 +1,19 @@
+{
+  "budget_history": [
+    {
+      "total_budget_seconds": 2400,
+      "utc": "2026-12-17T19:29:44.979421+00:00"
+    }
+  ],
+  "completed_cells": 80,
+  "elapsed_seconds": 165.46186787500483,
+  "finished_utc": "2026-12-17T19:32:30.440682+00:00",
+  "planned_cells": 80,
+  "run_id": "sagy-course-20261217-001",
+  "schema_version": 1,
+  "started_utc": "2026-12-17T19:29:44.979287+00:00",
+  "status": "completed",
+  "status_counts": {
+    "ok": 80
+  }
+}

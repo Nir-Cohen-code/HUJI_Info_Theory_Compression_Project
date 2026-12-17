@@ -58,6 +58,35 @@ central list needs editing. Include a current baseline and justified feature
 removals in substantive experiments. See [CONTRIBUTING.md](CONTRIBUTING.md) for
 the complete workflow and the existing `collab/sagy` interface bridge.
 
+## Sagy's schemes (`schemes/`, `lib/`)
+
+Ported from `collab/sagy` and registered as 17 `sagy.*` codecs in
+[benchmarks/codecs/sagy.json](benchmarks/codecs/sagy.json): `huffman`, `lz77`,
+order-0/1/2 arithmetic (`ac`), a PPMd-style feature ladder (`ppm`), bitwise
+context mixing (`cm`) and the earlier image-aware `universal` wrapper. Every
+stream carries its own settings; decoders take bytes only.
+
+- `lib/`: `bitio` (bits, varints), `arith` (arithmetic coder, adaptive
+  counts), `orderk` (order-k byte model), `image` (LOCO-style MED/GAP
+  predictors), `binarith` (binary coder, integer squash/stretch), `textprep`
+  (reversible word/capital transform) and `prior` (priming text and the fixed
+  `.mat` header; never copy benchmark content into it).
+- `data/extra/` holds 50 public inputs in the course `.mat` wrapper, listed with
+  hashes in [sagy-extra.csv](benchmarks/datasets/sagy-extra.csv): `wiki`,
+  `sensor16`, `geotiff` and `gray` match Samp1–4; `corpora` are Canterbury,
+  Calgary and Silesia prefixes. Sources: [SOURCES.md](data/extra/SOURCES.md).
+- `bench.py` is the earlier quick leaderboard (needs matplotlib for its plot).
+  Use the shared runner for recorded evidence.
+
+| Run | Bytes, best `sagy.*` vs `baseline.best-size` |
+| --- | --- |
+| [sagy-course-20261217-001](benchmarks/runs/sagy-course-20261217-001/report.html): 20 codecs × 4 course files | `cm-all` 133,259 vs 140,558 (−5.2%); baseline smaller on Samp2 |
+| [sagy-extra-20261217-001](benchmarks/runs/sagy-extra-20261217-001/report.html): 7 codecs × 50 extra inputs | `cm-all` 1,028,900 vs 1,134,383 (−9.3%); smallest on 41 of 50 files |
+
+Both are development results on data the schemes were tuned on, not fresh
+validation. `cm-all` took up to 4.0 s combined encode+decode on a 64 KiB input
+(Python 3.12, Apple silicon), close to the five-second gate.
+
 ## Evidence and navigation
 
 | Location | Contents |

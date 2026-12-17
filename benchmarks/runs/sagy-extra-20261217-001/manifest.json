@@ -1,0 +1,3689 @@
+{
+  "cells": [
+    {
+      "cell_id": "9ef222c0a7fb1e112c625b9b026234adcd7f869ac0985d3c42ed5d3f6b1cf75b",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/calgary-bib",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "aee0f76bbd1062e5c8714538d4cb3623bcf0b3dfc85adab3aa3dbb2acd07e891",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/calgary-bib",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "33161c5a20bb8e7fb459c668a889d2dfc2f819e33410061cb4f841bede619b12",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/calgary-bib",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "a9e543c9059e3699cb22279240c95c4302c608d5460f332c52f837313e0bbbfd",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/calgary-bib",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "be5edda8c215ba107f304918e9ad8e331dc2df8d8bac7bb634ae5986289d56ec",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/calgary-bib",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "833b42dbfb53906132bf8c2a732a93a898177a98d69a3a6a41e40afb31a3517e",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/calgary-bib",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "d817135e2261fb06a443a2b1fc02fae651b3a472d76e1d114f5640d71002ccb4",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/calgary-bib",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "2f97f8444df12de5b4c8a238bcda958f7f0a215578858280647f6773d9fb6e58",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/calgary-geo",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "75e82373d5c0b7392add484f63b86e41b16c1b4186233c512b8cd6dbebd2c83b",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/calgary-geo",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "2a13ce8f2158f88eb93627ee33241f0585b892e78f711c581079fe9fe2d7108d",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/calgary-geo",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "7b66f938240c5f8240840ebc2f38fc4e679b3613d3fc589015630f6d73a249d7",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/calgary-geo",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "cde3cb825ecbac5fc8700bef95249a05935f0ca11eed7167158a66824a143e9a",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/calgary-geo",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "308111a5d0cb0fd65d77a93488c56036a4c200e3e8f8bbb3d1f652dda1972c2a",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/calgary-geo",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ccd9e727f484d4bab61f216df82a4035c6f9f070ba41c78f0c2e5c3cbc6e814e",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/calgary-geo",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "010c5cf4cb218dbc69d7395b6b9c3a79ae922db53eeb4e920cd4110113f3d066",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/calgary-news",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "5eb928d1f6768b3ba9ba64bfe4ed8c9c7e01356841b9ac3174917af9fcd413a0",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/calgary-news",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "0e825d048d7f3d2d37eef034167d00a05376189e2b84407393320779ba17205a",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/calgary-news",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "1c3371bb21b57150365d2da1b838c051204e14bc878d1485b0ac7065de08a979",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/calgary-news",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "61059c45bfa0f7f0c7ab78e4e2cc68201d632aaed7699e04381811d67311ddb3",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/calgary-news",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "815664df428534e0fbecebc84741b292828cfeaff4475db83cdce4201562dd4e",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/calgary-news",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ef474b5e2b1937877f889334773fb20409ccb988cdcbd7c731a3677b9df27c42",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/calgary-news",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9555e926f8dfc27d744e5900b497792477b7e0abfd21fedb3974040ef8dc168d",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/calgary-obj2",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "bd76f4b7f39385f0439432dfb1a0640c1916aaa09718aa429320b72f2acc51be",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/calgary-obj2",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "0f6f9e8146fcddf6f0ff23314c27c67878da563b250ef7c5f4c2afdc5ef192d7",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/calgary-obj2",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "936091387b9bb4decf2207ded78a86b779b05ea72f9cd783beeb0aca4db45998",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/calgary-obj2",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "995bf1a2160f4d5331918638093ec6f7c268d271c74f4db4b67bfdd8257637c3",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/calgary-obj2",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "85327c9e799b6483bf63aac1b3c0c0422bcd3ec010120ed9bfa79ef05b45dcf2",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/calgary-obj2",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "2e0ee508ebafe1d3c44780d053a0633d3bf093cf1c38383c426da8818993d3f9",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/calgary-obj2",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9bcab44f9f341b6a2e7cb65f476b5ab18e622c63efd9d974f359193b8d69314c",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/calgary-trans",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "7f5712e07399d8f4fb5e8bca5069bd74cbaa3126adf9bb6cc226eab7c7ea289c",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/calgary-trans",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "7f847e6a20d0d681b9944a54fa2b5293b7411fe830bcaa86afcc62e4a6d4ac9c",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/calgary-trans",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "6ebfc491d18e43decdfea9de4295c520eb0421b0bad58d9adfb206d5708a29de",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/calgary-trans",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "d29e13c6dc5abc99bba9b26eed122bd0727e25cba9854f885c3f5b218e6a8dbe",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/calgary-trans",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "10d1777be1935ad7aa20d3ac3de0dde067fdc2988de4654b04f22619e17271d5",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/calgary-trans",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "26a54e2dee1d76a90a4a87dec66542e666c4d7768569581eeec6394813334195",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/calgary-trans",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "4b1def07a7b24625296205d2b9065b9245a93bf8bd454221dbc7dac168af6ca1",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/cantrbry-alice29.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f9b8aea0204b9631eb8a284675d6b6aa8322257559ecf26c6dab4f55acb9cc41",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/cantrbry-alice29.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "0f1903ecd99f898a54ce8b431bf1e3607633cc17bcc7e6d7d3165f889eae28c1",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/cantrbry-alice29.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "6b2ee5af058dbccf30b65f47ac7ceb013c9d16cc52aa69c2ce64c4e2e72e9adf",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/cantrbry-alice29.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "b1cf47443acf83569399cd697f596c392fa30be2a957b591d5ddb56e67eb8e9a",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-alice29.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9ebd11845200e389c185927862e21e91e909b1e831c64d4856ed22a3d8a00b44",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/cantrbry-alice29.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "1a49902ed67699a4403e3ff3899c66ab15ce34d01e26c07adf2dac8646ded970",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-alice29.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9257a96032109ce01a5279064125de976e5b877e07cd419bd005b78c161e5064",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/cantrbry-asyoulik.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "22d535efcb6eb30a471a6167441291e76bd10a7541319efa1a14ade54f68132f",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/cantrbry-asyoulik.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "99c94ae1a2fdc392f5764ca858c2f97d59eba1aa065285e7d4c1f046e7d6625d",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/cantrbry-asyoulik.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "dd3d06acbd2858a149b12040ecd2bb6d6ecf8f600698d3fda622f6406f13111b",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/cantrbry-asyoulik.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f3a8889926062d54ff70feea52e2f7dc991341618540d571455a02c1a03ecabb",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-asyoulik.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "00f913a9115a6c911a7fcae5fa3b50f519e800532289b03eb6553100541efe6c",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/cantrbry-asyoulik.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3fb3b764af4e167c2aa5a9643f7d0371cdf6a58cbf9397dca955f81dd61fa272",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-asyoulik.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "760e0641a683a124f52d65396be9c0aef576cd6340c0c208a12622e8fc7cbc23",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/cantrbry-cp.html",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "92a5a33547569efdb2404d59e64e3b0351cc6800d3a08094eccaf2a22938cd60",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/cantrbry-cp.html",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "fc57cb370a2dee84b882bb755733fe00703b4ea232bddaa9828ed91f24f4732d",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/cantrbry-cp.html",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "4db15974aa20452ee749887067cef1e63c8df4e287f8624380a95df674d1f343",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/cantrbry-cp.html",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "fd6ad6ec776a0cbcebae330f0e33090b335ce2ae70186968b9725df041e06d98",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-cp.html",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f7b018eaa7c1c7984a2316fafb4b898452715f57adb4bde0a250d498d815e02c",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/cantrbry-cp.html",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "7de3a21705d4ba3f1acb36066b11f7340aea1cee961915444e455f09368f380c",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-cp.html",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "359e3b2d756e8fe82f4d810a2190f8de85940794679e121a84e84504e8bfc89e",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/cantrbry-fields.c",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "43c5407ebe94ccdcc538c5886714374bb3667d319eb0b093313b28d162fd367b",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/cantrbry-fields.c",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "55f87d6db7300b57a464d2ab13730aa46fdd5939f4de638bb43d09e53494365e",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/cantrbry-fields.c",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "c56e14f5f8e4d6bc036cd3272b7488b4048ee8e71b2e9dc095a86ccdaab77ca1",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/cantrbry-fields.c",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "87fa74cd38b59c3610735750acf8da45bbdc97e5961db5a05b432ec5caed52b0",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-fields.c",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "a08ddb0b43d59bfc04c45ab7437b47f0172527d1302ae1a3ac7a6b41273aec2b",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/cantrbry-fields.c",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "61399e83f6978c867efa4e3edfc9a3e4128a511ed1f0da34a0df1ef1221dabc1",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-fields.c",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "06286dd23c4d573916c0a5cfb76800b201729c3d5bce9e7f769d8e79d6315c1b",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/cantrbry-grammar.lsp",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "5eb211c782aff4d5b35029536b2d8a843af30ac7082cab3ebaf363aac999baf6",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/cantrbry-grammar.lsp",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "e3b03c82ca906fa99708b0587d1e78573e6fd5c50718920312b4c6d95be478d5",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/cantrbry-grammar.lsp",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "98c494411c82732366f446457efaa5626d001b98c03a4e5f1390e8c3780f3fd7",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/cantrbry-grammar.lsp",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "d4206645300e828a2adfaf82c5bc471fec1f4af6ce47c625ecf51b646a85262e",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-grammar.lsp",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f87a3b70b36da91f4b72bb67ad56ff5b1739a4a8418b60742f91d712d99a0fc5",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/cantrbry-grammar.lsp",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "55bdec387eb6c896b61fe342eeca11a2d91c8a0869c174f59f43e308bb24faf5",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-grammar.lsp",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "6c158a0e393c56548b152cfbd840e563c7de07cb25b572cc5b3bc1caf70e5d19",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/cantrbry-kennedy.xls",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "49c7be0dfed2fc07d3fecece37e15d524cb1ac7c4ad3e76d5dd132bf1b4e490b",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/cantrbry-kennedy.xls",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "dce18ffcdc237bda98bf7d79a76fc4e45ed8c4c981cd473be43e1222902c0db9",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/cantrbry-kennedy.xls",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "45e0ebff881f8f0ec3be72513160be974154a9c997a3898226405c6a10fa6528",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/cantrbry-kennedy.xls",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f875802ee0553d48fcfcd5ea2bd8208c0800eca0e5744e9e7dae2deb7910c867",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-kennedy.xls",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "5529d075d580b4be02ff7748c7539a30b03a3e8817a97ae5423b007815a53ffe",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/cantrbry-kennedy.xls",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "22265bbaa3a4ff353eaaedb7c42f4cbb7df0c4ed887be7a91e5aff4fab8888ac",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-kennedy.xls",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ea864a5fbdf8ffa69114c5de0903d7cf2cfbb3f028af5d5aa089a89ff0effb17",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/cantrbry-lcet10.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9b61a20bbe58ee6dabded95cf2b5006e455c7c8da51e8625da469b78f7bb29e4",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/cantrbry-lcet10.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "795eeec25879cb8e0bb11c66469a79953124467c7b30fc39118035f7499b31bd",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/cantrbry-lcet10.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "c86fdd4f42a8d22e25d005f4508012a9b4c7e174ba13867aedfa828f5fc1da21",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/cantrbry-lcet10.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "824f88df05d47c202f5dc85e1262a7301f882a05572d73dd15f74a173935d88d",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-lcet10.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "a23aeec27a73cce36d0ea4a8fb5dd913c39e5e43973f856986589dd5958873b2",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/cantrbry-lcet10.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "c2e2e69338510a647cf6727a309b2d8fdb73847c4ab96df23e3071ecf59fb50a",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-lcet10.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "749a1daac8ebe5b198c850125c6be6e7af69dcddc84e192208338dd36d679640",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/cantrbry-plrabn12.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3367542e2d46cf7f9a38b584539486cfafaa24e8eccaf5ef2dd030b7fa47aa1d",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/cantrbry-plrabn12.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "58837af127f859cb3c4e1d85b01802407ed08887b1da289bd43308ab82ce4e6a",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/cantrbry-plrabn12.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "a1c3f07e047cd1bfca0ab36f4c5654ca375333085e4c359e1b3866cfb0c2cb8e",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/cantrbry-plrabn12.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "1a6ddaf7ca14a2692471954145098ae50b0b6c461773f6ead460f6fb65d29fd2",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-plrabn12.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "485159bfeb7a704f860f8bb53e47609a502bb944e1f771fcce343bf6455542e0",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/cantrbry-plrabn12.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "fd06da85ed0e6ca370d2287205ab621444c99ffcf38e05773a6120c1969649a6",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-plrabn12.txt",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "0560a25b3e716af48d3e2d60dfc1274f15f5d3cab638cb03cbe70d420dc8e1eb",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/cantrbry-ptt5",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "6da9a6b985f1925270f41b21d2adca8f821c3aa357170c1e8cf8877626707c43",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/cantrbry-ptt5",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "2da8371891fa4957ed549b2ddf8701390366bcc7a7b64e244718e16e1bc1d2a3",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/cantrbry-ptt5",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "b773b0c86840e2ed3454e00d9113f21b2373207aa08249bf94428d04412568a4",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/cantrbry-ptt5",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "815166ce4f9e3422c6ac6ece36e372933ba0500ed852887ab9f4ff49c65ad09e",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-ptt5",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "284388d8c3f8c2ebe1646d914c3e03372ba74ac453c93b6c63b602624f7803f0",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/cantrbry-ptt5",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "bf904185374e9599d06bdde2b0d42c766b9f5e6b602dd6f1723cac32c5f31fb4",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-ptt5",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "fe07df12251eab87f745756a848218b03650cd1d806d358174bdeae4ead05d8e",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/cantrbry-sum",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "0501a57cf10a5c6458073f1eaa30fff3d0c8b6ba07e389335fc39b30f60a7a69",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/cantrbry-sum",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "c6b6f208de61cc733b286c7db6589e241b91ca81af0dfcfddc1cbaaedfb666d8",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/cantrbry-sum",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "4040276584f767698003b98c757b52572a2b8ce1a5e8bf97669727bc76bff16f",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/cantrbry-sum",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "84c340f97cf53c9d60c2f700bdafda1e54547cf898731ab3805723bf06f1590a",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-sum",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "6c381e71c89951ce0531f2c358e55a9f2f6149c474e2f60484c671e7895fff55",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/cantrbry-sum",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "329f3db96e4cb81d0af66a215f00d20d4797ca689a73c001dea0fd39c9ce6ac8",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-sum",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "fe7d824d9d96fd6b958ab0e6acb67429bec86fd4238619c992e0031a266eac09",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/cantrbry-xargs.1",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "361495df6c0f0df8285dc388cde6dd897a6d6d02b3af8786459733536076fe01",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/cantrbry-xargs.1",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "05c930f04467f15127f69df9383e7df1ef22b84a6ad923a2dfbca53af4706a68",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/cantrbry-xargs.1",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "0f6c7410a6476f121b0cf8c7e18ed90e4c39692e2e0fe000a3cbcfc178a783da",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/cantrbry-xargs.1",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "6764d385d43726bb56f1c87160cce29426a380377c28d74dd50cb69210f7d80d",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-xargs.1",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "6c097d609600e0f5db7c9da4b6216bd750efa93ae8398ddd96a841f14e7924ed",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/cantrbry-xargs.1",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "60e9bbf027c2d95a0e547d4c8912cd993695431ee56e087de6c54559e812e55e",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/cantrbry-xargs.1",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "b106964cdf339b0784fe279c1c96ad7eda00fdc19ee3bb2d76a197f086cda1e3",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/silesia-dickens",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "4c2c8da75f554e19830db857a8012220186bdf84bbed14192ccba89776286495",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/silesia-dickens",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "6d0a8742aa7cb2ce73126d02e9f66be8800ccf23c297c61585bcf12125843ce3",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/silesia-dickens",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "caa069e789fe867ecdbcd06fa6862b054c95fc1015860dad321fec01c36d5015",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/silesia-dickens",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ce8657ed38a8eab6f440066f196b90163fc5741ebdf280c08b5a79652c6cffd7",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/silesia-dickens",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "af4b7112f036ac6f64e0b8a2d25e6d1587dd01301eab02a8b01e1dfceb9113b7",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/silesia-dickens",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "1306d55d3c2bfcc7c63d931f1b53a934c4090c360e26b3f949af0e27c1544069",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/silesia-dickens",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f4dbc72e5bc5a742e4714893a5cbe63903c29d74a4bde882c6973db3c96003a8",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/silesia-mozilla",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "cc92c6d1a4c3ff0dcc1591f978ff5c359065ff25f443fab79c9d56166fd74a9d",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/silesia-mozilla",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "676e6539a20787481afed97dfafb558e1be32c82427c53a84fff97a2b64631d8",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/silesia-mozilla",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "05157d0813e6ee0d0c92cdd6a9b2fdda4955db1a24ba6c1d1decaf32268583af",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/silesia-mozilla",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "57b073a7cdca8206c1d9188cc05e4b4f632b81c57ee28c04c96d04473c900380",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/silesia-mozilla",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "b9cfb764abb4d0f7fa5c2b7fcf6438b7ba7001c7d6a37f675b0a6ddd370430eb",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/silesia-mozilla",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "7249979e3f6a695816198633ef22c904a7ed2ae947e02f968b62140f98f16342",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/silesia-mozilla",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "c5d740a6892d29dca8da1784044b6c250be4c50e429e146ad514dbbe2454d20a",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/silesia-mr",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ba536621f29358bd1386ec463617635737d5e14fd3be8c8bdb6f9fb2ff8bf750",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/silesia-mr",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "550865ba39c3d17962bf22c3f823c69a9316a7d90a14fa4e8af8438352f43569",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/silesia-mr",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f10fe4d50c0960b258326d4530f450c6ad0e92226e002dc7842d8ececca71016",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/silesia-mr",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f934ddc33842130fc304366da7e5c9df3bf7c8e06b193806fea624296506a005",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/silesia-mr",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "193d86555cc2db7993aaabab67e90eb8d7c4d59c3f0ae0c617118c7b75c53535",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/silesia-mr",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "438c37a7fcce5ff402520ed9b0989bb9f9078f257f4e6a5ccfef858dd10f0701",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/silesia-mr",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f30ab0a7900243d667c77cc91f746138e35013ef733f45b9fa210b55183ee1ca",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/silesia-nci",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "87b1701d94de23e9c87e240902c2a6a04c7365e0d9341520c9695d81c6dd1c13",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/silesia-nci",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f209f62c9250de46c40d1bd483691aef8b9aea66e38fe41f16cf17a0ee625850",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/silesia-nci",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "8e18bcdbeee11855a2c2a61b9f5a254c41260a7de0eb90de33f4333ca7cf9436",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/silesia-nci",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9335e38f4f591c9cb92e9fc3521e8a8cb9e071c0544218ba8164d76c55dbe39a",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/silesia-nci",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "58b51290131715212daeb5a2125ec578bf2701687431dc74bd527d2b6d23a037",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/silesia-nci",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "577f3fcb58a7adef876bec18612d67e347cb5f4ca22c7b529a459e1f78ec78d5",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/silesia-nci",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ac4bb7848abcc6f5359b380120fe3cebea59d51236c71f5da11670fdf41180b2",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/silesia-ooffice",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "4ca376fd314bdf4b16f6f20e00515cce12afe3e27daf2191854fafe6b14d986d",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/silesia-ooffice",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "fa17e798b8eca12e30e1a5e3c1feae54a85f95b698c84655a7e8338e54881024",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/silesia-ooffice",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "6569703da07859ecf1a5624557136f2477f89101f04cdeccf77218b457ecb228",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/silesia-ooffice",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "18414af4cc5dee4654d292d1ad7a935db133ae6f524abcdb0ce7d26bbf29506c",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/silesia-ooffice",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3a069809bea09d4a385534d2172e5408befb90e8ba20da5275faac23d99c36bb",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/silesia-ooffice",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "cef432b44d680d715070384705ccafbe44aa41ca03aa527b6c4c79fb3fdd2fb6",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/silesia-ooffice",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ec5ff9be5111b67118d05f9aeee1a4fe2b6bfc65e437cda125607b8ddb62b6be",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/silesia-osdb",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "d338bbdfb1b8394a4a52d23af1bee5890b03fea2ab85d6b6fb5b15905bc04630",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/silesia-osdb",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "51a830a7ba2f2b0d5ff37fa31fa6c848e82bb67c241d4c53197f82953641d973",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/silesia-osdb",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f7ad3ba1da863c66845ca1b8f2ed7899864a55f56e2deac9bb2842fafc234cf1",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/silesia-osdb",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "de69da42ec876eb3ec1d2739149e1f34f3031c8375b6efb6bc9f665e366efcbc",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/silesia-osdb",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "d6807aabe55d02b2c6a12ca981250875c8a5a2acb54d9290ce2a8ddb912ff35b",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/silesia-osdb",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9846ea77c93cefb1a6f636e8e0282f593d6826a6b87a740e9c0512260c2e3366",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/silesia-osdb",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "22082e1adf666c8a140e6709cd6688aaf6f7f36cd2ac0f9f1c29ae79e8cf4331",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/silesia-reymont",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "496970414aaac79dbd740488a0fcf15bf22a44325de43753e7542c21c1d70160",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/silesia-reymont",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "0185edb19a2d22f4ddbf54249a506089e2869135ec63fd8984ddef458105b3f9",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/silesia-reymont",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "fe2e10af67d06d74a910b2687790bf5b2ec2bf0d7e3d4652c5c399563d9f805d",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/silesia-reymont",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "bc57d6a63200879478ef8790c858bf2085a8c698c4bab4e2fd84230305f574b5",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/silesia-reymont",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "cc0cb33d2834f48abed3ab08c80254972ab532fc235d7abc9b2a558c45276163",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/silesia-reymont",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "1721ac9851bca36b04241ca648fa89cfdf072a6078fd307e73a74994b24f55cd",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/silesia-reymont",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "d0d3e885d3325ad985595d2298f12c571b18488e587b6d7ab0d5ff6173d16cfe",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/silesia-samba",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "7137f1b2bd96fceef1fb4da84f8b21e8f81b3de823bf6b72e8e5e8d82a293b1b",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/silesia-samba",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "97cec05bcb966be166cc502ce52f4defeb9ae5ccef8183eb778cbe6cfe3bcf6d",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/silesia-samba",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "48418ee304d9915940f6c6d801d5e8cb51c7e77461c4ccdd29618f471abbb315",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/silesia-samba",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3954ef695e75b20c1ca2d0aad34c4fea7662e212e07ae7a6e894e68bbd89b303",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/silesia-samba",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "fc14d2abea34938a916c8a06ff0a0b351c664b0ae684fa19c4706c809fea699f",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/silesia-samba",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "daca94eab885c3a060eb8b05e7e959c1b75465a29f482c6d1486f9749e677f0a",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/silesia-samba",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "5dc7aeacd6d74b6b221db461785e7a43787e0ca58e131f2fc3f0bb8f72aafb3b",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/silesia-sao",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "8215ec24a332a1206f9c516edce97aca99a6b4ba6a40ecb42c9013f2e217adf3",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/silesia-sao",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "382835853d3440cbe4381f60d71fec79921885762a1916fcb7d3aacee83f5206",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/silesia-sao",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "d0ce42df8aefbc9982180779da0e3ba6bcf6649d1ad919d8c4e5fcc076a6adcc",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/silesia-sao",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "8a7272e3aa2c5b4d53f1123c8014dc3f17f5a490012ca6c4b9bd8131a0b5b7c9",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/silesia-sao",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "42d3bd8a7b3d28cc11983485251fcdaab16296fe1e814ca3e2c73fe1768d7a0d",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/silesia-sao",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "314cf63473f75a83d54767cc55c2b19d6b16798b42c12cf49c1d605e0b6fd02f",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/silesia-sao",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ed5a461ab462f28e8f68605f08be27049cbebef94fefa88cb4bf99f7d94ab61c",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/silesia-webster",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "6ebdd1b34fac6fa878dce08e4ab4dbb2619ba2e057090d4f80a3429b5688c43a",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/silesia-webster",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "682dce4be7aafd2067a6fb7978708257af35ec8488cd6580c17987183d6ba85f",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/silesia-webster",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "0ab32609b584008242bca3245c1c789c212c9f5ab585e16fa5aa2c5b0b430cc3",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/silesia-webster",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "31c50f05411ba8865d142ae401fa19fd93f22d6714616ff6b18bb2e9d1eab0bf",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/silesia-webster",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "23f50aab4c566b6b02d5eb018f3225e9425fa7e735317dda83a73e46f2c2e28c",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/silesia-webster",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ed9b3729b0dd97802fe9af08eecf89834926ed67834fbbf805548d843ed554d9",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/silesia-webster",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "25a4c81cdb7f30ca4e01efb6d93f038e1b8ef1be59f6c1ce702ba53c8ecc549d",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/silesia-x-ray",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "8242065681748a97d195c5250aead35481402a3c536406adbcc6046a9646e59e",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/silesia-x-ray",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "d24a0736fa3ea161795b0bd37a21aa56bc8fd58f2baa85298223fb15b8b86841",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/silesia-x-ray",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "50187051be703c93db1ed226706db9b6742df74d61e42bd4b3fdd5d430c46f11",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/silesia-x-ray",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "5c1f4fe4883459032837d9db060ed09403114089f45136a489b06359ff71ec5f",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/silesia-x-ray",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "35f6f9cc35afe73154526bc1e5711e987241b3a7ed5e67ad94565b579ce4726f",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/silesia-x-ray",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "eacefae695e72fe0f2be7f5aef0314be199fa25b5bd6c88b4088ea98ebf8f51f",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/silesia-x-ray",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "6d22d9cadd8941caa0aaa89aeedab89a326b6e72295272a60c5ce94c34e7186c",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/corpora/silesia-xml",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3272906439c3472dd69ccd0fa0ba349dbfb0c5a3b6b6081da2c69095fb73c75c",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/corpora/silesia-xml",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "5ba8b6d2a4574192bb9190b2d40c1ff3eaef505dde0a4bfceeac0404d81523f9",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/corpora/silesia-xml",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "73b22ed3807df1217f2bf646a82894c37869f38b6052f6425ccf90abf6d693c0",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/corpora/silesia-xml",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "97ecdfd9c94ebe67c80430903a6bd8c39da6ade9c0fa50f74a44c3049884257a",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/corpora/silesia-xml",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "c58a8a3040a7fc593d3450145a00c8e0fe3e9b2d87773a10a7a535881b310f61",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/corpora/silesia-xml",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3dbe234622d22b7d83a53d4bcf3ea36ebf2d1070a85db647e0b144551b6e8514",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/corpora/silesia-xml",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "8918d1443e4f433f4948a5636e1514432802ac618774b65b5a847d6db6a6269e",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/geotiff/oam-bricenio",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "64744a2612c88be0ef8daac71274fed53f579a04c4c57cd2a408d20a2a4a39b2",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/geotiff/oam-bricenio",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "38ef842fd95126887a06a6198a1055804d6f8c8af1affc66ea6791061426c078",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/geotiff/oam-bricenio",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "57c862740642802a6da77d69deb20ab79adfe64dae2de721983a41d3ed733f6c",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/geotiff/oam-bricenio",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ebdea9e264c6f2846b65fa04381c5967fbaec8fdc8c7c965e1c6c008fb041e51",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/geotiff/oam-bricenio",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "e4112d339c2eeed72d95bcc8f3b2001dd2c82eb069b6e983ecce91101204a563",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/geotiff/oam-bricenio",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "e2cbb99f3e301479c24b0797da1fcef174ae8761f14467b24fa4592c856702a3",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/geotiff/oam-bricenio",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9db931f0a12d6f6410fa6166bcb62ee1baf7bb7641ba00edb62869b8bb6074ac",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/geotiff/oam-johnson-valley",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f4a18a1bffb8bce881ef44a226e272ded7325a3d81d166e52db81ffa131b2655",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/geotiff/oam-johnson-valley",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "4f743a182a0e4d536cdf0cbb89c9a25a694bb81fb440e93a389bc00687074181",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/geotiff/oam-johnson-valley",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "5bbb11f9167de629a02441d5b84bf4d20d7d33bdf95f26aec12605e10f20b44c",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/geotiff/oam-johnson-valley",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "591cf41b46331c6996a02ad71061ffeaba87854ef3ddb0a65c9893f0805fdc64",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/geotiff/oam-johnson-valley",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3116db4dfc93d440f8fe948cfa7305e1e9c63be986ab17c37f1b883f2cd42328",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/geotiff/oam-johnson-valley",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "7a5800783beb762193e32aad2213536ec02a745ea49c37f80ef999564e202cf5",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/geotiff/oam-johnson-valley",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "949be18672ea98635e76bb5acbfd7dec042344569406a86196db772bb8b51d47",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/geotiff/oam-puente-rio-chico",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "93016323a30846cc3fd9b0c9eea71376f25b0435ac0129d12e5d5cf61defb600",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/geotiff/oam-puente-rio-chico",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "55be6f62c55c7f0aa91c827d688c99c8de5ec9a2cfe2b99bd894ece119387d12",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/geotiff/oam-puente-rio-chico",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "7d4419103fef63abb1f264907a26bf0d035d8f0fcd6570495f8dbcd501f839c7",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/geotiff/oam-puente-rio-chico",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9d2a1810a05df57df76aeb2f9e3c6354de0dcf358207a0b3c79d8418a5b4663b",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/geotiff/oam-puente-rio-chico",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "988df96464568f35ac527b8d37e145054a5f0ab8c771898ea0cbf4a580c38dd3",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/geotiff/oam-puente-rio-chico",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "389fd5fde0b680edb6ac31be286fd9eb99450866409cb30ef5d7c637eccf3108",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/geotiff/oam-puente-rio-chico",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f6441d469b9a8db1bc06d1cfba6c991fc7a559b15bba963777f96dafd65947a0",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/geotiff/oam-santiago-chiquitos",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "2e773d870120263181f57216dc92aedab756166df51fe8b3ac380f0125f11b33",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/geotiff/oam-santiago-chiquitos",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "934b2c9eb53f31bb41a60ba88ca97c656a1cb2f7a5029740726b07bede909f2c",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/geotiff/oam-santiago-chiquitos",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "60dbdc1540fbfaf34a12d5413a282e947644792d161f25a7fb2316a78a1fbe71",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/geotiff/oam-santiago-chiquitos",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "1536dc3fb79fd67f04e9958d74a9275e89cd0bfe52b382b05c34bd124443ce0f",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/geotiff/oam-santiago-chiquitos",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "d4a381ce2fb3ca84438553456faa4d2e050a205d04f6e47704f609940a48d67e",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/geotiff/oam-santiago-chiquitos",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "693922a980d9f23b771c1bf422d17c6024dccc06682a63edda6fd8ee6350b0d6",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/geotiff/oam-santiago-chiquitos",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ae7b0483ccff53ed58e31d62f2489d80f7b07a0df7b970798cc7994a672dd42f",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/geotiff/oam-tapias",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "aadf5c24eeb309bf03b6b81bc49e526b73386305ecd61231aef610dc5e1460d2",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/geotiff/oam-tapias",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "0fe7f50d387409a232ee45125d92a526e3327b944b3f17ffb968015eb8f39f3f",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/geotiff/oam-tapias",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "c8d43133305364b62265587c6e6ac99e07eef13aa0993fca0da2d6403a7121aa",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/geotiff/oam-tapias",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "31ced72a225b944c232d3ae9617724f0817fb719115275cac9d7013cc9198486",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/geotiff/oam-tapias",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "11e558ab8c2758b22eceff7d1450775af340476213a1cbcbb69b715e001a63d8",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/geotiff/oam-tapias",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "61ebcebd2ee4abaa401bf0ec524b6853cae62f503868928772121437e1e7a5f0",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/geotiff/oam-tapias",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "8275ad8d4ff77894935b282c7918124b74f0c0c5748a4e598d166e736e1aa4c2",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.08",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "d40a5bc4f548cc66fcd588874ee22b1e0c632571c1d32b5cfa37d105a5b3cde6",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.08",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3dd36fbc72aa0fef9176499cbe55edc4b09a37312b936fe9e0645c1a9260a49c",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.08",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "fa76662f2d54fdf951382148fdc21c2b96d2181e5ef364d9d283433c66ad1be8",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.08",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "cfbcc4a0825162a2aeb4b7a23c5056a8168ca4206905f4802aeda5f0b0d5e82b",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.08",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9191b41c4ccfc386bf60e99c8f44ded356e04e87e2f75c1bc8a3af1971f1c8f4",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.08",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "cef74a7e1fd54da622c22365add9a09201b9de77425bf0326d69befc3cef93bc",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.08",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "d19374e30936f0ac7da42354b679b50d977ec7f2c203414dede0740e273e5671",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.09",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "a722f5b67c8e41db9db4ebf8ef162ebd79a3e5fb60659380910d957d73b714e5",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.09",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9f4b2da7587696ef964504ebb393ccf8c5caa5824b2cec67d06eb78a8ef8991b",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.09",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "38c0a95c19107e2d15b016c200bc5a39fcf2dc29ee142ef2131745805661022c",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.09",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "76c7c562a42ea53972045f0e81e8f9525ae7a20d2531292cd9addcb7aab558a5",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.09",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "28495f8aab2b5afc5de0ee3fd665700213610dc10f57d0675ab86590313df2c8",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.09",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "bb0426ec5bca434410308f0214db209fa49b8530e6e966230e51aa56591fa741",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.09",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "0675b89460b69992d48d1ca85b48d5429cc8965154d86a0a2ce12d04b5f2e5db",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.10",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "48e3a5b84c976a8404e212b067e82b1e120d98c86459575a5d4ed0e442f6ee79",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.10",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "01922f8b19d23263f9b22040c498405d0c6693fb5d70ba8f226ca38dbd6f9494",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.10",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "cf98405025757dae960e51748721213513634c8eadd50e168773be1fe2105b8b",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.10",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "26b9cee3871bdb5597c2ad73287fae4a018b8f3f6c843cfa7b2dae3203872f17",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.10",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "87c5038c58158a5864222b4061cdc20e45dfb3d8346af61e2f4b8ea629ec38f9",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.10",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f6559328d130b20efe195d87a9525c80cead220d2aea86d52ce1d06b4ee4ac7d",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/gray/sipi-5.2.10",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "c0e2137335bf30e5fc013d307e77cf439ae7afb5e8f1c66edbc9e2644e433361",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/gray/sipi-7.1.03",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "08e5baee138c6bdedb14572415cfce653fc789cd2a34c2c3ff5f1c7d9d1cf3c0",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/gray/sipi-7.1.03",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "1a0494e7d6c497d48fd46f903010da453158b97f87daeddc75a21d25a50aa3fb",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/gray/sipi-7.1.03",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "7912bf3f50705f0f09b7436481b6b7b033c464d25eabf9541b2c8c0e012a7b7e",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/gray/sipi-7.1.03",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "5d03dbc756fb7747cf92c9be78c2cdd6b654500c10c409a4b7fa693ac8f9fc65",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/gray/sipi-7.1.03",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "8db2dbe61521b37112b27d845a99168e9f01ba5ca4a8abeffaf5f0b39e54dd0c",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/gray/sipi-7.1.03",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "a0674251d97c6a8eab0b31ad8d2eb8f05edfa051aba1a2daa9e83b2a1dc39893",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/gray/sipi-7.1.03",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "e06e992e15fe2b184accc02487d2fb0f4bc3d2a468f3446b58bd1ddb50633379",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/gray/sipi-7.1.08",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "a75b2f16db1870ba704237cf25470dbfb975f186c966d4c032324cd61773eaf4",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/gray/sipi-7.1.08",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "245e6e2c8db3c46eefa0712dc81098c6fd8dd2e5d0648460fc6f4643d171fe5a",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/gray/sipi-7.1.08",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "4966092bd59316617fe14fd26fc3b122bb241486fd04ccc82e3ee42f55b90b76",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/gray/sipi-7.1.08",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "6bf552d25f75d297c353471298857b85eceae75997fb84c890b905d7b663ad5a",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/gray/sipi-7.1.08",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "fecf943a612155adf47e8771391bc170ba41961e7a8d339f532f7b99484231ff",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/gray/sipi-7.1.08",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "49cd30579a4cec4fadb56abb5e2aa3b028dbb308203bdb2036b8342919c1e4f7",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/gray/sipi-7.1.08",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "b32426c099ee835cb9009f6ae413a8f695cbd89f89f9c18fffd98519a1d8a435",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/gray/sipi-boat.512",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "304aa96de1fba62ba1fb284989639d7dd1e43491a72530c32527f706d7f1d93a",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/gray/sipi-boat.512",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "4dcc00d2a14aa69c47b6194be48bc776fe3680f29a12f5d32c198ab514953fcf",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/gray/sipi-boat.512",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "e60884cdaa8a8044f4fbde3fb35c4e21060508340265f8c27444191b1a20d47c",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/gray/sipi-boat.512",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "70bbce0aa8757ed63ecd8ea0aa88950dd2a6ab67d715bbe9b08389fb002b6bd5",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/gray/sipi-boat.512",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9ab84b509451be303889c06796c8bfc582a9fb0ad3f4af505eb101f319469ed0",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/gray/sipi-boat.512",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "300457a76de77e0310d76811e5d16829de23b053ccb7e0ec3d1ec515a064815d",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/gray/sipi-boat.512",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "a772ead869eb3210dba0cabba51195921739efec4652f9f97a7c975aaeb5a27c",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/sensor16/euve-image",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "769f83336beebf70d4facc0a9d25f320827963707c4963ed2f727a7eccd05632",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/sensor16/euve-image",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "a6854282fd0b47efb71f32b2ce72c43bab63aa1ee9f34ff0c3e4a04c38eae1db",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/sensor16/euve-image",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "33f35ea3b58dac7c88b3921e6b6fc49259d0ff12aec6c2e223ed1f6d10d6f0d3",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/sensor16/euve-image",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "bad19e742cec58566537c05280284a49ed108fe21aa0dfc67fa3d2ce2d31247c",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/sensor16/euve-image",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f3099ba0e7d3c5b0c64ceed1d778a6bbf23d0f920086b7c55d4109bf9d84a5d7",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/sensor16/euve-image",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "18726aac3ffd639662e5a31044c7ecb1a5ac6de78e9ca9df8a07c51c5bc889a8",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/sensor16/euve-image",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "770d9a259bc77acd0559a7a22c3cbe69d38d3e669409471f6b86d4f37f7eb339",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/sensor16/euve-spec1",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "62f42220beeba68497e7bec0aadaee058accd4a2369bea5d9fbd5921540a8b25",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/sensor16/euve-spec1",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "77daa93d13b03b2be85348f8af6150f31ffc671df3a8c76c3dac0b2eb4cdb88e",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/sensor16/euve-spec1",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "5a92cb0f61201361061bb4cd7845016824791bd5389c621644ac212f3c0d8a46",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/sensor16/euve-spec1",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "a43123618c37ebec90c6fa9d722677cf767967969c1f782970f272f2fa1b1e89",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/sensor16/euve-spec1",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f789e37e9b692e4f1fecd8765ece7d5cef5b85c0cd72a77d644c02a145046839",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/sensor16/euve-spec1",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "bed6356a991d6ae824e15dbe77d5b3877587e98803d24210d7940d3b243e1a1b",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/sensor16/euve-spec1",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3606afe7ca51339576707702b712ae5c3cbfb5d814bd4e2ffaafb8591e3578eb",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/sensor16/euve-spec2",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "2f45e36575026354fa57967db7eb2f589d2c8ee3b6d028a3069e649ff31d1b19",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/sensor16/euve-spec2",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "36c53f5b9cd1634e7251e538026133aa7731c641bab4c37efa520f9eb6cf036d",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/sensor16/euve-spec2",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3dbd14b449aac035040e979874f2616c61c56758d6cb9da037423110c703b196",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/sensor16/euve-spec2",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "00c5a4849c744aa90596f6baeed96d781568b146dd327d391497eca761addac8",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/sensor16/euve-spec2",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ca5c0c4063dce7c3d3cd429ff566c7e1bcd68e078c59b9a21f7599459c7af8dd",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/sensor16/euve-spec2",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "df99f7968598fd8c81b3dd06711a3b7bc7d30f760cb667ba201abb5b036e9d8f",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/sensor16/euve-spec2",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "d3905532fba5863571f58ba4ddab20c707e5a5940ea6efd5323da45628f6b675",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/sensor16/euve-spec3",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9e9993f72a9bccd51a53e17c665e5bf8f5035453af260980fcebe55e82f621e6",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/sensor16/euve-spec3",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "98713a1a5b906394d68c675074f71242dc192d934e6cb7fc529411702f10819f",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/sensor16/euve-spec3",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "37440173deda944c2e7da1d9d708f24c140172e4c1468c2e2a65fd6501f734ba",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/sensor16/euve-spec3",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "cb78a4359d1e539e5860e0075446986c2464254077f9845c2f4f8c2317d76cbd",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/sensor16/euve-spec3",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "53cbe40504301274c5cb022896df62112061c56da8452f803086ab575c0a7d25",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/sensor16/euve-spec3",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "fab386eb89d6805f13931283848cb0610ad578f5633ba4089c273ac76e947491",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/sensor16/euve-spec3",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "b20210d3e146a700ce1444a671773f2ecadb29374c593061afd4ac59e76f41e7",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/sensor16/uit-fuv",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f1acdd86ca3bf849f61d6e80d6882cfdb0596b01caabb5cc917824c63c9ec1f0",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/sensor16/uit-fuv",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "92fb15fde9ed16ec4a7a768aa5adf78053ed85e6f9584e03cbb27c9e4a50f205",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/sensor16/uit-fuv",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9511c3c2377e23aa29b05e3e9b644e7ddd4c51ae38c3f88dd1e2d13ab0b150fb",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/sensor16/uit-fuv",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9d444ab361e196ce710c7ad03c10c009e320f2bdf53ddbbf58082238b650b1b3",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/sensor16/uit-fuv",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "38baa9a1e6748cd83152e0f4f96baf100e5d54731177e5c98c02f4341b9be54d",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/sensor16/uit-fuv",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "0599c1d26b81d57512a2dccfe845483e0b47f3113b4d8fb97dd2ad489f1a5d18",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/sensor16/uit-fuv",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "d9b79055012386b2b8c7ab456e923fe1c90b88eb144428607b243c1394749c1b",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/wiki/enwik8-10M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "e47b96fb380b7de338b233e55b0990d2f91d32084d32ed0144a3177a76060315",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/wiki/enwik8-10M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "dfb2e4285818cac6e4d8762cb9ec7b31ef79c0956e3939fbf8595d718581be38",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/wiki/enwik8-10M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "6f3b52ca4f81a961c75820e0195f75aa694e1ff5e4583928b6facd4afdb18a77",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/wiki/enwik8-10M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "36027a1f2244144f42aa934d2f97f48b980d8756e45c2b581e59e1bd1219495f",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/wiki/enwik8-10M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "58cf9987ca5886effde9578a7be01ab95b331ad6778311fde61748366e53a196",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/wiki/enwik8-10M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "7dcb45690fa95dbc1deeb445f502b72d792b5ee60cbaad0d09730ce208cbf63e",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/wiki/enwik8-10M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "739d1b9126e0a074c4e58e6683883de3532f8f28e9d2917b605d8b9c0d864156",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/wiki/enwik8-35M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "ca99ec561def09c213aa2ed10f80138422a2f7a4b542663dd628692f4e26ab06",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/wiki/enwik8-35M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "2371ea0aaa2fa875888cf25cf3c4afac53647539f707749ee1d3113b356b95cb",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/wiki/enwik8-35M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3f578d05942b9ac416149fe61c5c2b6d7829161a4dbbac287aad39ba38d23ceb",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/wiki/enwik8-35M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "4e7366f2f97b862a5e6b0528d53c73f1d588db4eea160a1f3cd533fc32d53fce",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/wiki/enwik8-35M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "1a0268720750d7e27889f0497020909652445987dba942d0c5388e0e3c8cea96",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/wiki/enwik8-35M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "c64c7e5e924ca8e4eba2b96c1767653f8e1eb2788273eb3c580c914dbad1c8c3",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/wiki/enwik8-35M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "50a3846ac7d8f84a3d5a62446a5603461bd6488b6ca7ca3a011d26b0f99123c4",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/wiki/enwik8-60M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "5a55ef0ac63535ec62065df311a63a317f77c0f65ace239cabca25f882a2e42d",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/wiki/enwik8-60M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "63c40125aa018abbe80eeb82ca141706085bd1a777c8b5369600bfeda0037944",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/wiki/enwik8-60M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "547980a55e1fa91e0e4bc1cfb92a42772470b47a6d4c789c46efee1d3a3488d1",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/wiki/enwik8-60M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "8bc5251a3136fd63fce491d6dd7d77c3cb791d1fe805df4f2711fa07ed81c500",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/wiki/enwik8-60M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "837c7e6effca64c07c653f544090d6d35f4681c0637af380eba8ac122dbcf951",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/wiki/enwik8-60M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "02802d44bf130e86b0644d7fffcb15b34c0b80b19e7decfdda5b67ed2b0807df",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/wiki/enwik8-60M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "51070e850d8c0ed3ab981335bd359c4344548ea565e0d2024d5fd64e13deda89",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/wiki/enwik8-85M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f7721bb4e7fe0c8ba33960e0667c80882f7a1ed30b54ef192e9f178566ee96d4",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/wiki/enwik8-85M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "0102d8ae2f74b4e71182585e396ce42713b95ca0909ad64a81a2cbadf4579031",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/wiki/enwik8-85M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "30dc848cff230fe17b5bd3bae024e12121cd13cbb31eb0c5a0c5bba0bd240c9c",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/wiki/enwik8-85M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9e27a2bef4bae4f9541edb7a9dad2ed302c7b4767de66653f0359734f1d530f3",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/wiki/enwik8-85M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "677532fbfbc972c40e953f1747a4f60a97cbdc63b76080ff97ea78f8b45c3c7b",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/wiki/enwik8-85M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "94c59cd67f1557628b0924ac09376b5f4b257bda0057421c6a8cb7e29eee00c9",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/wiki/enwik8-85M",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "78c8c9b7fda22f11dcf95889a7093b2ef175513914e4c8fc6e759e0266dc4fb5",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/wiki/wiki2026-200k",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "6c59edfa0c67fea3c15abc2593ee736e4d8dfa780aa1d6f04a9224207256f7b1",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/wiki/wiki2026-200k",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "91777bfce3a1dd0d43d6e5bfef3ab113f6fd7501e1fecdc741c609a239558e53",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/wiki/wiki2026-200k",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "7291b324ddf3dc3b4b00a8dbe234ba1ace6287289ed286a74bd38f5ff32321da",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/wiki/wiki2026-200k",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "60939c4494bcbf514ff6891c18d9b87ea6c6de92ef0e7e1c12824a056b339e17",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/wiki/wiki2026-200k",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "39f9ac68c33899a8ff162f6e95736fa100cb2546cd0816f8ee34b5fc4b2baa32",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/wiki/wiki2026-200k",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "52a4a8aaeade4cb5079244a0d889c70e51e30c9db378e482c7576871774763c8",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/wiki/wiki2026-200k",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "10ce532ebe632aab13f8c247a5006b251585ba4ae12cbeb62829efc3b172cedf",
+      "codec_id": "baseline.best-size",
+      "dataset_id": "sagy-extra/wiki/wiki2026-700k",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "f8303f9fc085979dd487cc6b18ea817a4757a88c804a9ffda0740cf53822b85c",
+      "codec_id": "baseline.five-stage",
+      "dataset_id": "sagy-extra/wiki/wiki2026-700k",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "bd6ad43f9d8e83b614044726412e4589de8f9145e81b36a9f7d6794ce4170e0e",
+      "codec_id": "sagy.ac-o1",
+      "dataset_id": "sagy-extra/wiki/wiki2026-700k",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "e72b2358baafbe45fa2f5d61a1d813bf05ee2685dcb396a4b4ea4d1bb65c7851",
+      "codec_id": "sagy.universal",
+      "dataset_id": "sagy-extra/wiki/wiki2026-700k",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "988baf0d08fa9ad996bd5b5d4ac7a2bc16db481950433f2363c3c6f64ed0401d",
+      "codec_id": "sagy.ppm-o5-all",
+      "dataset_id": "sagy-extra/wiki/wiki2026-700k",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "5877c899715b12960e3111cd0e479f0dbc4667efde7f9cc441df445c58020fdd",
+      "codec_id": "sagy.cm-orders",
+      "dataset_id": "sagy-extra/wiki/wiki2026-700k",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "894c3b9609715a9f666c78e8a139f4bad0b915c8ed2681587fb0377a567dc528",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "sagy-extra/wiki/wiki2026-700k",
+      "phase": "matrix",
+      "repeat": 1
+    }
+  ],
+  "codecs": {
+    "baseline.best-size": {
+      "complexity": "High; several alternative predictors and media specialists. Not a guaranteed five-second runtime.",
+      "decode": "compression_lab.adapters:decode",
+      "description": "Best validated size: existing full selector; format-specific candidates and all framing retained",
+      "encode": "compression_lab.adapters:encode",
+      "fingerprint": "2dbe275f7b6812489aab26634b17c4c8dfd703dbebc3cc94b3e46c99dd72e6ee",
+      "id": "baseline.best-size",
+      "manifest": "benchmarks/codecs/baselines.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "arithmetic",
+        "binary_context",
+        "bwt",
+        "byte_context",
+        "huffman",
+        "lz_lazy_parser",
+        "media_specialists",
+        "mtf",
+        "runs",
+        "selection"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "variant": "current_full"
+      },
+      "source_sha256": {
+        "compression_lab/__init__.py": "20d4799d4bc1486d6929faf0302be04c282f40bfc07128abce64e88ffdcf164f",
+        "compression_lab/adapters.py": "538cc13e36465ab2ac1d0a994548c17121357b18432a14ac2f11a330ca6850aa",
+        "compression_lab/api.py": "181f353fdb5772aa0c32606074433db73f5db381b5a19bf2900862faa4cfb8c2",
+        "experiments/algorithm_matrix/__init__.py": "dc055f2c84c2e10ddc0023240e3c1b59ab3b20bc29f50eb1c1b1dc99dfa2b23a",
+        "experiments/algorithm_matrix/adaptive_huffman.py": "a43f29b8c5984da053b9cf1f2fa4b27404f5c8c26d24562fe715f38fa16a941f",
+        "experiments/algorithm_matrix/codec.py": "2f74eaf8fbfdafdda5e527269658d34ecfaa6a56b69caf82b184b87b2a8ee0b9",
+        "experiments/algorithm_matrix/coders.py": "52f1cb1e1dafed3047032bcd7507d16901fd28d92469f84c9cf5064e4446001d",
+        "experiments/algorithm_matrix/representations.py": "fc814f0e74d0266b03811552642f768c5d72e193840df4164afeb80a8bdc18e0",
+        "experiments/algorithm_matrix/variants.py": "cadaa0bbb328e2d0682c2e325de8f496f2bb10cfe368d77816a9dfe92bc790db",
+        "experiments/competition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "experiments/competition/binary_context.py": "cb5b0a13b055d7423b677b7970552ce85c76ff18367217560c6b8c902d7b8c2e",
+        "experiments/competition/blocksort.py": "0e1cb298b2883be799ceeb316b59ab1966168d999c9b0fe863d1474475b2dffb",
+        "experiments/competition/codec.py": "56c61a8e47f5119aaf2f63ffc35c9f11e3247c698b4a1f3ab36aeb538d45f8d3",
+        "experiments/competition/coding.py": "18f8c10bf46ab591faf3d437d9c97a2e9d64e1da4aa73f730df8d7eb2b8de771",
+        "experiments/competition/context.py": "eb511a75480dcaa2e5a8eadcf2b4870b011dc3041ee7ddb9966172f058d68524",
+        "experiments/competition/selector.py": "ac6901fe0f7196ab289fdf2ea9e55a1d835a9018e27f79351d6e200268a919d8",
+        "experiments/competition/transforms.py": "b501cf4c880b1ac6095fb6a547131cf8fc4b79d09ab5a7abd2fb22006e91f03c",
+        "experiments/competition/vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "experiments/competition/vendor/codec.py": "cfc7e5a13f7dacf9885cdf8dc5c565632f9f2adea123430242b1d62dd5993fcb",
+        "experiments/competition/vendor/configs.py": "c980c42b142354ce4f04b6f5efe1061c22feb2d7a3f6e1e6151e4626fe4ada30",
+        "experiments/competition/vendor/entropy.py": "36eff6d09deac19cc3062413c47a085c60d48db053642756d4f2b025f1f209f2",
+        "experiments/competition/vendor/lz77.py": "6f40a3fef7eeeb2180884ef3a959642b1a3248ab30a6d5072c824688ab530e0e",
+        "experiments/stream_coding/arithmetic.py": "a47a869c48aa7f71945a850cc87556d5d84f9e5d4bb1cc15eec65282c6fe37fa",
+        "experiments/stream_coding/probability.py": "4852cc1dceb2aaf46a57b181798527693c4624993309e4740080df7ab6cbefc9",
+        "experiments/stream_coding/rans.py": "86a42e58aacc2f8cb82556fe1739e3ce66c7e99bb5e61e2581a5d79eacdc80ea"
+      }
+    },
+    "baseline.five-stage": {
+      "complexity": "Medium; five declared stages; smaller compression gain but faster in the recorded matrix.",
+      "decode": "compression_lab.adapters:decode",
+      "description": "BWT, move-to-front, zero runs, adaptive arithmetic and selection",
+      "encode": "compression_lab.adapters:encode",
+      "fingerprint": "ce512f1eef160d2b617b230f930a88947b05c7ec5e65a203e38ca1082bfafc9b",
+      "id": "baseline.five-stage",
+      "manifest": "benchmarks/codecs/baselines.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "arithmetic",
+        "bwt",
+        "mtf",
+        "runs",
+        "selection"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "variant": "bwt__adaptive_arithmetic"
+      },
+      "source_sha256": {
+        "compression_lab/__init__.py": "20d4799d4bc1486d6929faf0302be04c282f40bfc07128abce64e88ffdcf164f",
+        "compression_lab/adapters.py": "538cc13e36465ab2ac1d0a994548c17121357b18432a14ac2f11a330ca6850aa",
+        "compression_lab/api.py": "181f353fdb5772aa0c32606074433db73f5db381b5a19bf2900862faa4cfb8c2",
+        "experiments/algorithm_matrix/__init__.py": "dc055f2c84c2e10ddc0023240e3c1b59ab3b20bc29f50eb1c1b1dc99dfa2b23a",
+        "experiments/algorithm_matrix/adaptive_huffman.py": "a43f29b8c5984da053b9cf1f2fa4b27404f5c8c26d24562fe715f38fa16a941f",
+        "experiments/algorithm_matrix/codec.py": "2f74eaf8fbfdafdda5e527269658d34ecfaa6a56b69caf82b184b87b2a8ee0b9",
+        "experiments/algorithm_matrix/coders.py": "52f1cb1e1dafed3047032bcd7507d16901fd28d92469f84c9cf5064e4446001d",
+        "experiments/algorithm_matrix/representations.py": "fc814f0e74d0266b03811552642f768c5d72e193840df4164afeb80a8bdc18e0",
+        "experiments/algorithm_matrix/variants.py": "cadaa0bbb328e2d0682c2e325de8f496f2bb10cfe368d77816a9dfe92bc790db",
+        "experiments/competition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "experiments/competition/binary_context.py": "cb5b0a13b055d7423b677b7970552ce85c76ff18367217560c6b8c902d7b8c2e",
+        "experiments/competition/blocksort.py": "0e1cb298b2883be799ceeb316b59ab1966168d999c9b0fe863d1474475b2dffb",
+        "experiments/competition/codec.py": "56c61a8e47f5119aaf2f63ffc35c9f11e3247c698b4a1f3ab36aeb538d45f8d3",
+        "experiments/competition/coding.py": "18f8c10bf46ab591faf3d437d9c97a2e9d64e1da4aa73f730df8d7eb2b8de771",
+        "experiments/competition/context.py": "eb511a75480dcaa2e5a8eadcf2b4870b011dc3041ee7ddb9966172f058d68524",
+        "experiments/competition/selector.py": "ac6901fe0f7196ab289fdf2ea9e55a1d835a9018e27f79351d6e200268a919d8",
+        "experiments/competition/transforms.py": "b501cf4c880b1ac6095fb6a547131cf8fc4b79d09ab5a7abd2fb22006e91f03c",
+        "experiments/competition/vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "experiments/competition/vendor/codec.py": "cfc7e5a13f7dacf9885cdf8dc5c565632f9f2adea123430242b1d62dd5993fcb",
+        "experiments/competition/vendor/configs.py": "c980c42b142354ce4f04b6f5efe1061c22feb2d7a3f6e1e6151e4626fe4ada30",
+        "experiments/competition/vendor/entropy.py": "36eff6d09deac19cc3062413c47a085c60d48db053642756d4f2b025f1f209f2",
+        "experiments/competition/vendor/lz77.py": "6f40a3fef7eeeb2180884ef3a959642b1a3248ab30a6d5072c824688ab530e0e",
+        "experiments/stream_coding/arithmetic.py": "a47a869c48aa7f71945a850cc87556d5d84f9e5d4bb1cc15eec65282c6fe37fa",
+        "experiments/stream_coding/probability.py": "4852cc1dceb2aaf46a57b181798527693c4624993309e4740080df7ab6cbefc9",
+        "experiments/stream_coding/rans.py": "86a42e58aacc2f8cb82556fe1739e3ce66c7e99bb5e61e2581a5d79eacdc80ea"
+      }
+    },
+    "sagy.ac-o1": {
+      "complexity": "Low; one adaptive model",
+      "decode": "schemes.ac:decode",
+      "description": "Adaptive order-1 byte-context arithmetic coding (Fenwick counts); 1-byte order header",
+      "encode": "schemes.ac:encode",
+      "fingerprint": "e12fd198c2e2e589660e77c3d6ecaefd77c6ec1d24ebabb411a0b7af8d41665c",
+      "id": "sagy.ac-o1",
+      "manifest": "benchmarks/codecs/sagy.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "arithmetic",
+        "byte_context"
+      ],
+      "native_policy": "no_fallback",
+      "parameters": {
+        "order": 1
+      },
+      "source_sha256": {
+        "lib/__init__.py": "b70daadd326902c40bd317290f22130e28701a01c73613258b9f7dbe1214470c",
+        "lib/arith.py": "48170bd07af76464c4d2e95db3b25ad89747c5e7e91227d66bbfecbca274cffd",
+        "lib/bitio.py": "6028994587646e06a3e5ded1f0cecc9030a63ccead2c0d3727d6f19c0cf9158a",
+        "lib/orderk.py": "522ccedb5c9dc7a5a3a75ece95438e9ee811964bcbacd9e67ca968f5e7e9c5e6",
+        "schemes/__init__.py": "b7c5b22feca63832f60447f1f61ca23ae684830210ab7821f823d6deb20dda32",
+        "schemes/ac.py": "82a8672e1456e6cbcb9dc1e136bf6f42d49da68f1e92d93abdc8311d05b4f862"
+      }
+    },
+    "sagy.cm-all": {
+      "complexity": "High; 7-10 hashed models mixed per bit, 2**23-slot table",
+      "decode": "schemes.cm:decode",
+      "description": "Bitwise context mixing (orders 1-6, logistic mixer, match model, APM) with word_context, text_transform, priming; settings in the flag byte",
+      "encode": "schemes.cm:encode",
+      "fingerprint": "434e2ac4f76ef02b5b0893be20864f5c5f5d6753d32699455af9a5c52eeff18e",
+      "id": "sagy.cm-all",
+      "manifest": "benchmarks/codecs/sagy.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "native_policy": "no_fallback",
+      "parameters": {
+        "prep": true,
+        "prime": true,
+        "text_ctx": true
+      },
+      "source_sha256": {
+        "lib/__init__.py": "b70daadd326902c40bd317290f22130e28701a01c73613258b9f7dbe1214470c",
+        "lib/binarith.py": "87b6e22697528adbddbcfc8c07aa79764b8c7d05b69212ce2f53cd88e92bbec6",
+        "lib/bitio.py": "6028994587646e06a3e5ded1f0cecc9030a63ccead2c0d3727d6f19c0cf9158a",
+        "lib/prior.py": "1764aeb7d7823dce4ebdaf47750e4ce8533bc36c8248239e2714066aab4e6ee0",
+        "lib/textprep.py": "911f8c75a59e9f5a8d6af59f25b99d9c0956bbb6fa0ce5fd467cef20a50fc36a",
+        "schemes/__init__.py": "b7c5b22feca63832f60447f1f61ca23ae684830210ab7821f823d6deb20dda32",
+        "schemes/cm.py": "665bf9ec075dbf5daaca20fc315b345a6105242da65a1a8988d6fbd1891f4640"
+      }
+    },
+    "sagy.cm-orders": {
+      "complexity": "High; 7-10 hashed models mixed per bit, 2**23-slot table",
+      "decode": "schemes.cm:decode",
+      "description": "Bitwise context mixing (orders 1-6, logistic mixer, match model, APM); settings in the flag byte",
+      "encode": "schemes.cm:encode",
+      "fingerprint": "f6864d6a07aaee5911cea62c585d828cbdf3177c0e0547605e6039ad1e2273a3",
+      "id": "sagy.cm-orders",
+      "manifest": "benchmarks/codecs/sagy.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm"
+      ],
+      "native_policy": "no_fallback",
+      "parameters": {
+        "prep": false,
+        "prime": false,
+        "text_ctx": false
+      },
+      "source_sha256": {
+        "lib/__init__.py": "b70daadd326902c40bd317290f22130e28701a01c73613258b9f7dbe1214470c",
+        "lib/binarith.py": "87b6e22697528adbddbcfc8c07aa79764b8c7d05b69212ce2f53cd88e92bbec6",
+        "lib/bitio.py": "6028994587646e06a3e5ded1f0cecc9030a63ccead2c0d3727d6f19c0cf9158a",
+        "lib/prior.py": "1764aeb7d7823dce4ebdaf47750e4ce8533bc36c8248239e2714066aab4e6ee0",
+        "lib/textprep.py": "911f8c75a59e9f5a8d6af59f25b99d9c0956bbb6fa0ce5fd467cef20a50fc36a",
+        "schemes/__init__.py": "b7c5b22feca63832f60447f1f61ca23ae684830210ab7821f823d6deb20dda32",
+        "schemes/cm.py": "665bf9ec075dbf5daaca20fc315b345a6105242da65a1a8988d6fbd1891f4640"
+      }
+    },
+    "sagy.ppm-o5-all": {
+      "complexity": "Medium to high; dictionary contexts, 5 optional features",
+      "decode": "schemes.ppm:decode",
+      "description": "PPMd-style order-5 with exclusion and PPMD escapes, plus see, inherit, match, prep, prime; settings in the flag byte",
+      "encode": "schemes.ppm:encode",
+      "fingerprint": "09a9ea75c1d218c0835f5e0d4f055673d7b69460b8382554f200a4534719f454",
+      "id": "sagy.ppm-o5-all",
+      "manifest": "benchmarks/codecs/sagy.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "exclusion",
+        "secondary_escape_estimation",
+        "information_inheritance",
+        "match_model",
+        "text_transform",
+        "priming"
+      ],
+      "native_policy": "no_fallback",
+      "parameters": {
+        "inherit": true,
+        "match": true,
+        "order": 5,
+        "prep": true,
+        "prime": true,
+        "see": true
+      },
+      "source_sha256": {
+        "lib/__init__.py": "b70daadd326902c40bd317290f22130e28701a01c73613258b9f7dbe1214470c",
+        "lib/arith.py": "48170bd07af76464c4d2e95db3b25ad89747c5e7e91227d66bbfecbca274cffd",
+        "lib/bitio.py": "6028994587646e06a3e5ded1f0cecc9030a63ccead2c0d3727d6f19c0cf9158a",
+        "lib/prior.py": "1764aeb7d7823dce4ebdaf47750e4ce8533bc36c8248239e2714066aab4e6ee0",
+        "lib/textprep.py": "911f8c75a59e9f5a8d6af59f25b99d9c0956bbb6fa0ce5fd467cef20a50fc36a",
+        "schemes/__init__.py": "b7c5b22feca63832f60447f1f61ca23ae684830210ab7821f823d6deb20dda32",
+        "schemes/ppm.py": "cc5008b0db477e40cfda5281c272dc04023e254f3a60df8d40328285f00ee2ce"
+      }
+    },
+    "sagy.universal": {
+      "complexity": "Medium; three alternatives, image layout search",
+      "decode": "schemes.universal:decode",
+      "description": "Earlier submission candidate: order-1 arithmetic or LOCO-style MED/GAP image coding, 1-byte method tag, shortest kept",
+      "encode": "schemes.universal:encode",
+      "fingerprint": "8ec995ca5ed8029ef2902612389ed34ffa4166ea1683bd3a572678efbc31d482",
+      "id": "sagy.universal",
+      "manifest": "benchmarks/codecs/sagy.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "arithmetic",
+        "byte_context",
+        "image_predictor",
+        "selection"
+      ],
+      "native_policy": "no_fallback",
+      "parameters": {},
+      "source_sha256": {
+        "lib/__init__.py": "b70daadd326902c40bd317290f22130e28701a01c73613258b9f7dbe1214470c",
+        "lib/arith.py": "48170bd07af76464c4d2e95db3b25ad89747c5e7e91227d66bbfecbca274cffd",
+        "lib/bitio.py": "6028994587646e06a3e5ded1f0cecc9030a63ccead2c0d3727d6f19c0cf9158a",
+        "lib/image.py": "bf92188643f3e954efc9d755c0712f1af4340d18410d442469eeb09720050596",
+        "lib/orderk.py": "522ccedb5c9dc7a5a3a75ece95438e9ee811964bcbacd9e67ca968f5e7e9c5e6",
+        "schemes/__init__.py": "b7c5b22feca63832f60447f1f61ca23ae684830210ab7821f823d6deb20dda32",
+        "schemes/universal.py": "d10c7944b5abb2f57e91e3ecccde08d1c833c0aa4ea66b86f42375ebb20af422"
+      }
+    }
+  },
+  "datasets": [
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/calgary-bib",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/calgary-bib.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "09f1947fe5d2ba73faa6d202be21d1c78f2702ee2df33894ffb488533d79cb4e",
+      "source_id": "calgary/bib",
+      "split": "validation_reused",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "general",
+      "id": "sagy-extra/corpora/calgary-geo",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/calgary-geo.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "96e5410baf252a337848f23691d1e32e266c41aa274af51b3ba5be1d70079ede",
+      "source_id": "calgary/geo",
+      "split": "validation_reused",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/calgary-news",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/calgary-news.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "2709ac8b1e4476777cf1c41e936f685c08afea13301f47c71caca7e20060c024",
+      "source_id": "calgary/news",
+      "split": "validation_reused",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "general",
+      "id": "sagy-extra/corpora/calgary-obj2",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/calgary-obj2.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "c57ac139d2b3b0568632806e6d5bbb10a2aa72ee690ebda5797537f7bef06a52",
+      "source_id": "calgary/obj2",
+      "split": "validation_reused",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/calgary-trans",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/calgary-trans.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "213432ff3782ba521b44d3fa3e5715223d92d766b9f8081538a41d04aaff7df8",
+      "source_id": "calgary/trans",
+      "split": "validation_reused",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/cantrbry-alice29.txt",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/cantrbry-alice29.txt.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "e0d6848b0064a22942a5965796e5c06eda87a3e3631771585d4ee6b7d426a38f",
+      "source_id": "canterbury/alice29.txt",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/cantrbry-asyoulik.txt",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/cantrbry-asyoulik.txt.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "a1f99005cbef854eee612bd51ff4463370d8d9430398de2a209514bdc71e7ba1",
+      "source_id": "canterbury/asyoulik.txt",
+      "split": "validation_reused",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 24800,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/cantrbry-cp.html",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/cantrbry-cp.html.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "1aecd572cdf50e27d305dc49184a1849dbd79e6b946648dd0a020bd71b0d4517",
+      "source_id": "canterbury/cp.html",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 11344,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/cantrbry-fields.c",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/cantrbry-fields.c.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "0d554dc41d579d0c98d10a64c53f7856a86f350aed9b2de3490f4769777c14b0",
+      "source_id": "canterbury/fields.c",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 3920,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/cantrbry-grammar.lsp",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/cantrbry-grammar.lsp.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "d4881578275e2a63e2f2441bc8c4349fc852ff6e46d32c864d0567910ed4b385",
+      "source_id": "canterbury/grammar.lsp",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "general",
+      "id": "sagy-extra/corpora/cantrbry-kennedy.xls",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/cantrbry-kennedy.xls.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "c01bfdd1cd57686e24ea433b0d519ee2bac65ceb81d1025110ed6b2c849f1e37",
+      "source_id": "canterbury/kennedy.xls",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/cantrbry-lcet10.txt",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/cantrbry-lcet10.txt.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "53e73a5d2c34b8497fc2ceac9cdfc6e04d90093ac818c2b1a88c575cda71bff4",
+      "source_id": "canterbury/lcet10.txt",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/cantrbry-plrabn12.txt",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/cantrbry-plrabn12.txt.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "723460650ef725ee17c47c856cfde04364155a3d81ab66a76b5dc2f4a4000957",
+      "source_id": "canterbury/plrabn12.txt",
+      "split": "validation_reused",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "general",
+      "id": "sagy-extra/corpora/cantrbry-ptt5",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/cantrbry-ptt5.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "b56ab15162b2f5e01d50182fa41381093edbb52fa8d96c7853989f73ff523ef2",
+      "source_id": "canterbury/ptt5",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 38432,
+      "course_analog": "",
+      "family": "general",
+      "id": "sagy-extra/corpora/cantrbry-sum",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/cantrbry-sum.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "19ff20b8f07722f5f53f245416ca94f6f6309c47e7c75107a019d0034e3d7390",
+      "source_id": "canterbury/sum",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 4424,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/cantrbry-xargs.1",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/cantrbry-xargs.1.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "59434fb2f1cc8437383b0b1fadf0cdfd0a8b930cf688c837cc744d17f5131915",
+      "source_id": "canterbury/xargs.1",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://corpus.canterbury.ac.nz/descriptions/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/silesia-dickens",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/silesia-dickens.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "e4b076a34e4562931b06c6f13db02702831d6c659d75b5eaed52dec5c9e97d87",
+      "source_id": "silesia/dickens",
+      "split": "validation_reused",
+      "synthetic": "False",
+      "url": "https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "general",
+      "id": "sagy-extra/corpora/silesia-mozilla",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/silesia-mozilla.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "54ed5b62217145543f19ae32b0c0a460beb6dd5a324f768863bcec1e4fd9507a",
+      "source_id": "silesia/mozilla",
+      "split": "validation_reused",
+      "synthetic": "False",
+      "url": "https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "general",
+      "id": "sagy-extra/corpora/silesia-mr",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/silesia-mr.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "ad709d8eb7cf9e0113d6318b853ade3363df5d8f109084d2bc6527418892666e",
+      "source_id": "silesia/mr",
+      "split": "validation_reused",
+      "synthetic": "False",
+      "url": "https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/silesia-nci",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/silesia-nci.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "cd88a385d18ee971f71ffcbf1b5db532cf752881eba0b4ebc5f7e84f92373e2a",
+      "source_id": "silesia/nci",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "general",
+      "id": "sagy-extra/corpora/silesia-ooffice",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/silesia-ooffice.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "625d415940631bc5c2445433abb563691c0fc9d9c24eac35600173738166dfcb",
+      "source_id": "silesia/ooffice",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "general",
+      "id": "sagy-extra/corpora/silesia-osdb",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/silesia-osdb.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "5282a362c78034b1bb023b64d79e0ff64e9c6119acf6ecd8ef9a5ee8c0ef431c",
+      "source_id": "silesia/osdb",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/silesia-reymont",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/silesia-reymont.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "97763b175278c78d3e2e1f24b556738361bd516579f0afc84d731af0bf5cd2bd",
+      "source_id": "silesia/reymont",
+      "split": "validation_reused",
+      "synthetic": "False",
+      "url": "https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/silesia-samba",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/silesia-samba.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "2ae9e4e006cd3bacef32732b7e3ec6f4c3fac47ee50bdb623ab481bf532d25f1",
+      "source_id": "silesia/samba",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "general",
+      "id": "sagy-extra/corpora/silesia-sao",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/silesia-sao.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "a691d8a2af67c308900a80ff870d88736e11bc9977051251a1328a453e4767a4",
+      "source_id": "silesia/sao",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/silesia-webster",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/silesia-webster.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "02440914c7f0ecd4540a7b6c0eda03b59d8130e09080f33fe0bba7fc15220195",
+      "source_id": "silesia/webster",
+      "split": "validation_reused",
+      "synthetic": "False",
+      "url": "https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "general",
+      "id": "sagy-extra/corpora/silesia-x-ray",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/silesia-x-ray.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "57cef7404a0bbb0d132e3ecf030fe448edfc101dc79d53c2cb561109dd267e67",
+      "source_id": "silesia/x-ray",
+      "split": "validation_reused",
+      "synthetic": "False",
+      "url": "https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "",
+      "family": "text",
+      "id": "sagy-extra/corpora/silesia-xml",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/corpora/silesia-xml.bin",
+      "preparation": "File prefix (offset 0); 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "corpora",
+      "sha256": "8931200e4a30f1eaf2d3797f9c975b57a046a62e7f59cc4070b01a2de1e1f07f",
+      "source_id": "silesia/xml",
+      "split": "validation_reused",
+      "synthetic": "False",
+      "url": "https://sun.aei.polsl.pl/~sdeor/index.php?page=silesia"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp3",
+      "family": "geotiff",
+      "id": "sagy-extra/geotiff/oam-bricenio",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/geotiff/oam-bricenio.bin",
+      "preparation": "File start of a tiled GeoTIFF (512x512 JPEG/YCbCr tiles), CC-BY 4.0; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "geotiff",
+      "sha256": "69637b3bb149574631dbf8927b87ac703b07058004d113151c1a3b3986087da1",
+      "source_id": "openaerialmap/bricenio",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://api.openaerialmap.org"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp3",
+      "family": "geotiff",
+      "id": "sagy-extra/geotiff/oam-johnson-valley",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/geotiff/oam-johnson-valley.bin",
+      "preparation": "File start of a tiled GeoTIFF (512x512 JPEG/YCbCr tiles), CC-BY 4.0; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "geotiff",
+      "sha256": "5f692aa2c24d489eae02057f62abf48e5523fa979ceab69910d450709285cac6",
+      "source_id": "openaerialmap/johnson-valley",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://api.openaerialmap.org"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp3",
+      "family": "geotiff",
+      "id": "sagy-extra/geotiff/oam-puente-rio-chico",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/geotiff/oam-puente-rio-chico.bin",
+      "preparation": "File start of a tiled GeoTIFF (512x512 JPEG/YCbCr tiles), CC-BY 4.0; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "geotiff",
+      "sha256": "1968079c75a00a2a102b06acd0c5488e0cadaa003129e02cf31501e97cda173c",
+      "source_id": "openaerialmap/puente-rio-chico",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://api.openaerialmap.org"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp3",
+      "family": "geotiff",
+      "id": "sagy-extra/geotiff/oam-santiago-chiquitos",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/geotiff/oam-santiago-chiquitos.bin",
+      "preparation": "File start of a tiled GeoTIFF (512x512 JPEG/YCbCr tiles), CC-BY 4.0; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "geotiff",
+      "sha256": "d8eca77784de25664f6d9f533093fcf3b44ecd7ebf98dcc7416d4a8d12782c2e",
+      "source_id": "openaerialmap/santiago-chiquitos",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://api.openaerialmap.org"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp3",
+      "family": "geotiff",
+      "id": "sagy-extra/geotiff/oam-tapias",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/geotiff/oam-tapias.bin",
+      "preparation": "File start of a tiled GeoTIFF (512x512 JPEG/YCbCr tiles), CC-BY 4.0; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "geotiff",
+      "sha256": "de14b02d0ca7e86082d1114e50962cd55c485afd977d042dbff3b6e26c89e08a",
+      "source_id": "openaerialmap/tapias",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://api.openaerialmap.org"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp4",
+      "family": "image",
+      "id": "sagy-extra/gray/sipi-5.2.08",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/gray/sipi-5.2.08.bin",
+      "preparation": "File start of an uncompressed big-endian 512x512 8-bit gray TIFF; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "gray",
+      "sha256": "0defaeadfcfe742fedf0c012be59147106af13e9719db3045065a1c7a2fdb289",
+      "source_id": "usc-sipi/5.2.08",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://sipi.usc.edu/database/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp4",
+      "family": "image",
+      "id": "sagy-extra/gray/sipi-5.2.09",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/gray/sipi-5.2.09.bin",
+      "preparation": "File start of an uncompressed big-endian 512x512 8-bit gray TIFF; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "gray",
+      "sha256": "897e73d803f18fb7c019d9544b9856fec20109d81de9dac311fc69154d3607e0",
+      "source_id": "usc-sipi/5.2.09",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://sipi.usc.edu/database/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp4",
+      "family": "image",
+      "id": "sagy-extra/gray/sipi-5.2.10",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/gray/sipi-5.2.10.bin",
+      "preparation": "File start of an uncompressed big-endian 512x512 8-bit gray TIFF; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "gray",
+      "sha256": "d1e1528991a5c9f05a642bf281ac6fc2b8eef8d8564b2e3e5ad632002529df19",
+      "source_id": "usc-sipi/5.2.10",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://sipi.usc.edu/database/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp4",
+      "family": "image",
+      "id": "sagy-extra/gray/sipi-7.1.03",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/gray/sipi-7.1.03.bin",
+      "preparation": "File start of an uncompressed big-endian 512x512 8-bit gray TIFF; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "gray",
+      "sha256": "7fb1a3228fe0595a64d2d6f4ddd9a362cb5f1cd64ab3cb97284bbdb082a48dae",
+      "source_id": "usc-sipi/7.1.03",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://sipi.usc.edu/database/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp4",
+      "family": "image",
+      "id": "sagy-extra/gray/sipi-7.1.08",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/gray/sipi-7.1.08.bin",
+      "preparation": "File start of an uncompressed big-endian 512x512 8-bit gray TIFF; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "gray",
+      "sha256": "512b1c7d3bbd49b081d22fd79f71797226768c0a255973ee8b4422b3a017d77b",
+      "source_id": "usc-sipi/7.1.08",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://sipi.usc.edu/database/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp4",
+      "family": "image",
+      "id": "sagy-extra/gray/sipi-boat.512",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/gray/sipi-boat.512.bin",
+      "preparation": "File start of an uncompressed big-endian 512x512 8-bit gray TIFF; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "gray",
+      "sha256": "48ef2f90dd9042aba24fbadae733472f0a2acaee971081158790a471433dde47",
+      "source_id": "usc-sipi/boat.512",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://sipi.usc.edu/database/"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp2",
+      "family": "sensor16",
+      "id": "sagy-extra/sensor16/euve-image",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/sensor16/euve-image.bin",
+      "preparation": "Raw big-endian int16 pixel data, FITS header removed; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "sensor16",
+      "sha256": "8a4f9f178b73ace3bb6f7db859bdfff5893e58918eec9dc2063cedbca8e48fc0",
+      "source_id": "nasa-fits/euve-ngc4151",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://fits.gsfc.nasa.gov/fits_samples.html"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp2",
+      "family": "sensor16",
+      "id": "sagy-extra/sensor16/euve-spec1",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/sensor16/euve-spec1.bin",
+      "preparation": "Raw big-endian int16 pixel data, FITS header removed; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "sensor16",
+      "sha256": "e9ab1165f84477ad092355889210087751ce581913217a58626347074b7e80e7",
+      "source_id": "nasa-fits/euve-ngc4151",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://fits.gsfc.nasa.gov/fits_samples.html"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp2",
+      "family": "sensor16",
+      "id": "sagy-extra/sensor16/euve-spec2",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/sensor16/euve-spec2.bin",
+      "preparation": "Raw big-endian int16 pixel data, FITS header removed; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "sensor16",
+      "sha256": "de64a172e567cb3eff0664e0b9045a07dfde015e37dad0928c6cc5fa8c6266de",
+      "source_id": "nasa-fits/euve-ngc4151",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://fits.gsfc.nasa.gov/fits_samples.html"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp2",
+      "family": "sensor16",
+      "id": "sagy-extra/sensor16/euve-spec3",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/sensor16/euve-spec3.bin",
+      "preparation": "Raw big-endian int16 pixel data, FITS header removed; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "sensor16",
+      "sha256": "0eb4c5c6bfc633a1dfa67a764a0ac84b3662f977c44ba4566aab770122b1f570",
+      "source_id": "nasa-fits/euve-ngc4151",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://fits.gsfc.nasa.gov/fits_samples.html"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp2",
+      "family": "sensor16",
+      "id": "sagy-extra/sensor16/uit-fuv",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/sensor16/uit-fuv.bin",
+      "preparation": "Raw big-endian int16 pixel data, FITS header removed; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "sensor16",
+      "sha256": "3774eac851f114d283edc328ff37edfacecbff8a5f3396ec6caa562d56dc08c9",
+      "source_id": "nasa-fits/uit-fuv",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://fits.gsfc.nasa.gov/fits_samples.html"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp1",
+      "family": "text",
+      "id": "sagy-extra/wiki/enwik8-10M",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/wiki/enwik8-10M.bin",
+      "preparation": "enwik8 at byte 10M; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "wiki",
+      "sha256": "52a40c0b4974d33a7c563481351ee11d2366f015f42e30bbefe12a400dad7d09",
+      "source_id": "enwik8/enwik8",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://www.mattmahoney.net/dc/textdata.html"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp1",
+      "family": "text",
+      "id": "sagy-extra/wiki/enwik8-35M",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/wiki/enwik8-35M.bin",
+      "preparation": "enwik8 at byte 35M; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "wiki",
+      "sha256": "0e023d5e3637c1b763dd6c212955da39bf5195d8ab321296551950224795ecd7",
+      "source_id": "enwik8/enwik8",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://www.mattmahoney.net/dc/textdata.html"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp1",
+      "family": "text",
+      "id": "sagy-extra/wiki/enwik8-60M",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/wiki/enwik8-60M.bin",
+      "preparation": "enwik8 at byte 60M; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "wiki",
+      "sha256": "989ee374ff88683d9e2476bee60ac53de5f6e7089ce87e24fb080bbbef0515e1",
+      "source_id": "enwik8/enwik8",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://www.mattmahoney.net/dc/textdata.html"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp1",
+      "family": "text",
+      "id": "sagy-extra/wiki/enwik8-85M",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/wiki/enwik8-85M.bin",
+      "preparation": "enwik8 at byte 85M; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "wiki",
+      "sha256": "ac96c2756f303f0fe4cc4aeea65c162117e0deb44728600fe48e411dc75c7776",
+      "source_id": "enwik8/enwik8",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://www.mattmahoney.net/dc/textdata.html"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp1",
+      "family": "text",
+      "id": "sagy-extra/wiki/wiki2026-200k",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/wiki/wiki2026-200k.bin",
+      "preparation": "Special:Export of 10 current articles (see data/extra/SOURCES.md), at byte 200k; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "wiki",
+      "sha256": "2d67f13d0abf4f8a2f962e6e974d44ea6585e8b1c58e9c7d01dfa2307c379c8c",
+      "source_id": "wikipedia/special-export-20261214",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://en.wikipedia.org/wiki/Special:Export"
+    },
+    {
+      "acquired": "2026-12-14",
+      "bytes": 65728,
+      "course_analog": "Samp1",
+      "family": "text",
+      "id": "sagy-extra/wiki/wiki2026-700k",
+      "manifest": "benchmarks/datasets/sagy-extra.csv",
+      "origin": "collab/sagy data/extra; see data/extra/SOURCES.md",
+      "path": "data/extra/wiki/wiki2026-700k.bin",
+      "preparation": "Special:Export of 10 current articles (see data/extra/SOURCES.md), at byte 700k; 64 KiB (65,536 B) slice, or whole file if smaller, wrapped in the course MATLAB v5 .mat header (variable Delta)",
+      "set": "wiki",
+      "sha256": "a4269b0798d54dbd8a58f505d3073985cea99c9f2ee8ca787de33e548c4189d8",
+      "source_id": "wikipedia/special-export-20261214",
+      "split": "dev",
+      "synthetic": "False",
+      "url": "https://en.wikipedia.org/wiki/Special:Export"
+    }
+  ],
+  "environment": {
+    "cpu_count": 10,
+    "host": "Sagys-MacBook-Air.local",
+    "implementation": "CPython",
+    "machine": "arm64",
+    "peak_rss": "worker process through returned decode, includes interpreter/imports",
+    "processor": "arm",
+    "python": "3.12.15 (main, Oct 14 2026, 00:55:37) [Clang 23.1.3 ]",
+    "system": "macOS-27.2.1-arm64-arm-64bit",
+    "timing": "sequential isolated workers; no CPU frequency/isolation guarantee"
+  },
+  "environment_id": "f1883f1ba4f47266e691a15e3a1677415ed662456cb153573af39bc75e8e82e6",
+  "fingerprint": "854d8bc2002e2358cbb2bec4e94617a1e783c8ace9d14a6d17a14ed8e381d5ea",
+  "kind": "native",
+  "plan": {
+    "codecs": [
+      "baseline.best-size",
+      "baseline.five-stage",
+      "sagy.ac-o1",
+      "sagy.universal",
+      "sagy.ppm-o5-all",
+      "sagy.cm-orders",
+      "sagy.cm-all"
+    ],
+    "datasets": [
+      "benchmarks/datasets/sagy-extra.csv"
+    ],
+    "id": "sagy-extra",
+    "interpretation": "Development data: the course-analog sets were used while tuning collab/sagy, and the corpus prefixes come from sources master already used (their splits are copied from experiments/competition/datasets.csv). Not fresh validation.",
+    "limits": {
+      "budget_seconds": 5400,
+      "cell_timeout_seconds": 180,
+      "timing_gate_input_bytes": 70000,
+      "timing_gate_mode": "combined",
+      "timing_gate_ms": 5000
+    },
+    "pairs": [
+      {
+        "candidate": "sagy.cm-all",
+        "parent": "baseline.best-size",
+        "reason": "Does Sagy's context mixer beat the shared best-size selector?"
+      },
+      {
+        "candidate": "sagy.ppm-o5-all",
+        "parent": "baseline.best-size",
+        "reason": "Does Sagy's PPM beat the shared best-size selector?"
+      },
+      {
+        "candidate": "sagy.universal",
+        "parent": "baseline.best-size",
+        "reason": "Sagy's earlier submission candidate vs the shared baseline"
+      },
+      {
+        "candidate": "sagy.cm-all",
+        "parent": "sagy.ppm-o5-all",
+        "reason": "Bitwise context mixing vs PPM, all features on"
+      },
+      {
+        "candidate": "sagy.universal",
+        "parent": "sagy.ac-o1",
+        "reason": "Add image predictors to order-1 arithmetic coding"
+      },
+      {
+        "candidate": "sagy.cm-all",
+        "parent": "sagy.cm-orders",
+        "reason": "Text contexts, transform and priming together"
+      }
+    ],
+    "purpose": "Check whether the course-file ranking holds on 50 public inputs: 22 cut to match each course sample type (wiki, sensor16, geotiff, gray) and 28 corpus prefixes, all in the course .mat wrapper.",
+    "repeats": 1,
+    "schema_version": 1
+  },
+  "run_id": "sagy-extra-20261217-001",
+  "schema_version": 1,
+  "sources": {
+    "compression_lab/__init__.py": "20d4799d4bc1486d6929faf0302be04c282f40bfc07128abce64e88ffdcf164f",
+    "compression_lab/__main__.py": "84baabb53641a19432f62ad70e5b07ebdb053148f8c63e69f0a6c54e4121db31",
+    "compression_lab/adapters.py": "538cc13e36465ab2ac1d0a994548c17121357b18432a14ac2f11a330ca6850aa",
+    "compression_lab/api.py": "181f353fdb5772aa0c32606074433db73f5db381b5a19bf2900862faa4cfb8c2",
+    "compression_lab/codec.py": "95f41184dec99b946366a866deaefee1a911d47a3dd0524ea78a29d6bd3acbf8",
+    "compression_lab/common.py": "40c1c1899d7890ff1884a064ef29f70f03e8349524194a6884ec72078ca07da9",
+    "compression_lab/example_codec.py": "0f6ef85037e2cc87fdc7965070dec2eed52a8bfc743801ed67a523c2e540372d",
+    "compression_lab/legacy.py": "9bf6d0f32526da0c7fa8d0cd1c1e1c606e25af14ffb0c602f10f57d77fdbdada",
+    "compression_lab/registry.py": "aa136d36c7c03b943bdbe8cd623ebf54f3beb51db9f950f04462d597a3632e9c",
+    "compression_lab/report.py": "56ebd532b7801dfae95cc8ba08f5d708e4efea54e3ae6e8667bb40412cd08a24",
+    "compression_lab/runner.py": "cb5db6f0faef3551852b99082871f5bbbde09a1b9322d064333a19f218838f55",
+    "compression_lab/scaffold.py": "a3fe69c93269cbf0cb68034bbad6284f82892e7813939894248fd8e2dc971fd1",
+    "compression_lab/worker.py": "296406818a8ceea2979fced8f59fcc3cad79c2a9d963f62bc12a7d4f758a938c",
+    "experiments/algorithm_matrix/__init__.py": "dc055f2c84c2e10ddc0023240e3c1b59ab3b20bc29f50eb1c1b1dc99dfa2b23a",
+    "experiments/algorithm_matrix/adaptive_huffman.py": "a43f29b8c5984da053b9cf1f2fa4b27404f5c8c26d24562fe715f38fa16a941f",
+    "experiments/algorithm_matrix/codec.py": "2f74eaf8fbfdafdda5e527269658d34ecfaa6a56b69caf82b184b87b2a8ee0b9",
+    "experiments/algorithm_matrix/coders.py": "52f1cb1e1dafed3047032bcd7507d16901fd28d92469f84c9cf5064e4446001d",
+    "experiments/algorithm_matrix/representations.py": "fc814f0e74d0266b03811552642f768c5d72e193840df4164afeb80a8bdc18e0",
+    "experiments/algorithm_matrix/variants.py": "cadaa0bbb328e2d0682c2e325de8f496f2bb10cfe368d77816a9dfe92bc790db",
+    "experiments/competition/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/competition/binary_context.py": "cb5b0a13b055d7423b677b7970552ce85c76ff18367217560c6b8c902d7b8c2e",
+    "experiments/competition/blocksort.py": "0e1cb298b2883be799ceeb316b59ab1966168d999c9b0fe863d1474475b2dffb",
+    "experiments/competition/codec.py": "56c61a8e47f5119aaf2f63ffc35c9f11e3247c698b4a1f3ab36aeb538d45f8d3",
+    "experiments/competition/coding.py": "18f8c10bf46ab591faf3d437d9c97a2e9d64e1da4aa73f730df8d7eb2b8de771",
+    "experiments/competition/context.py": "eb511a75480dcaa2e5a8eadcf2b4870b011dc3041ee7ddb9966172f058d68524",
+    "experiments/competition/selector.py": "ac6901fe0f7196ab289fdf2ea9e55a1d835a9018e27f79351d6e200268a919d8",
+    "experiments/competition/transforms.py": "b501cf4c880b1ac6095fb6a547131cf8fc4b79d09ab5a7abd2fb22006e91f03c",
+    "experiments/competition/vendor/__init__.py": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "experiments/competition/vendor/codec.py": "cfc7e5a13f7dacf9885cdf8dc5c565632f9f2adea123430242b1d62dd5993fcb",
+    "experiments/competition/vendor/configs.py": "c980c42b142354ce4f04b6f5efe1061c22feb2d7a3f6e1e6151e4626fe4ada30",
+    "experiments/competition/vendor/entropy.py": "36eff6d09deac19cc3062413c47a085c60d48db053642756d4f2b025f1f209f2",
+    "experiments/competition/vendor/lz77.py": "6f40a3fef7eeeb2180884ef3a959642b1a3248ab30a6d5072c824688ab530e0e",
+    "experiments/stream_coding/arithmetic.py": "a47a869c48aa7f71945a850cc87556d5d84f9e5d4bb1cc15eec65282c6fe37fa",
+    "experiments/stream_coding/probability.py": "4852cc1dceb2aaf46a57b181798527693c4624993309e4740080df7ab6cbefc9",
+    "experiments/stream_coding/rans.py": "86a42e58aacc2f8cb82556fe1739e3ce66c7e99bb5e61e2581a5d79eacdc80ea",
+    "lib/__init__.py": "b70daadd326902c40bd317290f22130e28701a01c73613258b9f7dbe1214470c",
+    "lib/arith.py": "48170bd07af76464c4d2e95db3b25ad89747c5e7e91227d66bbfecbca274cffd",
+    "lib/binarith.py": "87b6e22697528adbddbcfc8c07aa79764b8c7d05b69212ce2f53cd88e92bbec6",
+    "lib/bitio.py": "6028994587646e06a3e5ded1f0cecc9030a63ccead2c0d3727d6f19c0cf9158a",
+    "lib/image.py": "bf92188643f3e954efc9d755c0712f1af4340d18410d442469eeb09720050596",
+    "lib/orderk.py": "522ccedb5c9dc7a5a3a75ece95438e9ee811964bcbacd9e67ca968f5e7e9c5e6",
+    "lib/prior.py": "1764aeb7d7823dce4ebdaf47750e4ce8533bc36c8248239e2714066aab4e6ee0",
+    "lib/textprep.py": "911f8c75a59e9f5a8d6af59f25b99d9c0956bbb6fa0ce5fd467cef20a50fc36a",
+    "schemes/__init__.py": "b7c5b22feca63832f60447f1f61ca23ae684830210ab7821f823d6deb20dda32",
+    "schemes/ac.py": "82a8672e1456e6cbcb9dc1e136bf6f42d49da68f1e92d93abdc8311d05b4f862",
+    "schemes/cm.py": "665bf9ec075dbf5daaca20fc315b345a6105242da65a1a8988d6fbd1891f4640",
+    "schemes/ppm.py": "cc5008b0db477e40cfda5281c272dc04023e254f3a60df8d40328285f00ee2ce",
+    "schemes/universal.py": "d10c7944b5abb2f57e91e3ecccde08d1c833c0aa4ea66b86f42375ebb20af422"
+  }
+}
