@@ -1,0 +1,106 @@
+{
+  "codecs": [
+    "cm-isolate.full",
+    "cm-isolate.orders",
+    "cm-isolate.no_text_transform",
+    "cm-isolate.no_priming",
+    "cm-isolate.no_text_contexts",
+    "cm-isolate.no_byte_contexts",
+    "cm-isolate.no_match",
+    "cm-isolate.no_weight_learning",
+    "cm-isolate.no_apm",
+    "cm-isolate.no_arithmetic"
+  ],
+  "datasets": [
+    "benchmarks/datasets/cm-isolation.csv"
+  ],
+  "id": "cm-isolation-timing",
+  "interpretation": "Course targets plus a deterministic, performance-blind sample from previously tested holdout files. Reused-data mechanism experiments, not fresh validation or model selection.",
+  "limits": {
+    "budget_seconds": 43200,
+    "cell_timeout_seconds": 240,
+    "timing_gate_input_bytes": 70000,
+    "timing_gate_mode": "combined",
+    "timing_gate_ms": 5000
+  },
+  "pairs": [
+    {
+      "candidate": "cm-isolate.no_text_transform",
+      "parent": "cm-isolate.full",
+      "reason": "Remove token and capitalization transforms together"
+    },
+    {
+      "candidate": "cm-isolate.no_priming",
+      "parent": "cm-isolate.full",
+      "reason": "Remove all primer replay"
+    },
+    {
+      "candidate": "cm-isolate.no_byte_contexts",
+      "parent": "cm-isolate.full",
+      "reason": "Remove order-1 through order-6 experts, retaining order zero and other enabled experts"
+    },
+    {
+      "candidate": "cm-isolate.no_text_contexts",
+      "parent": "cm-isolate.full",
+      "reason": "Remove all three text-context experts"
+    },
+    {
+      "candidate": "cm-isolate.no_match",
+      "parent": "cm-isolate.full",
+      "reason": "Remove match predictor and its history/search maintenance"
+    },
+    {
+      "candidate": "cm-isolate.no_weight_learning",
+      "parent": "cm-isolate.full",
+      "reason": "Keep the original initial mixer weights fixed"
+    },
+    {
+      "candidate": "cm-isolate.no_apm",
+      "parent": "cm-isolate.full",
+      "reason": "Remove adaptive probability calibration and use the mixer output"
+    },
+    {
+      "candidate": "cm-isolate.no_arithmetic",
+      "parent": "cm-isolate.full",
+      "reason": "Store the transformed bits directly while still running the same predictors"
+    },
+    {
+      "candidate": "cm-isolate.no_text_contexts",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate no_text_contexts with other text switches fixed at (0, 0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.no_priming",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate no_priming with other text switches fixed at (0, 0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.no_match",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate no_match with other core switches fixed at (0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.no_weight_learning",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate no_weight_learning with other core switches fixed at (0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.no_apm",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate no_apm with other core switches fixed at (0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.orders",
+      "parent": "cm-isolate.full",
+      "reason": "Remove the three optional feature groups together; do not attribute the total to one feature"
+    }
+  ],
+  "purpose": "Three paired course timings for the full model and major mechanism removals",
+  "repeats": 3,
+  "schema_version": 1,
+  "where": {
+    "split": [
+      "target"
+    ]
+  }
+}

@@ -1,0 +1,2250 @@
+{
+  "codecs": [
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Instrumented original cm-all; exact reference payload plus constant 12-byte experiment envelope",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.full",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": []
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove token and capitalization transforms together",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_text_transform",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_text_transform"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove token replacement while preserving the selected capitalization code",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_tokens",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_tokens"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove capitalization conversion while preserving selected token codes",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_capitals",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_capitals"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove selected markup/punctuation tokens only",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_markup_tokens",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_markup_tokens"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove selected whole-word tokens only",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_word_tokens",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_word_tokens"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove selected suffix tokens only",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_suffix_tokens",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_suffix_tokens"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Choose and apply tokens shortest-first instead of longest-first",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.token_reverse_order",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "token_reverse_order"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Allow tokens occurring once instead of requiring four occurrences",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.token_no_count_threshold",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "token_no_count_threshold"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Bypass the printable-ASCII detector; treat every input as text",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.force_text_detection",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "force_text_detection"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove all primer replay",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_priming",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_priming"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove only the fixed text/XML primer",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_wiki_primer",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_wiki_primer"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove only the fixed MAT header primer",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_header_primer",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_header_primer"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Replay primer bytes without the input-selected text transform",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_primer_transform",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_primer_transform"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Skip probability-counter learning during primer replay",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_primer_counter_updates",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_primer_counter_updates"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Skip mixer-weight learning during primer replay",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_primer_weight_updates",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_primer_weight_updates"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Skip calibration learning during primer replay",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_primer_apm_updates",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_primer_apm_updates"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Skip match-confidence learning during primer replay",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_primer_match_updates",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_primer_match_updates"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Reset byte/word/match history after priming, retaining learned probability tables",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.reset_primer_history",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "reset_primer_history"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove order-1 through order-6 experts, retaining order zero and other enabled experts",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_byte_contexts",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_byte_contexts"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove only the order-0 probability expert",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_order0",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_order0"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove only the order-1 probability expert",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_order1",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_order1"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove only the order-2 probability expert",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_order2",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_order2"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove only the order-3 probability expert",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_order3",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_order3"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove only the order-4 probability expert",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_order4",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_order4"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove only the order-5 probability expert",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_order5",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_order5"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove only the order-6 probability expert",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_order6",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_order6"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove all three text-context experts",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_text_contexts",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_text_contexts"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove current-word expert",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_current_word",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_current_word"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove current/previous-word expert",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_word_pair",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_word_pair"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove punctuation plus order-2 expert",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_punctuation",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_punctuation"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Keep case in word hashes instead of folding letters to lowercase",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.case_sensitive_words",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "case_sensitive_words"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Keep bit position, but remove previously seen current-byte bits from expert table lookup",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_partial_byte_context",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_partial_byte_context"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Partition the same total table memory into 16 model-specific banks",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.separate_model_banks",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "separate_model_banks"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Freeze expert counters at their initial half-probability",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_counter_learning",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_counter_learning"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Replace count-dependent learning with the rate at the usual count cap",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.constant_counter_rate",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "constant_counter_rate"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Allow hit counts to reach their packed-field maximum rather than cap at 30",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_counter_cap",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_counter_cap"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove match predictor and its history/search maintenance",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_match",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_match"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Use one confidence estimate instead of one per match length",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.match_global_confidence",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "match_global_confidence"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Freeze match confidence at its initial half-probability",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.match_fixed_confidence",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "match_fixed_confidence"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Search anew at each byte instead of continuing a matched sequence",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.match_no_continuation",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "match_no_continuation"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Retain the first previous occurrence instead of the most recent",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.match_first_occurrence",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "match_first_occurrence"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove explicit agreement check against bits already decoded in the current byte",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.match_no_prefix_gate",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "match_no_prefix_gate"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Do not cancel the byte prediction immediately after an incorrect bit",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.match_no_bit_cancel",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "match_no_bit_cancel"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Keep the original initial mixer weights fixed",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_weight_learning",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_weight_learning"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Replace learned weights with the normalized equal mean of expert log-odds",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.mixer_equal_logodds",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "mixer_equal_logodds"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Replace logistic mixing with the arithmetic mean of expert probabilities",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.mixer_probability_mean",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "mixer_probability_mean"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Use one weight vector instead of context-indexed vectors",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.mixer_global_weights",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "mixer_global_weights"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove match-active flag from the weight-vector context",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.mixer_no_match_context",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "mixer_no_match_context"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove current-byte prefix from the weight-vector context",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.mixer_no_prefix_context",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "mixer_no_prefix_context"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Replace gradient magnitude from log-odds by its sign",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.mixer_sign_gradient",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "mixer_sign_gradient"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Remove adaptive probability calibration and use the mixer output",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_apm",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_apm"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Freeze calibration at its identity initialization",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_apm_learning",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_apm_learning"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Use one calibration context instead of previous-byte contexts",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.apm_global_context",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "apm_global_context"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Use nearest calibration bucket instead of interpolating two buckets",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.apm_nearest_bucket",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "apm_nearest_bucket"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Use calibrated probability alone instead of blending it with mixer output",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.apm_only",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "apm_only"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Initialize every calibration entry at half-probability instead of identity",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.apm_flat_initialization",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "apm_flat_initialization"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Update both interpolation buckets with their interpolation weights",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.apm_update_both",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "apm_update_both"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Store the transformed bits directly while still running the same predictors",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.no_arithmetic",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_arithmetic"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Multiply full interval width before probability scaling instead of truncating width first",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.coder_exact_multiply",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "coder_exact_multiply"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Flush four final interval bytes instead of the original one-byte finish",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.coder_four_byte_finish",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "coder_four_byte_finish"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Quantize final probabilities to 8-bit resolution instead of 12-bit",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.probability_eight_bits",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "probability_eight_bits"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Code each byte least-significant-bit first, mirroring prediction and reconstruction",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.least_significant_bit_first",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "least_significant_bit_first"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial text: no_text_contexts, no_priming",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.text-0011",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "token_transform",
+        "capital_transform"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_text_contexts",
+          "no_priming"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial text: no_capitals, no_priming",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.text-0101",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_capitals",
+          "no_priming"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial text: no_capitals, no_text_contexts",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.text-0110",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "token_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_capitals",
+          "no_text_contexts"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial text: no_capitals, no_text_contexts, no_priming",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.text-0111",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "token_transform"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_capitals",
+          "no_text_contexts",
+          "no_priming"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial text: no_tokens, no_priming",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.text-1001",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "capital_transform"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_tokens",
+          "no_priming"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial text: no_tokens, no_text_contexts",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.text-1010",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_tokens",
+          "no_text_contexts"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial text: no_tokens, no_text_contexts, no_priming",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.text-1011",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "capital_transform"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_tokens",
+          "no_text_contexts",
+          "no_priming"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial text: no_tokens, no_capitals",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.text-1100",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_tokens",
+          "no_capitals"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial text: no_tokens, no_capitals, no_priming",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.text-1101",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_tokens",
+          "no_capitals",
+          "no_priming"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial text: no_tokens, no_capitals, no_text_contexts",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.text-1110",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_tokens",
+          "no_capitals",
+          "no_text_contexts"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial text: no_tokens, no_capitals, no_text_contexts, no_priming",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.text-1111",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_tokens",
+          "no_capitals",
+          "no_text_contexts",
+          "no_priming"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial core: no_weight_learning, no_apm",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.core-011",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_weight_learning",
+          "no_apm"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial core: no_match, no_apm",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.core-101",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_match",
+          "no_apm"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial core: no_match, no_weight_learning",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.core-110",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_match",
+          "no_weight_learning"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial core: no_match, no_weight_learning, no_apm",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.core-111",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_match",
+          "no_weight_learning",
+          "no_apm"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial match_checks: match_no_prefix_gate, match_no_bit_cancel",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.match_checks-11",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "match_no_prefix_gate",
+          "match_no_bit_cancel"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Factorial apm_interpolation: apm_nearest_bucket, no_apm_learning",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.apm_interpolation-11",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic",
+        "word_context",
+        "token_transform",
+        "capital_transform",
+        "priming"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "apm_nearest_bucket",
+          "no_apm_learning"
+        ]
+      }
+    },
+    {
+      "assets": [
+        "contributions/cm_isolation/inventory.json"
+      ],
+      "complexity": "Experimental isolation; mechanisms are decomposed further in the inventory. No importance cutoff.",
+      "decode": "contributions.cm_isolation.codec:decode",
+      "description": "Original cm-orders functionality in the same instrumented engine",
+      "encode": "contributions.cm_isolation.codec:encode",
+      "id": "cm-isolate.orders",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "match_model",
+        "mixture_weights",
+        "apm",
+        "arithmetic"
+      ],
+      "native_policy": "explicit",
+      "parameters": {
+        "disable": [
+          "no_text_transform",
+          "no_text_contexts",
+          "no_priming"
+        ]
+      }
+    }
+  ],
+  "schema_version": 1
+}

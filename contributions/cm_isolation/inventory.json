@@ -1,0 +1,995 @@
+{
+  "configurations": [
+    {
+      "category": "control",
+      "id": "cm-isolate.full",
+      "question": "Instrumented original cm-all; exact reference payload plus constant 12-byte experiment envelope",
+      "switches": []
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_text_transform",
+      "question": "Remove token and capitalization transforms together",
+      "switches": [
+        "no_text_transform"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_tokens",
+      "question": "Remove token replacement while preserving the selected capitalization code",
+      "switches": [
+        "no_tokens"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_capitals",
+      "question": "Remove capitalization conversion while preserving selected token codes",
+      "switches": [
+        "no_capitals"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_markup_tokens",
+      "question": "Remove selected markup/punctuation tokens only",
+      "switches": [
+        "no_markup_tokens"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_word_tokens",
+      "question": "Remove selected whole-word tokens only",
+      "switches": [
+        "no_word_tokens"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_suffix_tokens",
+      "question": "Remove selected suffix tokens only",
+      "switches": [
+        "no_suffix_tokens"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.token_reverse_order",
+      "question": "Choose and apply tokens shortest-first instead of longest-first",
+      "switches": [
+        "token_reverse_order"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.token_no_count_threshold",
+      "question": "Allow tokens occurring once instead of requiring four occurrences",
+      "switches": [
+        "token_no_count_threshold"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.force_text_detection",
+      "question": "Bypass the printable-ASCII detector; treat every input as text",
+      "switches": [
+        "force_text_detection"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_priming",
+      "question": "Remove all primer replay",
+      "switches": [
+        "no_priming"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_wiki_primer",
+      "question": "Remove only the fixed text/XML primer",
+      "switches": [
+        "no_wiki_primer"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_header_primer",
+      "question": "Remove only the fixed MAT header primer",
+      "switches": [
+        "no_header_primer"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_primer_transform",
+      "question": "Replay primer bytes without the input-selected text transform",
+      "switches": [
+        "no_primer_transform"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_primer_counter_updates",
+      "question": "Skip probability-counter learning during primer replay",
+      "switches": [
+        "no_primer_counter_updates"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_primer_weight_updates",
+      "question": "Skip mixer-weight learning during primer replay",
+      "switches": [
+        "no_primer_weight_updates"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_primer_apm_updates",
+      "question": "Skip calibration learning during primer replay",
+      "switches": [
+        "no_primer_apm_updates"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_primer_match_updates",
+      "question": "Skip match-confidence learning during primer replay",
+      "switches": [
+        "no_primer_match_updates"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.reset_primer_history",
+      "question": "Reset byte/word/match history after priming, retaining learned probability tables",
+      "switches": [
+        "reset_primer_history"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_byte_contexts",
+      "question": "Remove order-1 through order-6 experts, retaining order zero and other enabled experts",
+      "switches": [
+        "no_byte_contexts"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_order0",
+      "question": "Remove only the order-0 probability expert",
+      "switches": [
+        "no_order0"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_order1",
+      "question": "Remove only the order-1 probability expert",
+      "switches": [
+        "no_order1"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_order2",
+      "question": "Remove only the order-2 probability expert",
+      "switches": [
+        "no_order2"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_order3",
+      "question": "Remove only the order-3 probability expert",
+      "switches": [
+        "no_order3"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_order4",
+      "question": "Remove only the order-4 probability expert",
+      "switches": [
+        "no_order4"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_order5",
+      "question": "Remove only the order-5 probability expert",
+      "switches": [
+        "no_order5"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_order6",
+      "question": "Remove only the order-6 probability expert",
+      "switches": [
+        "no_order6"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_text_contexts",
+      "question": "Remove all three text-context experts",
+      "switches": [
+        "no_text_contexts"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_current_word",
+      "question": "Remove current-word expert",
+      "switches": [
+        "no_current_word"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_word_pair",
+      "question": "Remove current/previous-word expert",
+      "switches": [
+        "no_word_pair"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_punctuation",
+      "question": "Remove punctuation plus order-2 expert",
+      "switches": [
+        "no_punctuation"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.case_sensitive_words",
+      "question": "Keep case in word hashes instead of folding letters to lowercase",
+      "switches": [
+        "case_sensitive_words"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_partial_byte_context",
+      "question": "Keep bit position, but remove previously seen current-byte bits from expert table lookup",
+      "switches": [
+        "no_partial_byte_context"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.separate_model_banks",
+      "question": "Partition the same total table memory into 16 model-specific banks",
+      "switches": [
+        "separate_model_banks"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_counter_learning",
+      "question": "Freeze expert counters at their initial half-probability",
+      "switches": [
+        "no_counter_learning"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.constant_counter_rate",
+      "question": "Replace count-dependent learning with the rate at the usual count cap",
+      "switches": [
+        "constant_counter_rate"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_counter_cap",
+      "question": "Allow hit counts to reach their packed-field maximum rather than cap at 30",
+      "switches": [
+        "no_counter_cap"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_match",
+      "question": "Remove match predictor and its history/search maintenance",
+      "switches": [
+        "no_match"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.match_global_confidence",
+      "question": "Use one confidence estimate instead of one per match length",
+      "switches": [
+        "match_global_confidence"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.match_fixed_confidence",
+      "question": "Freeze match confidence at its initial half-probability",
+      "switches": [
+        "match_fixed_confidence"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.match_no_continuation",
+      "question": "Search anew at each byte instead of continuing a matched sequence",
+      "switches": [
+        "match_no_continuation"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.match_first_occurrence",
+      "question": "Retain the first previous occurrence instead of the most recent",
+      "switches": [
+        "match_first_occurrence"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.match_no_prefix_gate",
+      "question": "Remove explicit agreement check against bits already decoded in the current byte",
+      "switches": [
+        "match_no_prefix_gate"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.match_no_bit_cancel",
+      "question": "Do not cancel the byte prediction immediately after an incorrect bit",
+      "switches": [
+        "match_no_bit_cancel"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_weight_learning",
+      "question": "Keep the original initial mixer weights fixed",
+      "switches": [
+        "no_weight_learning"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.mixer_equal_logodds",
+      "question": "Replace learned weights with the normalized equal mean of expert log-odds",
+      "switches": [
+        "mixer_equal_logodds"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.mixer_probability_mean",
+      "question": "Replace logistic mixing with the arithmetic mean of expert probabilities",
+      "switches": [
+        "mixer_probability_mean"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.mixer_global_weights",
+      "question": "Use one weight vector instead of context-indexed vectors",
+      "switches": [
+        "mixer_global_weights"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.mixer_no_match_context",
+      "question": "Remove match-active flag from the weight-vector context",
+      "switches": [
+        "mixer_no_match_context"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.mixer_no_prefix_context",
+      "question": "Remove current-byte prefix from the weight-vector context",
+      "switches": [
+        "mixer_no_prefix_context"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.mixer_sign_gradient",
+      "question": "Replace gradient magnitude from log-odds by its sign",
+      "switches": [
+        "mixer_sign_gradient"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_apm",
+      "question": "Remove adaptive probability calibration and use the mixer output",
+      "switches": [
+        "no_apm"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_apm_learning",
+      "question": "Freeze calibration at its identity initialization",
+      "switches": [
+        "no_apm_learning"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.apm_global_context",
+      "question": "Use one calibration context instead of previous-byte contexts",
+      "switches": [
+        "apm_global_context"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.apm_nearest_bucket",
+      "question": "Use nearest calibration bucket instead of interpolating two buckets",
+      "switches": [
+        "apm_nearest_bucket"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.apm_only",
+      "question": "Use calibrated probability alone instead of blending it with mixer output",
+      "switches": [
+        "apm_only"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.apm_flat_initialization",
+      "question": "Initialize every calibration entry at half-probability instead of identity",
+      "switches": [
+        "apm_flat_initialization"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.apm_update_both",
+      "question": "Update both interpolation buckets with their interpolation weights",
+      "switches": [
+        "apm_update_both"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.no_arithmetic",
+      "question": "Store the transformed bits directly while still running the same predictors",
+      "switches": [
+        "no_arithmetic"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.coder_exact_multiply",
+      "question": "Multiply full interval width before probability scaling instead of truncating width first",
+      "switches": [
+        "coder_exact_multiply"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.coder_four_byte_finish",
+      "question": "Flush four final interval bytes instead of the original one-byte finish",
+      "switches": [
+        "coder_four_byte_finish"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.probability_eight_bits",
+      "question": "Quantize final probabilities to 8-bit resolution instead of 12-bit",
+      "switches": [
+        "probability_eight_bits"
+      ]
+    },
+    {
+      "category": "single_component",
+      "id": "cm-isolate.least_significant_bit_first",
+      "question": "Code each byte least-significant-bit first, mirroring prediction and reconstruction",
+      "switches": [
+        "least_significant_bit_first"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.text-0011",
+      "question": "Factorial text: no_text_contexts, no_priming",
+      "switches": [
+        "no_text_contexts",
+        "no_priming"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.text-0101",
+      "question": "Factorial text: no_capitals, no_priming",
+      "switches": [
+        "no_capitals",
+        "no_priming"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.text-0110",
+      "question": "Factorial text: no_capitals, no_text_contexts",
+      "switches": [
+        "no_capitals",
+        "no_text_contexts"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.text-0111",
+      "question": "Factorial text: no_capitals, no_text_contexts, no_priming",
+      "switches": [
+        "no_capitals",
+        "no_text_contexts",
+        "no_priming"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.text-1001",
+      "question": "Factorial text: no_tokens, no_priming",
+      "switches": [
+        "no_tokens",
+        "no_priming"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.text-1010",
+      "question": "Factorial text: no_tokens, no_text_contexts",
+      "switches": [
+        "no_tokens",
+        "no_text_contexts"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.text-1011",
+      "question": "Factorial text: no_tokens, no_text_contexts, no_priming",
+      "switches": [
+        "no_tokens",
+        "no_text_contexts",
+        "no_priming"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.text-1100",
+      "question": "Factorial text: no_tokens, no_capitals",
+      "switches": [
+        "no_tokens",
+        "no_capitals"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.text-1101",
+      "question": "Factorial text: no_tokens, no_capitals, no_priming",
+      "switches": [
+        "no_tokens",
+        "no_capitals",
+        "no_priming"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.text-1110",
+      "question": "Factorial text: no_tokens, no_capitals, no_text_contexts",
+      "switches": [
+        "no_tokens",
+        "no_capitals",
+        "no_text_contexts"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.text-1111",
+      "question": "Factorial text: no_tokens, no_capitals, no_text_contexts, no_priming",
+      "switches": [
+        "no_tokens",
+        "no_capitals",
+        "no_text_contexts",
+        "no_priming"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.core-011",
+      "question": "Factorial core: no_weight_learning, no_apm",
+      "switches": [
+        "no_weight_learning",
+        "no_apm"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.core-101",
+      "question": "Factorial core: no_match, no_apm",
+      "switches": [
+        "no_match",
+        "no_apm"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.core-110",
+      "question": "Factorial core: no_match, no_weight_learning",
+      "switches": [
+        "no_match",
+        "no_weight_learning"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.core-111",
+      "question": "Factorial core: no_match, no_weight_learning, no_apm",
+      "switches": [
+        "no_match",
+        "no_weight_learning",
+        "no_apm"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.match_checks-11",
+      "question": "Factorial match_checks: match_no_prefix_gate, match_no_bit_cancel",
+      "switches": [
+        "match_no_prefix_gate",
+        "match_no_bit_cancel"
+      ]
+    },
+    {
+      "category": "interaction",
+      "id": "cm-isolate.apm_interpolation-11",
+      "question": "Factorial apm_interpolation: apm_nearest_bucket, no_apm_learning",
+      "switches": [
+        "apm_nearest_bucket",
+        "no_apm_learning"
+      ]
+    },
+    {
+      "category": "control",
+      "id": "cm-isolate.orders",
+      "question": "Original cm-orders functionality in the same instrumented engine",
+      "switches": [
+        "no_text_transform",
+        "no_text_contexts",
+        "no_priming"
+      ]
+    }
+  ],
+  "essential_steps": [
+    "Stream flags, transformed length and token table: measured as header bytes; cannot remove decoder-required metadata without replacing the format.",
+    "Inverse transforms and synchronized update order: correctness invariants, not optional compression stages.",
+    "Probability bounds and log-odds lookup bounds: required for valid finite coding/table indexing; alternatives test probability precision and linear mixing, not invalid unbounded arithmetic.",
+    "Arithmetic interval renormalization: required for the finite-state coder; tested by independent round trips and exact-vs-approximate interval splits.",
+    "Arithmetic termination: required for a decodable stream; compare one-byte vs four-byte finish and measure payload costs.",
+    "All 62 switches and fixed parameters are recorded; this is not an exhaustive 2^62 interaction search.",
+    "Text token-category removals hold the original selected code assignments fixed. Their selection work remains in timing; whole-transform removal bypasses selection entirely.",
+    "The experiment envelope costs the same 12 bytes for every isolation configuration. Untouched reference controls retain their original framing.",
+    "Fixed token dictionary and primer literals reside in the codec; file sizes do not charge those implementation assets anew per file. Primer content usage and serialized token-map bytes are reported separately."
+  ],
+  "factorials": [
+    {
+      "cells": [
+        {
+          "bits": [
+            0,
+            0,
+            0,
+            0
+          ],
+          "id": "cm-isolate.full"
+        },
+        {
+          "bits": [
+            0,
+            0,
+            0,
+            1
+          ],
+          "id": "cm-isolate.no_priming"
+        },
+        {
+          "bits": [
+            0,
+            0,
+            1,
+            0
+          ],
+          "id": "cm-isolate.no_text_contexts"
+        },
+        {
+          "bits": [
+            0,
+            0,
+            1,
+            1
+          ],
+          "id": "cm-isolate.text-0011"
+        },
+        {
+          "bits": [
+            0,
+            1,
+            0,
+            0
+          ],
+          "id": "cm-isolate.no_capitals"
+        },
+        {
+          "bits": [
+            0,
+            1,
+            0,
+            1
+          ],
+          "id": "cm-isolate.text-0101"
+        },
+        {
+          "bits": [
+            0,
+            1,
+            1,
+            0
+          ],
+          "id": "cm-isolate.text-0110"
+        },
+        {
+          "bits": [
+            0,
+            1,
+            1,
+            1
+          ],
+          "id": "cm-isolate.text-0111"
+        },
+        {
+          "bits": [
+            1,
+            0,
+            0,
+            0
+          ],
+          "id": "cm-isolate.no_tokens"
+        },
+        {
+          "bits": [
+            1,
+            0,
+            0,
+            1
+          ],
+          "id": "cm-isolate.text-1001"
+        },
+        {
+          "bits": [
+            1,
+            0,
+            1,
+            0
+          ],
+          "id": "cm-isolate.text-1010"
+        },
+        {
+          "bits": [
+            1,
+            0,
+            1,
+            1
+          ],
+          "id": "cm-isolate.text-1011"
+        },
+        {
+          "bits": [
+            1,
+            1,
+            0,
+            0
+          ],
+          "id": "cm-isolate.text-1100"
+        },
+        {
+          "bits": [
+            1,
+            1,
+            0,
+            1
+          ],
+          "id": "cm-isolate.text-1101"
+        },
+        {
+          "bits": [
+            1,
+            1,
+            1,
+            0
+          ],
+          "id": "cm-isolate.text-1110"
+        },
+        {
+          "bits": [
+            1,
+            1,
+            1,
+            1
+          ],
+          "id": "cm-isolate.text-1111"
+        }
+      ],
+      "factors": [
+        "no_tokens",
+        "no_capitals",
+        "no_text_contexts",
+        "no_priming"
+      ],
+      "group": "text"
+    },
+    {
+      "cells": [
+        {
+          "bits": [
+            0,
+            0,
+            0
+          ],
+          "id": "cm-isolate.full"
+        },
+        {
+          "bits": [
+            0,
+            0,
+            1
+          ],
+          "id": "cm-isolate.no_apm"
+        },
+        {
+          "bits": [
+            0,
+            1,
+            0
+          ],
+          "id": "cm-isolate.no_weight_learning"
+        },
+        {
+          "bits": [
+            0,
+            1,
+            1
+          ],
+          "id": "cm-isolate.core-011"
+        },
+        {
+          "bits": [
+            1,
+            0,
+            0
+          ],
+          "id": "cm-isolate.no_match"
+        },
+        {
+          "bits": [
+            1,
+            0,
+            1
+          ],
+          "id": "cm-isolate.core-101"
+        },
+        {
+          "bits": [
+            1,
+            1,
+            0
+          ],
+          "id": "cm-isolate.core-110"
+        },
+        {
+          "bits": [
+            1,
+            1,
+            1
+          ],
+          "id": "cm-isolate.core-111"
+        }
+      ],
+      "factors": [
+        "no_match",
+        "no_weight_learning",
+        "no_apm"
+      ],
+      "group": "core"
+    },
+    {
+      "cells": [
+        {
+          "bits": [
+            0,
+            0
+          ],
+          "id": "cm-isolate.full"
+        },
+        {
+          "bits": [
+            0,
+            1
+          ],
+          "id": "cm-isolate.match_no_bit_cancel"
+        },
+        {
+          "bits": [
+            1,
+            0
+          ],
+          "id": "cm-isolate.match_no_prefix_gate"
+        },
+        {
+          "bits": [
+            1,
+            1
+          ],
+          "id": "cm-isolate.match_checks-11"
+        }
+      ],
+      "factors": [
+        "match_no_prefix_gate",
+        "match_no_bit_cancel"
+      ],
+      "group": "match_checks"
+    },
+    {
+      "cells": [
+        {
+          "bits": [
+            0,
+            0
+          ],
+          "id": "cm-isolate.full"
+        },
+        {
+          "bits": [
+            0,
+            1
+          ],
+          "id": "cm-isolate.no_apm_learning"
+        },
+        {
+          "bits": [
+            1,
+            0
+          ],
+          "id": "cm-isolate.apm_nearest_bucket"
+        },
+        {
+          "bits": [
+            1,
+            1
+          ],
+          "id": "cm-isolate.apm_interpolation-11"
+        }
+      ],
+      "factors": [
+        "apm_nearest_bucket",
+        "no_apm_learning"
+      ],
+      "group": "apm_interpolation"
+    }
+  ],
+  "policy": "No negligible threshold, no feature promotion, no size-based selection. One-at-a-time effects are conditional on all other full-model mechanisms; factorials expose selected interactions, not every possible combination.",
+  "reference": "schemes/cm.py",
+  "reference_commit": "a5fe2ba9a95009e07dcb5999abdff5494b0c6b42"
+}

@@ -1,0 +1,18 @@
+{
+  "elapsed_seconds": 492.6473211340053,
+  "exact_reference_stream_checks": 64,
+  "independent_primitive_checks": 34,
+  "malformed_frame_rejections": 3,
+  "profiles": 81,
+  "roundtrips": 324,
+  "scope": "Correctness preparation, not benchmark timing; reference checks include all four course files and all eight original text/prep/prime combinations",
+  "source_sha256": {
+    "contributions/cm_isolation/codec.py": "dc5333f1e4f8c0d61884c0d76e1afffe9a61106492b39834b34ea53f86ee4884",
+    "contributions/cm_isolation/options.py": "4c845ad393a780599a9877e7668075b8e662c99a6d37c2e3368b4513c87bbe2e",
+    "contributions/cm_isolation/pipeline.py": "7a883d35b3ddbb4587da0e550babe9e7c7fc613bb6065512e5d019f00f8a5e47",
+    "contributions/cm_isolation/prepare.py": "78763e9756ade80938276ea11c04a28c61d1225f53521031abddeafe3a1d07b3",
+    "contributions/cm_isolation/report.py": "56e5882b12b945db49021917491377ca6e7620a77a1fd00b5308c639ea33e06d",
+    "contributions/cm_isolation/selfcheck.py": "7a68f5a98c1287135fed3d55ff927625fd22dafaab1e410ac2066435ab6e22ce"
+  },
+  "status": "passed"
+}

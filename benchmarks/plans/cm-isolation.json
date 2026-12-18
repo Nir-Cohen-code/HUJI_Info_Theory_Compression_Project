@@ -1,0 +1,680 @@
+{
+  "codecs": [
+    "cm-isolate.full",
+    "cm-isolate.no_text_transform",
+    "cm-isolate.no_tokens",
+    "cm-isolate.no_capitals",
+    "cm-isolate.no_markup_tokens",
+    "cm-isolate.no_word_tokens",
+    "cm-isolate.no_suffix_tokens",
+    "cm-isolate.token_reverse_order",
+    "cm-isolate.token_no_count_threshold",
+    "cm-isolate.force_text_detection",
+    "cm-isolate.no_priming",
+    "cm-isolate.no_wiki_primer",
+    "cm-isolate.no_header_primer",
+    "cm-isolate.no_primer_transform",
+    "cm-isolate.no_primer_counter_updates",
+    "cm-isolate.no_primer_weight_updates",
+    "cm-isolate.no_primer_apm_updates",
+    "cm-isolate.no_primer_match_updates",
+    "cm-isolate.reset_primer_history",
+    "cm-isolate.no_byte_contexts",
+    "cm-isolate.no_order0",
+    "cm-isolate.no_order1",
+    "cm-isolate.no_order2",
+    "cm-isolate.no_order3",
+    "cm-isolate.no_order4",
+    "cm-isolate.no_order5",
+    "cm-isolate.no_order6",
+    "cm-isolate.no_text_contexts",
+    "cm-isolate.no_current_word",
+    "cm-isolate.no_word_pair",
+    "cm-isolate.no_punctuation",
+    "cm-isolate.case_sensitive_words",
+    "cm-isolate.no_partial_byte_context",
+    "cm-isolate.separate_model_banks",
+    "cm-isolate.no_counter_learning",
+    "cm-isolate.constant_counter_rate",
+    "cm-isolate.no_counter_cap",
+    "cm-isolate.no_match",
+    "cm-isolate.match_global_confidence",
+    "cm-isolate.match_fixed_confidence",
+    "cm-isolate.match_no_continuation",
+    "cm-isolate.match_first_occurrence",
+    "cm-isolate.match_no_prefix_gate",
+    "cm-isolate.match_no_bit_cancel",
+    "cm-isolate.no_weight_learning",
+    "cm-isolate.mixer_equal_logodds",
+    "cm-isolate.mixer_probability_mean",
+    "cm-isolate.mixer_global_weights",
+    "cm-isolate.mixer_no_match_context",
+    "cm-isolate.mixer_no_prefix_context",
+    "cm-isolate.mixer_sign_gradient",
+    "cm-isolate.no_apm",
+    "cm-isolate.no_apm_learning",
+    "cm-isolate.apm_global_context",
+    "cm-isolate.apm_nearest_bucket",
+    "cm-isolate.apm_only",
+    "cm-isolate.apm_flat_initialization",
+    "cm-isolate.apm_update_both",
+    "cm-isolate.no_arithmetic",
+    "cm-isolate.coder_exact_multiply",
+    "cm-isolate.coder_four_byte_finish",
+    "cm-isolate.probability_eight_bits",
+    "cm-isolate.least_significant_bit_first",
+    "cm-isolate.text-0011",
+    "cm-isolate.text-0101",
+    "cm-isolate.text-0110",
+    "cm-isolate.text-0111",
+    "cm-isolate.text-1001",
+    "cm-isolate.text-1010",
+    "cm-isolate.text-1011",
+    "cm-isolate.text-1100",
+    "cm-isolate.text-1101",
+    "cm-isolate.text-1110",
+    "cm-isolate.text-1111",
+    "cm-isolate.core-011",
+    "cm-isolate.core-101",
+    "cm-isolate.core-110",
+    "cm-isolate.core-111",
+    "cm-isolate.match_checks-11",
+    "cm-isolate.apm_interpolation-11",
+    "cm-isolate.orders",
+    "sagy.cm-all",
+    "sagy.cm-orders",
+    "baseline.best-size"
+  ],
+  "datasets": [
+    "benchmarks/datasets/cm-isolation.csv"
+  ],
+  "id": "cm-isolation",
+  "interpretation": "Course targets plus a deterministic, performance-blind sample from previously tested holdout files. Reused-data mechanism experiments, not fresh validation or model selection.",
+  "limits": {
+    "budget_seconds": 43200,
+    "cell_timeout_seconds": 240,
+    "timing_gate_input_bytes": 70000,
+    "timing_gate_mode": "combined",
+    "timing_gate_ms": 5000
+  },
+  "pairs": [
+    {
+      "candidate": "cm-isolate.no_text_transform",
+      "parent": "cm-isolate.full",
+      "reason": "Remove token and capitalization transforms together"
+    },
+    {
+      "candidate": "cm-isolate.no_tokens",
+      "parent": "cm-isolate.full",
+      "reason": "Remove token replacement while preserving the selected capitalization code"
+    },
+    {
+      "candidate": "cm-isolate.no_capitals",
+      "parent": "cm-isolate.full",
+      "reason": "Remove capitalization conversion while preserving selected token codes"
+    },
+    {
+      "candidate": "cm-isolate.no_markup_tokens",
+      "parent": "cm-isolate.full",
+      "reason": "Remove selected markup/punctuation tokens only"
+    },
+    {
+      "candidate": "cm-isolate.no_word_tokens",
+      "parent": "cm-isolate.full",
+      "reason": "Remove selected whole-word tokens only"
+    },
+    {
+      "candidate": "cm-isolate.no_suffix_tokens",
+      "parent": "cm-isolate.full",
+      "reason": "Remove selected suffix tokens only"
+    },
+    {
+      "candidate": "cm-isolate.token_reverse_order",
+      "parent": "cm-isolate.full",
+      "reason": "Choose and apply tokens shortest-first instead of longest-first"
+    },
+    {
+      "candidate": "cm-isolate.token_no_count_threshold",
+      "parent": "cm-isolate.full",
+      "reason": "Allow tokens occurring once instead of requiring four occurrences"
+    },
+    {
+      "candidate": "cm-isolate.force_text_detection",
+      "parent": "cm-isolate.full",
+      "reason": "Bypass the printable-ASCII detector; treat every input as text"
+    },
+    {
+      "candidate": "cm-isolate.no_priming",
+      "parent": "cm-isolate.full",
+      "reason": "Remove all primer replay"
+    },
+    {
+      "candidate": "cm-isolate.no_wiki_primer",
+      "parent": "cm-isolate.full",
+      "reason": "Remove only the fixed text/XML primer"
+    },
+    {
+      "candidate": "cm-isolate.no_header_primer",
+      "parent": "cm-isolate.full",
+      "reason": "Remove only the fixed MAT header primer"
+    },
+    {
+      "candidate": "cm-isolate.no_primer_transform",
+      "parent": "cm-isolate.full",
+      "reason": "Replay primer bytes without the input-selected text transform"
+    },
+    {
+      "candidate": "cm-isolate.no_primer_counter_updates",
+      "parent": "cm-isolate.full",
+      "reason": "Skip probability-counter learning during primer replay"
+    },
+    {
+      "candidate": "cm-isolate.no_primer_weight_updates",
+      "parent": "cm-isolate.full",
+      "reason": "Skip mixer-weight learning during primer replay"
+    },
+    {
+      "candidate": "cm-isolate.no_primer_apm_updates",
+      "parent": "cm-isolate.full",
+      "reason": "Skip calibration learning during primer replay"
+    },
+    {
+      "candidate": "cm-isolate.no_primer_match_updates",
+      "parent": "cm-isolate.full",
+      "reason": "Skip match-confidence learning during primer replay"
+    },
+    {
+      "candidate": "cm-isolate.reset_primer_history",
+      "parent": "cm-isolate.full",
+      "reason": "Reset byte/word/match history after priming, retaining learned probability tables"
+    },
+    {
+      "candidate": "cm-isolate.no_byte_contexts",
+      "parent": "cm-isolate.full",
+      "reason": "Remove order-1 through order-6 experts, retaining order zero and other enabled experts"
+    },
+    {
+      "candidate": "cm-isolate.no_order0",
+      "parent": "cm-isolate.full",
+      "reason": "Remove only the order-0 probability expert"
+    },
+    {
+      "candidate": "cm-isolate.no_order1",
+      "parent": "cm-isolate.full",
+      "reason": "Remove only the order-1 probability expert"
+    },
+    {
+      "candidate": "cm-isolate.no_order2",
+      "parent": "cm-isolate.full",
+      "reason": "Remove only the order-2 probability expert"
+    },
+    {
+      "candidate": "cm-isolate.no_order3",
+      "parent": "cm-isolate.full",
+      "reason": "Remove only the order-3 probability expert"
+    },
+    {
+      "candidate": "cm-isolate.no_order4",
+      "parent": "cm-isolate.full",
+      "reason": "Remove only the order-4 probability expert"
+    },
+    {
+      "candidate": "cm-isolate.no_order5",
+      "parent": "cm-isolate.full",
+      "reason": "Remove only the order-5 probability expert"
+    },
+    {
+      "candidate": "cm-isolate.no_order6",
+      "parent": "cm-isolate.full",
+      "reason": "Remove only the order-6 probability expert"
+    },
+    {
+      "candidate": "cm-isolate.no_text_contexts",
+      "parent": "cm-isolate.full",
+      "reason": "Remove all three text-context experts"
+    },
+    {
+      "candidate": "cm-isolate.no_current_word",
+      "parent": "cm-isolate.full",
+      "reason": "Remove current-word expert"
+    },
+    {
+      "candidate": "cm-isolate.no_word_pair",
+      "parent": "cm-isolate.full",
+      "reason": "Remove current/previous-word expert"
+    },
+    {
+      "candidate": "cm-isolate.no_punctuation",
+      "parent": "cm-isolate.full",
+      "reason": "Remove punctuation plus order-2 expert"
+    },
+    {
+      "candidate": "cm-isolate.case_sensitive_words",
+      "parent": "cm-isolate.full",
+      "reason": "Keep case in word hashes instead of folding letters to lowercase"
+    },
+    {
+      "candidate": "cm-isolate.no_partial_byte_context",
+      "parent": "cm-isolate.full",
+      "reason": "Keep bit position, but remove previously seen current-byte bits from expert table lookup"
+    },
+    {
+      "candidate": "cm-isolate.separate_model_banks",
+      "parent": "cm-isolate.full",
+      "reason": "Partition the same total table memory into 16 model-specific banks"
+    },
+    {
+      "candidate": "cm-isolate.no_counter_learning",
+      "parent": "cm-isolate.full",
+      "reason": "Freeze expert counters at their initial half-probability"
+    },
+    {
+      "candidate": "cm-isolate.constant_counter_rate",
+      "parent": "cm-isolate.full",
+      "reason": "Replace count-dependent learning with the rate at the usual count cap"
+    },
+    {
+      "candidate": "cm-isolate.no_counter_cap",
+      "parent": "cm-isolate.full",
+      "reason": "Allow hit counts to reach their packed-field maximum rather than cap at 30"
+    },
+    {
+      "candidate": "cm-isolate.no_match",
+      "parent": "cm-isolate.full",
+      "reason": "Remove match predictor and its history/search maintenance"
+    },
+    {
+      "candidate": "cm-isolate.match_global_confidence",
+      "parent": "cm-isolate.full",
+      "reason": "Use one confidence estimate instead of one per match length"
+    },
+    {
+      "candidate": "cm-isolate.match_fixed_confidence",
+      "parent": "cm-isolate.full",
+      "reason": "Freeze match confidence at its initial half-probability"
+    },
+    {
+      "candidate": "cm-isolate.match_no_continuation",
+      "parent": "cm-isolate.full",
+      "reason": "Search anew at each byte instead of continuing a matched sequence"
+    },
+    {
+      "candidate": "cm-isolate.match_first_occurrence",
+      "parent": "cm-isolate.full",
+      "reason": "Retain the first previous occurrence instead of the most recent"
+    },
+    {
+      "candidate": "cm-isolate.match_no_prefix_gate",
+      "parent": "cm-isolate.full",
+      "reason": "Remove explicit agreement check against bits already decoded in the current byte"
+    },
+    {
+      "candidate": "cm-isolate.match_no_bit_cancel",
+      "parent": "cm-isolate.full",
+      "reason": "Do not cancel the byte prediction immediately after an incorrect bit"
+    },
+    {
+      "candidate": "cm-isolate.no_weight_learning",
+      "parent": "cm-isolate.full",
+      "reason": "Keep the original initial mixer weights fixed"
+    },
+    {
+      "candidate": "cm-isolate.mixer_equal_logodds",
+      "parent": "cm-isolate.full",
+      "reason": "Replace learned weights with the normalized equal mean of expert log-odds"
+    },
+    {
+      "candidate": "cm-isolate.mixer_probability_mean",
+      "parent": "cm-isolate.full",
+      "reason": "Replace logistic mixing with the arithmetic mean of expert probabilities"
+    },
+    {
+      "candidate": "cm-isolate.mixer_global_weights",
+      "parent": "cm-isolate.full",
+      "reason": "Use one weight vector instead of context-indexed vectors"
+    },
+    {
+      "candidate": "cm-isolate.mixer_no_match_context",
+      "parent": "cm-isolate.full",
+      "reason": "Remove match-active flag from the weight-vector context"
+    },
+    {
+      "candidate": "cm-isolate.mixer_no_prefix_context",
+      "parent": "cm-isolate.full",
+      "reason": "Remove current-byte prefix from the weight-vector context"
+    },
+    {
+      "candidate": "cm-isolate.mixer_sign_gradient",
+      "parent": "cm-isolate.full",
+      "reason": "Replace gradient magnitude from log-odds by its sign"
+    },
+    {
+      "candidate": "cm-isolate.no_apm",
+      "parent": "cm-isolate.full",
+      "reason": "Remove adaptive probability calibration and use the mixer output"
+    },
+    {
+      "candidate": "cm-isolate.no_apm_learning",
+      "parent": "cm-isolate.full",
+      "reason": "Freeze calibration at its identity initialization"
+    },
+    {
+      "candidate": "cm-isolate.apm_global_context",
+      "parent": "cm-isolate.full",
+      "reason": "Use one calibration context instead of previous-byte contexts"
+    },
+    {
+      "candidate": "cm-isolate.apm_nearest_bucket",
+      "parent": "cm-isolate.full",
+      "reason": "Use nearest calibration bucket instead of interpolating two buckets"
+    },
+    {
+      "candidate": "cm-isolate.apm_only",
+      "parent": "cm-isolate.full",
+      "reason": "Use calibrated probability alone instead of blending it with mixer output"
+    },
+    {
+      "candidate": "cm-isolate.apm_flat_initialization",
+      "parent": "cm-isolate.full",
+      "reason": "Initialize every calibration entry at half-probability instead of identity"
+    },
+    {
+      "candidate": "cm-isolate.apm_update_both",
+      "parent": "cm-isolate.full",
+      "reason": "Update both interpolation buckets with their interpolation weights"
+    },
+    {
+      "candidate": "cm-isolate.no_arithmetic",
+      "parent": "cm-isolate.full",
+      "reason": "Store the transformed bits directly while still running the same predictors"
+    },
+    {
+      "candidate": "cm-isolate.coder_exact_multiply",
+      "parent": "cm-isolate.full",
+      "reason": "Multiply full interval width before probability scaling instead of truncating width first"
+    },
+    {
+      "candidate": "cm-isolate.coder_four_byte_finish",
+      "parent": "cm-isolate.full",
+      "reason": "Flush four final interval bytes instead of the original one-byte finish"
+    },
+    {
+      "candidate": "cm-isolate.probability_eight_bits",
+      "parent": "cm-isolate.full",
+      "reason": "Quantize final probabilities to 8-bit resolution instead of 12-bit"
+    },
+    {
+      "candidate": "cm-isolate.least_significant_bit_first",
+      "parent": "cm-isolate.full",
+      "reason": "Code each byte least-significant-bit first, mirroring prediction and reconstruction"
+    },
+    {
+      "candidate": "cm-isolate.no_tokens",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate no_tokens with other text switches fixed at (0, 0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.no_capitals",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate no_capitals with other text switches fixed at (0, 0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.no_text_contexts",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate no_text_contexts with other text switches fixed at (0, 0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.no_priming",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate no_priming with other text switches fixed at (0, 0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-1001",
+      "parent": "cm-isolate.no_priming",
+      "reason": "Isolate no_tokens with other text switches fixed at (0, 0, 0, 1)"
+    },
+    {
+      "candidate": "cm-isolate.text-0101",
+      "parent": "cm-isolate.no_priming",
+      "reason": "Isolate no_capitals with other text switches fixed at (0, 0, 0, 1)"
+    },
+    {
+      "candidate": "cm-isolate.text-0011",
+      "parent": "cm-isolate.no_priming",
+      "reason": "Isolate no_text_contexts with other text switches fixed at (0, 0, 0, 1)"
+    },
+    {
+      "candidate": "cm-isolate.text-1010",
+      "parent": "cm-isolate.no_text_contexts",
+      "reason": "Isolate no_tokens with other text switches fixed at (0, 0, 1, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-0110",
+      "parent": "cm-isolate.no_text_contexts",
+      "reason": "Isolate no_capitals with other text switches fixed at (0, 0, 1, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-0011",
+      "parent": "cm-isolate.no_text_contexts",
+      "reason": "Isolate no_priming with other text switches fixed at (0, 0, 1, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-1011",
+      "parent": "cm-isolate.text-0011",
+      "reason": "Isolate no_tokens with other text switches fixed at (0, 0, 1, 1)"
+    },
+    {
+      "candidate": "cm-isolate.text-0111",
+      "parent": "cm-isolate.text-0011",
+      "reason": "Isolate no_capitals with other text switches fixed at (0, 0, 1, 1)"
+    },
+    {
+      "candidate": "cm-isolate.text-1100",
+      "parent": "cm-isolate.no_capitals",
+      "reason": "Isolate no_tokens with other text switches fixed at (0, 1, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-0110",
+      "parent": "cm-isolate.no_capitals",
+      "reason": "Isolate no_text_contexts with other text switches fixed at (0, 1, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-0101",
+      "parent": "cm-isolate.no_capitals",
+      "reason": "Isolate no_priming with other text switches fixed at (0, 1, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-1101",
+      "parent": "cm-isolate.text-0101",
+      "reason": "Isolate no_tokens with other text switches fixed at (0, 1, 0, 1)"
+    },
+    {
+      "candidate": "cm-isolate.text-0111",
+      "parent": "cm-isolate.text-0101",
+      "reason": "Isolate no_text_contexts with other text switches fixed at (0, 1, 0, 1)"
+    },
+    {
+      "candidate": "cm-isolate.text-1110",
+      "parent": "cm-isolate.text-0110",
+      "reason": "Isolate no_tokens with other text switches fixed at (0, 1, 1, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-0111",
+      "parent": "cm-isolate.text-0110",
+      "reason": "Isolate no_priming with other text switches fixed at (0, 1, 1, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-1111",
+      "parent": "cm-isolate.text-0111",
+      "reason": "Isolate no_tokens with other text switches fixed at (0, 1, 1, 1)"
+    },
+    {
+      "candidate": "cm-isolate.text-1100",
+      "parent": "cm-isolate.no_tokens",
+      "reason": "Isolate no_capitals with other text switches fixed at (1, 0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-1010",
+      "parent": "cm-isolate.no_tokens",
+      "reason": "Isolate no_text_contexts with other text switches fixed at (1, 0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-1001",
+      "parent": "cm-isolate.no_tokens",
+      "reason": "Isolate no_priming with other text switches fixed at (1, 0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-1101",
+      "parent": "cm-isolate.text-1001",
+      "reason": "Isolate no_capitals with other text switches fixed at (1, 0, 0, 1)"
+    },
+    {
+      "candidate": "cm-isolate.text-1011",
+      "parent": "cm-isolate.text-1001",
+      "reason": "Isolate no_text_contexts with other text switches fixed at (1, 0, 0, 1)"
+    },
+    {
+      "candidate": "cm-isolate.text-1110",
+      "parent": "cm-isolate.text-1010",
+      "reason": "Isolate no_capitals with other text switches fixed at (1, 0, 1, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-1011",
+      "parent": "cm-isolate.text-1010",
+      "reason": "Isolate no_priming with other text switches fixed at (1, 0, 1, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-1111",
+      "parent": "cm-isolate.text-1011",
+      "reason": "Isolate no_capitals with other text switches fixed at (1, 0, 1, 1)"
+    },
+    {
+      "candidate": "cm-isolate.text-1110",
+      "parent": "cm-isolate.text-1100",
+      "reason": "Isolate no_text_contexts with other text switches fixed at (1, 1, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-1101",
+      "parent": "cm-isolate.text-1100",
+      "reason": "Isolate no_priming with other text switches fixed at (1, 1, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.text-1111",
+      "parent": "cm-isolate.text-1101",
+      "reason": "Isolate no_text_contexts with other text switches fixed at (1, 1, 0, 1)"
+    },
+    {
+      "candidate": "cm-isolate.text-1111",
+      "parent": "cm-isolate.text-1110",
+      "reason": "Isolate no_priming with other text switches fixed at (1, 1, 1, 0)"
+    },
+    {
+      "candidate": "cm-isolate.no_match",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate no_match with other core switches fixed at (0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.no_weight_learning",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate no_weight_learning with other core switches fixed at (0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.no_apm",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate no_apm with other core switches fixed at (0, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.core-101",
+      "parent": "cm-isolate.no_apm",
+      "reason": "Isolate no_match with other core switches fixed at (0, 0, 1)"
+    },
+    {
+      "candidate": "cm-isolate.core-011",
+      "parent": "cm-isolate.no_apm",
+      "reason": "Isolate no_weight_learning with other core switches fixed at (0, 0, 1)"
+    },
+    {
+      "candidate": "cm-isolate.core-110",
+      "parent": "cm-isolate.no_weight_learning",
+      "reason": "Isolate no_match with other core switches fixed at (0, 1, 0)"
+    },
+    {
+      "candidate": "cm-isolate.core-011",
+      "parent": "cm-isolate.no_weight_learning",
+      "reason": "Isolate no_apm with other core switches fixed at (0, 1, 0)"
+    },
+    {
+      "candidate": "cm-isolate.core-111",
+      "parent": "cm-isolate.core-011",
+      "reason": "Isolate no_match with other core switches fixed at (0, 1, 1)"
+    },
+    {
+      "candidate": "cm-isolate.core-110",
+      "parent": "cm-isolate.no_match",
+      "reason": "Isolate no_weight_learning with other core switches fixed at (1, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.core-101",
+      "parent": "cm-isolate.no_match",
+      "reason": "Isolate no_apm with other core switches fixed at (1, 0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.core-111",
+      "parent": "cm-isolate.core-101",
+      "reason": "Isolate no_weight_learning with other core switches fixed at (1, 0, 1)"
+    },
+    {
+      "candidate": "cm-isolate.core-111",
+      "parent": "cm-isolate.core-110",
+      "reason": "Isolate no_apm with other core switches fixed at (1, 1, 0)"
+    },
+    {
+      "candidate": "cm-isolate.match_no_prefix_gate",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate match_no_prefix_gate with other match_checks switches fixed at (0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.match_no_bit_cancel",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate match_no_bit_cancel with other match_checks switches fixed at (0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.match_checks-11",
+      "parent": "cm-isolate.match_no_bit_cancel",
+      "reason": "Isolate match_no_prefix_gate with other match_checks switches fixed at (0, 1)"
+    },
+    {
+      "candidate": "cm-isolate.match_checks-11",
+      "parent": "cm-isolate.match_no_prefix_gate",
+      "reason": "Isolate match_no_bit_cancel with other match_checks switches fixed at (1, 0)"
+    },
+    {
+      "candidate": "cm-isolate.apm_nearest_bucket",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate apm_nearest_bucket with other apm_interpolation switches fixed at (0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.no_apm_learning",
+      "parent": "cm-isolate.full",
+      "reason": "Isolate no_apm_learning with other apm_interpolation switches fixed at (0, 0)"
+    },
+    {
+      "candidate": "cm-isolate.apm_interpolation-11",
+      "parent": "cm-isolate.no_apm_learning",
+      "reason": "Isolate apm_nearest_bucket with other apm_interpolation switches fixed at (0, 1)"
+    },
+    {
+      "candidate": "cm-isolate.apm_interpolation-11",
+      "parent": "cm-isolate.apm_nearest_bucket",
+      "reason": "Isolate no_apm_learning with other apm_interpolation switches fixed at (1, 0)"
+    },
+    {
+      "candidate": "cm-isolate.orders",
+      "parent": "cm-isolate.full",
+      "reason": "Remove the three optional feature groups together; do not attribute the total to one feature"
+    }
+  ],
+  "purpose": "Measure every registered component and internal modeling step, plus declared factorial interactions. Show all effects, including exact zeros, without filtering by importance.",
+  "repeats": 1,
+  "schema_version": 1
+}
