@@ -1,0 +1,20 @@
+{
+  "budget_history": [
+    {
+      "total_budget_seconds": 10800,
+      "utc": "2026-12-20T09:09:34.127506+00:00"
+    }
+  ],
+  "completed_cells": 1905,
+  "elapsed_seconds": 10800.004307667,
+  "finished_utc": "2026-12-20T12:16:39.474912+00:00",
+  "interrupted_cell": "bb02bcf3cd7263f1ac0f5e476d8424f5eff6b8841086968038e7329fe3381b74",
+  "planned_cells": 1950,
+  "run_id": "sagy-lean-loo-20261220-001",
+  "schema_version": 1,
+  "started_utc": "2026-12-20T09:09:34.127080+00:00",
+  "status": "budget_exhausted",
+  "status_counts": {
+    "ok": 1905
+  }
+}

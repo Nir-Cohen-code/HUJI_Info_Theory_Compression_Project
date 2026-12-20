@@ -1,0 +1,19 @@
+{
+  "budget_history": [
+    {
+      "total_budget_seconds": 10800,
+      "utc": "2026-12-20T15:54:09.718682+00:00"
+    }
+  ],
+  "completed_cells": 860,
+  "elapsed_seconds": 4493.769682833001,
+  "finished_utc": "2026-12-20T17:44:07.240437+00:00",
+  "planned_cells": 860,
+  "run_id": "sagy-lean-combo-20261220-001",
+  "schema_version": 1,
+  "started_utc": "2026-12-20T15:54:09.718511+00:00",
+  "status": "completed",
+  "status_counts": {
+    "ok": 860
+  }
+}

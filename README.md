@@ -100,6 +100,44 @@ media specialists stay smaller on audio, video and some images, and
 5.2 s. `cm-all` took up to 4.2 s combined encode+decode on a 64 KiB input
 (Python 3.12, Apple silicon), close to the five-second gate.
 
+### Pruning `cm` (`schemes/cm_lean.py`)
+
+`cm_lean` is `cm` with every component switchable; the configuration
+travels in the stream (4 bytes more than `cm`). With all components on, its
+coded body is byte-identical to `cm-all`. `schemes/cm.py` is unchanged.
+
+- [sagy-lean-loo-20261220-001](benchmarks/runs/sagy-lean-loo-20261220-001/report.html)
+  removes one component at a time on the 78 selection files (target, dev,
+  validation_reused). It stopped at its 3 h budget with 1,905 of 1,950 cells:
+  `wiki2026-700k` is missing for all 25 codecs and `wiki2026-200k` for 20
+  variants, so comparisons use the 76 shared files. At no cost or a gain: the token
+  table (−0.42%, never worse on any file), order 5 and order 6 (−0.08% each),
+  capitals (0.00%), the bigram and punctuation contexts (+0.04% each), and
+  counter limit 15 instead of 30 (−0.22%). Kept: the 2^23 table (+0.5% at
+  2^22), orders 1–3 (+2.8/+1.7/+0.4%), order 0 (+1.5%), match model (+1.5%),
+  512 mixer weight sets (+2.0% for one), APM (+0.5%), word context (+3.5% on
+  text) and both primer parts (+0.2% each).
+- [sagy-lean-combo-20261220-001](benchmarks/runs/sagy-lean-combo-20261220-001/report.html)
+  measures four combinations against `cm-all` (860/860 cells). The rule was fixed
+  in the plan: on the selection splits, choose the candidate with the fewest
+  components within +0.1% of `cm-all`. Reported times are combined encode and
+  decode, relative to `cm-all`:
+
+| Candidate | Removed from `cm-all` | Selection (78) | Course (4) | validation_fresh (48) | Held-out (46, second use) | Time |
+| --- | --- | --- | --- | --- | --- | --- |
+| `lean-a` | orders 5–6, token table | −0.39% | −0.12% | −0.98% | −0.59% | ×0.88 |
+| `lean-b` | `lean-a` + capitals, bigram, punctuation | −0.24% | −0.03% | −0.71% | −0.39% | ×0.78 |
+| `lean-c` | `lean-b`, counter limit 15 | −0.46% | −0.01% | −0.79% | −0.53% | ×0.79 |
+| **`lean-d`** (chosen) | `lean-c` + order 4 | +0.05% | +0.10% | −0.02% | −0.23% | ×0.69 |
+
+`lean-d` keeps 4 of the 9 hashed contexts (orders 1–3 and the word context)
+and no text transform. It matches `cm-all` within 0.1% everywhere and runs about
+30% faster. Its slowest file took 3.2 s, against 5.3 s for `cm-all`, which
+exceeded the gate on one dev file. It loses on text (+0.3–0.4%) and Samp2-type
+sensor files (+3.3% on 5 selection files, but −1.5% on 6 confirmation files).
+`lean-c` is smallest overall, and `lean-a` is smallest on text (−1.2 to −1.5%).
+None replaces `cm-all` as the recorded result without review.
+
 ## Evidence and navigation
 
 | Location | Contents |
