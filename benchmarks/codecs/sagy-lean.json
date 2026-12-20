@@ -1,0 +1,550 @@
+{
+  "schema_version": 1,
+  "codecs": [
+    {
+      "id": "sagy.lean-full",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {},
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: All components on: control, body identical to sagy.cm-all (+4 config bytes); configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-o1",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "orders": [
+          2,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Remove the order-1 context; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-o2",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "orders": [
+          1,
+          3,
+          4,
+          5,
+          6
+        ]
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Remove the order-2 context; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-o3",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "orders": [
+          1,
+          2,
+          4,
+          5,
+          6
+        ]
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Remove the order-3 context; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-o4",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "orders": [
+          1,
+          2,
+          3,
+          5,
+          6
+        ]
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Remove the order-4 context; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-o5",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "orders": [
+          1,
+          2,
+          3,
+          4,
+          6
+        ]
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Remove the order-5 context; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-o6",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "orders": [
+          1,
+          2,
+          3,
+          4,
+          5
+        ]
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Remove the order-6 context; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-o0",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "order0": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Remove the order-0 input; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-word",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "text": [
+          "bigram",
+          "punct"
+        ]
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Remove the word context (text only); configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-bigram",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "text": [
+          "word",
+          "punct"
+        ]
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Remove the word-bigram context (text only); configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-punct",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "text": [
+          "word",
+          "bigram"
+        ]
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Remove the punctuation context (text only); configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-match",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "match": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Remove the match model; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-apm",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "apm": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Remove the APM; code the mixer output; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-gate-c0",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "gate": "c0"
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Mixer weights per c0 only (256 sets, not 512); configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-gate-none",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "gate": "none"
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: One mixer weight set; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-tokens",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "tokens": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Text transform without the token table; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-caps",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "caps": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Text transform without capital conversion; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-prime-text",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "prime_text": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Primer without the wiki sample; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-no-prime-header",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "prime_header": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Primer without the .mat header; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-t22",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "tbits": 22
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Table of 2**22 slots (16 MiB); configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-t20",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "tbits": 20
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Table of 2**20 slots (4 MiB); configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-t18",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "tbits": 18
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Table of 2**18 slots (1 MiB); configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-limit15",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "limit": 15
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Counter limit 15: faster forgetting; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-limit127",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "limit": 127
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "description": "cm pruning study: Counter limit 127: closer to stationary counting; configuration in the stream",
+      "complexity": "High; bitwise context mixing as sagy.cm-all minus the named component",
+      "max_input_bytes": 1048576
+    }
+  ]
+}

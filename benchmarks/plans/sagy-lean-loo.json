@@ -1,0 +1,174 @@
+{
+  "schema_version": 1,
+  "id": "sagy-lean-loo",
+  "purpose": "Pruning study, stage 1: remove one component of the cm-all coder at a time (contexts, order 0, match model, APM, mixer gating, text transform parts, primer parts, table size, counter limit) and measure the size and time each removal costs.",
+  "interpretation": "Selection data: course targets, master's dev files and sagy-extra (dev and validation_reused). Components are chosen here; the chosen lean coder is confirmed later on validation_fresh and the held-out set, which this plan does not touch.",
+  "datasets": [
+    "experiments/algorithm_matrix/datasets.csv",
+    "benchmarks/datasets/sagy-extra.csv"
+  ],
+  "where": {
+    "split": [
+      "target",
+      "dev",
+      "validation_reused"
+    ]
+  },
+  "codecs": [
+    "sagy.cm-all",
+    "sagy.lean-full",
+    "sagy.lean-no-o1",
+    "sagy.lean-no-o2",
+    "sagy.lean-no-o3",
+    "sagy.lean-no-o4",
+    "sagy.lean-no-o5",
+    "sagy.lean-no-o6",
+    "sagy.lean-no-o0",
+    "sagy.lean-no-word",
+    "sagy.lean-no-bigram",
+    "sagy.lean-no-punct",
+    "sagy.lean-no-match",
+    "sagy.lean-no-apm",
+    "sagy.lean-gate-c0",
+    "sagy.lean-gate-none",
+    "sagy.lean-no-tokens",
+    "sagy.lean-no-caps",
+    "sagy.lean-no-prime-text",
+    "sagy.lean-no-prime-header",
+    "sagy.lean-t22",
+    "sagy.lean-t20",
+    "sagy.lean-t18",
+    "sagy.lean-limit15",
+    "sagy.lean-limit127"
+  ],
+  "repeats": 1,
+  "pairs": [
+    {
+      "parent": "sagy.cm-all",
+      "candidate": "sagy.lean-full",
+      "reason": "Control: identical body plus 4 configuration bytes"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-o1",
+      "reason": "Remove the order-1 context"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-o2",
+      "reason": "Remove the order-2 context"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-o3",
+      "reason": "Remove the order-3 context"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-o4",
+      "reason": "Remove the order-4 context"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-o5",
+      "reason": "Remove the order-5 context"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-o6",
+      "reason": "Remove the order-6 context"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-o0",
+      "reason": "Remove the order-0 input"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-word",
+      "reason": "Remove the word context (text only)"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-bigram",
+      "reason": "Remove the word-bigram context (text only)"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-punct",
+      "reason": "Remove the punctuation context (text only)"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-match",
+      "reason": "Remove the match model"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-apm",
+      "reason": "Remove the APM; code the mixer output"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-gate-c0",
+      "reason": "Mixer weights per c0 only (256 sets, not 512)"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-gate-none",
+      "reason": "One mixer weight set"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-tokens",
+      "reason": "Text transform without the token table"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-caps",
+      "reason": "Text transform without capital conversion"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-prime-text",
+      "reason": "Primer without the wiki sample"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-no-prime-header",
+      "reason": "Primer without the .mat header"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-t22",
+      "reason": "Table of 2**22 slots (16 MiB)"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-t20",
+      "reason": "Table of 2**20 slots (4 MiB)"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-t18",
+      "reason": "Table of 2**18 slots (1 MiB)"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-limit15",
+      "reason": "Counter limit 15: faster forgetting"
+    },
+    {
+      "parent": "sagy.lean-full",
+      "candidate": "sagy.lean-limit127",
+      "reason": "Counter limit 127: closer to stationary counting"
+    }
+  ],
+  "limits": {
+    "cell_timeout_seconds": 180,
+    "budget_seconds": 10800,
+    "timing_gate_ms": 5000,
+    "timing_gate_input_bytes": 70000,
+    "timing_gate_mode": "combined"
+  }
+}
