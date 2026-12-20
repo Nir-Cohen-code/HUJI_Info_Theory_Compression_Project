@@ -1,0 +1,123 @@
+{
+  "schema_version": 1,
+  "codecs": [
+    {
+      "id": "sagy.lean-a",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "orders": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "tokens": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "priming",
+        "text_transform"
+      ],
+      "description": "Pruned cm (stage 2 of sagy-lean-loo): orders 1-4 (no 5, 6), no token table; configuration in the stream",
+      "complexity": "High; bitwise context mixing with fewer hashed models than sagy.cm-all",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-b",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "orders": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "text": [
+          "word"
+        ],
+        "tokens": false,
+        "caps": false
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "priming"
+      ],
+      "description": "Pruned cm (stage 2 of sagy-lean-loo): orders 1-4, word context only, no text transform; configuration in the stream",
+      "complexity": "High; bitwise context mixing with fewer hashed models than sagy.cm-all",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-c",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "orders": [
+          1,
+          2,
+          3,
+          4
+        ],
+        "text": [
+          "word"
+        ],
+        "tokens": false,
+        "caps": false,
+        "limit": 15
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "priming"
+      ],
+      "description": "Pruned cm (stage 2 of sagy-lean-loo): lean-b with counter limit 15; configuration in the stream",
+      "complexity": "High; bitwise context mixing with fewer hashed models than sagy.cm-all",
+      "max_input_bytes": 1048576
+    },
+    {
+      "id": "sagy.lean-d",
+      "encode": "schemes.cm_lean:encode",
+      "decode": "schemes.cm_lean:decode",
+      "parameters": {
+        "orders": [
+          1,
+          2,
+          3
+        ],
+        "text": [
+          "word"
+        ],
+        "tokens": false,
+        "caps": false,
+        "limit": 15
+      },
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "priming"
+      ],
+      "description": "Pruned cm (stage 2 of sagy-lean-loo): lean-c without order 4; configuration in the stream",
+      "complexity": "High; bitwise context mixing with fewer hashed models than sagy.cm-all",
+      "max_input_bytes": 1048576
+    }
+  ]
+}

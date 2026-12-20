@@ -1,0 +1,72 @@
+{
+  "schema_version": 1,
+  "id": "sagy-lean-combo",
+  "purpose": "Pruning study, stage 2: combine the removals that cost under 0.1% each in sagy-lean-loo-20261220-001 (orders 5 and 6, token table, capital conversion, bigram and punctuation contexts) and the counter limit 15 that saved 0.22%, and measure size and time against sagy.cm-all.",
+  "interpretation": "Decision rule fixed before running: on the selection splits (target, dev, validation_reused) pick the candidate with the fewest components whose total is at most 0.1% above sagy.cm-all; ties go to the faster. validation_fresh (master's, already measured for cm-all in sagy-vs-finalists) and holdout_fresh (second use of the held-out set) are confirmation only and do not change the choice.",
+  "datasets": [
+    "experiments/algorithm_matrix/datasets.csv",
+    "benchmarks/datasets/sagy-extra.csv",
+    "benchmarks/datasets/holdout-20261217.csv"
+  ],
+  "where": {
+    "split": [
+      "target",
+      "dev",
+      "validation_reused",
+      "validation_fresh",
+      "holdout_fresh"
+    ]
+  },
+  "codecs": [
+    "sagy.cm-all",
+    "sagy.lean-a",
+    "sagy.lean-b",
+    "sagy.lean-c",
+    "sagy.lean-d"
+  ],
+  "repeats": 1,
+  "pairs": [
+    {
+      "parent": "sagy.cm-all",
+      "candidate": "sagy.lean-a",
+      "reason": "Pruned coder: orders 1-4 (no 5, 6), no token table"
+    },
+    {
+      "parent": "sagy.cm-all",
+      "candidate": "sagy.lean-b",
+      "reason": "Pruned coder: orders 1-4, word context only, no text transform"
+    },
+    {
+      "parent": "sagy.cm-all",
+      "candidate": "sagy.lean-c",
+      "reason": "Pruned coder: lean-b with counter limit 15"
+    },
+    {
+      "parent": "sagy.cm-all",
+      "candidate": "sagy.lean-d",
+      "reason": "Pruned coder: lean-c without order 4"
+    },
+    {
+      "parent": "sagy.lean-a",
+      "candidate": "sagy.lean-b",
+      "reason": "Drop capitals, bigram and punctuation on top of lean-a"
+    },
+    {
+      "parent": "sagy.lean-b",
+      "candidate": "sagy.lean-c",
+      "reason": "Counter limit 15 instead of 30"
+    },
+    {
+      "parent": "sagy.lean-c",
+      "candidate": "sagy.lean-d",
+      "reason": "Drop order 4 as well"
+    }
+  ],
+  "limits": {
+    "cell_timeout_seconds": 180,
+    "budget_seconds": 10800,
+    "timing_gate_ms": 5000,
+    "timing_gate_input_bytes": 70000,
+    "timing_gate_mode": "combined"
+  }
+}
