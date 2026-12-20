@@ -1,0 +1,267 @@
+{
+  "cells": [
+    {
+      "cell_id": "2407de73a432ed516e52163ffb9a5994054826210c586fa7291189ab66bb8e5b",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "data/Sample files for publish/Samp1.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "96afe58e118cb93a13382c9e9c4296bede05f9680df118bc099713aa610d40f2",
+      "codec_id": "sagy.cm-lean-c",
+      "dataset_id": "data/Sample files for publish/Samp1.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "44f54ded343d296e7bf97dd6dfd5901bfbb5fd9fa5ae15c4f1d259b775a137b1",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "data/Sample files for publish/Samp2.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "87f052fbcaa46e940a296e55609fc1c30d3c5d506e3ae70f5a30e9f0df0c1c59",
+      "codec_id": "sagy.cm-lean-c",
+      "dataset_id": "data/Sample files for publish/Samp2.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "9065068ab7550b99b786aed3eea90341f41a0ed4fa4fab0c72c4d38aed4f5003",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "data/Sample files for publish/Samp3.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "e0d6690d0b6cbe4ecf043e807eaddc9dea54e1e9cf8caa52ea939450e4899944",
+      "codec_id": "sagy.cm-lean-c",
+      "dataset_id": "data/Sample files for publish/Samp3.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3cb0ac6f07b49f940449f9a52f4c54d98a6a212740a1030d66e0e5d883372a81",
+      "codec_id": "sagy.cm-all",
+      "dataset_id": "data/Sample files for publish/Samp4.bin",
+      "phase": "matrix",
+      "repeat": 1
+    },
+    {
+      "cell_id": "3d9261519e9cbd8fb0636f65a8208266d7f481b2d0f1b48d6175bc998526302e",
+      "codec_id": "sagy.cm-lean-c",
+      "dataset_id": "data/Sample files for publish/Samp4.bin",
+      "phase": "matrix",
+      "repeat": 1
+    }
+  ],
+  "codecs": {
+    "sagy.cm-all": {
+      "complexity": "High; 7-10 hashed models mixed per bit, 2**23-slot table",
+      "decode": "schemes.cm:decode",
+      "description": "Bitwise context mixing (orders 1-6, logistic mixer, match model, APM) with word_context, text_transform, priming; settings in the flag byte",
+      "encode": "schemes.cm:encode",
+      "fingerprint": "434e2ac4f76ef02b5b0893be20864f5c5f5d6753d32699455af9a5c52eeff18e",
+      "id": "sagy.cm-all",
+      "manifest": "benchmarks/codecs/sagy.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "text_transform",
+        "priming"
+      ],
+      "native_policy": "no_fallback",
+      "parameters": {
+        "prep": true,
+        "prime": true,
+        "text_ctx": true
+      },
+      "source_sha256": {
+        "lib/__init__.py": "b70daadd326902c40bd317290f22130e28701a01c73613258b9f7dbe1214470c",
+        "lib/binarith.py": "87b6e22697528adbddbcfc8c07aa79764b8c7d05b69212ce2f53cd88e92bbec6",
+        "lib/bitio.py": "6028994587646e06a3e5ded1f0cecc9030a63ccead2c0d3727d6f19c0cf9158a",
+        "lib/prior.py": "1764aeb7d7823dce4ebdaf47750e4ce8533bc36c8248239e2714066aab4e6ee0",
+        "lib/textprep.py": "911f8c75a59e9f5a8d6af59f25b99d9c0956bbb6fa0ce5fd467cef20a50fc36a",
+        "schemes/__init__.py": "b7c5b22feca63832f60447f1f61ca23ae684830210ab7821f823d6deb20dda32",
+        "schemes/cm.py": "665bf9ec075dbf5daaca20fc315b345a6105242da65a1a8988d6fbd1891f4640"
+      }
+    },
+    "sagy.cm-lean-c": {
+      "complexity": "High; 6-7 hashed models mixed per bit, 2**23-slot table; about 0.8x the time of sagy.cm-all",
+      "decode": "schemes.cm_lean_c:decode",
+      "description": "Pruned bitwise context mixing (lean-c of the cm pruning study): orders 0-4, word context for text, match model, gated logistic mixer, APM, counter limit 15, primer; no text transform. Coded body identical to sagy.lean-c, stream 6 bytes shorter",
+      "encode": "schemes.cm_lean_c:encode",
+      "fingerprint": "b2d6245f77d9bf34fff7f007f34b12b25c66bcd0af760eb392f45073cb99ecdf",
+      "id": "sagy.cm-lean-c",
+      "manifest": "benchmarks/codecs/sagy-cm-lean-c.json",
+      "max_input_bytes": 1048576,
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "priming"
+      ],
+      "native_policy": "no_fallback",
+      "parameters": {},
+      "source_sha256": {
+        "lib/__init__.py": "b70daadd326902c40bd317290f22130e28701a01c73613258b9f7dbe1214470c",
+        "lib/binarith.py": "87b6e22697528adbddbcfc8c07aa79764b8c7d05b69212ce2f53cd88e92bbec6",
+        "lib/bitio.py": "6028994587646e06a3e5ded1f0cecc9030a63ccead2c0d3727d6f19c0cf9158a",
+        "lib/prior.py": "1764aeb7d7823dce4ebdaf47750e4ce8533bc36c8248239e2714066aab4e6ee0",
+        "lib/textprep.py": "911f8c75a59e9f5a8d6af59f25b99d9c0956bbb6fa0ce5fd467cef20a50fc36a",
+        "schemes/__init__.py": "b7c5b22feca63832f60447f1f61ca23ae684830210ab7821f823d6deb20dda32",
+        "schemes/cm_lean_c.py": "d5bb1eceec0e5f719cf158471cf12c6d9814205886379c599686455e67e094f0"
+      }
+    }
+  },
+  "datasets": [
+    {
+      "bytes": 65728,
+      "family": "course",
+      "id": "data/Sample files for publish/Samp1.bin",
+      "manifest": "experiments/algorithm_matrix/datasets.csv",
+      "origin": "previous core matrix",
+      "path": "data/Sample files for publish/Samp1.bin",
+      "phase": "screen",
+      "preparation": "Unchanged",
+      "sha256": "bbc49c4f097c0e1aac35f18c806f60483b42eb0498386fe5f22be77d69aecd9f",
+      "size_class": "sample_65728",
+      "source_id": "course/Samp1.bin",
+      "source_sha256": "",
+      "split": "target",
+      "synthetic": "False",
+      "url": ""
+    },
+    {
+      "bytes": 65728,
+      "family": "course",
+      "id": "data/Sample files for publish/Samp2.bin",
+      "manifest": "experiments/algorithm_matrix/datasets.csv",
+      "origin": "previous core matrix",
+      "path": "data/Sample files for publish/Samp2.bin",
+      "phase": "screen",
+      "preparation": "Unchanged",
+      "sha256": "c83aa0c8daca58834a9eba6b749abbf132b265f090268fa5a308f773dc9d9a2f",
+      "size_class": "sample_65728",
+      "source_id": "course/Samp2.bin",
+      "source_sha256": "",
+      "split": "target",
+      "synthetic": "False",
+      "url": ""
+    },
+    {
+      "bytes": 65728,
+      "family": "course",
+      "id": "data/Sample files for publish/Samp3.bin",
+      "manifest": "experiments/algorithm_matrix/datasets.csv",
+      "origin": "previous core matrix",
+      "path": "data/Sample files for publish/Samp3.bin",
+      "phase": "screen",
+      "preparation": "Unchanged",
+      "sha256": "1cd1969a3e0cb0e913f0e7e270f2a6333ce5513fe00cd39ee2ad5fe51f1b7dd2",
+      "size_class": "sample_65728",
+      "source_id": "course/Samp3.bin",
+      "source_sha256": "",
+      "split": "target",
+      "synthetic": "False",
+      "url": ""
+    },
+    {
+      "bytes": 65728,
+      "family": "course",
+      "id": "data/Sample files for publish/Samp4.bin",
+      "manifest": "experiments/algorithm_matrix/datasets.csv",
+      "origin": "previous core matrix",
+      "path": "data/Sample files for publish/Samp4.bin",
+      "phase": "screen",
+      "preparation": "Unchanged",
+      "sha256": "3e2f1218c86ebe6a9148d8d9f746ac333dc712f9a71e27f6f77ab5a5fdfc7616",
+      "size_class": "sample_65728",
+      "source_id": "course/Samp4.bin",
+      "source_sha256": "",
+      "split": "target",
+      "synthetic": "False",
+      "url": ""
+    }
+  ],
+  "environment": {
+    "cpu_count": 10,
+    "host": "Sagys-Air.lan",
+    "implementation": "CPython",
+    "machine": "arm64",
+    "peak_rss": "worker process through returned decode, includes interpreter/imports",
+    "processor": "arm",
+    "python": "3.12.15 (main, Oct 14 2026, 00:55:37) [Clang 23.1.3 ]",
+    "system": "macOS-27.2.1-arm64-arm-64bit",
+    "timing": "sequential isolated workers; no CPU frequency/isolation guarantee"
+  },
+  "environment_id": "6f58821f30ed553894ccacc23016abb3320ffdbfbf52d7753423ef09af0e00a1",
+  "fingerprint": "9937da078c15190edd5568cacb2e9a6abd364c29002436cb0deb893b682da9c8",
+  "kind": "native",
+  "plan": {
+    "codecs": [
+      "sagy.cm-all",
+      "sagy.cm-lean-c"
+    ],
+    "datasets": [
+      "experiments/algorithm_matrix/datasets.csv"
+    ],
+    "id": "sagy-cm-lean-c-course",
+    "interpretation": "Reused course targets. The module's coded body was checked byte-identical to sagy.lean-c on all 172 files of sagy-lean-combo-20261220-001, so that run's sizes apply minus 6 bytes per file; this run records the module itself.",
+    "limits": {
+      "budget_seconds": 1200,
+      "cell_timeout_seconds": 180,
+      "timing_gate_input_bytes": 70000,
+      "timing_gate_mode": "combined",
+      "timing_gate_ms": 5000
+    },
+    "pairs": [
+      {
+        "candidate": "sagy.cm-lean-c",
+        "parent": "sagy.cm-all",
+        "reason": "Pruned coder chosen from the pruning study"
+      }
+    ],
+    "purpose": "Record the standalone lean-c module (schemes/cm_lean_c.py) on the course files against sagy.cm-all.",
+    "repeats": 1,
+    "schema_version": 1,
+    "where": {
+      "split": [
+        "target"
+      ]
+    }
+  },
+  "run_id": "sagy-cm-lean-c-course-20261220-001",
+  "schema_version": 1,
+  "sources": {
+    "compression_lab/__init__.py": "20d4799d4bc1486d6929faf0302be04c282f40bfc07128abce64e88ffdcf164f",
+    "compression_lab/__main__.py": "84baabb53641a19432f62ad70e5b07ebdb053148f8c63e69f0a6c54e4121db31",
+    "compression_lab/adapters.py": "538cc13e36465ab2ac1d0a994548c17121357b18432a14ac2f11a330ca6850aa",
+    "compression_lab/api.py": "181f353fdb5772aa0c32606074433db73f5db381b5a19bf2900862faa4cfb8c2",
+    "compression_lab/codec.py": "95f41184dec99b946366a866deaefee1a911d47a3dd0524ea78a29d6bd3acbf8",
+    "compression_lab/common.py": "40c1c1899d7890ff1884a064ef29f70f03e8349524194a6884ec72078ca07da9",
+    "compression_lab/example_codec.py": "0f6ef85037e2cc87fdc7965070dec2eed52a8bfc743801ed67a523c2e540372d",
+    "compression_lab/legacy.py": "9bf6d0f32526da0c7fa8d0cd1c1e1c606e25af14ffb0c602f10f57d77fdbdada",
+    "compression_lab/registry.py": "22edba436ad4e8a0f24ad5301e9a6526fb764183fe16f53c40c823e3202a003b",
+    "compression_lab/report.py": "56ebd532b7801dfae95cc8ba08f5d708e4efea54e3ae6e8667bb40412cd08a24",
+    "compression_lab/runner.py": "cb5db6f0faef3551852b99082871f5bbbde09a1b9322d064333a19f218838f55",
+    "compression_lab/scaffold.py": "a3fe69c93269cbf0cb68034bbad6284f82892e7813939894248fd8e2dc971fd1",
+    "compression_lab/worker.py": "296406818a8ceea2979fced8f59fcc3cad79c2a9d963f62bc12a7d4f758a938c",
+    "lib/__init__.py": "b70daadd326902c40bd317290f22130e28701a01c73613258b9f7dbe1214470c",
+    "lib/binarith.py": "87b6e22697528adbddbcfc8c07aa79764b8c7d05b69212ce2f53cd88e92bbec6",
+    "lib/bitio.py": "6028994587646e06a3e5ded1f0cecc9030a63ccead2c0d3727d6f19c0cf9158a",
+    "lib/prior.py": "1764aeb7d7823dce4ebdaf47750e4ce8533bc36c8248239e2714066aab4e6ee0",
+    "lib/textprep.py": "911f8c75a59e9f5a8d6af59f25b99d9c0956bbb6fa0ce5fd467cef20a50fc36a",
+    "schemes/__init__.py": "b7c5b22feca63832f60447f1f61ca23ae684830210ab7821f823d6deb20dda32",
+    "schemes/cm.py": "665bf9ec075dbf5daaca20fc315b345a6105242da65a1a8988d6fbd1891f4640",
+    "schemes/cm_lean_c.py": "d5bb1eceec0e5f719cf158471cf12c6d9814205886379c599686455e67e094f0"
+  }
+}

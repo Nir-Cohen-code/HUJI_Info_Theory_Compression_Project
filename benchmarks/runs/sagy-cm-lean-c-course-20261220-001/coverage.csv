@@ -1,0 +1,9 @@
+cell_id,codec_id,dataset_id,phase,repeat,status,encoded_bytes
+2407de73a432ed516e52163ffb9a5994054826210c586fa7291189ab66bb8e5b,sagy.cm-all,data/Sample files for publish/Samp1.bin,matrix,1,ok,16385
+96afe58e118cb93a13382c9e9c4296bede05f9680df118bc099713aa610d40f2,sagy.cm-lean-c,data/Sample files for publish/Samp1.bin,matrix,1,ok,16290
+44f54ded343d296e7bf97dd6dfd5901bfbb5fd9fa5ae15c4f1d259b775a137b1,sagy.cm-all,data/Sample files for publish/Samp2.bin,matrix,1,ok,21588
+87f052fbcaa46e940a296e55609fc1c30d3c5d506e3ae70f5a30e9f0df0c1c59,sagy.cm-lean-c,data/Sample files for publish/Samp2.bin,matrix,1,ok,21690
+9065068ab7550b99b786aed3eea90341f41a0ed4fa4fab0c72c4d38aed4f5003,sagy.cm-all,data/Sample files for publish/Samp3.bin,matrix,1,ok,60334
+e0d6690d0b6cbe4ecf043e807eaddc9dea54e1e9cf8caa52ea939450e4899944,sagy.cm-lean-c,data/Sample files for publish/Samp3.bin,matrix,1,ok,60266
+3cb0ac6f07b49f940449f9a52f4c54d98a6a212740a1030d66e0e5d883372a81,sagy.cm-all,data/Sample files for publish/Samp4.bin,matrix,1,ok,34952
+3d9261519e9cbd8fb0636f65a8208266d7f481b2d0f1b48d6175bc998526302e,sagy.cm-lean-c,data/Sample files for publish/Samp4.bin,matrix,1,ok,34974

@@ -1,0 +1,33 @@
+{
+  "schema_version": 1,
+  "id": "sagy-cm-lean-c-course",
+  "purpose": "Record the standalone lean-c module (schemes/cm_lean_c.py) on the course files against sagy.cm-all.",
+  "interpretation": "Reused course targets. The module's coded body was checked byte-identical to sagy.lean-c on all 172 files of sagy-lean-combo-20261220-001, so that run's sizes apply minus 6 bytes per file; this run records the module itself.",
+  "datasets": [
+    "experiments/algorithm_matrix/datasets.csv"
+  ],
+  "where": {
+    "split": [
+      "target"
+    ]
+  },
+  "codecs": [
+    "sagy.cm-all",
+    "sagy.cm-lean-c"
+  ],
+  "repeats": 1,
+  "pairs": [
+    {
+      "parent": "sagy.cm-all",
+      "candidate": "sagy.cm-lean-c",
+      "reason": "Pruned coder chosen from the pruning study"
+    }
+  ],
+  "limits": {
+    "cell_timeout_seconds": 180,
+    "budget_seconds": 1200,
+    "timing_gate_ms": 5000,
+    "timing_gate_input_bytes": 70000,
+    "timing_gate_mode": "combined"
+  }
+}

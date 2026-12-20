@@ -1,0 +1,56 @@
+{
+  "audit": {
+    "errors": [],
+    "ok": 8,
+    "planned": 8,
+    "recorded": 8,
+    "scope": "Recorded verification flags, frozen source integrity, identity/accounting and determinism; not a new decode run",
+    "status": "passed"
+  },
+  "cohorts": [
+    {
+      "codec_id": "sagy.cm-all",
+      "complete": true,
+      "compressed_bits_per_original_bit": 0.5068578079357352,
+      "encoded_bytes": 133259,
+      "expected_cells": 4,
+      "family": "course",
+      "files_in_size_total": 4,
+      "median_combined_ms": 3190.9512919992267,
+      "ok_cells": 4,
+      "original_bytes": 262912,
+      "peak_rss_kib": 66208.0,
+      "phase": "matrix",
+      "saved_bits_per_original_bit": 0.4931421920642648,
+      "small_input_timing_failures": 0,
+      "split": "target",
+      "stages": 7,
+      "worst_combined_ms": 3252.6292920010746
+    },
+    {
+      "codec_id": "sagy.cm-lean-c",
+      "complete": true,
+      "compressed_bits_per_original_bit": 0.5067094693281402,
+      "encoded_bytes": 133220,
+      "expected_cells": 4,
+      "family": "course",
+      "files_in_size_total": 4,
+      "median_combined_ms": 2572.92514549772,
+      "ok_cells": 4,
+      "original_bytes": 262912,
+      "peak_rss_kib": 66096.0,
+      "phase": "matrix",
+      "saved_bits_per_original_bit": 0.4932905306718598,
+      "small_input_timing_failures": 0,
+      "split": "target",
+      "stages": 6,
+      "worst_combined_ms": 2947.9206670002895
+    }
+  ],
+  "elapsed_seconds": 46.6313020000016,
+  "environment_id": "6f58821f30ed553894ccacc23016abb3320ffdbfbf52d7753423ef09af0e00a1",
+  "generated_utc": "2026-12-20T17:56:07.872005+00:00",
+  "interpretation": "Reused course targets. The module's coded body was checked byte-identical to sagy.lean-c on all 172 files of sagy-lean-combo-20261220-001, so that run's sizes apply minus 6 bytes per file; this run records the module itself.",
+  "run_id": "sagy-cm-lean-c-course-20261220-001",
+  "status": "completed"
+}

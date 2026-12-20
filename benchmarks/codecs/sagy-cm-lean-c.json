@@ -1,0 +1,23 @@
+{
+  "schema_version": 1,
+  "codecs": [
+    {
+      "id": "sagy.cm-lean-c",
+      "encode": "schemes.cm_lean_c:encode",
+      "decode": "schemes.cm_lean_c:decode",
+      "parameters": {},
+      "native_policy": "no_fallback",
+      "mechanisms": [
+        "binary_context",
+        "mixture_weights",
+        "match_model",
+        "apm",
+        "word_context",
+        "priming"
+      ],
+      "description": "Pruned bitwise context mixing (lean-c of the cm pruning study): orders 0-4, word context for text, match model, gated logistic mixer, APM, counter limit 15, primer; no text transform. Coded body identical to sagy.lean-c, stream 6 bytes shorter",
+      "complexity": "High; 6-7 hashed models mixed per bit, 2**23-slot table; about 0.8x the time of sagy.cm-all",
+      "max_input_bytes": 1048576
+    }
+  ]
+}

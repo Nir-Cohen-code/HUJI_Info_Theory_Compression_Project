@@ -1,0 +1,19 @@
+{
+  "budget_history": [
+    {
+      "total_budget_seconds": 1200,
+      "utc": "2026-12-20T17:55:21.237312+00:00"
+    }
+  ],
+  "completed_cells": 8,
+  "elapsed_seconds": 46.6313020000016,
+  "finished_utc": "2026-12-20T17:56:07.868849+00:00",
+  "planned_cells": 8,
+  "run_id": "sagy-cm-lean-c-course-20261220-001",
+  "schema_version": 1,
+  "started_utc": "2026-12-20T17:55:21.237184+00:00",
+  "status": "completed",
+  "status_counts": {
+    "ok": 8
+  }
+}

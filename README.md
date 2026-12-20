@@ -127,16 +127,31 @@ coded body is byte-identical to `cm-all`. `schemes/cm.py` is unchanged.
 | --- | --- | --- | --- | --- | --- | --- |
 | `lean-a` | orders 5–6, token table | −0.39% | −0.12% | −0.98% | −0.59% | ×0.88 |
 | `lean-b` | `lean-a` + capitals, bigram, punctuation | −0.24% | −0.03% | −0.71% | −0.39% | ×0.78 |
-| `lean-c` | `lean-b`, counter limit 15 | −0.46% | −0.01% | −0.79% | −0.53% | ×0.79 |
-| **`lean-d`** (chosen) | `lean-c` + order 4 | +0.05% | +0.10% | −0.02% | −0.23% | ×0.69 |
+| **`lean-c`** (adopted) | `lean-b`, counter limit 15 | −0.46% | −0.01% | −0.79% | −0.53% | ×0.79 |
+| `lean-d` (rule's pick) | `lean-c` + order 4 | +0.05% | +0.10% | −0.02% | −0.23% | ×0.69 |
 
-`lean-d` keeps 4 of the 9 hashed contexts (orders 1–3 and the word context)
-and no text transform. It matches `cm-all` within 0.1% everywhere and runs about
-30% faster. Its slowest file took 3.2 s, against 5.3 s for `cm-all`, which
-exceeded the gate on one dev file. It loses on text (+0.3–0.4%) and Samp2-type
-sensor files (+3.3% on 5 selection files, but −1.5% on 6 confirmation files).
-`lean-c` is smallest overall, and `lean-a` is smallest on text (−1.2 to −1.5%).
-None replaces `cm-all` as the recorded result without review.
+The plan's rule picks `lean-d`, the fewest components within 0.1%. After
+seeing all sets, we adopted **`lean-c`** instead. It is smallest on the
+selection files. `lean-a` is 0.06–0.19% smaller on the confirmation sets (0.03%
+over all 172 files), but `lean-c` takes ×0.79 of the time against ×0.88 and
+needs no text transform. Because the choice used the confirmation sets, its
+numbers there count as reused validation.
+
+**`sagy.cm-lean-c`** ([schemes/cm_lean_c.py](schemes/cm_lean_c.py),
+[manifest](benchmarks/codecs/sagy-cm-lean-c.json)) is the pruned coder as a
+standalone module. It keeps orders 0–4, the word context (text), match model,
+512 gated mixer weight sets, APM, 2^23 table and primer, with counter limit 15.
+It drops orders 5–6, bigram and punctuation contexts, and the text transform.
+Its coded body is byte-identical to `sagy.lean-c` on all 172 files. The stream
+is 6 bytes shorter: no configuration bytes and no transform table. Over the 172
+files it is 0.59% smaller than `cm-all`, smaller on 134, and takes ×0.78 of the
+time. The slowest file takes 3.6 s against 5.3 s. It loses on very repetitive files
+(silesia xml +9.6%, nci +5%), where orders 5–6 carry information. On the course
+files ([sagy-cm-lean-c-course-20261220-001](benchmarks/runs/sagy-cm-lean-c-course-20261220-001/report.html)),
+it takes 133,220 bytes against 133,259, and 2.3–2.9 s against 3.0–3.3 s per
+file. The write-up is [docs/cm_pruning.pdf](docs/cm_pruning.pdf), a supplement
+to [docs/context_mixing.pdf](docs/context_mixing.pdf). It does not replace
+`cm-all` or the shared baseline before review.
 
 ## Evidence and navigation
 

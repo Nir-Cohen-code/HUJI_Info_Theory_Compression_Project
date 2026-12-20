@@ -1,0 +1,243 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=2.3cm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,mathtools}
+\usepackage{booktabs,tabularx,array}
+\usepackage{enumitem}
+\usepackage[dvipsnames]{xcolor}
+\usepackage[most]{tcolorbox}
+\usepackage[colorlinks=true,linkcolor=NavyBlue,citecolor=ForestGreen,urlcolor=RoyalBlue]{hyperref}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{microtype}
+
+\theoremstyle{definition}
+\newtheorem{definition}{Definition}[section]
+
+\newtcolorbox{keybox}[1][]{colback=NavyBlue!4,colframe=NavyBlue!60,fonttitle=\bfseries,title={#1},breakable}
+\newtcolorbox{constructbox}[1][]{colback=gray!6,colframe=gray!60,fonttitle=\bfseries,title={#1},breakable}
+
+\newcommand{\code}[1]{\texttt{#1}}
+\setlength{\emergencystretch}{3em}
+
+\title{Pruning the Context Mixer:\\ Which Components Earn Their Bits\\[4pt]
+\large Supplement to ``Compressing by Predicting'' (\code{docs/context\_mixing.tex})}
+\author{Sagy Ofran}
+\date{December 2026}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+The main document describes the \code{cm} coder and argues for each of its components.
+This supplement tests those arguments by experiment.
+Each component was switched off in turn on 78 selection files; the components whose removal cost nothing were then removed together, and the combinations were checked on 94 further files.
+About half of the coder can be removed.
+The pruned coder, \emph{lean-c}, keeps orders 0--4, the word context, the match model, the gated mixer, the calibration stage and the primer; it drops orders 5 and 6, two text contexts and the whole text transform, and lets its counters forget faster.
+On all 172 files it is 0.59\% smaller than \code{cm-all} and needs 78\% of its time; its slowest file takes 3.6\,s instead of 5.3\,s.
+It is now the module \code{schemes/cm\_lean\_c.py}.
+\end{abstract}
+
+%=====================================================================
+\section{Why remove anything?}
+%=====================================================================
+The main document's design problem (its Section~4) is a trade between what a context \emph{knows} and what it \emph{costs to learn}.
+In its language, adding a model to the mixer can help only by the information it adds \emph{beyond what the other models already provide}, the conditional mutual information
+\[
+I\bigl(X;\,C_{\text{new}}\bigm|\,C_{\text{others}}\bigr),
+\]
+and it always costs something:
+\begin{itemize}[leftmargin=*]
+\item its slots must be learned from scratch, about $\tfrac12\log_2 m$ bits for each probability seen $m$ times;
+\item the mixer must learn one more weight in each of its 512 weight sets;
+\item its slots share the hash table with everyone else, so it adds collisions;
+\item it costs time, and the project's limit is 5 seconds per file.
+\end{itemize}
+When the conditional information is small, because other models already say the same thing, the cost wins and the component makes the output \emph{larger}.
+Removing such components is a form of \emph{regularization}: fewer free parameters, so less is paid to learn them.
+The same idea motivates the one non-removal tested here, a lower counter limit, which shortens each slot's memory.
+
+None of this can be decided on paper, because the conditional information depends on the data.
+So it was measured.
+
+%=====================================================================
+\section{Method}
+%=====================================================================
+\subsection{A configurable copy of the coder}
+\code{schemes/cm.py} is recorded evidence and stays unchanged.
+\code{schemes/cm\_lean.py} is a copy in which every component can be switched off or resized through encoder parameters; the configuration is written in the stream (4 bytes), so the decoder still needs nothing but the compressed bytes.
+\emph{Control:} with everything switched on, its arithmetic-coded body is byte-identical to \code{cm-all}'s; in the recorded run it was larger by exactly 4 bytes on every one of 77 files.
+
+\subsection{Data: choose on one set, confirm on others}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lrX}\toprule
+Set & Files & Role\\\midrule
+Selection & 78 & The 4 course files, master's 24 \code{dev} files, and our 50 extra files (\code{dev} and \code{validation\_reused}). All decisions are made here.\\
+\code{validation\_fresh} & 48 & Master's fresh validation files (source code, books, speech, video). Confirmation.\\
+Held-out & 46 & Our held-out set from fresh sources. Confirmation; this was its second use.\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\subsection{Two stages}
+\begin{enumerate}[leftmargin=*]
+\item \textbf{Leave one out} (run \code{sagy-lean-loo-20261220-001}). 24 variants, each removing or resizing one component, on the selection files.
+\item \textbf{Combinations} (run \code{sagy-lean-combo-20261220-001}). Four candidates built from the stage-1 removals that cost little, on all 172 files. The plan fixed the decision rule before running: on the selection files, choose the candidate with the fewest components whose total is at most 0.1\% above \code{cm-all}.
+\end{enumerate}
+Every cell is measured by the shared runner: compress, decompress, decompress again in a fresh process, and record the full size and the combined time.
+Sizes are compared as totals over matched files; a minus sign means a \emph{smaller} output, that is, better compression.
+
+%=====================================================================
+\section{Stage 1: removing one component at a time}
+%=====================================================================
+The run stopped at its 3-hour budget with 1{,}905 of 1{,}950 cells: one 64\,KiB Wikipedia file was not reached by any codec, and a second one by 20 variants.
+Table~\ref{tab:loo} therefore compares the 76 files that every variant completed.
+
+\begin{table}[h]\centering\small
+\caption{Leave-one-out on 76 selection files, against the full coder (1{,}573\,KB). ``Better'' and ``worse'' count the files on which the variant's output is smaller or larger. Time is combined compression and decompression, relative to the full coder.}\label{tab:loo}
+\begin{tabular}{lrrrr}\toprule
+Removed or changed & Size & Better & Worse & Time\\\midrule
+\multicolumn{5}{l}{\emph{Free or helpful to remove}}\\
+token table & $-0.42\%$ & 28 & 0 & $+2.6\%$\\
+counter limit 15 (was 30) & $-0.22\%$ & 49 & 27 & $-2.0\%$\\
+order 5 & $-0.08\%$ & 52 & 21 & $-8.3\%$\\
+order 6 & $-0.08\%$ & 58 & 18 & $-8.9\%$\\
+capital conversion & $+0.00\%$ & 18 & 17 & $-2.8\%$\\
+word-bigram context & $+0.04\%$ & 15 & 20 & $-4.6\%$\\
+punctuation context & $+0.04\%$ & 8 & 27 & $-4.4\%$\\
+order 4 & $+0.08\%$ & 19 & 56 & $-7.6\%$\\\midrule
+\multicolumn{5}{l}{\emph{Worth keeping}}\\
+mixer weights per $c_0$ only (256 sets) & $+0.30\%$ & 11 & 62 & $-1.6\%$\\
+order 3 & $+0.44\%$ & 7 & 70 & $-8.6\%$\\
+APM & $+0.49\%$ & 7 & 69 & $-10.7\%$\\
+table $2^{22}$ slots & $+0.51\%$ & 2 & 71 & $-4.5\%$\\
+counter limit 127 & $+0.61\%$ & 15 & 61 & $-0.5\%$\\
+word context & $+0.97\%$ (text $+3.5\%$) & 3 & 32 & $-4.1\%$\\
+primer: wiki sample & $+0.24\%$ & 6 & 28 & $-3.2\%$\\
+primer: \code{.mat} header & $+0.19\%$ & 12 & 62 & $-1.5\%$\\
+order 0 & $+1.48\%$ & 2 & 74 & $-7.9\%$\\
+match model & $+1.51\%$ & 5 & 69 & $-9.0\%$\\
+order 2 & $+1.73\%$ & 1 & 75 & $-7.7\%$\\
+one mixer weight set & $+2.02\%$ & 6 & 70 & $-3.1\%$\\
+table $2^{20}$ slots & $+2.46\%$ & 1 & 73 & $-7.8\%$\\
+order 1 & $+2.75\%$ & 1 & 76 & $-7.6\%$\\
+table $2^{18}$ slots & $+5.76\%$ & 0 & 74 & $-9.0\%$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\subsection{Reading the table}
+\begin{itemize}[leftmargin=*]
+\item \textbf{Orders 5 and 6 are redundant.} Removing either one makes the output smaller on two thirds of the files and saves 8--9\% of the time. In the terms of Section~1, they add little information beyond order 4 and the match model, which already predicts long repeats, and they still pay their learning cost.
+\item \textbf{The token table never helped.} It made no file smaller and 28 text files larger (1.5\% on text). A likely explanation, not tested separately: the order-$k$ contexts and the word model already learn these frequent strings bit by bit, while each replacement byte is a new symbol whose statistics must be learned from scratch, and the replacements break the letter sequences the word model relies on.
+\item \textbf{Capitals, bigrams and punctuation are nearly free to drop.} Each is worth at most 0.04\%, and the two contexts cost about 4.5\% of the time each.
+\item \textbf{Faster forgetting helps; slower forgetting hurts.} A counter limit of 15 gives each slot a memory of about 15 bits after its first hits; 127 makes it nearly a plain count. The data are less stationary than a long memory assumes. This is the only change that is not a removal.
+\item \textbf{The core is confirmed.} Orders 0--3, the match model, the gated mixer, the calibration stage, the full table, the word context and both primer parts all cost 0.2--5.8\% when removed. The main document argued for them without measurement; these are now measured.
+\end{itemize}
+
+%=====================================================================
+\section{Stage 2: combining the removals}
+%=====================================================================
+Removals interact: once order 5 is gone, order 6 may matter more, and the other way around.
+So the cheap removals were combined into four nested candidates:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lX}\toprule
+Candidate & Change from \code{cm-all}\\\midrule
+lean-a & remove orders 5 and 6, and the token table\\
+lean-b & lean-a, and remove capital conversion, word bigram and punctuation (no text transform at all; text keeps only the word context)\\
+lean-c & lean-b, with counter limit 15\\
+lean-d & lean-c, and remove order 4\\\bottomrule
+\end{tabularx}
+\end{center}
+
+\begin{table}[h]\centering\small
+\caption{All 860 cells complete. Size change of the total against \code{cm-all} on each set (minus = smaller output), and combined time relative to \code{cm-all} over all 172 files.}\label{tab:combo}
+\begin{tabular}{lrrrrr}\toprule
+Candidate & Selection (78) & Course (4) & \code{validation\_fresh} (48) & Held-out (46) & Time\\\midrule
+lean-a & $-0.39\%$ & $-0.12\%$ & $-0.98\%$ & $-0.59\%$ & $\times0.88$\\
+lean-b & $-0.24\%$ & $-0.03\%$ & $-0.71\%$ & $-0.39\%$ & $\times0.78$\\
+lean-c & $-0.46\%$ & $-0.01\%$ & $-0.79\%$ & $-0.53\%$ & $\times0.79$\\
+lean-d & $+0.05\%$ & $+0.10\%$ & $-0.02\%$ & $-0.23\%$ & $\times0.69$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}[leftmargin=*]
+\item Every candidate keeps \code{cm-all}'s compression; the first three improve it on every set.
+\item lean-b gives up a little of lean-a's text gain (the capitals and two text contexts are worth about 0.5\% on text together) for 10 percentage points of time.
+\item The counter limit is worth 0.1--0.2\% again in combination (lean-b to lean-c) at no time cost.
+\item Order 4 matters once orders 5 and 6 are gone: lean-d loses 0.5\% against lean-c. On text, lean-d is 0.3--0.4\% worse than \code{cm-all}.
+\end{itemize}
+
+\subsection{The choice}
+\begin{keybox}[Choice and its status]
+The rule fixed in the plan picks \textbf{lean-d}: it is the only candidate with the minimum number of components, and it is within $+0.1\%$ of \code{cm-all} on the selection files ($+0.05\%$).
+After the results were in, the team chose \textbf{lean-c} instead. It is the smallest candidate on the selection files. On the confirmation sets lean-a is smaller by 0.06--0.19\% (0.03\% over all 172 files), but lean-c needs about 10 percentage points less time (\(\times0.79\) against \(\times0.88\)) and has no text transform.
+Because this choice was made after seeing the confirmation sets, lean-c's confirmation numbers are no longer an untouched test; they are reported as reused validation.
+\end{keybox}
+
+%=====================================================================
+\section{The lean-c coder}
+%=====================================================================
+\begin{constructbox}[lean-c, \code{schemes/cm\_lean\_c.py}, codec \code{sagy.cm-lean-c}]
+\textbf{Kept from \code{cm}:} orders 0--4; the word context (text only); the match model (6-byte minimum); the logistic mixer with 512 weight sets by $(c_0,\text{match active})$; the APM; the $2^{23}$-slot table; the primer (wiki sample for text, \code{.mat} header always); the binary arithmetic coder.\\[2pt]
+\textbf{Removed:} orders 5 and 6, the word-bigram and punctuation contexts, the token table and capital conversion.\\[2pt]
+\textbf{Changed:} counter limit 15 instead of 30: each slot's update rate stops at $1/16.5$ instead of $1/31.5$.\\[2pt]
+\textbf{Stream:} the input length (varint), one flag byte (text or not), the coded body. With no text transform, there is no transform table.
+\end{constructbox}
+
+The module is written without the switches of \code{cm\_lean}.
+Its coded body was checked byte-identical to the measured lean-c on all 172 files, and its stream is exactly 6 bytes shorter on each (no configuration bytes, no transform table), so the stage-2 sizes carry over minus 6 bytes per file.
+The run \code{sagy-cm-lean-c-course-20261220-001} records the module itself on the course files.
+
+\begin{table}[h]\centering\small
+\caption{Course files, bytes (run \code{sagy-cm-lean-c-course-20261220-001}). Time is combined compression and decompression.}\label{tab:course}
+\begin{tabular}{lrrrrr}\toprule
+Codec & \code{Samp1} & \code{Samp2} & \code{Samp3} & \code{Samp4} & Total\\\midrule
+\code{cm-all} & 16{,}385 & \textbf{21{,}588} & 60{,}334 & \textbf{34{,}952} & 133{,}259\\
+\code{cm-lean-c} & \textbf{16{,}290} & 21{,}690 & \textbf{60{,}266} & 34{,}974 & \textbf{133{,}220}\\\midrule
+time, \code{cm-all} & 3.25\,s & 3.05\,s & 3.20\,s & 3.18\,s & \\
+time, \code{cm-lean-c} & 2.95\,s & 2.32\,s & 2.59\,s & 2.55\,s & \\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[h]\centering\small
+\caption{lean-c module sizes against \code{cm-all} by file type, on the 94 confirmation files (\code{validation\_fresh} and held-out).}\label{tab:family}
+\begin{tabular}{lrrrr}\toprule
+Type & Files & \code{cm-all} (bytes) & \code{cm-lean-c} (bytes) & Change\\\midrule
+text (books, code, wiki) & 52 & 809{,}757 & 801{,}825 & $-0.98\%$\\
+16-bit sensor & 6 & 204{,}094 & 201{,}555 & $-1.24\%$\\
+audio & 6 & 177{,}547 & 176{,}612 & $-0.53\%$\\
+general binary & 8 & 223{,}325 & 222{,}341 & $-0.44\%$\\
+gray image & 8 & 198{,}699 & 197{,}983 & $-0.36\%$\\
+satellite image & 6 & 312{,}514 & 312{,}163 & $-0.11\%$\\
+video & 8 & 119{,}591 & 119{,}524 & $-0.06\%$\\\midrule
+All 172 files & 172 & 3{,}638{,}034 & 3{,}616{,}728 & $-0.59\%$\\\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{itemize}[leftmargin=*]
+\item lean-c is smaller than \code{cm-all} on 134 of the 172 files and on every file type of the confirmation sets.
+\item Its slowest file takes 3.6\,s against 5.3\,s for \code{cm-all}, which exceeded the 5\,s limit on one dev file (a protein sequence). The time margin is the most practical gain.
+\item \textbf{Where it loses.} Highly repetitive files with long exact repeats: an XML database extract (+9.6\%), two chemical-structure files (+4.8\% and +5.3\%) and two spectra (+3\%). There, orders 5 and 6 carry information the match model does not fully replace. On the five Samp2-type sensor files of the selection set it is 1.8\% larger, although it is 1.2\% smaller on the six confirmation sensor files.
+\item \textbf{Where it gains most.} An executable (\(-6.5\%\)), a manual page (\(-2.9\%\)), a photo and an audio clip (about \(-2.3\%\)).
+\end{itemize}
+
+%=====================================================================
+\section{Limitations}
+%=====================================================================
+\begin{itemize}[leftmargin=*]
+\item \textbf{Greedy search.} Components were removed in one fixed order of combinations, not searched over all subsets; a different subset might do slightly better. The counter limit was tried at only three values (15, 30, 127).
+\item \textbf{Stage 1 is incomplete.} 45 cells are missing (two Wikipedia files); stage-1 conclusions use the 76 complete files, and stage 2 covers all files.
+\item \textbf{Reuse.} The choice of lean-c over the pre-registered lean-d used the confirmation sets, and the held-out set has now been used twice. A claim about unseen data needs a fresh set.
+\item \textbf{One machine.} Times are from one Apple-silicon machine with Python 3.12; ratios should transfer better than absolute times.
+\item \textbf{Not yet the recorded best.} Per the project's rules, \code{cm-lean-c} does not replace \code{cm-all} or the shared baseline until a collaborator has reviewed it.
+\end{itemize}
+
+\section*{Where to find everything}
+\begin{center}\small
+\begin{tabularx}{\linewidth}{lX}\toprule
+Item & Location\\\midrule
+pruned coder & \code{schemes/cm\_lean\_c.py}; codec \code{sagy.cm-lean-c} in \code{benchmarks/codecs/sagy-cm-lean-c.json}\\
+configurable copy & \code{schemes/cm\_lean.py}; variants in \code{benchmarks/codecs/sagy-lean.json} and \code{sagy-lean-combo.json}\\
+plans & \code{benchmarks/plans/sagy-lean-loo.json}, \code{sagy-lean-combo.json}, \code{sagy-cm-lean-c-course.json}\\
+runs (in \code{benchmarks/runs/}) & \code{sagy-lean-loo-20261220-001}, \code{sagy-lean-combo-20261220-001}, \code{sagy-cm-lean-c-course-20261220-001}\\\bottomrule
+\end{tabularx}
+\end{center}
+\end{document}

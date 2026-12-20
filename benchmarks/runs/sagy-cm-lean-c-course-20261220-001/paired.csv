@@ -1,0 +1,5 @@
+parent,candidate,reason,dataset_id,phase,input_sha256,original_bytes,saved_bytes,extra_bits_saved_per_original_bit,extra_combined_ms
+sagy.cm-all,sagy.cm-lean-c,Pruned coder chosen from the pruning study,data/Sample files for publish/Samp1.bin,matrix,bbc49c4f097c0e1aac35f18c806f60483b42eb0498386fe5f22be77d69aecd9f,65728,95,0.0014453505355404089,-304.7086250007851
+sagy.cm-all,sagy.cm-lean-c,Pruned coder chosen from the pruning study,data/Sample files for publish/Samp2.bin,matrix,c83aa0c8daca58834a9eba6b749abbf132b265f090268fa5a308f773dc9d9a2f,65728,-102,-0.0015518500486854916,-728.0527499970049
+sagy.cm-all,sagy.cm-lean-c,Pruned coder chosen from the pruning study,data/Sample files for publish/Samp3.bin,matrix,1cd1969a3e0cb0e913f0e7e270f2a6333ce5513fe00cd39ee2ad5fe51f1b7dd2,65728,68,0.001034566699123661,-608.7080010038335
+sagy.cm-all,sagy.cm-lean-c,Pruned coder chosen from the pruning study,data/Sample files for publish/Samp4.bin,matrix,3e2f1218c86ebe6a9148d8d9f746ac333dc712f9a71e27f6f77ab5a5fdfc7616,65728,-22,-0.0003347127555988315,-627.3442919991794
