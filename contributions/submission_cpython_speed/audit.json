@@ -1,0 +1,8 @@
+{
+  "status": "passed",
+  "trials": 24,
+  "optimized_roundtrips": 12,
+  "bit_identical": true,
+  "sources_unchanged": true,
+  "interpreter": "CPython"
+}

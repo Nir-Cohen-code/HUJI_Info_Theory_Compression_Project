@@ -1,0 +1,99 @@
+Elements of Information Theory 26-27, HUJI
+Lossless Compression Programming Project
+
+In this project you will build a lossless variable length encoder, and a corresponding
+decoder:
+
+• The encoder receives a file X consisting of a sequence of bytes as input, and should
+convert it to a binary output file Y = Enc(X).
+
+• The decoder receives only the binary output file Y and should be able to reconstruct
+X = Dec(Y) from it.
+
+• You may assume the input file is of length at most 220 bytes. It is required that for
+any input X not exceeding this length we will have Dec(Enc(X)) = X (that is, that the
+compression will indeed be lossless).
+
+• The compression length of the encoder/decoder pair for input X is measured by the
+length of Y = Enc(X) in bytes (=length in bits/8).
+
+• There are 4 different sample files in the project’s folder in Moodle. To test your code,
+run your encoder on each of them, verify that the decoder reconstructs the input
+sequence, and measure the compression length for each of the files.
+
+• Compression and decompression are expected to terminate in reasonable time: en-
+coding and decoding a 66Kbytes file cannot take more than 5 seconds on any modern
+laptop (of course in real applications the run time has to be orders of magnitude smaller
+than this, but here we are less concerned with computational efficiency).
+
+• Reporting: you will need to provide us the Python code for the encoder, the Python
+code for the decoder, and the compression lengths (in Bytes) for each of the 4 example
+files. Details on submission are .
+
+• The teams that will obtain the best (smallest) compression lengths, will be invited to
+the presentation session, where they will present their compressor. Each presentation
+should be 8-9 minutes long, divided equally by all team members, followed by a few
+questions from us.
+
+1
+
+
+Rules:
+
+• This is a non-mandatory fun bonus project. The goal is for you to experiment with
+various compression techniques we have studied. Please don’t take the competition too
+seriously.
+
+• AI: you may use AI freely. However, you should be able to explain exactly what your
+code is doing. This does not mean you need to understand every line in the code; It
+does mean you should understand every detail in the algorithm your code executes. Of
+course, you should also be able to explain what is the rationale behind everything the
+algorithm does.
+
+• You may do the project in groups of up to three students.
+
+• Deadline: December 21, 2026, by 23:59. No extensions will be given.
+
+Grade:
+
+• A project with a code that runs without bugs and achieves even very modest compres-
+sion gains will give each team member 2 bonus points to the final grade.
+
+• Teams that were invited to the presentation session will get 2-10 bonus points to the
+final grade (for all team members), depending on how impressive their compressor is,
+and more importantly, how well each team member understands what the compressor
+is doing.
+
+Submission details:
+
+Your submission should be a zip folder called project.zip including the following three
+files at the top level of the ZIP. Include all members as group members in Moodle.
+
+• encode.py should define the function
+
+def encode(data: bytes) -> bytes:
+
+The argument data contains the original file’s raw bytes. Return the complete com-
+pressed file as a bytes object. Any header, metadata, and padding needed for decoding,
+should be in the encoded bytes.
+
+• decode.py should define the function
+
+def decode(encoded: bytes) -> bytes:
+
+The argument encoded contains the bytes returned by encode. The decoder must work
+in a fresh Python process using those bytes alone. For every input from 0 through 220
+
+bytes, decode(encode(data)) == data must hold.
+
+• lengths.txt should contain one line with four integers separated by commas, with no
+spaces or labels. Each integer is the byte count len(encode(data)) for one sample.
+List the counts for Samp1.bin, Samp2.bin, Samp3.bin, and Samp4.bin in that order.
+For example: 1200,3050,987,4201
+
+You may include additional files, but the check will call only encode and decode. So make sure
+encode.py and decode.py import any helper modules you creates in the submitted hierarchy.
+
+2
+
+

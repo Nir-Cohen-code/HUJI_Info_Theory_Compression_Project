@@ -26,6 +26,19 @@ used. The existing submission is
 [project.zip](experiments/competition/submission/project.zip); its recorded
 course lengths are `19717,21435,62905,36501`.
 
+## Optimized standalone submission
+
+The package on this branch is [submission/project.zip](submission/project.zip).
+It contains `encoder.py`, `decoder.py`, `lengths.txt`, and the PDF-required
+`encode.py` / `decode.py` entry-point wrappers. Course lengths are
+**16290,21690,60266,34974** (133,220 bytes total).
+
+This is a byte-identical CPython optimization of the lean-c submission: no
+model or format changes. All 24 measured optimized operations stayed below
+five seconds (worst 4.091 s), with normal Python and process startup included.
+See the [runtime matrix](contributions/submission_cpython_speed/results.md) and
+[packaging checks](contributions/submission_package_20261221/README.md).
+
 ## Continue testing
 
 Use Python **3.10+ on Linux/macOS**; the recorded environment uses Python 3.12.

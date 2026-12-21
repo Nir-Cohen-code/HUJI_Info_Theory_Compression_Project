@@ -1,0 +1,131 @@
+{
+  "status": "passed",
+  "source_sha256": "37f8eceecdaf238c79e7a6f2fd098bdf223afe3d9ffb72414cc647f3dcad9d91",
+  "guidelines_sha256": "3355402563edf8fd22ba08282322f4bded49804e8e96980f6fffbfdfeef9e6c1",
+  "interpreter": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "members": [
+    "encoder.py",
+    "decoder.py",
+    "encode.py",
+    "decode.py",
+    "lengths.txt"
+  ],
+  "sample_lengths": [
+    16290,
+    21690,
+    60266,
+    34974
+  ],
+  "archive_sha256": "4e37da146350556803707f8383a941a47ba286e83cf388293efd8d91cf3c3774",
+  "member_sha256": {
+    "encoder.py": "48eac8afc8fabdb7a6161186130419b259f5d734abfef7b1895c0cf04d22e79d",
+    "decoder.py": "491337ad9368a653a079b38bc1980b401bdfbcba18b5128fc2c3e20a8832ea75",
+    "encode.py": "7503a5d84c842d3b20e296a599005134b234eb81c3c470ac68943e0fe1c3fbd3",
+    "decode.py": "3d4b3ab995e3cb2c37e320ab13db67ec3747c4c2cd464011ab045fcd63e7682a",
+    "lengths.txt": "41d7e7ea40ae74252828951bccef6091a252f44a6206a6fba6b66a730df07392"
+  },
+  "archive_storage": "ZIP_STORED; no library compression",
+  "checks": [
+    {
+      "case": "Samp1.bin",
+      "input_bytes": 65728,
+      "encoded_bytes": 16290,
+      "encoded_sha256": "3323d8e16f319a8ae8d66fa0e23a42719baf1b9455e8d3d7a9508fe83da544a3",
+      "roundtrip": true,
+      "fresh_decoder_without_encoder_module": true,
+      "encode_process_seconds": 3.8374216480006,
+      "decode_process_seconds": 3.287834902002942
+    },
+    {
+      "case": "Samp2.bin",
+      "input_bytes": 65728,
+      "encoded_bytes": 21690,
+      "encoded_sha256": "6463e102f43a19b676acc55f2857748bfcb89495603fa43dac3579a4ba427379",
+      "roundtrip": true,
+      "fresh_decoder_without_encoder_module": true,
+      "encode_process_seconds": 2.6838025969918817,
+      "decode_process_seconds": 3.110587878007209
+    },
+    {
+      "case": "Samp3.bin",
+      "input_bytes": 65728,
+      "encoded_bytes": 60266,
+      "encoded_sha256": "8c8888cdc1e9a24f32fe63524be7cd4bf4968b997e9ee45153ec52aef3e4890e",
+      "roundtrip": true,
+      "fresh_decoder_without_encoder_module": true,
+      "encode_process_seconds": 2.9755717090156395,
+      "decode_process_seconds": 3.2869879100180697
+    },
+    {
+      "case": "Samp4.bin",
+      "input_bytes": 65728,
+      "encoded_bytes": 34974,
+      "encoded_sha256": "d6676458006a2ada6ba94672d74d1e3585e9436589c744a9ca1d9c9a0213a2a6",
+      "roundtrip": true,
+      "fresh_decoder_without_encoder_module": true,
+      "encode_process_seconds": 3.7223055609792937,
+      "decode_process_seconds": 3.2312371869920753
+    },
+    {
+      "case": "empty",
+      "input_bytes": 0,
+      "encoded_bytes": 3,
+      "encoded_sha256": "709e80c88487a2411e1ee4dfb9f22a861492d20c4765150c0c794abd70f8147c",
+      "roundtrip": true,
+      "fresh_decoder_without_encoder_module": true,
+      "encode_process_seconds": 0.06513970301602967,
+      "decode_process_seconds": 0.06463793298462406
+    },
+    {
+      "case": "one",
+      "input_bytes": 1,
+      "encoded_bytes": 4,
+      "encoded_sha256": "67abdd721024f0ff4e0b3f4c2fc13bc5bad42d0b7851d456d88d203d15aaa450",
+      "roundtrip": true,
+      "fresh_decoder_without_encoder_module": true,
+      "encode_process_seconds": 0.06340377699234523,
+      "decode_process_seconds": 0.06644753899308853
+    },
+    {
+      "case": "all_bytes",
+      "input_bytes": 256,
+      "encoded_bytes": 206,
+      "encoded_sha256": "0c98c2b2745205b837e02004cc3381d6c23fc826c6a865f0a1e122ee2a4447c4",
+      "roundtrip": true,
+      "fresh_decoder_without_encoder_module": true,
+      "encode_process_seconds": 0.08117151499027386,
+      "decode_process_seconds": 0.07936475399765186
+    },
+    {
+      "case": "odd_random",
+      "input_bytes": 1025,
+      "encoded_bytes": 1035,
+      "encoded_sha256": "ffa18edd8c6098dab1f7953758e13f3a1cd1d5a58afdbb8a1860b13136f547db",
+      "roundtrip": true,
+      "fresh_decoder_without_encoder_module": true,
+      "encode_process_seconds": 0.10201106700696982,
+      "decode_process_seconds": 0.11229800700675696
+    },
+    {
+      "case": "unicode",
+      "input_bytes": 280,
+      "encoded_bytes": 39,
+      "encoded_sha256": "bb799c4b15c913914f3e1d4f2b150671666b2dc6a5f1cec8519472511373942f",
+      "roundtrip": true,
+      "fresh_decoder_without_encoder_module": true,
+      "encode_process_seconds": 0.07009136900887825,
+      "decode_process_seconds": 0.08682859499822371
+    },
+    {
+      "case": "max_1m",
+      "input_bytes": 1048576,
+      "encoded_bytes": 1147,
+      "encoded_sha256": "84f1b581c28e8d50c3eebe86af2ddf5e5f8acb02c8017992c10528b8e7fa265d",
+      "roundtrip": true,
+      "fresh_decoder_without_encoder_module": true,
+      "encode_process_seconds": 40.33214559601038,
+      "decode_process_seconds": 37.89678896998521
+    }
+  ],
+  "scope": "Packaging/API correctness; API tests use exact member bytes subsequently verified against ZIP. Four course files plus six edge cases including exactly 2**20 bytes. The already-recorded three-repeat runtime matrix remains the main timing evidence."
+}

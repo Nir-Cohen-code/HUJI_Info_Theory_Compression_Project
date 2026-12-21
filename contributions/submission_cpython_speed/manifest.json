@@ -1,0 +1,18 @@
+{
+  "baseline_commit": "bfac410229ef08b8c35f854f88fbbb4f0d10664e",
+  "python": "3.12.3 (main, Dec 15 2026, 18:28:39) [GCC 13.3.0]",
+  "interpreter": "/usr/bin/python3",
+  "implementation": "CPython",
+  "sources": {
+    "original": {
+      "path": "/tmp/cm-master-submission-review/submission/cm_lean_c.py",
+      "sha256": "5bb49a78e70eb1f332f5b832462ecff864cb7ac585b56e1f2dae90006a7e9733"
+    },
+    "optimized": {
+      "path": "/tmp/cm-master-submission-review/submission/cm_lean_c_fast.py",
+      "sha256": "37f8eceecdaf238c79e7a6f2fd098bdf223afe3d9ffb72414cc647f3dcad9d91"
+    }
+  },
+  "repeats": 3,
+  "scope": "Four course files only; fresh isolated encoder and decoder processes; wall time includes startup, initialization, file I/O; peak RSS via GNU time; alternate variant order by repeat; all optimized bytes must equal original reference streams"
+}
