@@ -169,6 +169,12 @@ bytes) at 1.35–1.67 s per direction. Check either file with
 `cm_lean_c.py` on all 172 benchmark files took at most 1.99 s to compress and
 1.93 s to decompress (mean 1.53 s; Python 3.12, Apple silicon); every file
 round-tripped.
+[submission/cm_lean_d_noapm.py](submission/cm_lean_d_noapm.py) is `lean-d`
+without the APM: 133,612 course bytes at 1.2–1.4 s per direction. Its only
+evidence is an ad hoc screen on the 78 selection files: +0.51% against
+`lean-d` at ×0.89 of its time. There is no runner record yet. Times depend
+strongly on the interpreter. On the same Apple M5, Python 3.9.6 (Apple's
+command-line tools, no PGO/LTO) took 1.65× as long as Python 3.12.15.
 
 ## Evidence and navigation
 

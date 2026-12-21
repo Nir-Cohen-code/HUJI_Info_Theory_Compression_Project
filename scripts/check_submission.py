@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
-"""Check a standalone submission file: submission/cm_lean_c.py or _d.py.
+"""Check a standalone submission file in submission/.
 
-    python3 scripts/check_submission.py [cm_lean_c|cm_lean_d]
+    python3 scripts/check_submission.py [cm_lean_c|cm_lean_d|cm_lean_d_noapm]
 
 The file is hand-written and self-contained. This script copies it alone
 into an empty temporary folder and, in isolated processes, checks that:
@@ -11,7 +11,8 @@ into an empty temporary folder and, in isolated processes, checks that:
   processes that share nothing but the compressed file;
 * the course files give exactly the same arithmetic-coded body as the
   measured codec: schemes/cm_lean_c.py (sagy.cm-lean-c) for cm_lean_c,
-  schemes/cm_lean.py with the sagy.lean-d parameters for cm_lean_d.
+  schemes/cm_lean.py with the sagy.lean-d parameters for cm_lean_d, and
+  with those and apm=False for cm_lean_d_noapm.
 """
 from __future__ import annotations
 
@@ -63,7 +64,8 @@ def reference_body(name: str, data: bytes) -> bytes:
     else:
         from schemes import cm_lean
         blob = cm_lean.encode(data, orders=[1, 2, 3], text=["word"],
-                              tokens=False, caps=False, limit=15)
+                              tokens=False, caps=False, limit=15,
+                              apm=name != "cm_lean_d_noapm")
         header = 7  # 5 configuration bytes + empty transform table
     _, pos = get_varint(blob)
     return blob[pos + header:]
@@ -72,7 +74,7 @@ def reference_body(name: str, data: bytes) -> bytes:
 def main() -> int:
     """Verify the submission file in isolated processes."""
     name = sys.argv[1] if len(sys.argv) > 1 else "cm_lean_c"
-    assert name in ("cm_lean_c", "cm_lean_d"), name
+    assert name in ("cm_lean_c", "cm_lean_d", "cm_lean_d_noapm"), name
     submission = ROOT / "submission" / f"{name}.py"
     src = submission.read_text()
     check_imports(src)
