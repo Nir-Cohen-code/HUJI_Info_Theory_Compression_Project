@@ -28,16 +28,16 @@ course lengths are `19717,21435,62905,36501`.
 
 ## Optimized standalone submission
 
-The package on this branch is [submission/project.zip](submission/project.zip).
-It contains `encoder.py`, `decoder.py`, `lengths.txt`, and the PDF-required
-`encode.py` / `decode.py` entry-point wrappers. Course lengths are
+The package on this branch is [project.zip](project.zip).
+It contains exactly `encode.py`, `decode.py`, and `lengths.txt`. Both Python
+modules are self-contained; the submission directory also contains only these three files. Course lengths are
 **16290,21690,60266,34974** (133,220 bytes total).
 
 This is a byte-identical CPython optimization of the lean-c submission: no
 model or format changes. All 24 measured optimized operations stayed below
 five seconds (worst 4.091 s), with normal Python and process startup included.
 See the [runtime matrix](contributions/submission_cpython_speed/results.md) and
-[packaging checks](contributions/submission_package_20261221/README.md).
+[packaging checks](contributions/submission_three_files_20261221/README.md).
 
 ## Continue testing
 
@@ -166,15 +166,13 @@ file. The write-up is [docs/cm_pruning.pdf](docs/cm_pruning.pdf), a supplement
 to [docs/context_mixing.pdf](docs/context_mixing.pdf). It does not replace
 `cm-all` or the shared baseline before review.
 
-**Submission file.** [submission/cm_lean_c.py](submission/cm_lean_c.py) is
-`cm-lean-c` as one hand-written, self-contained file (standard library only),
-organized by part: parameters, logistic tables, arithmetic coder, primer,
-context models, match model, mixer, APM, predictor, file format and command line
-(`python3 cm_lean_c.py compress|decompress IN OUT`). `python3
-scripts/check_submission.py` runs it alone in an empty folder. It checks that the
-course files encode to the same bytes as `schemes/cm_lean_c.py` and that every
-case round-trips in separate processes. It takes 1.5–1.8 s per direction on a
-course file, about 0.4 s more than the module, because of the class structure.
+**Original standalone implementation.** The [preserved source](contributions/submission_cpython_speed/original.py)
+is the original self-contained `cm-lean-c` CLI. `python3 scripts/check_submission.py`
+checks this historical implementation against `schemes/cm_lean_c.py` in isolated
+processes. For the current optimized three-file package, run
+`python3 contributions/submission_three_files_20261221/build.py`; it checks
+course streams against preserved reference bytes and tests fresh-process decoding.
+See the CPython runtime matrix above for the measured original/optimized comparison.
 
 ## Evidence and navigation
 

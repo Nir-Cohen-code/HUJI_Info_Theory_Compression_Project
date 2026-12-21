@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Check the standalone submission file submission/cm_lean_c.py.
+"""Check the preserved original standalone lean-c implementation.
+
+For the current submission, use contributions/submission_three_files_20261221/build.py.
 
 The file is hand-written and self-contained. This script copies it alone
 into an empty temporary folder and, in isolated processes, checks that:
@@ -21,7 +23,7 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SUBMISSION = ROOT / "submission" / "cm_lean_c.py"
+SUBMISSION = ROOT / "contributions" / "submission_cpython_speed" / "original.py"
 ALLOWED = {"__future__", "array", "sys"}
 
 

@@ -19,7 +19,7 @@ def digest(b):return hashlib.sha256(b).hexdigest()
 
 def main():
     assert platform.python_implementation()=='CPython'
-    source={'original':HERE/'original.py','optimized':REPO/'submission/cm_lean_c_fast.py'}
+    source={'original':HERE/'original.py','optimized':HERE/'cm_lean_c_fast.py'}
     raw={name:path.read_bytes() for name,path in source.items()}
     assert raw['original']==(HERE/'original.py').read_bytes()
     assert raw['optimized']==(HERE/'cm_lean_c_fast.py').read_bytes()
