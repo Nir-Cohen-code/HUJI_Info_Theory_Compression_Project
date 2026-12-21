@@ -162,6 +162,13 @@ scripts/check_submission.py` runs it alone in an empty folder. It checks that th
 course files encode to the same bytes as `schemes/cm_lean_c.py` and that every
 case round-trips in separate processes. It takes 1.5–1.8 s per direction on a
 course file, about 0.4 s more than the module, because of the class structure.
+[submission/cm_lean_d.py](submission/cm_lean_d.py) is the same file for
+`lean-d`, which drops order 4 as well. It matches `sagy.lean-d` (133,373 course
+bytes) at 1.35–1.67 s per direction. Check either file with
+`python3 scripts/check_submission.py cm_lean_c|cm_lean_d`. A sequential run of
+`cm_lean_c.py` on all 172 benchmark files took at most 1.99 s to compress and
+1.93 s to decompress (mean 1.53 s; Python 3.12, Apple silicon); every file
+round-tripped.
 
 ## Evidence and navigation
 

@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Check the standalone submission file submission/cm_lean_c.py.
+"""Check a standalone submission file: submission/cm_lean_c.py or _d.py.
+
+    python3 scripts/check_submission.py [cm_lean_c|cm_lean_d]
 
 The file is hand-written and self-contained. This script copies it alone
 into an empty temporary folder and, in isolated processes, checks that:
@@ -7,8 +9,9 @@ into an empty temporary folder and, in isolated processes, checks that:
 * it imports only the allowed standard-library modules;
 * every case round-trips, with compression and decompression in separate
   processes that share nothing but the compressed file;
-* the course files encode to exactly the same bytes as
-  schemes/cm_lean_c.py, the measured codec sagy.cm-lean-c.
+* the course files give exactly the same arithmetic-coded body as the
+  measured codec: schemes/cm_lean_c.py (sagy.cm-lean-c) for cm_lean_c,
+  schemes/cm_lean.py with the sagy.lean-d parameters for cm_lean_d.
 """
 from __future__ import annotations
 
@@ -21,7 +24,6 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-SUBMISSION = ROOT / "submission" / "cm_lean_c.py"
 ALLOWED = {"__future__", "array", "sys"}
 
 
@@ -51,19 +53,38 @@ def cases() -> list[tuple[str, bytes]]:
     return out
 
 
+def reference_body(name: str, data: bytes) -> bytes:
+    """Arithmetic-coded body of the measured codec for data."""
+    sys.path.insert(0, str(ROOT))
+    from lib.bitio import get_varint
+    if name == "cm_lean_c":
+        from schemes import cm_lean_c
+        blob, header = cm_lean_c.encode(data), 1  # flag byte
+    else:
+        from schemes import cm_lean
+        blob = cm_lean.encode(data, orders=[1, 2, 3], text=["word"],
+                              tokens=False, caps=False, limit=15)
+        header = 7  # 5 configuration bytes + empty transform table
+    _, pos = get_varint(blob)
+    return blob[pos + header:]
+
+
 def main() -> int:
     """Verify the submission file in isolated processes."""
-    src = SUBMISSION.read_text()
+    name = sys.argv[1] if len(sys.argv) > 1 else "cm_lean_c"
+    assert name in ("cm_lean_c", "cm_lean_d"), name
+    submission = ROOT / "submission" / f"{name}.py"
+    src = submission.read_text()
     check_imports(src)
     sys.path.insert(0, str(ROOT))
-    from schemes import cm_lean_c  # the measured module
+    from lib.bitio import get_varint
 
     with tempfile.TemporaryDirectory() as tmp:
         work = Path(tmp)
-        (work / "cm_lean_c.py").write_text(src)
-        run = [sys.executable, "-I", "cm_lean_c.py"]
+        (work / f"{name}.py").write_text(src)
+        run = [sys.executable, "-I", f"{name}.py"]
         total = 0
-        for name, data in cases():
+        for case, data in cases():
             (work / "in").write_bytes(data)
             t0 = time.monotonic()
             subprocess.run(run + ["compress", "in", "enc"], cwd=work,
@@ -73,14 +94,16 @@ def main() -> int:
                            check=True)
             t2 = time.monotonic()
             blob = (work / "enc").read_bytes()
-            assert (work / "dec").read_bytes() == data, f"{name}: round trip"
-            if name.startswith("Samp"):
-                assert blob == cm_lean_c.encode(data), f"{name}: differs"
+            assert (work / "dec").read_bytes() == data, f"{case}: round trip"
+            if case.startswith("Samp"):
+                _, pos = get_varint(blob)
+                assert blob[pos + 1:] == reference_body(name, data), \
+                    f"{name}: differs from the measured codec"
                 total += len(blob)
-            print(f"{name:10s} {len(data):6d} -> {len(blob):6d} B  "
+            print(f"{case:10s} {len(data):6d} -> {len(blob):6d} B  "
                   f"compress {t1 - t0:.2f} s  decompress {t2 - t1:.2f} s")
-    print(f"course total {total} B; {SUBMISSION.relative_to(ROOT)} "
-          f"matches schemes/cm_lean_c.py")
+    print(f"course total {total} B; {submission.relative_to(ROOT)} "
+          f"matches the measured codec")
     return 0
 
 
