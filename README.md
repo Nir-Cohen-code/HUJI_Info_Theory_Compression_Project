@@ -26,6 +26,19 @@ used. The existing submission is
 [project.zip](experiments/competition/submission/project.zip); its recorded
 course lengths are `19717,21435,62905,36501`.
 
+## Optimized standalone submission
+
+The package on this branch is [project.zip](project.zip).
+It contains exactly `encode.py`, `decode.py`, and `lengths.txt`. Both Python
+modules are self-contained; the submission directory also contains only these three files. Course lengths are
+**16290,21690,60266,34974** (133,220 bytes total).
+
+This is a byte-identical CPython optimization of the lean-c submission: no
+model or format changes. All 24 measured optimized operations stayed below
+five seconds (worst 4.091 s), with normal Python and process startup included.
+See the [runtime matrix](contributions/submission_cpython_speed/results.md) and
+[packaging checks](contributions/submission_three_files_20261221/README.md).
+
 ## Continue testing
 
 Use Python **3.10+ on Linux/macOS**; the recorded environment uses Python 3.12.
@@ -153,7 +166,7 @@ file. The write-up is [docs/cm_pruning.pdf](docs/cm_pruning.pdf), a supplement
 to [docs/context_mixing.pdf](docs/context_mixing.pdf). It does not replace
 `cm-all` or the shared baseline before review.
 
-**Submission files.** Each file in [submission/](submission/) is one
+**Collaborator alternatives.** Each file in [preserved variants](contributions/sagy_standalone_20261221/) is one
 hand-written, self-contained compressor using only the standard library:
 `python3 FILE compress|decompress IN OUT`, or `encode`/`decode` from Python.
 The four files share the same code and differ only in their configuration
@@ -166,10 +179,10 @@ version, with identical output.
 
 | File | Variant | Course bytes | s per direction, course files (M5, Py 3.12) | Evidence |
 | --- | --- | --- | --- | --- |
-| [cm_lean_c.py](submission/cm_lean_c.py) | lean-c: orders 0–4, APM | 133,220 | 1.14–1.36 | runner (`sagy.cm-lean-c`, `sagy.lean-c`) |
-| [cm_lean_d.py](submission/cm_lean_d.py) | lean-d: orders 0–3, APM | 133,373 | 0.97–1.25 | runner (`sagy.lean-d`) |
-| [cm_lean_d_noapm.py](submission/cm_lean_d_noapm.py) | lean-d without APM | 133,612 | 0.85–1.16 | screen: +0.51% vs lean-d on 78 selection files |
-| [cm_lean_d_o12_noapm.py](submission/cm_lean_d_o12_noapm.py) | orders 0–2, no APM | 134,374 | 0.72–0.94 | screen: +2.17% vs lean-d (text +4.0%) |
+| [cm_lean_c.py](contributions/sagy_standalone_20261221/cm_lean_c.py) | lean-c: orders 0–4, APM | 133,220 | 1.14–1.36 | runner (`sagy.cm-lean-c`, `sagy.lean-c`) |
+| [cm_lean_d.py](contributions/sagy_standalone_20261221/cm_lean_d.py) | lean-d: orders 0–3, APM | 133,373 | 0.97–1.25 | runner (`sagy.lean-d`) |
+| [cm_lean_d_noapm.py](contributions/sagy_standalone_20261221/cm_lean_d_noapm.py) | lean-d without APM | 133,612 | 0.85–1.16 | screen: +0.51% vs lean-d on 78 selection files |
+| [cm_lean_d_o12_noapm.py](contributions/sagy_standalone_20261221/cm_lean_d_o12_noapm.py) | orders 0–2, no APM | 134,374 | 0.72–0.94 | screen: +2.17% vs lean-d (text +4.0%) |
 
 `python3 scripts/check_submission.py VARIANT` copies a file alone into an empty
 folder and runs each case's compression and decompression in separate processes.
@@ -183,6 +196,10 @@ of 172 benchmark files took 1.99 s per direction for `cm_lean_c.py`, about
 Python 3.13.5), a pure-Python `timeit` loop ran 3.6× slower than on this
 Apple M5. On the same M5, Python 3.9.6 took 1.65× as long as 3.12. Check
 the time on the grading machine.
+
+The official three-file package remains the optimized lean-c implementation described above.
+Its original measured source is preserved unchanged in
+[original.py](contributions/submission_cpython_speed/original.py).
 
 ## Evidence and navigation
 

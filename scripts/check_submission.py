@@ -1,5 +1,7 @@
 #!/usr/bin/env python3
-"""Check a standalone submission file in submission/.
+"""Check a preserved collaborator standalone variant.
+
+The official package is checked by contributions/submission_three_files_20261221/build.py.
 
     python3 scripts/check_submission.py [VARIANT]
 
@@ -79,7 +81,7 @@ def main() -> int:
     """Verify the submission file in isolated processes."""
     name = sys.argv[1] if len(sys.argv) > 1 else "cm_lean_c"
     assert name in VARIANTS, f"unknown variant {name}; one of {list(VARIANTS)}"
-    submission = ROOT / "submission" / f"{name}.py"
+    submission = ROOT / "contributions" / "sagy_standalone_20261221" / f"{name}.py"
     src = submission.read_text()
     check_imports(src)
     sys.path.insert(0, str(ROOT))
