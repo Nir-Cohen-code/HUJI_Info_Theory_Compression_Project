@@ -153,6 +153,16 @@ file. The write-up is [docs/cm_pruning.pdf](docs/cm_pruning.pdf), a supplement
 to [docs/context_mixing.pdf](docs/context_mixing.pdf). It does not replace
 `cm-all` or the shared baseline before review.
 
+**Submission file.** [submission/cm_lean_c.py](submission/cm_lean_c.py) is
+`cm-lean-c` as one hand-written, self-contained file (standard library only),
+organized by part: parameters, logistic tables, arithmetic coder, primer,
+context models, match model, mixer, APM, predictor, file format and command line
+(`python3 cm_lean_c.py compress|decompress IN OUT`). `python3
+scripts/check_submission.py` runs it alone in an empty folder. It checks that the
+course files encode to the same bytes as `schemes/cm_lean_c.py` and that every
+case round-trips in separate processes. It takes 1.5–1.8 s per direction on a
+course file, about 0.4 s more than the module, because of the class structure.
+
 ## Evidence and navigation
 
 | Location | Contents |

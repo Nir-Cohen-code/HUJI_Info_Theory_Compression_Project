@@ -8,5 +8,4 @@ __pycache__/
 # commits results/, submission/ and PDFs under experiments/).
 /results/
 /build/
-/submission/
 /*.tex
