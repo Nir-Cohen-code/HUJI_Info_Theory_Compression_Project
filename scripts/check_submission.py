@@ -1,18 +1,17 @@
 #!/usr/bin/env python3
 """Check a standalone submission file in submission/.
 
-    python3 scripts/check_submission.py [cm_lean_c|cm_lean_d|cm_lean_d_noapm]
+    python3 scripts/check_submission.py [VARIANT]
 
-The file is hand-written and self-contained. This script copies it alone
-into an empty temporary folder and, in isolated processes, checks that:
+VARIANT is one of VARIANTS below (default cm_lean_c). The file is copied
+alone into an empty temporary folder and, in isolated processes, checked:
 
 * it imports only the allowed standard-library modules;
 * every case round-trips, with compression and decompression in separate
   processes that share nothing but the compressed file;
-* the course files give exactly the same arithmetic-coded body as the
-  measured codec: schemes/cm_lean_c.py (sagy.cm-lean-c) for cm_lean_c,
-  schemes/cm_lean.py with the sagy.lean-d parameters for cm_lean_d, and
-  with those and apm=False for cm_lean_d_noapm.
+* on the course files its arithmetic-coded body is exactly that of the
+  measured configuration of schemes/cm_lean.py (for cm_lean_c, also of
+  schemes/cm_lean_c.py, sagy.cm-lean-c).
 """
 from __future__ import annotations
 
@@ -25,7 +24,14 @@ import time
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
-ALLOWED = {"__future__", "array", "sys"}
+ALLOWED = {"__future__", "array", "operator", "sys"}
+LEAN = {"text": ["word"], "tokens": False, "caps": False, "limit": 15}
+VARIANTS = {  # file name -> schemes.cm_lean parameters (sagy-lean-*.json)
+    "cm_lean_c": {**LEAN, "orders": [1, 2, 3, 4]},
+    "cm_lean_d": {**LEAN, "orders": [1, 2, 3]},
+    "cm_lean_d_noapm": {**LEAN, "orders": [1, 2, 3], "apm": False},
+    "cm_lean_d_o12_noapm": {**LEAN, "orders": [1, 2], "apm": False},
+}
 
 
 def check_imports(src: str) -> None:
@@ -55,26 +61,24 @@ def cases() -> list[tuple[str, bytes]]:
 
 
 def reference_body(name: str, data: bytes) -> bytes:
-    """Arithmetic-coded body of the measured codec for data."""
+    """Arithmetic-coded body of the measured configuration for data."""
     sys.path.insert(0, str(ROOT))
     from lib.bitio import get_varint
+    from schemes import cm_lean
+    blob = cm_lean.encode(data, **VARIANTS[name])
+    _, pos = get_varint(blob)
+    body = blob[pos + 7:]  # 5 configuration bytes + empty transform table
     if name == "cm_lean_c":
         from schemes import cm_lean_c
-        blob, header = cm_lean_c.encode(data), 1  # flag byte
-    else:
-        from schemes import cm_lean
-        blob = cm_lean.encode(data, orders=[1, 2, 3], text=["word"],
-                              tokens=False, caps=False, limit=15,
-                              apm=name != "cm_lean_d_noapm")
-        header = 7  # 5 configuration bytes + empty transform table
-    _, pos = get_varint(blob)
-    return blob[pos + header:]
+        ref = cm_lean_c.encode(data)
+        assert ref[get_varint(ref)[1] + 1:] == body
+    return body
 
 
 def main() -> int:
     """Verify the submission file in isolated processes."""
     name = sys.argv[1] if len(sys.argv) > 1 else "cm_lean_c"
-    assert name in ("cm_lean_c", "cm_lean_d", "cm_lean_d_noapm"), name
+    assert name in VARIANTS, f"unknown variant {name}; one of {list(VARIANTS)}"
     submission = ROOT / "submission" / f"{name}.py"
     src = submission.read_text()
     check_imports(src)

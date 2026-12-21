@@ -17,8 +17,8 @@ probability p. Better prediction means a shorter output.
 
 For every bit:
 
-1. Context models (orders 0-3, plus the current word for text) look up
-   an adaptive probability for the bit in a shared hash table.
+1. Context models (orders 0-3, plus the current word for text)
+   look up an adaptive probability for the bit in a shared hash table.
 2. The match model predicts that the data repeats an earlier occurrence
    of the last 6 bytes.
 3. The mixer combines all predictions in the log-odds domain with
@@ -27,9 +27,14 @@ For every bit:
 
 Encoder and decoder run the same model with the same integer
 arithmetic, so they make identical predictions. Before coding, both
-prime the model on a short built-in sample (PRIMER). The full
-explanation is in docs/context_mixing.pdf and docs/cm_pruning.pdf of
-the project repository.
+prime the model on a short built-in sample. The full explanation is in
+docs/context_mixing.pdf and docs/cm_pruning.pdf of the project
+repository.
+
+For speed, all per-bit work happens in one loop (``_code``) with local
+variables: function calls and attribute lookups are the main cost of
+Python code. The loop is divided into the numbered parts described in
+sections 4-8 below.
 
 Compressed format: input length (varint), one flag byte (bit 0: the
 input looks like text), then the arithmetic-coded bits.
@@ -38,9 +43,17 @@ from __future__ import annotations
 
 import sys
 from array import array
+from operator import mul
 
 # ======================================================================
-# 1. Parameters
+# 1. Configuration of this variant (cm-lean-d-noapm)
+# ======================================================================
+
+ORDERS = 3          # hashed contexts of the last 1..ORDERS bytes
+USE_APM = False     # refine the mixer output with the APM
+
+# ======================================================================
+# 2. Parameters (shared by all variants)
 # ======================================================================
 
 TABLE_BITS = 23     # context hash table: 2**23 slots (32 MiB)
@@ -49,9 +62,11 @@ COUNT_LIMIT = 15    # counter learning rate 1/(n + 1.5) stops at n = 15
 MIX_RATE = 2        # mixer learning rate
 MIX_W0 = 8000       # initial mixer weight (65536 = 1.0)
 MATCH_MIN = 6       # match model: bytes that must agree to start a match
+APM_RATE = 7        # APM learning rate: 1/128
+APM_SHARE = 3       # coded p = (p + 3 * apm) / 4
 
 # ======================================================================
-# 2. Integer logistic functions
+# 3. Integer logistic functions
 #    squash(d) = 4096 / (1 + e^(-d/256)) maps log-odds to a 12-bit
 #    probability; stretch is its inverse. Both are integer tables, so
 #    every machine computes the same values.
@@ -81,69 +96,6 @@ for _d in range(-2047, 2048):
     for _q in range(_p, _v + 1):
         STRETCH[_q] = _d
     _p = _v + 1
-
-# ======================================================================
-# 3. Binary arithmetic coder
-#    The interval [x1, x2] shrinks with every bit in proportion to its
-#    probability; settled leading bytes are written out.
-# ======================================================================
-
-
-class Encoder:
-    """Code bits with given probabilities into bytes."""
-
-    def __init__(self) -> None:
-        self.x1, self.x2 = 0, 0xFFFFFFFF
-        self.out = bytearray()
-
-    def encode(self, bit: int, p: int) -> None:
-        """Code bit, where p = P(bit = 1) out of 4096."""
-        xmid = self.x1 + ((self.x2 - self.x1) >> 12) * p
-        if bit:
-            self.x2 = xmid
-        else:
-            self.x1 = xmid + 1
-        while not (self.x1 ^ self.x2) & 0xFF000000:
-            self.out.append(self.x2 >> 24)
-            self.x1 = (self.x1 << 8) & 0xFFFFFFFF
-            self.x2 = ((self.x2 << 8) & 0xFFFFFFFF) | 255
-
-    def finish(self) -> bytes:
-        """Write one byte inside the final interval (the decoder pads
-        with 255s) and return the output."""
-        self.out.append(self.x1 >> 24)
-        return bytes(self.out)
-
-
-class Decoder:
-    """Mirror of Encoder: recover the bits from the bytes."""
-
-    def __init__(self, data: bytes, start: int) -> None:
-        self.data, self.pos = data, start
-        self.x1, self.x2 = 0, 0xFFFFFFFF
-        self.x = 0
-        for _ in range(4):
-            self.x = (self.x << 8) | self._byte()
-
-    def _byte(self) -> int:
-        b = self.data[self.pos] if self.pos < len(self.data) else 255
-        self.pos += 1
-        return b
-
-    def decode(self, p: int) -> int:
-        """Return the next bit, coded with P(bit = 1) = p / 4096."""
-        xmid = self.x1 + ((self.x2 - self.x1) >> 12) * p
-        if self.x <= xmid:
-            bit = 1
-            self.x2 = xmid
-        else:
-            bit = 0
-            self.x1 = xmid + 1
-        while not (self.x1 ^ self.x2) & 0xFF000000:
-            self.x1 = (self.x1 << 8) & 0xFFFFFFFF
-            self.x2 = ((self.x2 << 8) & 0xFFFFFFFF) | 255
-            self.x = ((self.x << 8) & 0xFFFFFFFF) | self._byte()
-        return bit
 
 # ======================================================================
 # 4. Built-in primer
@@ -223,212 +175,200 @@ def is_text(data: bytes) -> bool:
     return printable >= 0.95 * len(data)
 
 # ======================================================================
-# 5. Context models
-#    Each context (the last k bytes, or the current word), combined with
-#    the bits of the current byte seen so far (c0), is hashed to a slot.
-#    A slot holds a 16-bit probability and a hit count; it learns with
-#    rate 1/(n + 1.5), i.e. it estimates (ones + 1/4) / (n + 1/2).
+# 5. Model tables
+#    Context models: each context (the last k bytes, or the current
+#    word) combined with the bits of the current byte seen so far (c0)
+#    is hashed to a slot of one table. A slot holds a 16-bit probability
+#    and a hit count n; it learns with rate 1/(n + 1.5), so it estimates
+#    (ones + 1/4) / (n + 1/2) until n reaches COUNT_LIMIT.
 # ======================================================================
 
 _MASK = (1 << TABLE_BITS) - 1
 _GOLDEN64 = 0x9E3779B97F4A7C15
 _C0_HASH = [(c * 0x9E3779B1) & _MASK for c in range(256)]
 _RATE = [65536 * 2 // (2 * n + 3) for n in range(1 << COUNT_BITS)]
+_ORDER_MASKS = [(1 << (8 * k)) - 1 for k in range(1, ORDERS + 1)]
 
 
-class ContextModels:
-    """Hashed adaptive bit probabilities for several contexts."""
-
-    def __init__(self, text: bool) -> None:
-        self.text = text
-        self.table = array("I", [32768 << COUNT_BITS]) * (1 << TABLE_BITS)
-        self.bases: list[int] = []
-        self.slots: list[int] = []
-        self.values: list[int] = []
-
-    def set_contexts(self, history: int, word: int) -> None:
-        """At a byte boundary: hash orders 1-3 (and the word for text);
-        order 0 has the constant base 0."""
-        keys = [(history & 0xFF) << 4,
-                (history & 0xFFFF) << 4 | 1,
-                (history & 0xFFFFFF) << 4 | 2]
-        if self.text:
-            keys.append(word << 4 | 6)
-        self.bases = [((k * _GOLDEN64) >> 20) & _MASK for k in keys] + [0]
-
-    def predict(self, c0: int) -> list[int]:
-        """Stretched probability (log-odds) from every context."""
-        h = _C0_HASH[c0]
-        self.slots = [b ^ h for b in self.bases]
-        table = self.table
-        self.values = [table[s] for s in self.slots]
-        shift = COUNT_BITS + 4
-        return [STRETCH[v >> shift] for v in self.values]
-
-    def update(self, bit: int) -> None:
-        """Move every used slot towards the bit."""
-        target = bit << 16
-        cmask = (1 << COUNT_BITS) - 1
-        table, rate = self.table, _RATE
-        for s, v in zip(self.slots, self.values):
-            n = v & cmask
-            table[s] = (v + ((((target - (v >> COUNT_BITS)) * rate[n]) >> 16)
-                             << COUNT_BITS) + (n < COUNT_LIMIT))
+def _apm_table() -> list[int]:
+    """APM: per previous byte, 33 buckets over the log-odds, each the
+    probability of a 1 (16 bits), starting at the identity."""
+    row = [SQUASH[max(-2047, min(2047, (i - 16) * 128)) + 2048] * 16
+           for i in range(33)]
+    return row * 256
 
 # ======================================================================
-# 6. Match model
-#    If the last MATCH_MIN bytes occurred before, expect the byte that
-#    followed them. Its confidence is learned per match length.
+# 6. The coding loop
+#    Encoding and decoding run this same function; only the source of
+#    each bit differs (the input, or the arithmetic decoder).
 # ======================================================================
 
 
-class MatchModel:
-    """Predict the next bit from the longest recent repeat."""
+def _code(data: bytes, n: int, text: bool, decoding: bool) -> bytes:
+    """Encode data (n bytes), or decode n bytes from the stream data.
 
-    def __init__(self) -> None:
-        self.history = bytearray()
-        self.last_seen: dict[int, int] = {}  # 6-byte key -> next position
-        self.ptr = 0           # position of the expected byte
-        self.length = 0        # current match length (0 = no match)
-        self.expected = 0      # expected byte | 256, or 0 when silent
-        self.confidence = [32768] * 64  # P(expected bit right), 16 bits
-        self.ebit = -1         # expected bit, or -1 when silent
+    Returns the arithmetic-coded bytes when encoding, the decoded bytes
+    when decoding.
+    """
+    # -- context models: table and per-byte state
+    table = array("I", [32768 << COUNT_BITS]) * (1 << TABLE_BITS)
+    history = 0          # last 8 bytes
+    word = 0             # hash of the current word (letters, lower case)
+    # -- match model state
+    seen = bytearray()   # every byte so far
+    last_seen: dict[int, int] = {}   # last 6 bytes -> position after them
+    ptr = length = 0     # expected byte position, match length (0: none)
+    confidence = [32768] * 64        # P(expected bit right) by length
+    key_mask = (1 << (8 * MATCH_MIN)) - 1
+    # -- mixer: one weight set per (c0, match active)
+    inputs = ORDERS + text + 2       # + order 0, match
+    weights = [[MIX_W0] * inputs for _ in range(512)]
+    # -- APM
+    apm = _apm_table()
+    # -- arithmetic coder: interval [x1, x2]; x is the decoder's code
+    x1, x2, x = 0, 0xFFFFFFFF, 0
+    pos = 0
+    if decoding:
+        for _ in range(4):
+            x = (x << 8) | (data[pos] if pos < len(data) else 255)
+            pos += 1
+    out = bytearray()
 
-    def start_byte(self) -> None:
-        """At a byte boundary: take the expected byte, if any."""
-        self.expected = (self.history[self.ptr] | 256) if self.length else 0
+    stretch, squash, rate, c0_hash = STRETCH, SQUASH, _RATE, _C0_HASH
+    mask, golden, order_masks = _MASK, _GOLDEN64, _ORDER_MASKS
+    use_apm, limit, cmask = USE_APM, COUNT_LIMIT, (1 << COUNT_BITS) - 1
+    shift = COUNT_BITS + 4           # slot -> 12-bit probability
+    primer = (WIKI if text else b"") + MAT_HEADER
+    np = len(primer)
 
-    def predict(self, c0: int, j: int) -> int:
-        """Stretched input for bit j: + for an expected 1, - for 0."""
-        e = self.expected
-        if e and (e >> (j + 1)) == c0:
-            self.ebit = (e >> j) & 1
-            s = STRETCH[self.confidence[min(self.length, 63)] >> 4]
-            return s if self.ebit else -s
-        self.ebit = -1
-        return 0
+    for i in range(np + n):
+        coding = i >= np
+        if not coding:
+            byte = primer[i]
+        elif decoding:
+            byte = 0
+        else:
+            byte = data[i - np]
 
-    def update(self, bit: int) -> None:
-        """Learn how often the expected bit is right; stop on a miss."""
-        if self.ebit >= 0:
-            i = min(self.length, 63)
-            q = self.confidence[i]
-            self.confidence[i] = q + ((((self.ebit == bit) << 16) - q) >> 5)
-            if self.ebit != bit:
-                self.expected = 0
+        # -- 7a. new byte: hash the contexts, take the match's byte
+        bases = [((((history & order_masks[k]) << 4 | k) * golden) >> 20)
+                 & mask for k in range(ORDERS)]
+        if text:
+            bases.append((((word << 4 | 6) * golden) >> 20) & mask)
+        bases.append(0)                              # order 0
+        expected = (seen[ptr] | 256) if length else 0
+        mlen = length if length < 63 else 63
+        apm_row = (history & 255) * 33
+        c0 = 1                                       # 1, then the bits
 
-    def end_byte(self, x: int, history: int) -> None:
-        """Extend or end the match, then index the last 6 bytes."""
-        if self.length:
-            if self.history[self.ptr] == x:
-                self.length += 1
-                self.ptr += 1
-            else:
-                self.length = 0
-        self.history.append(x)
-        if len(self.history) >= MATCH_MIN:
-            key = history & ((1 << (8 * MATCH_MIN)) - 1)
-            if not self.length:
-                found = self.last_seen.get(key)
-                if found is not None:
-                    self.ptr, self.length = found, MATCH_MIN
-            self.last_seen[key] = len(self.history)
-
-# ======================================================================
-# 7. Mixer
-#    p = squash(sum_i w_i * s_i): logistic regression on the models'
-#    log-odds s_i. After each bit, w_i += rate * (bit - p) * s_i, a
-#    gradient step on the code length. One weight set per (c0, match
-#    active), so each situation learns its own trust in each model.
-# ======================================================================
-
-
-class Mixer:
-    """Learned weighted sum of log-odds."""
-
-    def __init__(self, inputs: int) -> None:
-        self.weights = [[MIX_W0] * inputs for _ in range(512)]
-        self.select = 0
-        self.inputs: list[int] = []
-        self.p = 2048
-
-    def mix(self, inputs: list[int], select: int) -> tuple[int, int]:
-        """Return (log-odds, probability) from the selected weights."""
-        self.inputs, self.select = inputs, select
-        w = self.weights[select]
-        d = sum(a * b for a, b in zip(w, inputs)) >> 16
-        d = max(-2047, min(2047, d))
-        self.p = SQUASH[d + 2048]
-        return d, self.p
-
-    def update(self, bit: int) -> None:
-        """Gradient step on the selected weight set."""
-        err = ((bit << 12) - self.p) * MIX_RATE
-        self.weights[self.select] = [
-            w + ((s * err) >> 12)
-            for w, s in zip(self.weights[self.select], self.inputs)]
-
-# ======================================================================
-# 8. Predictor: all parts together, one bit at a time
-# ======================================================================
-
-
-class Predictor:
-    """P(next bit = 1) out of 4096, then learn the actual bit."""
-
-    def __init__(self, text: bool) -> None:
-        self.contexts = ContextModels(text)
-        self.match = MatchModel()
-        self.mixer = Mixer((4 if text else 3) + 2)  # + order 0, match
-        self.history = 0   # last 8 bytes
-        self.word = 0      # hash of the current word (letters, lower case)
-        self.c0 = 1        # bits of the current byte, after a leading 1
-        self.j = 7         # position of the next bit in the byte
-        self.text = text
-        self._start_byte()
-
-    def _start_byte(self) -> None:
-        self.contexts.set_contexts(self.history, self.word)
-        self.match.start_byte()
-        self.c0, self.j = 1, 7
-
-    def predict(self) -> int:
-        """Probability that the next bit is 1."""
-        inputs = self.contexts.predict(self.c0)
-        inputs.append(self.match.predict(self.c0, self.j))
-        select = self.c0 | (self.match.ebit >= 0) << 8
-        _, p = self.mixer.mix(inputs, select)
-        return min(max(p, 1), 4095)
-
-    def update(self, bit: int) -> None:
-        """Learn from the bit; at the end of a byte, move the contexts."""
-        self.mixer.update(bit)
-        self.contexts.update(bit)
-        self.match.update(bit)
-        self.c0 = (self.c0 << 1) | bit
-        self.j -= 1
-        if self.j < 0:
-            x = self.c0 & 255
-            self.history = ((self.history << 8) | x) & 0xFFFFFFFFFFFFFFFF
-            if 65 <= x <= 90 or 97 <= x <= 122:
-                self.word = (self.word * 271 + (x | 32)) & 0xFFFFFFFF
-            else:
-                self.word = 0
-            self.match.end_byte(x, self.history)
-            self._start_byte()
-
-
-def _primed(text: bool) -> Predictor:
-    """A predictor trained on the built-in primer."""
-    model = Predictor(text)
-    for x in (WIKI if text else b"") + MAT_HEADER:
         for j in range(7, -1, -1):
-            model.predict()
-            model.update((x >> j) & 1)
-    return model
+            # -- 7b. context models: one stretched probability each
+            h = c0_hash[c0]
+            slots = [b ^ h for b in bases]
+            values = [table[s] for s in slots]
+            st = [stretch[v >> shift] for v in values]
+            # -- 7c. match model: +/- confidence for the expected bit
+            ebit = -1
+            if expected and (expected >> (j + 1)) == c0:
+                ebit = (expected >> j) & 1
+                s = stretch[confidence[mlen] >> 4]
+                st.append(s if ebit else -s)
+                ws = weights[c0 | 256]
+            else:
+                st.append(0)
+                ws = weights[c0]
+            # -- 7d. mixer: p = squash(sum w_i * st_i)
+            d = sum(map(mul, ws, st)) >> 16
+            if d > 2047:
+                d = 2047
+            elif d < -2047:
+                d = -2047
+            p = squash[d + 2048]
+            # -- 7e. APM: interpolate two buckets around d
+            if use_apm:
+                a = d + 2048
+                ai = apm_row + (a >> 7)
+                aw = a & 127
+                pa = (apm[ai] * (128 - aw) + apm[ai + 1] * aw) >> 11
+                pf = (p * (4 - APM_SHARE) + pa * APM_SHARE) >> 2
+            else:
+                pf = p
+            if pf < 1:
+                pf = 1
+            elif pf > 4095:
+                pf = 4095
+
+            # -- 7f. arithmetic coder: split [x1, x2] by pf
+            if not coding:
+                bit = (byte >> j) & 1
+            else:
+                xmid = x1 + ((x2 - x1) >> 12) * pf
+                if decoding:
+                    bit = 1 if x <= xmid else 0
+                else:
+                    bit = (byte >> j) & 1
+                if bit:
+                    x2 = xmid
+                else:
+                    x1 = xmid + 1
+                while not (x1 ^ x2) & 0xFF000000:    # top byte settled
+                    if decoding:
+                        x = ((x << 8) & 0xFFFFFFFF) | (
+                            data[pos] if pos < len(data) else 255)
+                        pos += 1
+                    else:
+                        out.append(x2 >> 24)
+                    x1 = (x1 << 8) & 0xFFFFFFFF
+                    x2 = ((x2 << 8) & 0xFFFFFFFF) | 255
+
+            # -- 7g. learn: mixer gradient step, APM, counters, match
+            err = ((bit << 12) - p) * MIX_RATE
+            ws[:] = [w + ((s * err) >> 12) for w, s in zip(ws, st)]
+            target = bit << 16
+            if use_apm:
+                ai += aw >= 64
+                apm[ai] += (target - apm[ai]) >> APM_RATE
+            for s, v in zip(slots, values):
+                c = v & cmask
+                table[s] = (v + ((((target - (v >> COUNT_BITS)) * rate[c])
+                                  >> 16) << COUNT_BITS) + (c < limit))
+            if ebit >= 0:
+                q = confidence[mlen]
+                confidence[mlen] = q + ((((ebit == bit) << 16) - q) >> 5)
+                if ebit != bit:
+                    expected = 0
+            c0 = (c0 << 1) | bit
+
+        # -- 7h. end of byte: update history, word, match model
+        byte = c0 & 255
+        if coding and decoding:
+            out.append(byte)
+        history = ((history << 8) | byte) & 0xFFFFFFFFFFFFFFFF
+        if 65 <= byte <= 90 or 97 <= byte <= 122:
+            word = (word * 271 + (byte | 32)) & 0xFFFFFFFF
+        else:
+            word = 0
+        if length:
+            if seen[ptr] == byte:
+                length += 1
+                ptr += 1
+            else:
+                length = 0
+        seen.append(byte)
+        if len(seen) >= MATCH_MIN:
+            key = history & key_mask
+            if not length:
+                found = last_seen.get(key)
+                if found is not None:
+                    ptr, length = found, MATCH_MIN
+            last_seen[key] = len(seen)
+
+    if not decoding:
+        out.append(x1 >> 24)   # a byte inside the final interval
+    return bytes(out)
 
 # ======================================================================
-# 9. Compressed format: varint length, flag byte, coded bits
+# 8. Compressed format: varint length, flag byte, coded bits
 # ======================================================================
 
 
@@ -457,40 +397,26 @@ def _get_varint(blob: bytes) -> tuple[int, int]:
 def encode(data: bytes) -> bytes:
     """Compress data."""
     text = is_text(data)
-    model, coder = _primed(text), Encoder()
-    for x in data:
-        for j in range(7, -1, -1):
-            bit = (x >> j) & 1
-            coder.encode(bit, model.predict())
-            model.update(bit)
-    return _put_varint(len(data)) + bytes([text]) + coder.finish()
+    body = _code(data, len(data), text, decoding=False)
+    return _put_varint(len(data)) + bytes([text]) + body
 
 
 def decode(blob: bytes) -> bytes:
     """Decompress the output of encode."""
     n, pos = _get_varint(blob)
     text = bool(blob[pos] & 1)
-    model, coder = _primed(text), Decoder(blob, pos + 1)
-    out = bytearray()
-    for _ in range(n):
-        x = 0
-        for _ in range(8):
-            bit = coder.decode(model.predict())
-            model.update(bit)
-            x = (x << 1) | bit
-        out.append(x)
-    return bytes(out)
+    return _code(blob[pos + 1:], n, text, decoding=True)
 
 # ======================================================================
-# 10. Command line
+# 9. Command line
 # ======================================================================
 
 
 def main(argv: list[str]) -> int:
     """compress|decompress INPUT OUTPUT"""
     if len(argv) != 4 or argv[1] not in ("compress", "decompress"):
-        print("usage: python3 cm_lean_d_noapm.py compress|decompress"
-              " INPUT OUTPUT", file=sys.stderr)
+        print(f"usage: python3 {argv[0]} compress|decompress INPUT OUTPUT",
+              file=sys.stderr)
         return 2
     with open(argv[2], "rb") as f:
         data = f.read()

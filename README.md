@@ -153,28 +153,36 @@ file. The write-up is [docs/cm_pruning.pdf](docs/cm_pruning.pdf), a supplement
 to [docs/context_mixing.pdf](docs/context_mixing.pdf). It does not replace
 `cm-all` or the shared baseline before review.
 
-**Submission file.** [submission/cm_lean_c.py](submission/cm_lean_c.py) is
-`cm-lean-c` as one hand-written, self-contained file (standard library only),
-organized by part: parameters, logistic tables, arithmetic coder, primer,
-context models, match model, mixer, APM, predictor, file format and command line
-(`python3 cm_lean_c.py compress|decompress IN OUT`). `python3
-scripts/check_submission.py` runs it alone in an empty folder. It checks that the
-course files encode to the same bytes as `schemes/cm_lean_c.py` and that every
-case round-trips in separate processes. It takes 1.5–1.8 s per direction on a
-course file, about 0.4 s more than the module, because of the class structure.
-[submission/cm_lean_d.py](submission/cm_lean_d.py) is the same file for
-`lean-d`, which drops order 4 as well. It matches `sagy.lean-d` (133,373 course
-bytes) at 1.35–1.67 s per direction. Check either file with
-`python3 scripts/check_submission.py cm_lean_c|cm_lean_d`. A sequential run of
-`cm_lean_c.py` on all 172 benchmark files took at most 1.99 s to compress and
-1.93 s to decompress (mean 1.53 s; Python 3.12, Apple silicon); every file
-round-tripped.
-[submission/cm_lean_d_noapm.py](submission/cm_lean_d_noapm.py) is `lean-d`
-without the APM: 133,612 course bytes at 1.2–1.4 s per direction. Its only
-evidence is an ad hoc screen on the 78 selection files: +0.51% against
-`lean-d` at ×0.89 of its time. There is no runner record yet. Times depend
-strongly on the interpreter. On the same Apple M5, Python 3.9.6 (Apple's
-command-line tools, no PGO/LTO) took 1.65× as long as Python 3.12.15.
+**Submission files.** Each file in [submission/](submission/) is one
+hand-written, self-contained compressor using only the standard library:
+`python3 FILE compress|decompress IN OUT`, or `encode`/`decode` from Python.
+The four files share the same code and differ only in their configuration
+block (`ORDERS`, `USE_APM`). They are organized as configuration, parameters,
+logistic tables, primer, model tables, one coding loop and file format. The
+loop inlines every per-bit step (context models, match model, mixer, APM,
+arithmetic coder), with a comment marking each, because Python function calls
+dominated the time. The flat loop is about 25% faster than the earlier class
+version, with identical output.
+
+| File | Variant | Course bytes | s per direction, course files (M5, Py 3.12) | Evidence |
+| --- | --- | --- | --- | --- |
+| [cm_lean_c.py](submission/cm_lean_c.py) | lean-c: orders 0–4, APM | 133,220 | 1.14–1.36 | runner (`sagy.cm-lean-c`, `sagy.lean-c`) |
+| [cm_lean_d.py](submission/cm_lean_d.py) | lean-d: orders 0–3, APM | 133,373 | 0.97–1.25 | runner (`sagy.lean-d`) |
+| [cm_lean_d_noapm.py](submission/cm_lean_d_noapm.py) | lean-d without APM | 133,612 | 0.85–1.16 | screen: +0.51% vs lean-d on 78 selection files |
+| [cm_lean_d_o12_noapm.py](submission/cm_lean_d_o12_noapm.py) | orders 0–2, no APM | 134,374 | 0.72–0.94 | screen: +2.17% vs lean-d (text +4.0%) |
+
+`python3 scripts/check_submission.py VARIANT` copies a file alone into an empty
+folder and runs each case's compression and decompression in separate processes.
+On the course files it checks that the coded body is the measured
+`schemes/cm_lean.py` configuration's. The screened variants have no runner
+record yet.
+
+Times depend strongly on the machine. With the class version, the slowest
+of 172 benchmark files took 1.99 s per direction for `cm_lean_c.py`, about
+1.1× its course-file time. On a CS lab server (Intel Xeon E5-2650 v3,
+Python 3.13.5), a pure-Python `timeit` loop ran 3.6× slower than on this
+Apple M5. On the same M5, Python 3.9.6 took 1.65× as long as 3.12. Check
+the time on the grading machine.
 
 ## Evidence and navigation
 
